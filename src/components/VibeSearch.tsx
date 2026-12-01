@@ -43,7 +43,7 @@ export function VibeSearch({ onApply, interpretation }: VibeSearchProps) {
           <div className="mt-2 flex flex-wrap gap-1.5">
             {EXAMPLES.map((example) => <button type="button" key={example} onClick={() => submit(example)} className="rounded-full border border-chrono-border/30 px-2.5 py-1 text-[10px] text-chrono-text-muted hover:border-chrono-primary/50 hover:text-white">Try “{example}”</button>)}
           </div>
-          {interpretation && <p className="mt-3 rounded-xl border border-chrono-primary/20 bg-chrono-primary/10 px-3 py-2 text-[11px] font-semibold text-violet-100">Vibe applied: {interpretation} · scroll down to see matching anime.</p>}
+          {interpretation && <p className="mt-3 rounded-xl border border-chrono-primary/20 bg-chrono-primary/10 px-3 py-2 text-[11px] font-semibold text-violet-100">Matched: {interpretation}</p>}
         </div>
       </div>
     </section>

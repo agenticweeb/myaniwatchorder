@@ -2,8 +2,11 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { queryAniList } from "@/lib/anilist-client";
+import { fetchCurrentlyAiring, fetchRecommendationsAction } from "@/app/actions";
+import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 import { FranchisePassport } from "@/components/FranchisePassport";
 import { GenerationHistorySection } from "@/components/account/GenerationHistorySection";
+import { DashboardDiscoverSection } from "@/components/account/DashboardDiscoverSection";
 import { ConnectedAccountsSection } from "@/components/account/ConnectedAccountsSection";
 import { SettingsSection } from "@/components/account/SettingsSection";
 import { AccountSignOutButton } from "@/components/account/AccountSignOutButton";
@@ -79,17 +82,41 @@ export default async function AccountPage() {
     }
   }
 
-  const enrichedFranchises = franchises.map((franchise) => ({
-    ...franchise,
-    title: franchise.title || mediaMap[franchise.anilistId]?.title?.english || mediaMap[franchise.anilistId]?.title?.romaji || `Anime #${franchise.anilistId}`,
-    imageUrl: franchise.imageUrl || mediaMap[franchise.anilistId]?.coverImage?.large || "",
-    coverColor: franchise.coverColor || mediaMap[franchise.anilistId]?.coverImage?.color || "#6366f1",
-  }));
+  const enrichedFranchises = franchises.map((franchise) => {
+    const seoMatch = SEO_FRANCHISES.find((f) => f.anilistId === franchise.anilistId);
+    return {
+      ...franchise,
+      slug: seoMatch?.slug,
+      title: franchise.title || mediaMap[franchise.anilistId]?.title?.english || mediaMap[franchise.anilistId]?.title?.romaji || `Anime #${franchise.anilistId}`,
+      imageUrl: franchise.imageUrl || mediaMap[franchise.anilistId]?.coverImage?.large || "",
+      coverColor: franchise.coverColor || mediaMap[franchise.anilistId]?.coverImage?.color || "#6366f1",
+    };
+  });
   const enrichedHistory = history.map((entry: any) => ({
     ...entry,
     imageUrl: mediaMap[entry.anilistId]?.coverImage?.large || "",
     coverColor: mediaMap[entry.anilistId]?.coverImage?.color || "#6366f1",
   }));
+
+  const genreCounts = new Map<string, number>();
+  for (const entry of history as any[]) {
+    for (const g of entry.genres || []) {
+      genreCounts.set(g, (genreCounts.get(g) || 0) + 1);
+    }
+  }
+  const topGenres = [...genreCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([g]) => g);
+
+  const recSeedId = enrichedFranchises[0]?.anilistId || history[0]?.anilistId || 16498;
+  const recSourceTitle = enrichedFranchises[0]?.title || history[0]?.title;
+  const [airingRes, recRes] = await Promise.allSettled([
+    fetchCurrentlyAiring(),
+    fetchRecommendationsAction(recSeedId),
+  ]);
+  const airingAnime = airingRes.status === "fulfilled" ? airingRes.value : [];
+  const recommendations = recRes.status === "fulfilled" && recRes.value.success ? recRes.value.data : [];
 
   const totalFranchises = enrichedFranchises.length;
   const completedFranchises = enrichedFranchises.filter((franchise) => franchise.totalEpisodes > 0 && franchise.totalWatched >= franchise.totalEpisodes).length;
@@ -118,6 +145,12 @@ export default async function AccountPage() {
           stats={{ totalFranchises, completedFranchises, totalEpisodesWatched, totalHoursInvested }}
         />
         <GenerationHistorySection history={enrichedHistory} />
+        <DashboardDiscoverSection
+          sourceTitle={recSourceTitle}
+          recommendations={recommendations}
+          airingAnime={airingAnime}
+          topGenres={topGenres}
+        />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <ConnectedAccountsSection />
           <SettingsSection initialSettings={profile?.settings ?? null} />

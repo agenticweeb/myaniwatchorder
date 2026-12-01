@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Clock3, Play, PlayCircle, Search, Sparkles, Tv } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 
 interface FranchiseData {
   franchiseId: string;
@@ -16,6 +18,7 @@ interface FranchiseData {
   watchedEntries: number;
   lastUpdated?: string;
   startedAt?: string;
+  slug?: string;
 }
 interface Stats {
   totalFranchises: number;
@@ -67,11 +70,30 @@ export function FranchisePassport({ franchises, userEmail, stats }: { franchises
       </section>
 
       {franchises.length === 0 ? (
-        <section className="glass-card rounded-3xl border border-chrono-border/40 p-8 sm:p-12 text-center">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-chrono-primary to-fuchsia-600 shadow-lg shadow-chrono-primary/25"><Search className="h-7 w-7 text-white" /></div>
-          <h2 className="text-2xl font-black text-white">Your next great watch starts here.</h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-chrono-text-muted">Search any anime or open Discover. We will map the franchise, explain what matters, and give you a path worth following.</p>
-          <a href="/" className="btn-primary mt-6 inline-flex text-sm"><Sparkles className="h-4 w-4" /> Explore anime watch orders</a>
+        <section className="glass-card rounded-3xl border border-chrono-border/40 p-6 sm:p-10 space-y-6">
+          <div className="text-center max-w-xl mx-auto">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-chrono-primary to-fuchsia-600 shadow-lg shadow-chrono-primary/25"><Search className="h-6 w-6 text-white" /></div>
+            <h2 className="text-2xl font-black text-white">Pick your first franchise to track</h2>
+            <p className="mt-2 text-sm leading-relaxed text-chrono-text-muted">Start any guide below or search an anime. Every episode you check off syncs automatically to your passport.</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {SEO_FRANCHISES.slice(0, 6).map((f) => (
+              <Link
+                key={f.slug}
+                href={`/watch-order/${f.slug}`}
+                className="group flex items-center justify-between gap-3 rounded-2xl border border-chrono-border/35 bg-white/[0.03] p-4 hover:border-chrono-primary/50 hover:bg-white/[0.06] transition-all"
+              >
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-white group-hover:text-chrono-primary truncate">{f.name}</p>
+                  <p className="text-[11px] text-chrono-text-dim line-clamp-1 mt-0.5">{f.description}</p>
+                </div>
+                <ArrowRight className="w-4 h-4 text-chrono-text-dim group-hover:text-chrono-primary shrink-0" />
+              </Link>
+            ))}
+          </div>
+          <div className="text-center">
+            <a href="/" className="btn-primary inline-flex text-sm"><Sparkles className="h-4 w-4" /> Search any anime</a>
+          </div>
         </section>
       ) : (
         <>
@@ -89,11 +111,14 @@ export function FranchisePassport({ franchises, userEmail, stats }: { franchises
 function JourneyCard({ franchise, index = 0, compact = false }: { franchise: FranchiseData; index?: number; compact?: boolean }) {
   const progress = progressOf(franchise);
   const complete = progress === 100;
-  return <motion.a href={`/?id=${franchise.anilistId}`} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }} className={cn("group relative overflow-hidden rounded-2xl border border-chrono-border/40 bg-chrono-surface/60 transition-all hover:-translate-y-0.5 hover:border-chrono-primary/50 hover:bg-chrono-surface-hover", compact ? "p-3" : "flex min-h-[190px] items-end p-5")}>
+  const remainingEps = Math.max(0, (franchise.totalEpisodes || 0) - franchise.totalWatched);
+  const remainingHours = Math.round((remainingEps * 24) / 60);
+  const href = franchise.slug ? `/watch-order/${franchise.slug}` : `/?id=${franchise.anilistId}`;
+  return <motion.a href={href} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.05 }} className={cn("group relative overflow-hidden rounded-2xl border border-chrono-border/40 bg-chrono-surface/60 transition-all hover:-translate-y-0.5 hover:border-chrono-primary/50 hover:bg-chrono-surface-hover", compact ? "p-3" : "flex min-h-[190px] items-end p-5")}>
     {franchise.imageUrl && <img src={franchise.imageUrl} alt="" className={cn("absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105", compact ? "opacity-45" : "opacity-50")} referrerPolicy="no-referrer" />}
     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" style={{ backgroundColor: franchise.imageUrl ? undefined : franchise.coverColor }} />
     <div className="relative w-full space-y-2">
-      <div className="flex items-center justify-between gap-2"><span className={cn("rounded-full px-2 py-1 text-[9px] font-black uppercase tracking-wider", complete ? "bg-emerald-500/20 text-emerald-300" : "bg-chrono-primary/20 text-violet-200")}>{complete ? "Complete" : `${progress}% in progress`}</span>{!compact && <span className="text-[10px] font-semibold text-white/60">Updated {dateLabel(franchise.lastUpdated)}</span>}</div>
+      <div className="flex items-center justify-between gap-2"><span className={cn("rounded-full px-2 py-1 text-[9px] font-black uppercase tracking-wider", complete ? "bg-emerald-500/20 text-emerald-300" : "bg-chrono-primary/20 text-violet-200")}>{complete ? "Complete" : `${progress}% in progress`}</span>{!compact && <span className="text-[10px] font-semibold text-white/60">{remainingEps > 0 ? `~${remainingHours}h left` : `Updated ${dateLabel(franchise.lastUpdated)}`}</span>}</div>
       <h3 className={cn("font-black text-white group-hover:text-chrono-primary transition-colors", compact ? "line-clamp-2 text-sm" : "text-xl")}>{franchise.title}</h3>
       <div className="flex items-center justify-between text-[11px] text-white/65"><span>{franchise.totalWatched}/{franchise.totalEpisodes || "?"} episodes</span><span>{franchise.watchedEntries}/{franchise.totalEntries || "?"} entries</span></div>
       <div className="h-1.5 overflow-hidden rounded-full bg-white/15"><div className={cn("h-full rounded-full transition-all", complete ? "bg-emerald-400" : "bg-gradient-to-r from-chrono-primary to-fuchsia-500")} style={{ width: `${progress}%` }} /></div>

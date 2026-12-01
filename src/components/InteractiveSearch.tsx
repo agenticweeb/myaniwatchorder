@@ -314,16 +314,17 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
     setVibeLoading(true);
     setVibeError("");
     setVibeMatches([]);
+    setVibeInterpretation("");
     try {
       const response = await fetch(`/api/vibe-search?q=${encodeURIComponent(prompt)}`);
       const payload = await response.json();
       if (!response.ok || !payload.success) throw new Error(payload.error || "Vibe Search could not find grounded matches.");
       setVibeMatches(payload.data || []);
-      const reference = payload.interpretation?.reference;
+      const filters: string[] = payload.interpretation?.appliedFilters || [];
       const count = payload.interpretation?.resultCount || 0;
       setVibeInterpretation(
         count > 0
-          ? `${reference ? `Matches ${reference}` : "Matches AniList metadata"} · ${count} grounded results`
+          ? `${filters.length ? filters.join(" · ") : "AniList metadata"} (${count} grounded matches)`
           : ""
       );
     } catch (error) {
@@ -335,92 +336,8 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
   };
 
   const handleVibeSearch = (prompt: string) => {
-    void runGroundedVibeSearch(prompt);
-    const value = prompt.toLowerCase();
-    const genres = new Set<string>();
-    let interpretation = "Popular anime, with the advanced filters ready to refine further";
-    setMaxEpisodes(undefined);
-    setMinRating(0);
-    setSelectedYear("All Time");
-    if (/villain|bad guy|evil protagonist|antagonist|anti[- ]?hero|morally grey|morally gray/.test(value)) {
-      // AniList's useful indexed concept here is Anti-Hero; “Villain” is not
-      // consistently populated as an anime tag, so do not query it directly.
-      setIncludedTags(["Anti-Hero"]);
-      interpretation = "Villain-like and antihero protagonists → AniList Anti-Hero tag";
-    } else if (/dark|grim|disturbing|horror/.test(value)) {
-      genres.add("Horror");
-      setIncludedTags([]);
-      interpretation = "Dark stories → Horror routes";
-    } else if (/mystery|detective|puzzle/.test(value)) {
-      genres.add("Mystery");
-      setIncludedTags([]);
-      interpretation = "Mystery-driven stories → Mystery routes";
-    } else if (/psychological|mind[- ]?bending|deep/.test(value)) {
-      genres.add("Psychological");
-      setIncludedTags(["Psychological"]);
-      interpretation = "Mind-bending stories → Psychological routes";
-    } else if (/sci[- ]?fi|space|future/.test(value)) {
-      genres.add("Sci-Fi");
-      setIncludedTags([]);
-      interpretation = "Science-fiction stories → Sci-Fi routes";
-    } else if (/mecha|robot/.test(value)) {
-      genres.add("Mecha");
-      setIncludedTags([]);
-      interpretation = "Robot and mecha stories → Mecha routes";
-    } else if (/romance|romantic|love/.test(value)) {
-      genres.add("Romance");
-      setIncludedTags([]);
-      interpretation = "Romance-led stories → Romance routes";
-    } else if (/sports|sport/.test(value)) {
-      genres.add("Sports");
-      setIncludedTags([]);
-      interpretation = "Sports anime → Sports routes";
-    } else if (/fantasy|magic/.test(value)) {
-      genres.add("Fantasy");
-      setIncludedTags([]);
-      interpretation = "Fantasy and magic stories → Fantasy routes";
-    } else {
-      setIncludedTags([]);
-    }
-    setSelectedGenres([...genres]);
-    if (/female lead|female protagonist|woman lead|women lead/.test(value)) {
-      setIncludedTags(["Female Protagonist"]);
-      interpretation += " · Female Protagonist tag";
-    } else if (/male lead|male protagonist|man lead/.test(value)) {
-      setIncludedTags(["Male Protagonist"]);
-      interpretation += " · Male Protagonist tag";
-    }
-    if (/revenge|vengeance|avenging/.test(value)) {
-      setIncludedTags(["Revenge"]);
-      interpretation += " · Revenge tag";
-    }
-    if (/time travel|time loop|timeline/.test(value)) {
-      setIncludedTags(["Time Travel"]);
-      interpretation += " · Time Travel tag";
-    }
-    if (/short|quick|under 26|one cour/.test(value)) {
-      setMaxEpisodes(26);
-      interpretation += " · at most 26 episodes";
-    }
-    if (/very short|mini|under 13/.test(value)) {
-      setMaxEpisodes(13);
-      interpretation += " · at most 13 episodes";
-    }
-    if (/highly rated|well rated|top rated|masterpiece|excellent/.test(value)) {
-      setMinRating(8);
-      interpretation += " · 8/10 minimum";
-    }
-    const era = value.match(/(1990s|2000s|2010s|2020s)/)?.[1];
-    if (era) {
-      setSelectedYear(era);
-      interpretation += ` · ${era}`;
-    }
-    const muted = EXCLUDE_OPTIONS.filter((option) => value.includes(option.name.toLowerCase()));
-    if (muted.length) setSlopFilters((previous) => [...new Set([...previous, ...muted.map((option) => option.name)])]);
-    setVibeInterpretation(interpretation);
-    setShowFilters(true);
     if (activeTab !== "discover") handleTabSwitch("discover");
-    window.setTimeout(() => document.querySelector("[data-vibe-results]")?.scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+    void runGroundedVibeSearch(prompt);
   };
 
   // Infinite-scroll sentinel — fetches BEFORE the user reaches the bottom
