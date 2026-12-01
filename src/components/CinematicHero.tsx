@@ -1,82 +1,119 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { ArrowUpRight, GitBranch, Layers, ShieldCheck } from "lucide-react";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+
+const METRICS = [
+  {
+    icon: ShieldCheck,
+    code: "01",
+    label: "Curated Ground Truth",
+    value: "37 Franchises",
+    detail: "Verified AniList relation graphs — zero invented entries or episodes.",
+    href: "/watch-order",
+  },
+  {
+    icon: Layers,
+    code: "02",
+    label: "Arc-Level Filler Maps",
+    value: "13 Long-Runners",
+    detail: "Exact canon vs filler ranges for One Piece, Naruto, Bleach & Gintama.",
+    href: "/filler-list",
+  },
+  {
+    icon: GitBranch,
+    code: "03",
+    label: "Spoiler-Safe Routing",
+    value: "4-Tier Smart Skip",
+    detail: "Release, chronological, or optimal paths with exact finish-date math.",
+    href: "/methodology",
+  },
+] as const;
 
 export function CinematicHero() {
   return (
     <section
-      className="relative text-center max-w-4xl mx-auto space-y-6 pt-2 sm:pt-4 select-none"
+      className="relative max-w-5xl mx-auto pt-2 sm:pt-4"
       aria-labelledby="chrono-hero-heading"
     >
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 bg-chrono-primary/15 rounded-full blur-[90px] -z-10 animate-glow-pulse"
-        aria-hidden="true"
-      />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        {/* Left: Asymmetric editorial display */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease }}
+          className="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b0b13]/80 p-6 sm:p-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+        >
+          <div className="space-y-4">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-mono text-chrono-text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-chrono-primary" aria-hidden="true" />
+              <span>VERIFIED ANILIST GRAPH ENGINE</span>
+            </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease }}
-        className="inline-flex items-center gap-2 rounded-full border border-chrono-primary/30 bg-chrono-primary/10 px-3.5 py-1.5 text-xs text-chrono-primary font-semibold shadow-lg shadow-chrono-primary/10"
-      >
-        <Sparkles className="w-3.5 h-3.5 text-chrono-accent animate-pulse" aria-hidden="true" />
-        <span>Anime route finder · grounded, spoiler-safe, built for fans</span>
-      </motion.div>
+            <h1
+              id="chrono-hero-heading"
+              className="text-4xl sm:text-5xl font-black tracking-[-0.03em] leading-[1.03] text-white"
+            >
+              Stop guessing.{" "}
+              <span className="text-gradient block sm:inline">Watch it right.</span>
+            </h1>
 
-      <motion.h1
-        id="chrono-hero-heading"
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.08, ease }}
-        className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] text-white"
-      >
-        Stop guessing. <br className="hidden sm:block" />
-        <span className="text-gradient">Watch it right.</span>
-      </motion.h1>
-
-      <motion.p
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.16, ease }}
-        className="text-chrono-text-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-semibold"
-      >
-        Search any anime universe, get the path that makes sense, and know what you can safely skip. MyAniWatchOrder turns tangled franchises into a route you can actually follow.
-      </motion.p>
-
-      <motion.ul
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.24, ease }}
-        className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-2 text-left"
-      >
-        {[
-          {
-            title: "Verified universe map",
-            desc: "Every entry starts from real AniList relationships, so the route is built from the franchise that actually exists.",
-          },
-          {
-            title: "A route made for you",
-            desc: "Release order, alternate timelines, filler boundaries, movies, and spin-offs explained without spoiler-heavy guide hunting.",
-          },
-          {
-            title: "Keep your momentum",
-            desc: "Track what you watched, see the next move, and plan a finish date that matches your real week.",
-          },
-        ].map((item) => (
-          <li
-            key={item.title}
-            className="glass-card p-4 border border-chrono-border/40 hover:border-chrono-primary/25 transition-colors"
-          >
-            <h2 className="text-sm font-semibold text-chrono-text">{item.title}</h2>
-            <p className="text-xs text-chrono-text-dim mt-1.5 leading-relaxed font-medium">
-              {item.desc}
+            <p className="text-sm sm:text-base text-chrono-text-muted leading-relaxed max-w-xl">
+              Untangle multi-route universes, separate canon from filler, and calculate exact finish dates from your real weekly pace — without spoilers.
             </p>
-          </li>
-        ))}
-      </motion.ul>
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-white/[0.07] flex flex-wrap items-center gap-3 text-xs">
+            <Link
+              href="/watch-order"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-4 py-2 font-semibold text-white hover:bg-white/[0.1] hover:border-white/20 transition-all"
+            >
+              Browse 37 Guides
+              <ArrowUpRight className="w-3.5 h-3.5 text-chrono-primary" />
+            </Link>
+            <Link
+              href="/filler-list"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-transparent px-3 py-2 font-semibold text-chrono-text-muted hover:text-white transition-colors"
+            >
+              Filler Episode Tables
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* Right: Stacked precision telemetry cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.08, ease }}
+          className="lg:col-span-5 flex flex-col gap-3"
+        >
+          {METRICS.map(({ icon: Icon, code, label, value, detail, href }) => (
+            <Link
+              key={code}
+              href={href}
+              className="group glass-card flex-1 p-4 flex items-start gap-3.5 hover:-translate-y-0.5 active:scale-[0.99]"
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-chrono-primary group-hover:border-chrono-primary/40 transition-colors">
+                <Icon className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-chrono-text-dim tabular-data">
+                    {code} · {label}
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-chrono-text-dim opacity-0 group-hover:opacity-100 group-hover:text-chrono-primary transition-all" />
+                </div>
+                <p className="mt-0.5 text-sm font-bold text-white tabular-data">{value}</p>
+                <p className="mt-1 text-xs text-chrono-text-dim leading-snug">{detail}</p>
+              </div>
+            </Link>
+          ))}
+        </motion.div>
+      </div>
     </section>
   );
 }

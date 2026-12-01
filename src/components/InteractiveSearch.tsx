@@ -176,6 +176,21 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
     }, 4000); // Rotate every 4 seconds
     return () => clearInterval(timer);
   }, []);
+
+  // Press "/" anywhere outside an input/textarea to focus the search command bar
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (inputRef.current) {
+        e.preventDefault();
+        inputRef.current.focus();
+      }
+    };
+    document.addEventListener("keydown", onGlobalKey);
+    return () => document.removeEventListener("keydown", onGlobalKey);
+  }, []);
   const [debouncedQuery, setDebouncedQuery] = useState("");
   const [results, setResults] = useState<AnimeSearchResult[]>([]);
 
@@ -717,10 +732,19 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
               <button
                 type="button"
                 onClick={() => { setQuery(""); setResults([]); inputRef.current?.focus(); }}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-chrono-text-dim hover:text-chrono-text"
+                aria-label="Clear search"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-chrono-text-dim hover:text-chrono-text cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
+            )}
+            {!query && !isSearching && (
+              <kbd
+                aria-hidden="true"
+                className="hidden sm:inline-flex items-center justify-center absolute right-4 top-1/2 -translate-y-1/2 rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-chrono-text-dim pointer-events-none"
+              >
+                /
+              </kbd>
             )}
           </div>
           </div>
@@ -1271,22 +1295,6 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
       {/* Landing SEO Tier Blocks */}
       {activeTab === "builder" && !selected && !finalData && (
         <div className="max-w-7xl mx-auto space-y-12 animate-fade-in">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {[
-              { icon: <Map className="w-4 h-4" />, title: "Spoiler-safe paths", desc: "Optimal order preserves reveals. Chronological when you want lore." },
-              { icon: <Eye className="w-4 h-4" />, title: "Smart skip", desc: "Keep story, skip pure filler & recaps. Canon-only when ruthless." },
-              { icon: <Clock className="w-4 h-4" />, title: "Real finish dates", desc: "Casual → Binge paces. Exact minutes, not rounded fluff." },
-            ].map((f) => (
-              <div key={f.title} className="glass-card p-4 border border-chrono-border/30 flex gap-3 items-start">
-                <div className="w-9 h-9 rounded-lg bg-chrono-primary/15 text-chrono-primary flex items-center justify-center shrink-0">{f.icon}</div>
-                <div>
-                  <h3 className="text-sm font-semibold text-chrono-text">{f.title}</h3>
-                  <p className="text-xs text-chrono-text-dim mt-1.5 leading-relaxed">{f.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
           {SEO_TIERS.map((tier) => (
             <div key={tier.id} className="space-y-4">
               <div>
