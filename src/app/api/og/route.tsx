@@ -2,15 +2,37 @@ import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
 import { redis } from '@/lib/redis';
 
+const ALLOWED_COVER_HOSTS = new Set([
+  "s4.anilist.co",
+  "cdn.myanimelist.net",
+  "media.kitsu.app",
+]);
+
+function sanitizeCoverUrl(raw: string | null): string | null {
+  if (!raw) return null;
+  if (raw.startsWith("/") && !raw.startsWith("//")) return raw;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === "https:" && ALLOWED_COVER_HOSTS.has(parsed.hostname)) {
+      return parsed.toString();
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
 
-    const franchise = searchParams.get('franchise') ?? 'Anime';
-    const entries = searchParams.get('entries') ?? '?';
-    const hours = searchParams.get('hours') ?? '?';
-    const tierProfile = searchParams.get('tier') ?? 'Essential';
-    const cover = searchParams.get('cover');
+    const franchise = (searchParams.get('franchise') ?? 'Anime').slice(0, 80);
+    const rawEntries = searchParams.get('entries');
+    const rawHours = searchParams.get('hours');
+    const entries = rawEntries && rawEntries !== '0' ? rawEntries : '—';
+    const hours = rawHours && rawHours !== '0' ? `${rawHours}h` : '—';
+    const tierProfile = (searchParams.get('tier') ?? 'Essential').slice(0, 24);
+    const cover = sanitizeCoverUrl(searchParams.get('cover'));
 
     // ── CACHE READ: 24h TTL — first request generates, everything after
     //    (including social platform crawlers) gets instant response.
@@ -40,7 +62,7 @@ export async function GET(request: NextRequest) {
           <div style={{ fontSize: '15px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Entries</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <div style={{ fontSize: '46px', fontWeight: 700, color: palette.accent }}>{`${hours}h`}</div>
+          <div style={{ fontSize: '46px', fontWeight: 700, color: palette.accent }}>{hours}</div>
           <div style={{ fontSize: '15px', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Watch Time</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -52,7 +74,7 @@ export async function GET(request: NextRequest) {
 
     const Footer = (
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '40px' }}>
-        <div style={{ display: 'flex', width: '32px', height: '32px', borderRadius: '8px', background: palette.accent, alignItems: 'center', justifyContent: 'center', color: '#0a0a0f', fontWeight: 800, fontSize: '18px' }}>C</div>
+        <div style={{ display: 'flex', width: '32px', height: '32px', borderRadius: '8px', background: palette.accent, alignItems: 'center', justifyContent: 'center', color: '#0a0a0f', fontWeight: 800, fontSize: '18px' }}>M</div>
         <div style={{ display: 'flex', color: 'rgba(255,255,255,0.6)', fontSize: '16px' }}>aniwatchorder.cc</div>
       </div>
     );

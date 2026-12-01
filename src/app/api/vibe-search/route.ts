@@ -110,6 +110,7 @@ function mapMedia(media: Media, reasons: string[], matchScore: number) {
 export async function GET(request: NextRequest) {
   const prompt = new URL(request.url).searchParams.get("q")?.trim();
   if (!prompt) return NextResponse.json({ success: false, error: "Query 'q' required" }, { status: 400 });
+  if (prompt.length > 200) return NextResponse.json({ success: false, error: "Query must be 200 characters or fewer" }, { status: 400 });
   try {
     const parsed = parsePrompt(prompt);
     let candidates: Media[] = [];

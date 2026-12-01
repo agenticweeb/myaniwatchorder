@@ -230,6 +230,8 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
   const [feedbackContact, setFeedbackContact] = useState("");
   const [feedbackSubmitting, setFeedbackSubmitting] = useState(false);
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
+  const [feedbackError, setFeedbackError] = useState<string | null>(null);
+  const generatingLockRef = useRef(false);
 
 
     // Search Query (uses debouncedQuery to prevent spamming AniList)
@@ -319,7 +321,11 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
       setVibeMatches(payload.data || []);
       const reference = payload.interpretation?.reference;
       const count = payload.interpretation?.resultCount || 0;
-      setVibeInterpretation(`${reference ? `Matches ${reference}` : "Matches AniList metadata"} · ${count} grounded results`);
+      setVibeInterpretation(
+        count > 0
+          ? `${reference ? `Matches ${reference}` : "Matches AniList metadata"} · ${count} grounded results`
+          : ""
+      );
     } catch (error) {
       setVibeMatches([]);
       setVibeError(error instanceof Error ? error.message : "Vibe Search is temporarily unavailable.");
@@ -484,59 +490,59 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
     [handleSelect, saveDiscoverScroll]
   );
   const handleGenerate = useCallback(() => {
-    if (!selected) return;
+    if (!selected || generatingLockRef.current) return;
+    generatingLockRef.current = true;
     play("click");
     startGenerating(async () => {
-      setError(null);
-      const startTime = Date.now();
+      try {
+        setError(null);
+        const startTime = Date.now();
 
-      const actionPromise = generateWatchOrderAction({
-        animeName: selected.title,
-        anilistId: selected.anilistId,
-        malId: selected.malId || undefined,
-        scope: "franchise",
-        preferences: {
-          timeBudget: preferences.timeBudget,
-          mood: preferences.mood,
-          skipPreference: preferences.skipPreference,
-          includeMovies: preferences.includeMovies,
-          includeOVAs: preferences.includeOVAs,
-          includeSpecials: preferences.includeSpecials,
-          includeRecaps: preferences.includeRecaps,
-          preferredPath: preferences.preferredPath,
-          language: preferences.language,
-          customSchedule: preferences.customSchedule,
-        },
-      });
+        const res = await generateWatchOrderAction({
+          animeName: selected.title,
+          anilistId: selected.anilistId,
+          malId: selected.malId || undefined,
+          scope: "franchise",
+          preferences: {
+            timeBudget: preferences.timeBudget,
+            mood: preferences.mood,
+            skipPreference: preferences.skipPreference,
+            includeMovies: preferences.includeMovies,
+            includeOVAs: preferences.includeOVAs,
+            includeSpecials: preferences.includeSpecials,
+            includeRecaps: preferences.includeRecaps,
+            preferredPath: preferences.preferredPath,
+            language: preferences.language,
+            customSchedule: preferences.customSchedule,
+          },
+        });
 
-      const delayPromise = new Promise((resolve) => setTimeout(resolve, 3500));
-      const [res] = await Promise.all([actionPromise, delayPromise]);
-
-      if (res.success) {
-        setFinalData(res.data.dataV2);
-        setProvider(res.data.provider);
-        setLatency(Date.now() - startTime);
-        // Scroll is now handled by the useEffect below when finalData is painted.
-        // PHASE 4: Record generation for personalized recommendations
-        try {
-          const { recordGeneration } = await import("@/lib/discover/taste-graph");
-          const { syncGenerationToServer } = await import("@/lib/supabase/sync-generation-history");
-          const generatedEntry = {
-            anilistId: selected.anilistId || 0,
-            title: selected.title,
-            genres: [
-              ...(selected.genres || []),
-              ...(res.data.dataV2?.allEntriesFlat?.flatMap((e: any) => e.genres || []) || []),
-            ].filter(Boolean),
-            generatedAt: Date.now(),
-          };
-          recordGeneration(generatedEntry);           // anonymous (localStorage)
-          void syncGenerationToServer(generatedEntry); // logged-in (Supabase) — fire-and-forget
-        } catch {
-          /* non-fatal */
+        if (res.success) {
+          setFinalData(res.data.dataV2);
+          setProvider(res.data.provider);
+          setLatency(Date.now() - startTime);
+          try {
+            const { recordGeneration } = await import("@/lib/discover/taste-graph");
+            const { syncGenerationToServer } = await import("@/lib/supabase/sync-generation-history");
+            const generatedEntry = {
+              anilistId: selected.anilistId || 0,
+              title: selected.title,
+              genres: [
+                ...(selected.genres || []),
+                ...(res.data.dataV2?.allEntriesFlat?.flatMap((e: any) => e.genres || []) || []),
+              ].filter(Boolean),
+              generatedAt: Date.now(),
+            };
+            recordGeneration(generatedEntry);
+            void syncGenerationToServer(generatedEntry);
+          } catch {
+            /* non-fatal */
+          }
+        } else {
+          setError(res.error || "Generation execution failed");
         }
-      } else {
-        setError(res.error || "Generation execution failed");
+      } finally {
+        generatingLockRef.current = false;
       }
     });
   }, [selected, preferences, play]);
@@ -560,6 +566,43 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
     }
     inputRef.current?.focus();
   }, [setSelectedId, hasVisitedDiscover, activeTab]);
+
+  useEffect(() => {
+    if (!selectedId || selected || finalData) return;
+    const fromSuggestions = initialSuggestions.find((s) => s.anilistId === selectedId);
+    if (fromSuggestions) {
+      handleSelectSuggestion(fromSuggestions);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/enrich", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ anilistId: selectedId }),
+        });
+        const payload = await res.json();
+        if (cancelled || !res.ok || !payload.success || !payload.data?.anilistId) return;
+        setSelected({
+          malId: payload.data.malId || 0,
+          anilistId: payload.data.anilistId,
+          title: payload.data.title || `Anime #${selectedId}`,
+          type: "TV",
+          imageUrl: payload.data.imageUrl || "",
+          score: payload.data.score || 0,
+          synopsis: payload.data.synopsis || "",
+          genres: payload.data.genres || [],
+          status: "Finished Airing",
+          isFranchise: true,
+        });
+      } catch {
+        /* non-fatal */
+      }
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
 
   // Browser Back support: when Back removes the ?id param, restore the
   // previous in-app view instead of leaving the user stuck on the selection
@@ -627,20 +670,22 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
 
   const handleFeedbackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!feedbackMsg.trim()) return;
+    if (!feedbackMsg.trim() || feedbackSubmitting) return;
     setFeedbackSubmitting(true);
+    setFeedbackError(null);
     try {
       const res = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           feedbackType,
-          message: feedbackMsg,
-          contact: feedbackContact,
+          message: feedbackMsg.trim().slice(0, 1000),
+          contact: feedbackContact.trim().slice(0, 120),
           context: selected?.title || finalData?.franchise || "General",
         }),
       });
-      if (res.ok) {
+      const payload = await res.json().catch(() => ({}));
+      if (res.ok && payload.success !== false) {
         setFeedbackSubmitted(true);
         setFeedbackMsg("");
         setFeedbackContact("");
@@ -648,9 +693,11 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
           setFeedbackSubmitted(false);
           setFeedbackOpen(false);
         }, 2200);
+      } else {
+        setFeedbackError(payload.error || "Could not send feedback right now. Please try again.");
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
+      setFeedbackError("Network error while sending feedback. Please try again.");
     } finally {
       setFeedbackSubmitting(false);
     }
@@ -675,7 +722,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
     <div className="space-y-8 w-full relative">
       {/* Tabs Selector */}
       {!selected && !finalData && (
-        <div className="flex justify-center border-b border-chrono-border/20 max-w-md mx-auto relative z-50">
+        <div className="flex justify-center border-b border-chrono-border/20 max-w-md mx-auto relative">
           <button
             type="button"
             onClick={() => handleTabSwitch("builder")}
@@ -728,6 +775,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
                 ref={inputRef}
                 id="chrono-search"
                 type="search"
+                maxLength={120}
                 autoComplete="off"
                 spellCheck={false}
                 placeholder={OBSCURE_TITLES[placeholderIdx]}
@@ -761,12 +809,17 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
           </div>
           <p className="mt-2 px-1 text-[11px] text-chrono-text-dim">Try a franchise name, even an obscure one. Select a result to customize your route.</p>
 
-          {dropdownOpen && (results.length > 0 || isSearching) && (
+          {dropdownOpen && (results.length > 0 || isSearching || (debouncedQuery.length >= 3 && searchData?.success)) && (
             <ul id={listboxId} role="listbox" className="absolute top-[calc(100%+0.5rem)] left-0 right-0 glass-card rounded-2xl overflow-hidden shadow-2xl z-[70] max-h-96 overflow-y-auto p-1.5">
               {isSearching && results.length === 0 && (
                 <li className="p-4 text-center text-chrono-text-dim text-sm">
                   <Loader2 className="w-4 h-4 animate-spin inline-block mr-2" />
                   Searching AniList...
+                </li>
+              )}
+              {!isSearching && results.length === 0 && debouncedQuery.length >= 3 && (
+                <li className="p-4 text-center text-chrono-text-muted text-xs">
+                  No anime found matching &ldquo;{debouncedQuery}&rdquo;. Try a shorter title or Japanese romaji name.
                 </li>
               )}
               {results.map((item, i) => (
@@ -1078,12 +1131,13 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
             ) : (
               <>
                 {discoverList.map((s) => (
-                  <div
+                  <button
+                    type="button"
                     key={s.anilistId}
                     onClick={() => handleSelectSuggestion(s)}
                     className={cn(
-                      "glass-card cursor-pointer border border-chrono-border/10 hover:border-chrono-primary/30 group",
-                      discoverLayout === "grid" ? "overflow-hidden rounded-2xl" : "p-3 flex items-center justify-between gap-4 rounded-xl"
+                      "glass-card cursor-pointer border border-chrono-border/10 hover:border-chrono-primary/30 group text-left w-full",
+                      discoverLayout === "grid" ? "overflow-hidden rounded-2xl flex flex-col" : "p-3 flex items-center justify-between gap-4 rounded-xl"
                     )}
                   >
                     {discoverLayout === "grid" ? (
@@ -1119,7 +1173,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
                         </div>
                       </>
                     )}
-                  </div>
+                  </button>
                 ))}
               </>
             )}
@@ -1351,12 +1405,12 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
       )}
 
       {/* Floating feedback system */}
-      <div className="fixed bottom-5 left-5 z-[100]">
+      <div className="fixed bottom-4 right-4 z-[100]">
         {feedbackOpen ? (
-          <div className="glass-card w-[min(100vw-2rem,22rem)] p-4 shadow-2xl animate-slide-up border border-chrono-border/50">
+          <div className="glass-card w-[min(100vw-2rem,22rem)] p-4 shadow-2xl animate-slide-up border border-chrono-border/50 bg-zinc-950/95">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-white">Feedback</h3>
-              <button type="button" onClick={() => setFeedbackOpen(false)} className="text-chrono-text-dim hover:text-white cursor-pointer"><X className="w-4 h-4" /></button>
+              <button type="button" onClick={() => setFeedbackOpen(false)} aria-label="Close feedback" className="text-chrono-text-dim hover:text-white cursor-pointer"><X className="w-4 h-4" /></button>
             </div>
             {feedbackSubmitted ? (
               <div className="py-6 text-center space-y-2">
@@ -1381,6 +1435,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
                   value={feedbackMsg}
                   onChange={(e) => setFeedbackMsg(e.target.value)}
                   required
+                  maxLength={1000}
                   rows={3}
                   placeholder="What should we improve?"
                   className="input-field text-sm resize-none"
@@ -1389,9 +1444,15 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
                   type="text"
                   value={feedbackContact}
                   onChange={(e) => setFeedbackContact(e.target.value)}
+                  maxLength={120}
                   placeholder="Contact (optional)"
                   className="input-field text-sm"
                 />
+                {feedbackError && (
+                  <p role="alert" className="text-xs text-rose-400">
+                    {feedbackError}
+                  </p>
+                )}
                 <button type="submit" disabled={feedbackSubmitting || !feedbackMsg.trim()} className="btn-primary w-full text-sm py-2.5 cursor-pointer">
                   {feedbackSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   Send
@@ -1402,11 +1463,12 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
         ) : (
           <button
             type="button"
-            onClick={() => setFeedbackOpen(true)}
-            className="px-4 py-2 rounded-full bg-gradient-to-br from-chrono-primary to-fuchsia-600 text-white shadow-lg shadow-chrono-primary/30 flex items-center gap-2 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+            onClick={() => { setFeedbackError(null); setFeedbackOpen(true); }}
+            aria-label="Open feedback form"
+            className="p-3 sm:px-4 sm:py-2 rounded-full bg-gradient-to-br from-chrono-primary to-fuchsia-600 text-white shadow-lg shadow-chrono-primary/30 flex items-center gap-2 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
           >
             <MessageSquare className="w-4 h-4" />
-            <span className="text-xs font-bold">Feedback</span>
+            <span className="hidden sm:inline text-xs font-bold">Feedback</span>
           </button>
         )}
       </div>

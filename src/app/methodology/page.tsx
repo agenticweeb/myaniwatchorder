@@ -44,7 +44,7 @@ export default function MethodologyPage() {
 
       <article className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
         <p className="text-[10px] font-black uppercase tracking-[0.25em] text-chrono-primary">Sources &amp; methodology</p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">How MyAniWatchOrder builds a watch order</h1>
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white break-words sm:text-5xl">How MyAniWatchOrder builds a watch order</h1>
         <p className="mt-5 max-w-3xl text-base leading-8 text-chrono-text-muted">
           MyAniWatchOrder is designed for anime fans who want more than a generic chatbot answer. It combines a verified relation graph with deterministic validation and AI-assisted explanation, then presents the result as a route you can actually follow.
         </p>

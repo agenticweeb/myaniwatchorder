@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 import { Clock } from "lucide-react";
@@ -12,7 +14,13 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { HeaderActions } from "@/components/HeaderActions";
 import { getCurrentSeasonSlug } from "@/lib/anilist/get-season-anime";
 
-export const dynamic = "force-dynamic";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
+
+export const metadata: Metadata = {
+  alternates: { canonical: siteUrl },
+};
+
+export const revalidate = 1800;
 
 // 1. Define the base suggestions on the server
 const BASE_SUGGESTIONS = [
@@ -40,11 +48,6 @@ const BASE_SUGGESTIONS = [
 
 // 2. Make the page an async Server Component
 export default async function Page() {
-  // Removed useState — that belongs in the HeaderActions client component!
-  
-  // Fetch missing cover images on the server before rendering
-  const airingAnime = await fetchCurrentlyAiring(); 
-  
   // Combine BASE_SUGGESTIONS with all anime from SEO_TIERS to ensure we fetch images for all of them
   const tierAnime = SEO_TIERS.flatMap(t => t.anime).map(a => {
     const seoFranchise = SEO_FRANCHISES.find(f => f.slug === a.slug);
@@ -72,8 +75,13 @@ export default async function Page() {
     .filter(s => !s.imageUrl && s.anilistId)
     .map(s => s.anilistId as number);
 
-  // 2. Fetch ALL missing images in a single API call to prevent rate limits
-  const imageMap = await getBatchMediaImages(idsToFetch);
+  // 2. Fetch currently airing + batch images in parallel so cold/ISR renders never stall sequentially
+  const [airingRes, imagesRes] = await Promise.allSettled([
+    fetchCurrentlyAiring(),
+    getBatchMediaImages(idsToFetch),
+  ]);
+  const airingAnime = airingRes.status === "fulfilled" ? airingRes.value : [];
+  const imageMap = imagesRes.status === "fulfilled" ? imagesRes.value : {};
 
   // 3. Merge the fetched images into our suggestions array
   const suggestionsWithImages = allSuggestions.map(suggestion => {
@@ -109,14 +117,18 @@ export default async function Page() {
           </div>
 
           {/* Use the HeaderActions client component here */}
-          <HeaderActions />
+          <Suspense fallback={<div className="h-8 w-28 rounded-full skeleton" />}>
+            <HeaderActions />
+          </Suspense>
         </div>
       </header>
 
       {/* Primary Experience Container */}
       <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
         <ErrorBoundary>
-          <InteractiveSearch initialSuggestions={suggestionsWithImages} airingAnime={airingAnime} />
+          <Suspense fallback={<div className="h-48 w-full rounded-2xl skeleton" />}>
+            <InteractiveSearch initialSuggestions={suggestionsWithImages} airingAnime={airingAnime} />
+          </Suspense>
         </ErrorBoundary>
       </section>
 
@@ -165,6 +177,16 @@ export default async function Page() {
                   className="hover:text-chrono-primary transition-colors"
                 >
                   This Season's Anime — Watch Orders
+                </Link>
+              </li>
+              <li>
+                <Link href="/watch-order" className="hover:text-chrono-primary transition-colors">
+                  All Anime Watch Orders
+                </Link>
+              </li>
+              <li>
+                <Link href="/filler-list" className="hover:text-chrono-primary transition-colors">
+                  Anime Filler Lists
                 </Link>
               </li>
               <li>

@@ -1,21 +1,29 @@
 import type { MetadataRoute } from 'next';
 import { SEO_FRANCHISES } from '@/lib/seo/franchises';
-import { redis } from '@/lib/redis';
+import { FILLER_LISTS } from '@/lib/seo/filler-lists';
 import { getCurrentSeasonSlug, getPreviousSeasonSlug } from '@/lib/anilist/get-season-anime';
 
-// Revalidate every hour — reads fresh Redis data (airing titles) without a deploy.
-// Without this, Next treats the sitemap as static and freezes it at build time.
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aniwatchorder.cc';
 
-  // 1. Core static pages
+  // 1. Core static & directory pages
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
       changeFrequency: 'daily' as const,
       priority: 1,
+    },
+    {
+      url: `${baseUrl}/watch-order`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/filler-list`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
@@ -39,15 +47,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // 2. The 20 Programmatic SEO Franchise Pages
+  // 2. Franchise watch-order guides
   const franchisePages: MetadataRoute.Sitemap = SEO_FRANCHISES.map(franchise => ({
     url: `${baseUrl}/watch-order/${franchise.slug}`,
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }));
 
-  // 3. Season pages (current + previous) — content pages targeting
-  //    "fall 2026 anime" style queries, self-refreshing via ISR
+  // 3. Episode-level filler list pages
+  const fillerPages: MetadataRoute.Sitemap = FILLER_LISTS.map(item => ({
+    url: `${baseUrl}/filler-list/${item.slug}`,
+    changeFrequency: 'weekly' as const,
+    priority: 0.85,
+  }));
+
+  // 4. Season pages (current + previous)
   const seasonPages: MetadataRoute.Sitemap = [
     getCurrentSeasonSlug(),
     getPreviousSeasonSlug(),
@@ -57,15 +71,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  // 4. Airing titles — REMOVED from sitemap as ?q= deep-links (parameterized
-  //    URLs are non-canonical, read as thin/duplicate content per Google's
-  //    sitemap guidelines). The airing shows are captured on the SEASON PAGE,
-  //    which IS a proper canonical URL with real content. The cron still
-  //    writes to Redis for the season page's reference — the sitemap simply
-  //    doesn't emit individual ?q= entries anymore.
-  // 
-  // If we want airing shows as individual indexed URLs later, the correct
-  // approach is dedicated content pages (/anime/<slug>), not query params.
-
-  return [...staticPages, ...franchisePages, ...seasonPages];
+  return [...staticPages, ...franchisePages, ...fillerPages, ...seasonPages];
 }

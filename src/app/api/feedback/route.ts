@@ -4,6 +4,14 @@ export async function POST(req: NextRequest) {
   try {
     const { feedbackType, message, contact, context } = await req.json();
 
+    if (!message?.trim()) {
+      return NextResponse.json({ success: false, error: "Message is required" }, { status: 400 });
+    }
+
+    const safeMessage = message.trim().slice(0, 1000);
+    const safeContact = typeof contact === "string" ? contact.trim().slice(0, 120) : "";
+    const safeContext = typeof context === "string" ? context.trim().slice(0, 120) : "";
+
     const webhookUrl = process.env.DISCORD_FEEDBACK_WEBHOOK;
 
     if (!webhookUrl) {
@@ -11,14 +19,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, localOnly: true });
     }
 
-    if (!message?.trim()) {
-      return NextResponse.json({ success: false, error: "Message is required" }, { status: 400 });
-    }
-
     // Format the rich embed message for Discord
     const discordPayload = {
       username: "MyAniWatchOrder Feedback Bot",
-      avatar_url: "https://myaniwatchorder.app/logo.png", // Add logo if available
+      avatar_url: "https://aniwatchorder.cc/apple-icon.png",
       embeds: [
         {
           title: `🎯 New ${feedbackType === "bug" ? "Bug Report" : "Feature Suggestion"}`,
@@ -26,16 +30,16 @@ export async function POST(req: NextRequest) {
           fields: [
             {
               name: "Message",
-              value: message,
+              value: safeMessage,
             },
             {
               name: "User Contact (Optional)",
-              value: contact || "Anonymous",
+              value: safeContact || "Anonymous",
               inline: true,
             },
             {
               name: "Context / Anime Name",
-              value: context || "General Site Feedback",
+              value: safeContext || "General Site Feedback",
               inline: true,
             },
           ],

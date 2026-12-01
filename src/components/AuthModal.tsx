@@ -10,22 +10,23 @@ interface AuthModalProps {
   redirectTo?: string;
 }
 
-type Mode = "login" | "signup";
+type Mode = "login" | "signup" | "forgot";
 type Status = "idle" | "loading" | "error" | "success";
 type OAuthProvider = "google" | "discord";
 
 export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps) {
   const emailFieldId = useId();
   const passwordFieldId = useId();
-  // Default to SIGNUP — "Login" as the header button label was misleading
-  // (new visitors thought they needed an existing account and skipped it)
+  const headingId = useId();
   const [mode, setMode] = useState<Mode>("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [oauthLoading, setOauthLoading] = useState<OAuthProvider | null>(null);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const submitLockRef = useRef(false);
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -48,13 +49,33 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
     setPassword("");
     setStatus("idle");
     setErrorMsg(null);
+    setSuccessMsg(null);
     setOauthLoading(null);
+    submitLockRef.current = false;
   }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -69,39 +90,72 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
+      if (submitLockRef.current) return;
       const trimmedEmail = email.trim();
-      if (!trimmedEmail || !password) return;
+      if (!trimmedEmail) {
+        setErrorMsg("Please enter your email address.");
+        setStatus("error");
+        return;
+      }
+      if (mode !== "forgot" && (!password || password.length < 6)) {
+        setErrorMsg("Password must be at least 6 characters.");
+        setStatus("error");
+        return;
+      }
 
+      submitLockRef.current = true;
       setStatus("loading");
       setErrorMsg(null);
+      setSuccessMsg(null);
 
-      const supabase = createClient();
+      try {
+        const supabase = createClient();
 
-      if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
-          email: trimmedEmail,
-          password,
-          options: { emailRedirectTo: buildCallbackUrl() },
-        });
+        if (mode === "forgot") {
+          const resetRedirect = new URL("/auth/confirm", window.location.origin);
+          resetRedirect.searchParams.set("next", "/reset-password");
+          const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail, {
+            redirectTo: resetRedirect.toString(),
+          });
+          if (error) {
+            setErrorMsg(error.message);
+            setStatus("error");
+          } else {
+            setSuccessMsg(`If an account exists for ${trimmedEmail}, we sent a password reset link.`);
+            setStatus("success");
+          }
+        } else if (mode === "signup") {
+          const { data, error } = await supabase.auth.signUp({
+            email: trimmedEmail,
+            password,
+            options: { emailRedirectTo: buildCallbackUrl() },
+          });
 
-        if (error) {
-          setErrorMsg(error.message);
-          setStatus("error");
+          if (error) {
+            setErrorMsg(error.message);
+            setStatus("error");
+          } else if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+            setErrorMsg("An account with this email is already registered. Please log in instead.");
+            setStatus("error");
+          } else {
+            setSuccessMsg(`We sent a confirmation link to ${trimmedEmail}. Click it to activate your account.`);
+            setStatus("success");
+          }
         } else {
-          setStatus("success");
-        }
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({
-          email: trimmedEmail,
-          password,
-        });
+          const { error } = await supabase.auth.signInWithPassword({
+            email: trimmedEmail,
+            password,
+          });
 
-        if (error) {
-          setErrorMsg(error.message);
-          setStatus("error");
-        } else {
-          onClose();
+          if (error) {
+            setErrorMsg(error.message);
+            setStatus("error");
+          } else {
+            onClose();
+          }
         }
+      } finally {
+        submitLockRef.current = false;
       }
     },
     [email, password, mode, buildCallbackUrl, onClose]
@@ -147,18 +201,21 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
           ref={dialogRef}
           role="dialog"
           aria-modal="true"
+          aria-labelledby={headingId}
           className="w-full max-w-sm rounded-2xl border border-white/10 bg-zinc-950 p-6 shadow-2xl"
         >
           {/* Header */}
           <div className="flex items-start justify-between mb-5">
             <div>
-              <h2 className="text-lg font-bold text-white">
-                {mode === "login" ? "Login" : "Sign Up"}
+              <h2 id={headingId} className="text-lg font-bold text-white">
+                {mode === "login" ? "Login" : mode === "forgot" ? "Reset Password" : "Sign Up"}
               </h2>
               <p className="text-xs text-zinc-400 mt-1">
                 {mode === "login"
                   ? "Welcome back. Sign in to sync your progress."
-                  : "Free forever. Sync your watch progress across devices, get personalized recommendations, and never lose your timeline."}
+                  : mode === "forgot"
+                    ? "Enter your email to receive a password reset link."
+                    : "Free forever. Sync your watch progress across devices, get personalized recommendations, and never lose your timeline."}
               </p>
             </div>
             <button
@@ -203,25 +260,24 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
             <div className="h-px flex-1 bg-white/10" />
           </div>
 
-          {/* Success State (for signup with email confirmation) */}
+          {/* Success State */}
           {status === "success" ? (
-            <div className="space-y-1 py-2 text-center">
+            <div className="space-y-2 py-2 text-center">
               <p className="text-sm font-semibold text-white">Check your inbox</p>
               <p className="text-xs text-zinc-400">
-                We sent a confirmation link to <span className="text-zinc-300">{email}</span>.
-                Click it to activate your account.
+                {successMsg || `We sent a confirmation link to ${email}. Click it to continue.`}
               </p>
               <button
                 type="button"
-                onClick={() => { setStatus("idle"); setMode("login"); }}
+                onClick={() => { setStatus("idle"); setSuccessMsg(null); setMode("login"); }}
                 className="mt-2 text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
               >
-                I have an account — Login
+                Back to Login
               </button>
             </div>
           ) : (
             /* Email/Password Form */
-            <form onSubmit={handleSubmit} className="space-y-3">
+            <form onSubmit={handleSubmit} className="space-y-3" noValidate>
               <div className="space-y-1.5">
                 <label htmlFor={emailFieldId} className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
                   Email
@@ -231,6 +287,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
                   type="email"
                   inputMode="email"
                   required
+                  maxLength={254}
                   autoComplete="email"
                   autoFocus
                   placeholder="you@example.com"
@@ -240,33 +297,49 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
                 />
               </div>
 
-              <div className="space-y-1.5">
-                <label htmlFor={passwordFieldId} className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
-                  Password
-                </label>
-                <input
-                  id={passwordFieldId}
-                  type="password"
-                  required
-                  minLength={6}
-                  autoComplete={mode === "login" ? "current-password" : "new-password"}
-                  placeholder={mode === "login" ? "Your password" : "At least 6 characters"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
+              {mode !== "forgot" && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <label htmlFor={passwordFieldId} className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
+                      Password
+                    </label>
+                    {mode === "login" && (
+                      <button
+                        type="button"
+                        onClick={() => { setMode("forgot"); setErrorMsg(null); setStatus("idle"); }}
+                        className="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                      >
+                        Forgot password?
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    id={passwordFieldId}
+                    type="password"
+                    required
+                    minLength={6}
+                    maxLength={128}
+                    autoComplete={mode === "login" ? "current-password" : "new-password"}
+                    placeholder={mode === "login" ? "Your password" : "At least 6 characters"}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+              )}
 
               <button
                 type="submit"
-                disabled={status === "loading" || !email.trim() || !password || (mode === "signup" && !agreedToTerms)}
+                disabled={status === "loading" || !email.trim() || (mode !== "forgot" && !password) || (mode === "signup" && !agreedToTerms)}
                 className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
               >
                 {status === "loading"
                   ? "Please wait…"
                   : mode === "login"
                     ? "Login"
-                    : "Create Account"}
+                    : mode === "forgot"
+                      ? "Send Reset Link"
+                      : "Create Account"}
               </button>
 
               {mode === "signup" && (

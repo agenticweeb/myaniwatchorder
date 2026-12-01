@@ -4,8 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { AuthModal } from './AuthModal';
-import { Compass, LogIn, LogOut, Menu, X, User, UserPlus, Share2 } from 'lucide-react';
-import { useSearchParams } from 'next/navigation';
+import { Compass, LogOut, Menu, X, User, UserPlus, Share2 } from 'lucide-react';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 // ── Social icon components (shared by desktop dropdown + mobile menu) ──
 
@@ -59,9 +59,20 @@ export function HeaderActions() {
   const [user, setUser] = useState<any>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [socialsOpen, setSocialsOpen] = useState(false);
+  const [notice, setNotice] = useState<{ tone: "error" | "success"; text: string } | null>(null);
   const socialsRef = useRef<HTMLDivElement>(null);
-  const supabase = createClient();
+  const router = useRouter();
   const searchParams = useSearchParams();
+
+  const handleSignOut = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    for (const key of ["myaniwatchorder-progress-v2", "myaniwatchorder-route-snapshots-v1", "myaniwatchorder-taste-graph-v1"]) {
+      try { localStorage.removeItem(key); } catch { /* ignore */ }
+    }
+    setMobileMenuOpen(false);
+    router.refresh();
+  };
 
   // Close the socials dropdown on outside-mousedown or Escape — the same
   // bulletproof pattern as AuthModal (mousedown, not click: no text-selection
@@ -85,6 +96,7 @@ export function HeaderActions() {
   }, [socialsOpen]);
 
   useEffect(() => {
+    const supabase = createClient();
     const checkUser = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       setUser(user);
@@ -96,14 +108,32 @@ export function HeaderActions() {
     });
 
     return () => subscription.unsubscribe();
-  }, [supabase]);
+  }, []);
 
   useEffect(() => {
-    if (searchParams.get('signin') === '1') {
-      setIsAuthOpen(true);
-      const newUrl = window.location.pathname;
-      window.history.replaceState({}, '', newUrl);
+    const hasSignin = searchParams.get('signin') === '1';
+    const hasAuthError = searchParams.get('auth_error') === '1';
+    const hasDeleted = searchParams.get('account_deleted') === '1';
+    if (!hasSignin && !hasAuthError && !hasDeleted) return;
+
+    if (hasSignin) setIsAuthOpen(true);
+    if (hasAuthError) {
+      setNotice({
+        tone: "error",
+        text: "That sign-in or reset link is invalid or expired. Please request a new one.",
+      });
+    } else if (hasDeleted) {
+      setNotice({
+        tone: "success",
+        text: "Your account and synced data have been permanently deleted.",
+      });
     }
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete('signin');
+    url.searchParams.delete('auth_error');
+    url.searchParams.delete('account_deleted');
+    window.history.replaceState({}, '', url.pathname + url.search);
   }, [searchParams]);
 
   return (
@@ -171,8 +201,8 @@ export function HeaderActions() {
               <span className="hidden sm:inline">Account</span>
             </Link>
             <button
-              onClick={() => supabase.auth.signOut()}
-              className="flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+              onClick={handleSignOut}
+              className="flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span className="hidden sm:inline">Logout</span>
@@ -217,9 +247,9 @@ export function HeaderActions() {
         </button>
       </div>
 
-      {/* Mobile Dropdown Menu — socials flat, no nested dropdowns on mobile */}
+      {/* Mobile Dropdown Menu — solid background + high z-index so page tabs never bleed through */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full right-0 mt-2 w-56 bg-chrono-surface/95 backdrop-blur-xl border border-chrono-border/30 rounded-2xl shadow-2xl p-2 space-y-1 z-50">
+        <div className="md:hidden absolute top-full right-2 mt-2 w-56 bg-zinc-950 border border-chrono-border/50 rounded-2xl shadow-2xl p-2 space-y-1 z-[110]">
           <Link
             href="/?tab=discover"
             onClick={() => setMobileMenuOpen(false)}
@@ -268,10 +298,7 @@ export function HeaderActions() {
             <>
               <div className="pt-2 mt-1 border-t border-chrono-border/20" />
               <button
-                onClick={() => {
-                  supabase.auth.signOut();
-                  setMobileMenuOpen(false);
-                }}
+                onClick={handleSignOut}
                 className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
               >
                 <LogOut className="w-4 h-4" />
@@ -279,6 +306,22 @@ export function HeaderActions() {
               </button>
             </>
           )}
+        </div>
+      )}
+
+      {notice && (
+        <div
+          role="alert"
+          className={`fixed top-16 right-4 z-[120] max-w-sm rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl flex items-center justify-between gap-3 ${
+            notice.tone === "error"
+              ? "border-rose-500/40 bg-zinc-950 text-rose-300"
+              : "border-emerald-500/40 bg-zinc-950 text-emerald-300"
+          }`}
+        >
+          <span>{notice.text}</span>
+          <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss notice" className="text-zinc-400 hover:text-white cursor-pointer">
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
 

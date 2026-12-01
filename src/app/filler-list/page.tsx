@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Layers } from "lucide-react";
+import { FILLER_LISTS } from "@/lib/seo/filler-lists";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
+
+export const metadata: Metadata = {
+  title: "Anime Filler Lists & Canon Episode Guides (2026)",
+  description:
+    "Verified episode-by-episode filler lists and canon arc guides for One Piece, Naruto, Naruto Shippuden, Bleach, Dragon Ball, Gintama, Fairy Tail, and Detective Conan.",
+  alternates: { canonical: `${siteUrl}/filler-list` },
+};
+
+export default function FillerListDirectoryPage() {
+  return (
+    <main className="min-h-dvh relative flex flex-col">
+      <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
+        <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
+          <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
+            <ArrowLeft className="w-4 h-4" />
+            Back to MyAniWatchOrder
+          </Link>
+          <Link href="/watch-order" className="text-xs font-semibold text-chrono-primary hover:underline">
+            All Watch Orders
+          </Link>
+        </div>
+      </div>
+
+      <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+        <header className="space-y-3">
+          <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-chrono-primary">
+            <Layers className="w-3.5 h-3.5" /> Episode-Level Guides
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Anime Filler Lists &amp; Canon Guides
+          </h1>
+          <p className="text-sm sm:text-base text-chrono-text-muted max-w-2xl leading-relaxed">
+            Exact episode ranges for long-running series so you know which arcs are manga canon, which are recommended, and which filler blocks you can safely skip.
+          </p>
+        </header>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {FILLER_LISTS.map((item) => {
+            const totalArcs = item.arcMap.arcs.length;
+            const skippableArcs = item.arcMap.arcs.filter((a) => a.importance === "skippable").length;
+            return (
+              <Link
+                key={item.slug}
+                href={`/filler-list/${item.slug}`}
+                className="glass-card p-5 border border-chrono-border/30 hover:border-chrono-primary/50 transition-all group flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-chrono-primary">
+                    {totalArcs} arcs · {skippableArcs} skippable
+                  </span>
+                  <h2 className="text-base font-bold text-white group-hover:text-chrono-primary transition-colors mt-1">
+                    {item.arcMap.franchiseName} Filler List
+                  </h2>
+                  <p className="text-xs text-chrono-text-dim mt-2 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-chrono-primary">
+                  View episode ranges <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </main>
+  );
+}

@@ -15,6 +15,7 @@ export async function queryAniList(query: string, variables: Record<string, any>
           "Referer": "https://anilist.co/"
         },
         body: JSON.stringify({ query, variables }),
+        signal: AbortSignal.timeout(8000),
       });
       if (res.ok) {
         const json = await res.json();

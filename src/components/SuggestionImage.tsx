@@ -99,7 +99,6 @@ export function SuggestionImage({
       onError={onError}
       loading="lazy"
       referrerPolicy="no-referrer"
-      crossOrigin="anonymous"
       className={cn(ASPECTS[ratio], 'object-cover rounded-lg', className)}
     />
   );

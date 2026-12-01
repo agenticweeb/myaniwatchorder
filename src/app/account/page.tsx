@@ -6,6 +6,7 @@ import { FranchisePassport } from "@/components/FranchisePassport";
 import { GenerationHistorySection } from "@/components/account/GenerationHistorySection";
 import { ConnectedAccountsSection } from "@/components/account/ConnectedAccountsSection";
 import { SettingsSection } from "@/components/account/SettingsSection";
+import { AccountSignOutButton } from "@/components/account/AccountSignOutButton";
 import { ArrowLeft, Clock, Compass } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -102,9 +103,12 @@ export default async function AccountPage() {
           <a href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-chrono-text-muted hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to finder
           </a>
-          <a href="/?tab=discover" className="inline-flex items-center gap-2 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-xs font-bold text-chrono-primary hover:bg-chrono-primary/20 transition-colors">
-            <Compass className="w-3.5 h-3.5" /> Discover anime
-          </a>
+          <div className="flex items-center gap-2">
+            <a href="/?tab=discover" className="inline-flex items-center gap-2 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-xs font-bold text-chrono-primary hover:bg-chrono-primary/20 transition-colors">
+              <Compass className="w-3.5 h-3.5" /> Discover anime
+            </a>
+            <AccountSignOutButton />
+          </div>
         </div>
       </header>
       <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 space-y-8">

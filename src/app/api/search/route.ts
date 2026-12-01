@@ -98,10 +98,24 @@ export async function GET(req: NextRequest) {
         { status: 400 }
       );
     }
+    if (q.length > 120) {
+      return NextResponse.json(
+        { success: false, error: "Query must be 120 characters or fewer" },
+        { status: 400 }
+      );
+    }
+
+    const withTimeout = <T,>(promise: Promise<T>, ms: number): Promise<T> =>
+      Promise.race([
+        promise,
+        new Promise<T>((_, reject) =>
+          setTimeout(() => reject(new Error("Search timeout")), ms)
+        ),
+      ]);
 
     const [jikanRes, anilistRes] = await Promise.allSettled([
-      searchAnime(q, 10),
-      searchAniList(q, 10),
+      withTimeout(searchAnime(q, 10), 6000),
+      withTimeout(searchAniList(q, 10), 6000),
     ]);
 
     const jikan = jikanRes.status === "fulfilled" ? jikanRes.value : [];

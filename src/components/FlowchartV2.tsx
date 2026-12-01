@@ -202,6 +202,20 @@ export default function FlowchartV2({
   const [isCalOpen, setIsCalOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
+  const [mdCopied, setMdCopied] = useState(false);
+
+  useEffect(() => {
+    if (!isCalOpen && !isShareOpen && !activeTrailerUrl) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsCalOpen(false);
+        setIsShareOpen(false);
+        setActiveTrailerUrl(null);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isCalOpen, isShareOpen, activeTrailerUrl]);
   const [liveTimeBudget, setLiveTimeBudget] = useState<string>(timeBudget || "regular");
   const [isTimelineExpanded, setIsTimelineExpanded] = useState(false);
   const [_, startTimelineTransition] = useTransition();
@@ -394,6 +408,31 @@ export default function FlowchartV2({
       setLinkCopied(false);
       setIsShareOpen(false);
     }, 1500);
+  };
+
+  const handleCopyMarkdown = () => {
+    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
+    const seoMatch = firstEntryId
+      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
+      : undefined;
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
+    const url = seoMatch
+      ? `${siteUrl}/watch-order/${seoMatch.slug}`
+      : window.location.href;
+    const lines = [
+      `### ${data.franchise} Watch Order (${activePath?.name || "Optimal"})`,
+      ``,
+      `| # | Title | Format | Eps | Tier |`,
+      `|---|---|---|---|---|`,
+      ...pathEntries.slice(0, 25).map((e, i) =>
+        `| ${i + 1} | ${e.title.replace(/\|/g, "/")} | ${e.format} | ${e.episodeCount || 1} | ${e.tier} |`
+      ),
+      ``,
+      `Full interactive timeline & filler guide: [MyAniWatchOrder](${url})`,
+    ];
+    navigator.clipboard.writeText(lines.join("\n"));
+    setMdCopied(true);
+    setTimeout(() => setMdCopied(false), 1800);
   };
 
   const handleExportCalendar = () => {
@@ -1141,6 +1180,14 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                   <span className="text-[11px] text-chrono-text-dim font-medium">{linkCopied ? 'Copied!' : 'Copy Link'}</span>
                 </button>
               </div>
+              <button
+                type="button"
+                onClick={handleCopyMarkdown}
+                className="w-full btn-secondary py-2.5 px-4 text-xs font-bold justify-center"
+              >
+                {mdCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {mdCopied ? "Copied Reddit/Discord Markdown!" : "Copy as Reddit / Discord Markdown"}
+              </button>
             </div>
           </div>
         </div>,
@@ -1319,8 +1366,17 @@ function EntryNode({
         style={{ boxShadow: entry.tier === "essential" || entry.tier === "recommended" ? `0 0 30px -15px var(--theme-accent, #6366f1)` : 'none' }}
       >
         <div
-          className="p-3.5 sm:p-4 cursor-pointer flex gap-4 touch-manipulation active:bg-white/5 active:scale-[0.99] transition-all duration-150"
+          role="button"
+          tabIndex={0}
+          aria-expanded={isExpanded}
+          className="p-3.5 sm:p-4 cursor-pointer flex gap-4 touch-manipulation active:bg-white/5 active:scale-[0.99] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chrono-primary rounded-2xl"
           onClick={onToggle}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onToggle();
+            }
+          }}
         >
           {/* Card Poster with premium watermark */}
           <div className="w-14 h-20 sm:w-16 sm:h-24 rounded-xl overflow-hidden bg-zinc-900 border border-white/5 shrink-0 relative">

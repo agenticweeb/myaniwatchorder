@@ -93,11 +93,6 @@ export function DiscoverCard({ card, onSelect }: DiscoverCardProps) {
               Ep {progress.episodesWatched}/{progress.maxEpisodes}
             </span>
           )}
-          {routePreview && (
-            <span className="rounded-full bg-black/70 px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-white/90 shadow-lg">
-              {routePreview}
-            </span>
-          )}
         </div>
 
         {/* Airing countdown */}
@@ -115,6 +110,12 @@ export function DiscoverCard({ card, onSelect }: DiscoverCardProps) {
             {card.score.toFixed(1)}
           </span>
         ) : null}
+
+        {routePreview && (
+          <span className="absolute bottom-2 right-2 z-10 rounded-full bg-black/75 px-2 py-0.5 text-[9px] font-bold tracking-wider text-white/90 shadow-lg">
+            {routePreview.replace(" route complexity", "")}
+          </span>
+        )}
 
         {/* Progress bar */}
         {progress && (
@@ -142,14 +143,12 @@ export function DiscoverCard({ card, onSelect }: DiscoverCardProps) {
         </div>
       </div>
 
-      {/* MOBILE TITLE BAR — always visible below the image, sm and up only.
-          Replaces the hover overlay on touch devices where hover doesn't exist.
-          Compact: title + format, single line, truncates gracefully. */}
-      <div className="mt-1.5 px-0.5 sm:hidden">
-        <p className="truncate text-[11px] font-bold leading-tight text-chrono-text">
+      {/* ALWAYS-VISIBLE TITLE BAR — readable when images are disabled or on touch devices */}
+      <div className="mt-1.5 px-0.5">
+        <p className="truncate text-[11px] sm:text-xs font-bold leading-tight text-chrono-text">
           {card.title}
         </p>
-        <p className="text-[9px] text-chrono-text-dim">
+        <p className="text-[9px] sm:text-[10px] text-chrono-text-dim">
           {card.type || "?"} · {eps}
         </p>
       </div>

@@ -25,8 +25,9 @@ export function getPreviousSeasonSlug(): string {
   const year = now.getFullYear();
   const seasons = ["winter", "spring", "summer", "fall"] as const;
   const currentIdx = Math.floor(((month + 1) % 12) / 3);
+  const currentSeasonYear = month === 11 ? year + 1 : year;
   const prevIdx = (currentIdx - 1 + 4) % 4;
-  const prevYear = currentIdx === 0 ? year - 1 : year;
+  const prevYear = currentIdx === 0 ? currentSeasonYear - 1 : currentSeasonYear;
   return `${seasons[prevIdx]}-${prevYear}`;
 }
 

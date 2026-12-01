@@ -8,19 +8,19 @@ export default function robots(): MetadataRoute.Robots {
       // Standard search engines — explicitly and unambiguously allowed
       {
         userAgent: ['Googlebot', 'Bingbot', 'Applebot'],
-        allow: '/',
+        allow: ['/', '/api/og'],
         disallow: ['/api/'],
       },
       // AI crawlers — allow them too if the goal is LLM/answer-engine visibility
       {
         userAgent: ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'ChatGPT-User'],
-        allow: '/',
+        allow: ['/', '/api/og'],
         disallow: ['/api/'],
       },
       // Everything else
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', '/api/og'],
         disallow: ['/api/'],
       },
     ],

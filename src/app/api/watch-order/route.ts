@@ -7,7 +7,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { generateIntelligentWatchOrder } from "@/lib/ai/orchestrator";
-import { cache } from "@/lib/cache";
+import { redis } from "@/lib/redis";
 import { WatchOrderResultV2 } from "@/types/intelligent";
 import { WatchOrderResult, WatchOrderEntry } from "@/types";
 
@@ -113,17 +113,21 @@ export async function POST(req: NextRequest) {
     const finalPrefs = { ...defaultPrefs, ...(preferences || {}) };
 
     const cacheKey = `v2_order_${animeName.toLowerCase().replace(/\s+/g, "_")}_${finalScope}_${JSON.stringify(finalPrefs)}_${id || anilistId || malId || ""}`;
-    const cached = cache.get<any>(cacheKey);
-    if (cached) {
-      return NextResponse.json({
-        success: true,
-        data: cached.data,
-        dataV2: cached.dataV2,
-        cached: true,
-        provider: cached.provider,
-        latency: Date.now() - startTime,
-        debug: cached.debug,
-      });
+    try {
+      const cached = await redis.get<any>(cacheKey);
+      if (cached) {
+        return NextResponse.json({
+          success: true,
+          data: cached.data,
+          dataV2: cached.dataV2,
+          cached: true,
+          provider: cached.provider,
+          latency: Date.now() - startTime,
+          debug: cached.debug,
+        });
+      }
+    } catch {
+      /* Redis outage must not block generation */
     }
 
     // Resolve IDs: if id is provided from search UI, try to determine if it's anilist or mal
@@ -156,8 +160,12 @@ export async function POST(req: NextRequest) {
       debug: orchestratorResult.debug,
     };
 
-    // Cache for 7 days
-    cache.set(cacheKey, responsePayload, 7 * 24 * 60 * 60 * 1000, orchestratorResult.provider);
+    // Cache for 7 days in Redis
+    try {
+      await redis.set(cacheKey, responsePayload, { ex: 7 * 24 * 60 * 60 });
+    } catch {
+      /* non-fatal */
+    }
 
     return NextResponse.json(responsePayload);
   } catch (error) {

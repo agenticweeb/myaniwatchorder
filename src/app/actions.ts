@@ -269,7 +269,18 @@ export async function discoverAnimeAction(
     );
 
     // Phase 2: hardened fetcher (429 backoff, 5xx retry) instead of raw fetch
-    const data = await queryAniList(DISCOVER_QUERY, cleanVariables);
+    let data: any;
+    try {
+      data = await queryAniList(DISCOVER_QUERY, cleanVariables);
+    } finally {
+      if (gotLock) {
+        try {
+          await redis.del(lockKey);
+        } catch {
+          /* ignore */
+        }
+      }
+    }
     const pageInfo = data?.Page?.pageInfo ?? {};
     const mediaList = data?.Page?.media || [];
 
@@ -314,15 +325,6 @@ export async function discoverAnimeAction(
       await redis.del(cacheKey);
     }
 
-    // Release single-flight lock
-    if (gotLock) {
-      try {
-        await redis.del(lockKey);
-      } catch {
-        /* ignore */
-      }
-    }
-
     return { success: true, data: result };
   } catch (err) {
     return {
@@ -342,7 +344,12 @@ export async function generateWatchOrderAction(
     const prefHash = JSON.stringify(validated.preferences);
     const cacheKey = `watchorder_v2:${validated.anilistId || validated.animeName}:${validated.scope}:${prefHash}`;
     const snapshotKey = `watchorder_latest_v1:${validated.anilistId || validated.animeName.toLowerCase()}:${validated.scope}`;
-    const cached = await redis.get<{ result: WatchOrderResultV2; provider: string; latency: number }>(cacheKey);
+    let cached: { result: WatchOrderResultV2; provider: string; latency: number } | null = null;
+    try {
+      cached = await redis.get<{ result: WatchOrderResultV2; provider: string; latency: number }>(cacheKey);
+    } catch {
+      /* Redis unavailable — proceed to live generation */
+    }
     
     if (cached) {
       console.log(`✅ Cache HIT for watch order: ${validated.animeName}`);
@@ -468,9 +475,13 @@ export async function generateWatchOrderAction(
       );
     }
 
-    await redis.set(cacheKey, { result: result.result, provider: result.provider, latency: result.latency }, { ex: cacheTtl });
-    if (!degradedGraph) {
-      await redis.set(snapshotKey, { result: result.result, provider: result.provider, prefHash }, { ex: 2592000 });
+    try {
+      await redis.set(cacheKey, { result: result.result, provider: result.provider, latency: result.latency }, { ex: cacheTtl });
+      if (!degradedGraph) {
+        await redis.set(snapshotKey, { result: result.result, provider: result.provider, prefHash }, { ex: 2592000 });
+      }
+    } catch {
+      /* Redis write failure is non-fatal */
     }
 
     return {
@@ -521,6 +532,7 @@ export async function fetchCurrentlyAiring() {
         'Referer': 'https://anilist.co/'
       },
       body: JSON.stringify({ query }),
+      signal: AbortSignal.timeout(5000),
       next: { revalidate: 3600, tags: ['airing'] },
     });
     if (!res.ok) throw new Error('AniList HTTP error');

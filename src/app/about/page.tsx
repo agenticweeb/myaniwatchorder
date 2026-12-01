@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://aniwatchorder.cc/about" },
@@ -42,7 +43,17 @@ const faqStructuredData = {
 
 export default function AboutPage() {
   return (
-    <main className="max-w-3xl mx-auto px-4 py-16 text-chrono-text">
+    <main className="min-h-dvh relative flex flex-col text-chrono-text">
+      <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
+        <div className="max-w-3xl mx-auto w-full px-4 py-3">
+          <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
+            <ArrowLeft className="w-4 h-4" />
+            Back to MyAniWatchOrder
+          </Link>
+        </div>
+      </div>
+
+      <div className="max-w-3xl mx-auto w-full px-4 py-12 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
@@ -77,6 +88,7 @@ export default function AboutPage() {
         <Link href="/" className="btn-primary inline-flex items-center gap-2">
           Generate Your Watch Order
         </Link>
+      </div>
       </div>
     </main>
   );

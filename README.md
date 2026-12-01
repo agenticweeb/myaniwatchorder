@@ -58,8 +58,8 @@ flowchart TD
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/agenticweeb/chronoflow.git
-cd chronoflow
+git clone https://github.com/agenticweeb/myaniwatchorder.git
+cd myaniwatchorder
 npm install
 ```
 

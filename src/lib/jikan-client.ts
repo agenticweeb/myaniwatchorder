@@ -8,7 +8,7 @@ async function rateLimitedFetch(url: string, retries=3): Promise<Response> {
     const now=Date.now(); const wait=Math.max(0, MIN_INTERVAL - (now-lastRequestTime));
     if(wait>0) await sleep(wait); lastRequestTime=Date.now();
     try{
-      const res=await fetch(url);
+      const res=await fetch(url, { signal: AbortSignal.timeout(6000) });
       if(res.ok) return res;
       if(res.status===429){
         const retryAfter = Number(res.headers.get("Retry-After")||"1")*1000;

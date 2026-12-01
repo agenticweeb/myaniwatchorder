@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+const ALLOWED_HOSTS = new Set([
+  's4.anilist.co',
+  'cdn.myanimelist.net',
+  'media.kitsu.app',
+  'img1.ak.crunchyroll.com',
+]);
+
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const imageUrl = searchParams.get('url');
@@ -11,6 +18,9 @@ export async function GET(req: NextRequest) {
   try {
     const targetUrl = new URL(imageUrl);
     const domain = targetUrl.hostname;
+    if (targetUrl.protocol !== 'https:' || !ALLOWED_HOSTS.has(domain)) {
+      return new NextResponse('Unsupported image host', { status: 400 });
+    }
 
     // Simulate browser headers to bypass CDN locks
     const headers: HeadersInit = {
@@ -24,7 +34,10 @@ export async function GET(req: NextRequest) {
       headers['Referer'] = 'https://anilist.co/';
     }
 
-    const response = await fetch(imageUrl, { headers });
+    const response = await fetch(targetUrl.toString(), {
+      headers,
+      signal: AbortSignal.timeout(8000),
+    });
 
     if (!response.ok) {
       return new NextResponse(`Upstream proxy failure: ${response.statusText}`, { status: response.status });

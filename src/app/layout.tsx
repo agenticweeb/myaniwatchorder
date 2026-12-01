@@ -22,10 +22,10 @@ const structuredData = {
       "@id": `${siteUrl}/#organization`,
       "name": "MyAniWatchOrder",
       "url": siteUrl,
-      "logo": `${siteUrl}/logo.png`,
+      "logo": `${siteUrl}/apple-icon.png`,
       "sameAs": [
         "https://x.com/agenticweeb",
-        "https://github.com/agenticweeb/chronoflow"
+        "https://github.com/agenticweeb/myaniwatchorder"
       ]
     },
     {
@@ -55,13 +55,12 @@ const structuredData = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: siteUrl },
   title: {
     default: "MyAniWatchOrder — Anime Watch Order Engine",
     template: "%s · MyAniWatchOrder",
   },
   description:
-    "Generate spoiler-safe, AI-curated anime watch orders for any franchise. Skip filler, calculate exact finish dates, and map complex timelines like Fate, Monogatari, and Gundam in seconds.",
+    "Generate spoiler-safe, database-grounded anime watch orders for any franchise. Skip filler, calculate exact finish dates, and map complex timelines like Fate, Monogatari, and Gundam in seconds.",
   applicationName: "MyAniWatchOrder",
   authors: [{ name: "agenticweeb", url: "https://x.com/agenticweeb" }],
   keywords: [
