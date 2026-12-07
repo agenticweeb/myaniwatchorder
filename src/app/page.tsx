@@ -140,26 +140,39 @@ export default async function Page() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <span className="font-extrabold text-sm tracking-tight text-white block">
-              Database-Grounded Navigation
+              Browse Guides
             </span>
             <p className="text-xs text-[#a8a3b8] leading-relaxed max-w-xs">
-              This system does not rely on static artificial intelligence memory. MyAniWatchOrder constructs interactive timelines directly from live GraphQL relation graphs, eliminating information errors on new and ongoing releases.
+              Spoiler-safe watch orders and episode-level filler maps built directly from live AniList relation graphs — no account required to track progress.
             </p>
           </div>
           <div>
             <h2 className="text-xs font-bold text-[#a8a3b8] uppercase tracking-wider mb-3">
-              Developer Info
+              Guides &amp; Tools
             </h2>
             <ul className="space-y-2 text-xs text-[#a8a3b8]">
               <li>
-                <a
-                  href="https://x.com/agenticweeb"
-                  className="hover:text-chrono-primary transition-colors font-bold"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href={`/season/${getCurrentSeasonSlug()}`}
+                  className="hover:text-chrono-primary transition-colors font-semibold text-white"
                 >
-                  Follow @agenticweeb on X
-                </a>
+                  This Season&apos;s Anime — Watch Orders
+                </Link>
+              </li>
+              <li>
+                <Link href="/watch-order" className="hover:text-chrono-primary transition-colors">
+                  All 37 Anime Watch Orders
+                </Link>
+              </li>
+              <li>
+                <Link href="/filler-list" className="hover:text-chrono-primary transition-colors">
+                  13 Anime Filler Lists
+                </Link>
+              </li>
+              <li>
+                <Link href="/methodology" className="hover:text-chrono-primary transition-colors">
+                  How our watch orders are built
+                </Link>
               </li>
               <li>
                 <a
@@ -171,48 +184,28 @@ export default async function Page() {
                   GitHub Repository
                 </a>
               </li>
-              <li>
-                <Link
-                  href={`/season/${getCurrentSeasonSlug()}`}
-                  className="hover:text-chrono-primary transition-colors"
-                >
-                  This Season's Anime — Watch Orders
-                </Link>
-              </li>
-              <li>
-                <Link href="/watch-order" className="hover:text-chrono-primary transition-colors">
-                  All Anime Watch Orders
-                </Link>
-              </li>
-              <li>
-                <Link href="/filler-list" className="hover:text-chrono-primary transition-colors">
-                  Anime Filler Lists
-                </Link>
-              </li>
-              <li>
-                <Link href="/methodology" className="hover:text-chrono-primary transition-colors">
-                  How our watch orders are built
-                </Link>
-              </li>
             </ul>
           </div>
           <div>
             <h2 className="text-xs font-bold text-[#a8a3b8] uppercase tracking-wider mb-3">
-              Technical Stack
+              Popular Franchises
             </h2>
             <div className="flex flex-wrap gap-2">
               {[
-                "Next.js 16 App Router",
-                "React 19 Server Actions",
-                "Tailwind CSS v4",
-                "Dynamic Graph Compilation",
-              ].map((label) => (
-                <span
-                  key={label}
-                  className="text-[10px] px-2.5 py-1 bg-white/5 rounded-full text-[#a8a3b8] border border-chrono-border/60"
+                { label: "Fate Series", href: "/watch-order/fate-series" },
+                { label: "Monogatari", href: "/watch-order/monogatari-series" },
+                { label: "Naruto Filler", href: "/filler-list/naruto" },
+                { label: "One Piece Filler", href: "/filler-list/one-piece" },
+                { label: "Bleach Filler", href: "/filler-list/bleach" },
+                { label: "Gundam UC", href: "/watch-order/gundam-uc" },
+              ].map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-[11px] bg-white/5 px-2.5 py-1 rounded-full border border-chrono-border/60 text-[#a8a3b8] hover:text-white hover:border-chrono-primary/40 transition-colors"
                 >
-                  {label}
-                </span>
+                  {item.label}
+                </Link>
               ))}
             </div>
           </div>

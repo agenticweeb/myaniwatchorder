@@ -17,8 +17,8 @@ export function TopBanner() {
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
           <p className="truncate text-chrono-text-muted font-medium">
-            <span className="font-semibold text-white">AniList-grounded watch orders</span>
-            <span className="hidden sm:inline text-chrono-text-dim"> · Spoiler-safe timelines &amp; verified filler boundaries</span>
+            <span className="font-semibold text-white">37 franchise watch orders</span>
+            <span className="hidden sm:inline text-chrono-text-dim"> · 13 verified filler guides — no spoilers</span>
           </p>
           <Link
             href="/filler-list"

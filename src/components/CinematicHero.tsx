@@ -26,8 +26,8 @@ const METRICS = [
   {
     icon: GitBranch,
     code: "03",
-    label: "Spoiler-Safe Routing",
-    value: "4-Tier Smart Skip",
+    label: "Skip What's Optional",
+    value: "Canon, OVAs & Movies Tagged",
     detail: "Release, chronological, or optimal paths with exact finish-date math.",
     href: "/methodology",
   },
@@ -50,7 +50,7 @@ export function CinematicHero() {
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-mono text-chrono-text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-chrono-primary" aria-hidden="true" />
-              <span>VERIFIED ANILIST GRAPH ENGINE</span>
+              <span>CURATED WATCH ORDERS &amp; FILLER MAPS</span>
             </div>
 
             <h1

@@ -257,6 +257,54 @@ export const EDITORIAL_GUIDES: Record<string, EditorialGuide> = {
       { slug: "neon-genesis-evangelion", label: "Evangelion continuity guide" },
     ],
   },
+  "toaru-series": {
+    slug: "toaru-series",
+    eyebrow: "Editorial route notes",
+    intro: "A Certain Magical Index and A Certain Scientific Railgun share the same city and overlapping dates, but tell two sides of the story. Watching them in the right sequence keeps Railgun's emotional peaks intact without spoiling Index's magic-side plot.",
+    sections: [
+      {
+        heading: "Where to start",
+        body: "Start with either A Certain Magical Index Season 1 or A Certain Scientific Railgun Season 1. Railgun's first half works cleanly as an accessible Academy City entry point before the shared Sisters Arc.",
+      },
+      {
+        heading: "Why alternating matters",
+        body: "The Sisters Arc appears in both Index I and Railgun S, with Railgun S giving it a full, much deeper adaptation. Watching Railgun S before Index's version preserves the full impact of Misaka's perspective.",
+      },
+      {
+        heading: "What is optional",
+        body: "A Certain Scientific Accelerator and the Endymion film sit cleanly alongside the main timeline as side stories. Watch them once you know the core cast, or skip them on a canon-focused pass.",
+      },
+    ],
+    related: [
+      { slug: "fate-series", label: "Fate branching-route guide" },
+      { slug: "monogatari-series", label: "Monogatari nonlinear watch order" },
+      { slug: "steins-gate", label: "Steins;Gate timeline guide" },
+    ],
+  },
+  "haruhi-suzumiya": {
+    slug: "haruhi-suzumiya",
+    eyebrow: "Editorial route notes",
+    intro: "The Melancholy of Haruhi Suzumiya famously aired out of chronological order in 2006 before being re-aired chronologically in 2009. Both paths work, depending on whether you want the original mystery or a smooth lead-in to the film.",
+    sections: [
+      {
+        heading: "Recommended first watch",
+        body: "For most modern viewers, the 2009 chronological order is the cleanest path directly into The Disappearance of Haruhi Suzumiya, which is the emotional centerpiece of the entire series.",
+      },
+      {
+        heading: "Broadcast vs. chronological",
+        body: "The 2006 broadcast order places the climax early and scatters slice-of-life episodes afterward as a deliberate puzzle. Choose broadcast order if you want the original airing experience; choose chronological for story momentum.",
+      },
+      {
+        heading: "Handling Endless Eight",
+        body: "The Endless Eight arc spans eight episodes of a repeating summer loop. All episodes are marked in the timeline—many viewers watch the first two and the final episode (Episodes 12, 13, and 19) to save time without missing the resolution.",
+      },
+    ],
+    related: [
+      { slug: "monogatari-series", label: "Monogatari nonlinear watch order" },
+      { slug: "steins-gate", label: "Steins;Gate timeline guide" },
+      { slug: "fate-series", label: "Fate branching-route guide" },
+    ],
+  },
 };
 
 export function getEditorialGuide(slug: string): EditorialGuide | undefined {

@@ -140,6 +140,25 @@ export function HeaderActions() {
     <>
       {/* Desktop Layout */}
       <div className="hidden md:flex items-center gap-4">
+        <Link
+          href="/watch-order"
+          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+        >
+          Watch Orders
+        </Link>
+        <Link
+          href="/filler-list"
+          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+        >
+          Filler Lists
+        </Link>
+        <Link
+          href="/?tab=discover"
+          className="flex items-center gap-1.5 text-xs font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-3 py-1.5 rounded-full border border-chrono-primary/20"
+        >
+          <Compass className="w-3.5 h-3.5" />
+          Discover
+        </Link>
         {/* Socials dropdown */}
         <div className="relative" ref={socialsRef}>
           <button
@@ -179,13 +198,6 @@ export function HeaderActions() {
         </div>
 
         <Link
-          href="/?tab=discover"
-          className="flex items-center gap-2 text-xs font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-3 py-1.5 rounded-full border border-chrono-primary/20"
-        >
-          <Compass className="w-4 h-4" />
-          Discover
-        </Link>
-        <Link
           href="/about"
           className="flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
         >
@@ -211,10 +223,10 @@ export function HeaderActions() {
         ) : (
           <button
             onClick={() => setIsAuthOpen(true)}
-            className="flex items-center gap-2 text-xs font-semibold text-white bg-gradient-to-r from-chrono-primary to-fuchsia-600 px-4 py-1.5 rounded-full hover:from-chrono-primary/90 hover:to-fuchsia-600/90 transition-all shadow-lg shadow-chrono-primary/25"
+            className="flex items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border border-white/15 px-3.5 py-1.5 rounded-full hover:bg-white/[0.12] transition-all cursor-pointer"
           >
-            <UserPlus className="w-4 h-4" />
-            <span className="hidden sm:inline">Sign Up Free</span>
+            <UserPlus className="w-3.5 h-3.5 text-chrono-primary" />
+            <span className="hidden sm:inline">Sign In</span>
           </button>
         )}
       </div>

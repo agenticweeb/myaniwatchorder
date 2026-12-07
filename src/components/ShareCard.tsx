@@ -70,7 +70,7 @@ export function ShareCard({ result }: ShareCardProps) {
       <div className="text-center max-w-md">
         <h3 className="font-bold text-chrono-text text-sm flex items-center justify-center gap-1.5">
           <Sparkles className="w-4 h-4 text-chrono-accent animate-pulse" />
-          Shareable Brag Card
+          Export Watch Card
         </h3>
         <p className="text-xs text-chrono-text-dim mt-1">
           Export your optimized path with time-saving stats. Perfect for sharing on Twitter/X, Discord, or Reddit.

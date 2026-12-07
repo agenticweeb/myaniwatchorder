@@ -163,7 +163,7 @@ export function PreferencePanel({
           <span className="hidden rounded-full bg-white/5 px-2.5 py-1 text-[10px] font-bold text-chrono-text-dim sm:inline-flex">Live preview</span>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          {[activePath, activeSkip, activePace, activeMood].map((label) => (
+          {[activePath, activeSkip, activePace].map((label) => (
             <span key={label} className="rounded-full border border-chrono-border/35 bg-black/15 px-2.5 py-1.5 text-[11px] font-bold text-white">
               {label}
             </span>
@@ -428,33 +428,6 @@ export function PreferencePanel({
         </div>
       </div>
 
-      {/* Mood */}
-      <div>
-        <label className="flex items-center gap-2 text-sm font-medium text-chrono-text-muted mb-2">
-          <Heart className="w-4 h-4 text-chrono-accent" />
-          Mood preference
-          <span className="text-[10px] font-normal text-chrono-text-dim">
-            · optional · influences path pick, not titles
-          </span>
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {MOOD_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              onClick={() => toggleMood(opt.value)}
-              className={cn(
-                "px-3 py-1.5 rounded-full text-xs font-medium transition-all border cursor-pointer",
-                preferences.mood?.includes(opt.value)
-                  ? "bg-chrono-accent/15 text-chrono-accent border-chrono-accent/40"
-                  : "bg-chrono-surface text-chrono-text-muted border-chrono-border hover:border-chrono-text-dim"
-              )}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

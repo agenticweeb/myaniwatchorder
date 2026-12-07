@@ -371,6 +371,64 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
     observer.observe(el);
     return () => observer.disconnect();
   }, [discoverHasNextPage, discoverFetchingMore, discoverFetchNextPage]);
+  const runGenerate = useCallback((targetAnime: AnimeSearchResult) => {
+    if (generatingLockRef.current) return;
+    generatingLockRef.current = true;
+    play("click");
+    startGenerating(async () => {
+      try {
+        setError(null);
+        const startTime = Date.now();
+
+        const res = await generateWatchOrderAction({
+          animeName: targetAnime.title,
+          anilistId: targetAnime.anilistId,
+          malId: targetAnime.malId || undefined,
+          scope: "franchise",
+          preferences: {
+            timeBudget: preferences.timeBudget,
+            mood: preferences.mood,
+            skipPreference: preferences.skipPreference,
+            includeMovies: preferences.includeMovies,
+            includeOVAs: preferences.includeOVAs,
+            includeSpecials: preferences.includeSpecials,
+            includeRecaps: preferences.includeRecaps,
+            preferredPath: preferences.preferredPath,
+            language: preferences.language,
+            customSchedule: preferences.customSchedule,
+          },
+        });
+
+        if (res.success) {
+          setFinalData(res.data.dataV2);
+          setProvider(res.data.provider);
+          setLatency(Date.now() - startTime);
+          try {
+            const { recordGeneration } = await import("@/lib/discover/taste-graph");
+            const { syncGenerationToServer } = await import("@/lib/supabase/sync-generation-history");
+            const generatedEntry = {
+              anilistId: targetAnime.anilistId || 0,
+              title: targetAnime.title,
+              genres: [
+                ...(targetAnime.genres || []),
+                ...(res.data.dataV2?.allEntriesFlat?.flatMap((e: any) => e.genres || []) || []),
+              ].filter(Boolean),
+              generatedAt: Date.now(),
+            };
+            recordGeneration(generatedEntry);
+            void syncGenerationToServer(generatedEntry);
+          } catch {
+            /* non-fatal */
+          }
+        } else {
+          setError(res.error || "Generation execution failed");
+        }
+      } finally {
+        generatingLockRef.current = false;
+      }
+    });
+  }, [preferences, play]);
+
   const handleSelect = useCallback((anime: AnimeSearchResult) => {
     setSelected(anime);
     setSelectedId(anime.anilistId || null);
@@ -381,7 +439,8 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
     setError(null);
     setProvider(null);
     setLatency(null);
-  }, [setSelectedId]);
+    runGenerate(anime);
+  }, [setSelectedId, runGenerate]);
 
   const handleSelectSuggestion = useCallback((s: typeof initialSuggestions[number] | AnimeSearchResult) => {
     const item = s as any;
@@ -422,62 +481,9 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
     [handleSelect, saveDiscoverScroll]
   );
   const handleGenerate = useCallback(() => {
-    if (!selected || generatingLockRef.current) return;
-    generatingLockRef.current = true;
-    play("click");
-    startGenerating(async () => {
-      try {
-        setError(null);
-        const startTime = Date.now();
-
-        const res = await generateWatchOrderAction({
-          animeName: selected.title,
-          anilistId: selected.anilistId,
-          malId: selected.malId || undefined,
-          scope: "franchise",
-          preferences: {
-            timeBudget: preferences.timeBudget,
-            mood: preferences.mood,
-            skipPreference: preferences.skipPreference,
-            includeMovies: preferences.includeMovies,
-            includeOVAs: preferences.includeOVAs,
-            includeSpecials: preferences.includeSpecials,
-            includeRecaps: preferences.includeRecaps,
-            preferredPath: preferences.preferredPath,
-            language: preferences.language,
-            customSchedule: preferences.customSchedule,
-          },
-        });
-
-        if (res.success) {
-          setFinalData(res.data.dataV2);
-          setProvider(res.data.provider);
-          setLatency(Date.now() - startTime);
-          try {
-            const { recordGeneration } = await import("@/lib/discover/taste-graph");
-            const { syncGenerationToServer } = await import("@/lib/supabase/sync-generation-history");
-            const generatedEntry = {
-              anilistId: selected.anilistId || 0,
-              title: selected.title,
-              genres: [
-                ...(selected.genres || []),
-                ...(res.data.dataV2?.allEntriesFlat?.flatMap((e: any) => e.genres || []) || []),
-              ].filter(Boolean),
-              generatedAt: Date.now(),
-            };
-            recordGeneration(generatedEntry);
-            void syncGenerationToServer(generatedEntry);
-          } catch {
-            /* non-fatal */
-          }
-        } else {
-          setError(res.error || "Generation execution failed");
-        }
-      } finally {
-        generatingLockRef.current = false;
-      }
-    });
-  }, [selected, preferences, play]);
+    if (!selected) return;
+    runGenerate(selected);
+  }, [selected, runGenerate]);
 
   const handleReset = useCallback(() => {
     setSelected(null);
@@ -1150,8 +1156,8 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
         )}
       </AnimatePresence>
 
-      {/* Selected Config preferences */}
-      {selected && !finalData && !generating && (
+      {/* Selected Config preferences (only shown when user explicitly chooses Adjust schedule) */}
+      {selected && !finalData && !generating && !error && (
         <div className="max-w-2xl mx-auto space-y-6 animate-slide-up">
           <div className="glass-card p-4 flex items-center justify-between gap-4 border-l-4 border-chrono-primary">
             <div className="flex items-center gap-4 min-w-0">
@@ -1216,7 +1222,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
                 }}
                 className="btn-secondary text-sm cursor-pointer"
               >
-                ← Adjust preferences
+                ← Adjust schedule
               </button>
               <div className="flex items-center gap-4">
                 {provider && latency != null && (
@@ -1229,34 +1235,6 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
             </div>
           </div>
           <VisualFlowchart data={finalData} timeBudget={preferences.timeBudget} customSchedule={preferences.customSchedule} />
-        </div>
-      )}
-
-      {/* CTA: Direct users to Discover filters */}
-      {activeTab === "builder" && !selected && !finalData && (
-        <div className="max-w-2xl mx-auto mb-8 animate-fade-in">
-          <button
-            type="button"
-            onClick={() => {
-              handleTabSwitch("discover", { scroll: false });
-              setTimeout(() => {
-                const filterBar = document.querySelector('[data-filter-bar]');
-                filterBar?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              }, 300);
-            }}
-            className="w-full glass-card rounded-2xl border border-chrono-border/30 p-4 flex items-center justify-between gap-4 hover:border-chrono-primary/40 transition-all cursor-pointer"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-chrono-primary/15 flex items-center justify-center shrink-0">
-                <SlidersHorizontal className="w-5 h-5 text-chrono-primary" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-sm font-bold text-white">Not sure what to search?</h3>
-                <p className="text-xs text-chrono-text-dim">Browse 10,000+ anime by genre, score, and era</p>
-              </div>
-            </div>
-            <ChevronRight className="w-5 h-5 text-chrono-text-dim shrink-0" />
-          </button>
         </div>
       )}
 

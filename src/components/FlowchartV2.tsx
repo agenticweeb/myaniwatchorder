@@ -564,7 +564,7 @@ export default function FlowchartV2({
                 </span>
               </div>
               <p className="text-[11px] text-emerald-400/80 max-w-3xl leading-relaxed mb-1">
-                Grounded in verified database IDs. Zero AI hallucinations.
+                Verified against AniList relations &amp; episode filler logs.
               </p>
               {data.classificationReason && (
                 <p className="text-xs text-chrono-text-muted max-w-3xl leading-relaxed">
@@ -680,57 +680,6 @@ export default function FlowchartV2({
         progress={completionRate}
         onPlayTrailer={setActiveTrailerUrl}
       />
-
-      {/* Time experience — collapsed by default (was consuming too much vertical space) */}
-      <details className="group mt-4">
-        <summary className="flex items-center justify-between cursor-pointer glass-card rounded-2xl border border-chrono-border/20 px-5 py-4 hover:border-chrono-primary/30 transition-all list-none">
-          <div className="flex items-center gap-3">
-            <Clock className="w-4 h-4 text-chrono-primary" />
-            <span className="text-sm font-bold text-white">
-              Time Experience
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-chrono-text-dim font-medium">
-              {timeData?.totalEpisodes || 0} eps · {timeData?.paces?.find(p => p.label === (customSchedule?.enabled ? "Custom" : preferredPace))?.durationShort || timeData?.paces?.[1]?.durationShort || "—"}
-            </span>
-            <ChevronDown className="w-4 h-4 text-chrono-text-dim transition-transform group-open:rotate-180" />
-          </div>
-        </summary>
-        <div className="mt-3">
-          <TimeBudgetCard data={timeData} preferredPaceLabel={customSchedule?.enabled ? "Custom" : preferredPace} />
-        </div>
-      </details>
-
-      {/* Franchise DNA — collapsed by default, teaser in the summary */}
-      <details className="group mt-4">
-        <summary className="flex items-center justify-between cursor-pointer glass-card rounded-2xl border border-chrono-border/20 px-5 py-4 hover:border-chrono-primary/30 transition-all list-none">
-          <div className="flex items-center gap-3">
-            <Sparkles className="w-4 h-4 text-chrono-primary" />
-            <span className="text-sm font-bold text-white">
-              Complexity Report
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-chrono-text-dim font-medium">
-              {(() => {
-                const dna = computeDNA(data);
-                const avg = Math.round((dna.nonLinearity + dna.sequelDepth + dna.branchFactor) / 3);
-                return `${avg}/10 complexity`;
-              })()}
-            </span>
-            <ChevronDown className="w-4 h-4 text-chrono-text-dim transition-transform group-open:rotate-180" />
-          </div>
-        </summary>
-        <div className="mt-3">
-          <FranchiseDNA dna={computeDNA(data)} franchiseName={data.franchise} />
-        </div>
-      </details>
-
-      <SkipLedgerSignal mediaIds={(data.allEntriesFlat || []).map((entry) => entry.anilistId).filter((id): id is number => Boolean(id))} />
-
-      {/* Shareable Card Integration */}
-      <ShareCard result={data} />
 
       {/* Path picker */}
       {data.paths.length > 1 && (
@@ -989,6 +938,57 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
           })}
         </div>
       )}
+
+      {/* Secondary analytics & export tools — positioned below the watch order so Entry #1 stays above the fold */}
+      <div className="space-y-4 pt-2">
+        <details className="group">
+          <summary className="flex items-center justify-between cursor-pointer glass-card rounded-2xl border border-chrono-border/20 px-5 py-4 hover:border-chrono-primary/30 transition-all list-none">
+            <div className="flex items-center gap-3">
+              <Clock className="w-4 h-4 text-chrono-primary" />
+              <span className="text-sm font-bold text-white">
+                Time Experience
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-chrono-text-dim font-medium">
+                {timeData?.totalEpisodes || 0} eps · {timeData?.paces?.find(p => p.label === (customSchedule?.enabled ? "Custom" : preferredPace))?.durationShort || timeData?.paces?.[1]?.durationShort || "—"}
+              </span>
+              <ChevronDown className="w-4 h-4 text-chrono-text-dim transition-transform group-open:rotate-180" />
+            </div>
+          </summary>
+          <div className="mt-3">
+            <TimeBudgetCard data={timeData} preferredPaceLabel={customSchedule?.enabled ? "Custom" : preferredPace} />
+          </div>
+        </details>
+
+        <details className="group">
+          <summary className="flex items-center justify-between cursor-pointer glass-card rounded-2xl border border-chrono-border/20 px-5 py-4 hover:border-chrono-primary/30 transition-all list-none">
+            <div className="flex items-center gap-3">
+              <Sparkles className="w-4 h-4 text-chrono-primary" />
+              <span className="text-sm font-bold text-white">
+                Complexity Report
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-chrono-text-dim font-medium">
+                {(() => {
+                  const dna = computeDNA(data);
+                  const avg = Math.round((dna.nonLinearity + dna.sequelDepth + dna.branchFactor) / 3);
+                  return `${avg}/10 complexity`;
+                })()}
+              </span>
+              <ChevronDown className="w-4 h-4 text-chrono-text-dim transition-transform group-open:rotate-180" />
+            </div>
+          </summary>
+          <div className="mt-3">
+            <FranchiseDNA dna={computeDNA(data)} franchiseName={data.franchise} />
+          </div>
+        </details>
+
+        <SkipLedgerSignal mediaIds={(data.allEntriesFlat || []).map((entry) => entry.anilistId).filter((id): id is number => Boolean(id))} />
+
+        <ShareCard result={data} />
+      </div>
 
       {/* Calendar modal */}
       {isCalOpen &&
