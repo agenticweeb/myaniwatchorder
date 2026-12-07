@@ -82,7 +82,9 @@ export default async function FillerListPage({
             Verified Arc &amp; Filler Breakdown · Updated {arcMap.updatedAt}
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            {arcMap.franchiseName} Filler List &amp; Canon Guide
+            {skippableEpisodes > 0
+              ? `${arcMap.franchiseName} Filler List & Canon Guide`
+              : `${arcMap.franchiseName} Arc & Episode Guide`}
           </h1>
           <p className="text-sm sm:text-base text-chrono-text-muted leading-relaxed">
             {entry.description}
@@ -95,22 +97,45 @@ export default async function FillerListPage({
                 Mapped Episodes
               </div>
             </div>
-            <div className="glass-card p-4 border border-emerald-500/25">
-              <div className="text-xl font-black text-emerald-400">
-                {totalEpisodes - skippableEpisodes}
-              </div>
-              <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
-                Core / Recommended
-              </div>
-            </div>
-            <div className="glass-card p-4 border border-rose-500/25">
-              <div className="text-xl font-black text-rose-400">
-                {skippableEpisodes} ({fillerPct}%)
-              </div>
-              <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
-                Skippable Filler
-              </div>
-            </div>
+            {skippableEpisodes > 0 ? (
+              <>
+                <div className="glass-card p-4 border border-emerald-500/25">
+                  <div className="text-xl font-black text-emerald-400">
+                    {totalEpisodes - skippableEpisodes}
+                  </div>
+                  <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
+                    Core / Recommended
+                  </div>
+                </div>
+                <div className="glass-card p-4 border border-rose-500/25">
+                  <div className="text-xl font-black text-rose-400">
+                    {skippableEpisodes} ({fillerPct}%)
+                  </div>
+                  <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
+                    Skippable Filler
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="glass-card p-4 border border-emerald-500/25">
+                  <div className="text-xl font-black text-emerald-400">
+                    {sortedArcs.length}
+                  </div>
+                  <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
+                    Story Arcs
+                  </div>
+                </div>
+                <div className="glass-card p-4 border border-chrono-primary/25">
+                  <div className="text-sm sm:text-base font-black text-chrono-primary pt-1">
+                    Arc Landmarks
+                  </div>
+                  <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
+                    Saga-Level Map
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </header>
 

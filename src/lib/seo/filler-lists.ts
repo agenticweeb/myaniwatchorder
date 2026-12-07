@@ -25,7 +25,7 @@ export const FILLER_LISTS: FillerListEntry[] = [
     slug: "one-piece",
     watchOrderSlug: "one-piece",
     arcMap: onePieceArcMap,
-    description: "Complete One Piece filler list and canon arc breakdown — skip non-canon filler while keeping G-8 and essential story arcs.",
+    description: "Complete One Piece saga and episode breakdown from East Blue through Egghead — track every major story arc cleanly.",
   },
   {
     slug: "naruto",

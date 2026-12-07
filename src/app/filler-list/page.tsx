@@ -33,10 +33,10 @@ export default function FillerListDirectoryPage() {
             <Layers className="w-3.5 h-3.5" /> Episode-Level Guides
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Anime Filler Lists &amp; Canon Guides
+            Anime Filler Lists &amp; Arc Guides
           </h1>
           <p className="text-sm sm:text-base text-chrono-text-muted max-w-2xl leading-relaxed">
-            Exact episode ranges for long-running series so you know which arcs are manga canon, which are recommended, and which filler blocks you can safely skip.
+            Exact episode ranges for long-running series — skip non-canon filler blocks cleanly or jump straight to major story arcs.
           </p>
         </header>
 
@@ -52,10 +52,14 @@ export default function FillerListDirectoryPage() {
               >
                 <div>
                   <span className="text-[10px] font-black uppercase tracking-wider text-chrono-primary">
-                    {totalArcs} arcs · {skippableArcs} skippable
+                    {skippableArcs > 0
+                      ? `${totalArcs} arcs · ${skippableArcs} skippable`
+                      : `${totalArcs} story arcs · Episode guide`}
                   </span>
                   <h2 className="text-base font-bold text-white group-hover:text-chrono-primary transition-colors mt-1">
-                    {item.arcMap.franchiseName} Filler List
+                    {skippableArcs > 0
+                      ? `${item.arcMap.franchiseName} Filler List`
+                      : `${item.arcMap.franchiseName} Arc Guide`}
                   </h2>
                   <p className="text-xs text-chrono-text-dim mt-2 leading-relaxed">
                     {item.description}
