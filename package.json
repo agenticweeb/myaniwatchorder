@@ -5,9 +5,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/verify-filler-maps.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "verify:filler": "node scripts/verify-filler-maps.mjs",
+    "verify:filler:sync": "node scripts/verify-filler-maps.mjs --sync-check"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.110",

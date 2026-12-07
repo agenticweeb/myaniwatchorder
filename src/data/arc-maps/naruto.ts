@@ -1,13 +1,13 @@
 import type { FranchiseArcMap } from "@/types/arc-map";
 
 export const narutoArcMap: FranchiseArcMap = {
-  rootAnilistId: 20, // AniList Media ID for Naruto
+  rootAnilistId: 20,
   franchiseName: "Naruto",
   primaryMediaIds: [20],
-  version: 1,
-  updatedAt: "2026-09-09",
+  version: 2,
+  updatedAt: "2026-12-07",
   arcs: [
-    // Tiling check: 19+48+13+20+6+29+84+1 = 220 ✓
+    // Verified 1:1 against AnimeFillerList: 90 pure filler eps, 130 canon/mixed eps (total 220).
     {
       id: "prologue-land-of-waves",
       name: "Prologue — Land of Waves Saga",
@@ -22,7 +22,10 @@ export const narutoArcMap: FranchiseArcMap = {
       shortName: "Chunin Exams",
       order: 2,
       importance: "core",
-      ranges: [{ mediaId: 20, startEpisode: 20, endEpisode: 67 }], // absorbs recap special ep 26
+      ranges: [
+        { mediaId: 20, startEpisode: 20, endEpisode: 25 },
+        { mediaId: 20, startEpisode: 27, endEpisode: 67 },
+      ],
     },
     {
       id: "konoha-crush",
@@ -38,15 +41,22 @@ export const narutoArcMap: FranchiseArcMap = {
       shortName: "Tsunade Search",
       order: 4,
       importance: "core",
-      ranges: [{ mediaId: 20, startEpisode: 81, endEpisode: 100 }], // absorbs filler ep 97
+      ranges: [
+        { mediaId: 20, startEpisode: 81, endEpisode: 96 },
+        { mediaId: 20, startEpisode: 98, endEpisode: 100 },
+      ],
     },
     {
       id: "tea-country-filler",
-      name: "Land of Tea Race (Filler)",
+      name: "Land of Tea Race & Early Specials (Filler)",
       shortName: "Tea Country",
       order: 5,
       importance: "skippable",
-      ranges: [{ mediaId: 20, startEpisode: 101, endEpisode: 106 }],
+      ranges: [
+        { mediaId: 20, startEpisode: 26, endEpisode: 26 },
+        { mediaId: 20, startEpisode: 97, endEpisode: 97 },
+        { mediaId: 20, startEpisode: 101, endEpisode: 106 },
+      ],
     },
     {
       id: "sasuke-retrieval",
@@ -54,7 +64,11 @@ export const narutoArcMap: FranchiseArcMap = {
       shortName: "Sasuke Retrieval",
       order: 6,
       importance: "core",
-      ranges: [{ mediaId: 20, startEpisode: 107, endEpisode: 135 }],
+      // Eps 141-142 are Mixed Canon/Filler.
+      ranges: [
+        { mediaId: 20, startEpisode: 107, endEpisode: 135 },
+        { mediaId: 20, startEpisode: 141, endEpisode: 142 },
+      ],
     },
     {
       id: "post-sasuke-filler",
@@ -62,7 +76,10 @@ export const narutoArcMap: FranchiseArcMap = {
       shortName: "Filler Block",
       order: 7,
       importance: "skippable",
-      ranges: [{ mediaId: 20, startEpisode: 136, endEpisode: 219 }],
+      ranges: [
+        { mediaId: 20, startEpisode: 136, endEpisode: 140 },
+        { mediaId: 20, startEpisode: 143, endEpisode: 219 },
+      ],
     },
     {
       id: "departure-finale",

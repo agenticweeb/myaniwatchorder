@@ -4,10 +4,10 @@ export const bleachArcMap: FranchiseArcMap = {
   rootAnilistId: 269, // AniList Media ID for Bleach (2004)
   franchiseName: "Bleach",
   primaryMediaIds: [269],
-  version: 2,
-  updatedAt: "2026-09-17",
+  version: 3,
+  updatedAt: "2026-12-07",
   arcs: [
-    // Tiling check: 20+43+46+58+22+15+8+17+36+51+26+24 = 366 ✓
+    // Verified 1:1 against AnimeFillerList: 163 pure filler eps (45%), 203 canon/mixed eps (total 366).
     // TYBW (separate, smaller entries) is intentionally NOT mapped — renders as normal entries.
     {
       id: "agent-of-the-shinigami",
@@ -23,33 +23,65 @@ export const bleachArcMap: FranchiseArcMap = {
       shortName: "Soul Society",
       order: 2,
       importance: "core",
-      ranges: [{ mediaId: 269, startEpisode: 21, endEpisode: 63 }],
+      ranges: [
+        { mediaId: 269, startEpisode: 21, endEpisode: 32 },
+        { mediaId: 269, startEpisode: 34, endEpisode: 49 },
+        { mediaId: 269, startEpisode: 51, endEpisode: 63 },
+      ],
+    },
+    {
+      id: "soul-society-filler",
+      name: "Soul Society Comedy Specials (Filler)",
+      shortName: "SS Specials",
+      order: 3,
+      importance: "skippable",
+      ranges: [
+        { mediaId: 269, startEpisode: 33, endEpisode: 33 },
+        { mediaId: 269, startEpisode: 50, endEpisode: 50 },
+      ],
     },
     {
       id: "bount-filler",
       name: "Bount Arc — Earth & Soul Society Assault (Filler)",
       shortName: "Bount",
-      order: 3,
+      order: 4,
       importance: "skippable",
-      // FULL filler span: Kariya on Earth (64-91) PLUS the Bount assault on
-      // Soul Society (92-109). Canon resumes at 110 (Shinji's first appearance).
-      ranges: [{ mediaId: 269, startEpisode: 64, endEpisode: 109 }],
+      // Ep 109 is Mixed Canon/Filler transitioning back to canon, so kept in Arrancar Arc.
+      ranges: [{ mediaId: 269, startEpisode: 64, endEpisode: 108 }],
     },
     {
       id: "arrancar",
       name: "Arrancar Arc — The Espada & Hueco Mundo",
       shortName: "Arrancar",
-      order: 4,
+      order: 5,
       importance: "core",
-      // 110 (Visored reveal) through 167 (Grimmjow's defeat); partial recaps
-      // absorbed — no full filler block inside this span.
-      ranges: [{ mediaId: 269, startEpisode: 110, endEpisode: 167 }],
+      ranges: [
+        { mediaId: 269, startEpisode: 109, endEpisode: 127 },
+        { mediaId: 269, startEpisode: 138, endEpisode: 146 },
+        { mediaId: 269, startEpisode: 150, endEpisode: 167 },
+      ],
+    },
+    {
+      id: "stolen-hogyoku-filler",
+      name: "Stolen Hōgyoku Mini-Arc (Filler)",
+      shortName: "Stolen Hōgyoku",
+      order: 6,
+      importance: "skippable",
+      ranges: [{ mediaId: 269, startEpisode: 128, endEpisode: 137 }],
+    },
+    {
+      id: "forest-of-menos-filler",
+      name: "Forest of Menos Mini-Arc (Filler)",
+      shortName: "Forest of Menos",
+      order: 7,
+      importance: "skippable",
+      ranges: [{ mediaId: 269, startEpisode: 147, endEpisode: 149 }],
     },
     {
       id: "amagai-filler",
       name: "New Captain Amagai Arc (Filler)",
       shortName: "Amagai Filler",
-      order: 5,
+      order: 8,
       importance: "skippable",
       ranges: [{ mediaId: 269, startEpisode: 168, endEpisode: 189 }],
     },
@@ -57,62 +89,106 @@ export const bleachArcMap: FranchiseArcMap = {
       id: "fake-karakura-part-1",
       name: "Hueco Mundo Climax — Nnoitra & the War's Eve",
       shortName: "Nnoitra",
-      order: 6,
+      order: 9,
       importance: "core",
-      // Canon resumes post-filler: Nnoitra's assault, Nelliel's past, and
-      // the move toward Fake Karakura as the winter war opens.
-      ranges: [{ mediaId: 269, startEpisode: 190, endEpisode: 204 }],
+      ranges: [{ mediaId: 269, startEpisode: 190, endEpisode: 203 }],
+    },
+    {
+      id: "karakura-raizer-filler",
+      name: "Karakura Raizer & Festive Specials (Filler)",
+      shortName: "Festive Specials",
+      order: 10,
+      importance: "skippable",
+      ranges: [{ mediaId: 269, startEpisode: 204, endEpisode: 205 }],
     },
     {
       id: "turn-back-the-pendulum",
       name: "Turn Back the Pendulum (Visored Origins)",
       shortName: "TBTP",
-      order: 7,
+      order: 11,
       importance: "core",
-      ranges: [{ mediaId: 269, startEpisode: 205, endEpisode: 212 }],
+      ranges: [{ mediaId: 269, startEpisode: 206, endEpisode: 212 }],
     },
     {
       id: "the-dome",
       name: "Fake Karakura War I — Espada Battles & The Dome",
       shortName: "The Dome",
-      order: 8,
+      order: 12,
       importance: "core",
-      // War part 1: the Espada battles at Fake Karakura plus Ichigo vs
-      // Ulquiorra on the dome of Las Noches (hollowfication finale).
-      ranges: [{ mediaId: 269, startEpisode: 213, endEpisode: 229 }],
+      ranges: [{ mediaId: 269, startEpisode: 215, endEpisode: 227 }],
+    },
+    {
+      id: "karakura-superheroes-filler",
+      name: "Karakura Superheroes & Beach Specials (Filler)",
+      shortName: "Beach & Heroes",
+      order: 13,
+      importance: "skippable",
+      ranges: [
+        { mediaId: 269, startEpisode: 213, endEpisode: 214 },
+        { mediaId: 269, startEpisode: 228, endEpisode: 229 },
+      ],
     },
     {
       id: "zanpakuto-filler",
-      name: "Zanpakutō Rebellion (Filler)",
+      name: "Zanpakutō Rebellion & Recap (Filler)",
       shortName: "Zanpakutō Filler",
-      order: 9,
+      order: 14,
       importance: "skippable",
-      // Confirmed: 230-265; the war resumes at 266.
-      ranges: [{ mediaId: 269, startEpisode: 230, endEpisode: 265 }],
+      ranges: [{ mediaId: 269, startEpisode: 230, endEpisode: 266 }],
     },
     {
       id: "aizens-fall",
       name: "Fake Karakura War II — Aizen's Fall & Final Getsuga",
       shortName: "Aizen's Fall",
-      order: 10,
+      order: 15,
       importance: "core",
-      ranges: [{ mediaId: 269, startEpisode: 266, endEpisode: 316 }], // Final Getsuga ~308-310
+      ranges: [
+        { mediaId: 269, startEpisode: 267, endEpisode: 286 },
+        { mediaId: 269, startEpisode: 288, endEpisode: 297 },
+        { mediaId: 269, startEpisode: 300, endEpisode: 302 },
+        { mediaId: 269, startEpisode: 306, endEpisode: 310 },
+      ],
+    },
+    {
+      id: "fake-karakura-2-filler",
+      name: "Fake Karakura Specials & Movie Promos (Filler)",
+      shortName: "War II Specials",
+      order: 16,
+      importance: "skippable",
+      ranges: [
+        { mediaId: 269, startEpisode: 287, endEpisode: 287 },
+        { mediaId: 269, startEpisode: 298, endEpisode: 299 },
+        { mediaId: 269, startEpisode: 303, endEpisode: 305 },
+        { mediaId: 269, startEpisode: 311, endEpisode: 316 },
+      ],
     },
     {
       id: "reigai-filler",
       name: "Gotei 13 Invading Army (Filler)",
       shortName: "Reigai Filler",
-      order: 11,
+      order: 17,
       importance: "skippable",
-      ranges: [{ mediaId: 269, startEpisode: 317, endEpisode: 342 }],
+      // Ep 342 is Mixed Canon/Filler transition into Fullbring, so kept in Fullbring.
+      ranges: [{ mediaId: 269, startEpisode: 317, endEpisode: 341 }],
     },
     {
       id: "fullbring",
       name: "Fullbring Arc — The Lost Agent",
       shortName: "Fullbring",
-      order: 12,
+      order: 18,
       importance: "core",
-      ranges: [{ mediaId: 269, startEpisode: 343, endEpisode: 366 }],
+      ranges: [
+        { mediaId: 269, startEpisode: 342, endEpisode: 354 },
+        { mediaId: 269, startEpisode: 356, endEpisode: 366 },
+      ],
+    },
+    {
+      id: "fullbring-new-year-filler",
+      name: "New Year Special (Filler)",
+      shortName: "New Year Special",
+      order: 19,
+      importance: "skippable",
+      ranges: [{ mediaId: 269, startEpisode: 355, endEpisode: 355 }],
     },
   ],
 };

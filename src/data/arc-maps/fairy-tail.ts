@@ -1,15 +1,13 @@
 import type { FranchiseArcMap } from "@/types/arc-map";
 
 export const fairyTailArcMap: FranchiseArcMap = {
-  rootAnilistId: 6702, // VERIFIED via curl (FAIRY TAIL, 175 eps, FINISHED)
+  rootAnilistId: 6702,
   franchiseName: "Fairy Tail",
   primaryMediaIds: [6702],
-  version: 1,
-  updatedAt: "2026-09-17",
+  version: 2,
+  updatedAt: "2026-12-07",
   arcs: [
-    // 2014 (20626), Final Season (99749), 100 Years Quest (139095) are separate
-    // entries — left native (TYBW precedent).
-    // Tiling check: 2+3+5+10+9+11+11+17+7+20+27+3+50 = 175 ✓
+    // Verified 1:1 against AnimeFillerList: 35 pure filler eps, 140 canon/mixed eps (total 175).
     {
       id: "macao",
       name: "Macao Arc",
@@ -24,7 +22,7 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "Daybreak",
       order: 2,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 3, endEpisode: 5 }], // VERIFY span
+      ranges: [{ mediaId: 6702, startEpisode: 3, endEpisode: 5 }],
     },
     {
       id: "lullaby",
@@ -32,7 +30,10 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "Lullaby",
       order: 3,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 6, endEpisode: 10 }], // VERIFY span
+      ranges: [
+        { mediaId: 6702, startEpisode: 6, endEpisode: 8 },
+        { mediaId: 6702, startEpisode: 10, endEpisode: 10 },
+      ],
     },
     {
       id: "galuna",
@@ -40,7 +41,10 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "Galuna",
       order: 4,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 11, endEpisode: 20 }], // VERIFY span
+      ranges: [
+        { mediaId: 6702, startEpisode: 11, endEpisode: 18 },
+        { mediaId: 6702, startEpisode: 20, endEpisode: 20 },
+      ],
     },
     {
       id: "phantom-lord",
@@ -48,7 +52,7 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "Phantom Lord",
       order: 5,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 21, endEpisode: 29 }], // VERIFY span
+      ranges: [{ mediaId: 6702, startEpisode: 21, endEpisode: 29 }],
     },
     {
       id: "tower-of-heaven",
@@ -56,7 +60,7 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "Tower of Heaven",
       order: 6,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 30, endEpisode: 40 }], // VERIFY span
+      ranges: [{ mediaId: 6702, startEpisode: 30, endEpisode: 40 }],
     },
     {
       id: "battle-of-fairy-tail",
@@ -64,7 +68,10 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "Laxus",
       order: 7,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 41, endEpisode: 51 }], // VERIFY span
+      ranges: [
+        { mediaId: 6702, startEpisode: 41, endEpisode: 49 },
+        { mediaId: 6702, startEpisode: 51, endEpisode: 51 },
+      ],
     },
     {
       id: "oracion-seis",
@@ -72,15 +79,21 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "Oración Seis",
       order: 8,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 52, endEpisode: 68 }], // VERIFY span
+      // Ep 69 is Mixed Canon/Filler transitioning into Daphne.
+      ranges: [{ mediaId: 6702, startEpisode: 52, endEpisode: 69 }],
     },
     {
       id: "daphne-filler",
-      name: "Daphne Arc (Anime Original)",
+      name: "Daphne Arc & Early Specials (Filler)",
       shortName: "Daphne",
       order: 9,
       importance: "skippable",
-      ranges: [{ mediaId: 6702, startEpisode: 69, endEpisode: 75 }], // anime-original filler — VERIFY span
+      ranges: [
+        { mediaId: 6702, startEpisode: 9, endEpisode: 9 },
+        { mediaId: 6702, startEpisode: 19, endEpisode: 19 },
+        { mediaId: 6702, startEpisode: 50, endEpisode: 50 },
+        { mediaId: 6702, startEpisode: 70, endEpisode: 75 },
+      ],
     },
     {
       id: "edolas",
@@ -88,7 +101,7 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "Edolas",
       order: 10,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 76, endEpisode: 95 }], // VERIFY span
+      ranges: [{ mediaId: 6702, startEpisode: 76, endEpisode: 95 }],
     },
     {
       id: "tenrou-island",
@@ -96,7 +109,7 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "Tenrou",
       order: 11,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 96, endEpisode: 122 }], // VERIFY span
+      ranges: [{ mediaId: 6702, startEpisode: 96, endEpisode: 122 }],
     },
     {
       id: "x791",
@@ -104,17 +117,23 @@ export const fairyTailArcMap: FranchiseArcMap = {
       shortName: "X791",
       order: 12,
       importance: "core",
-      ranges: [{ mediaId: 6702, startEpisode: 123, endEpisode: 125 }], // VERIFY span
+      ranges: [{ mediaId: 6702, startEpisode: 123, endEpisode: 124 }],
+    },
+    {
+      id: "key-of-the-starry-sky-filler",
+      name: "Key of the Starry Sky Arc (Filler)",
+      shortName: "Starry Sky",
+      order: 13,
+      importance: "skippable",
+      ranges: [{ mediaId: 6702, startEpisode: 125, endEpisode: 150 }],
     },
     {
       id: "grand-magic-games",
       name: "Grand Magic Games Arc",
       shortName: "GMG",
-      order: 13,
+      order: 14,
       importance: "core",
-      // Covers through the original run's end at 175 (GMG climax + aftermath).
-      // The anime-original Eclipse Celestial Spirits arc is in the 2014 series, not here.
-      ranges: [{ mediaId: 6702, startEpisode: 126, endEpisode: 175 }], // VERIFY: GMG end vs aftermath split
+      ranges: [{ mediaId: 6702, startEpisode: 151, endEpisode: 175 }],
     },
   ],
 };

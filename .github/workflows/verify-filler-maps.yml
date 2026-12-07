@@ -1,0 +1,27 @@
+name: Verify Filler & Arc Maps
+
+on:
+  pull_request:
+    paths:
+      - "src/data/arc-maps/**"
+      - "scripts/verify-filler-maps.mjs"
+  push:
+    branches: [main]
+    paths:
+      - "src/data/arc-maps/**"
+      - "scripts/verify-filler-maps.mjs"
+  schedule:
+    # Weekly Monday 08:00 UTC drift check against AnimeFillerList
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run structural and AnimeFillerList sync verification
+        run: npm run verify:filler:sync

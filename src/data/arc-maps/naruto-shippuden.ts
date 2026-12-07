@@ -1,15 +1,13 @@
 import type { FranchiseArcMap } from "@/types/arc-map";
 
 export const shippudenArcMap: FranchiseArcMap = {
-  // TODO (verify on first render): AniList ID 1735 for Naruto: Shippuden —
-  // confirm with `Media(id: 1735) { title { romaji } episodes }` once AniList is back.
   rootAnilistId: 1735,
   franchiseName: "Naruto: Shippuden",
   primaryMediaIds: [1735],
-  version: 1,
-  updatedAt: "2026-09-09",
+  version: 2,
+  updatedAt: "2026-12-07",
   arcs: [
-    // Tiling check: 32+21+18+17+24+31+8+24+3+43+36+222+21 = 500 ✓
+    // Verified 1:1 against AnimeFillerList: 203 pure filler eps (41%), 297 canon/mixed eps (total 500).
     {
       id: "kazekage-rescue",
       name: "Kazekage Rescue Mission",
@@ -24,7 +22,8 @@ export const shippudenArcMap: FranchiseArcMap = {
       shortName: "Tenchi Bridge",
       order: 2,
       importance: "core",
-      ranges: [{ mediaId: 1735, startEpisode: 33, endEpisode: 53 }],
+      // Eps 54-56 are Mixed/Canon transition before Sora filler.
+      ranges: [{ mediaId: 1735, startEpisode: 33, endEpisode: 56 }],
     },
     {
       id: "twelve-guardian-filler",
@@ -32,7 +31,7 @@ export const shippudenArcMap: FranchiseArcMap = {
       shortName: "Sora Filler",
       order: 3,
       importance: "skippable",
-      ranges: [{ mediaId: 1735, startEpisode: 54, endEpisode: 71 }],
+      ranges: [{ mediaId: 1735, startEpisode: 57, endEpisode: 71 }],
     },
     {
       id: "akatsuki-suppression",
@@ -40,15 +39,15 @@ export const shippudenArcMap: FranchiseArcMap = {
       shortName: "Hidan & Kakuzu",
       order: 4,
       importance: "core",
-      ranges: [{ mediaId: 1735, startEpisode: 72, endEpisode: 88 }],
+      ranges: [{ mediaId: 1735, startEpisode: 72, endEpisode: 90 }],
     },
     {
-      id: "three-tails",
-      name: "Three-Tails Appearance (Mixed)",
-      shortName: "Three-Tails",
+      id: "three-tails-filler",
+      name: "Three-Tails Appearance (Filler)",
+      shortName: "Three-Tails Filler",
       order: 5,
-      importance: "recommended", // canon/filler interleaved (Guren storyline)
-      ranges: [{ mediaId: 1735, startEpisode: 89, endEpisode: 112 }],
+      importance: "skippable",
+      ranges: [{ mediaId: 1735, startEpisode: 91, endEpisode: 112 }],
     },
     {
       id: "itachi-pursuit",
@@ -56,7 +55,7 @@ export const shippudenArcMap: FranchiseArcMap = {
       shortName: "Itachi Pursuit",
       order: 6,
       importance: "core",
-      ranges: [{ mediaId: 1735, startEpisode: 113, endEpisode: 143 }], // incl. Kakashi Gaiden ~119–120
+      ranges: [{ mediaId: 1735, startEpisode: 113, endEpisode: 143 }],
     },
     {
       id: "six-tails-filler",
@@ -72,15 +71,21 @@ export const shippudenArcMap: FranchiseArcMap = {
       shortName: "Pain's Assault",
       order: 8,
       importance: "core",
-      ranges: [{ mediaId: 1735, startEpisode: 152, endEpisode: 175 }],
+      ranges: [
+        { mediaId: 1735, startEpisode: 152, endEpisode: 169 },
+        { mediaId: 1735, startEpisode: 172, endEpisode: 175 },
+      ],
     },
     {
-      id: "fourths-legacy-filler",
-      name: "Quest for the Fourth's Legacy (Filler)",
-      shortName: "Legacy Filler",
+      id: "past-arc-filler",
+      name: "Past Arc — Locus of Konoha & Specials (Filler)",
+      shortName: "Konoha Past Filler",
       order: 9,
       importance: "skippable",
-      ranges: [{ mediaId: 1735, startEpisode: 176, endEpisode: 178 }],
+      ranges: [
+        { mediaId: 1735, startEpisode: 170, endEpisode: 171 },
+        { mediaId: 1735, startEpisode: 176, endEpisode: 196 },
+      ],
     },
     {
       id: "five-kage-summit",
@@ -88,33 +93,86 @@ export const shippudenArcMap: FranchiseArcMap = {
       shortName: "Five Kage Summit",
       order: 10,
       importance: "core",
-      ranges: [{ mediaId: 1735, startEpisode: 179, endEpisode: 221 }], // VERIFY: 196/221 split
+      ranges: [{ mediaId: 1735, startEpisode: 197, endEpisode: 222 }],
+    },
+    {
+      id: "paradise-boat-filler",
+      name: "Paradise Life on a Boat & Pre-War Recaps (Filler)",
+      shortName: "Boat Filler",
+      order: 11,
+      importance: "skippable",
+      ranges: [
+        { mediaId: 1735, startEpisode: 223, endEpisode: 242 },
+        { mediaId: 1735, startEpisode: 257, endEpisode: 260 },
+      ],
     },
     {
       id: "war-countdown",
-      name: "War Countdown (Mixed)",
+      name: "Nine-Tails Taming & War Countdown",
       shortName: "War Countdown",
-      order: 11,
-      importance: "recommended", // interleaves 'Paradise Life on a Boat' filler
-      ranges: [{ mediaId: 1735, startEpisode: 222, endEpisode: 257 }], // VERIFY boundaries
+      order: 12,
+      importance: "core",
+      ranges: [{ mediaId: 1735, startEpisode: 243, endEpisode: 256 }],
     },
     {
       id: "fourth-shinobi-war",
       name: "Fourth Shinobi World War",
       shortName: "The War",
-      order: 12,
+      order: 13,
       importance: "core",
-      // one saga-level block; scattered filler interludes absorbed (271, 279–281,
-      // 290–295 'Power', 376–377, 416, 422–423, 456–457) — VERIFY against filler guide
-      ranges: [{ mediaId: 1735, startEpisode: 258, endEpisode: 479 }],
+      ranges: [
+        { mediaId: 1735, startEpisode: 261, endEpisode: 270 },
+        { mediaId: 1735, startEpisode: 272, endEpisode: 278 },
+        { mediaId: 1735, startEpisode: 282, endEpisode: 283 },
+        { mediaId: 1735, startEpisode: 296, endEpisode: 302 },
+        { mediaId: 1735, startEpisode: 321, endEpisode: 346 },
+        { mediaId: 1735, startEpisode: 362, endEpisode: 375 },
+        { mediaId: 1735, startEpisode: 378, endEpisode: 387 },
+        { mediaId: 1735, startEpisode: 391, endEpisode: 393 },
+        { mediaId: 1735, startEpisode: 414, endEpisode: 415 },
+        { mediaId: 1735, startEpisode: 418, endEpisode: 421 },
+        { mediaId: 1735, startEpisode: 424, endEpisode: 426 },
+        { mediaId: 1735, startEpisode: 451, endEpisode: 463 },
+        { mediaId: 1735, startEpisode: 469, endEpisode: 479 },
+      ],
     },
     {
-      id: "new-era-filler",
-      name: "New Era — Novel Adaptations (Filler)",
-      shortName: "New Era",
-      order: 13,
+      id: "war-filler-arcs",
+      name: "War Filler Blocks — Power, Kakashi ANBU, Chunin Exams & Dreams (Filler)",
+      shortName: "War Filler Blocks",
+      order: 14,
       importance: "skippable",
-      ranges: [{ mediaId: 1735, startEpisode: 480, endEpisode: 500 }],
+      ranges: [
+        { mediaId: 1735, startEpisode: 271, endEpisode: 271 },
+        { mediaId: 1735, startEpisode: 279, endEpisode: 281 },
+        { mediaId: 1735, startEpisode: 284, endEpisode: 295 },
+        { mediaId: 1735, startEpisode: 303, endEpisode: 320 },
+        { mediaId: 1735, startEpisode: 347, endEpisode: 361 },
+        { mediaId: 1735, startEpisode: 376, endEpisode: 377 },
+        { mediaId: 1735, startEpisode: 388, endEpisode: 390 },
+        { mediaId: 1735, startEpisode: 394, endEpisode: 413 },
+        { mediaId: 1735, startEpisode: 416, endEpisode: 417 },
+        { mediaId: 1735, startEpisode: 422, endEpisode: 423 },
+        { mediaId: 1735, startEpisode: 427, endEpisode: 450 },
+        { mediaId: 1735, startEpisode: 464, endEpisode: 468 },
+      ],
+    },
+    {
+      id: "boyhood-filler",
+      name: "Boyhood Arc (Filler)",
+      shortName: "Boyhood Filler",
+      order: 15,
+      importance: "skippable",
+      ranges: [{ mediaId: 1735, startEpisode: 480, endEpisode: 483 }],
+    },
+    {
+      id: "new-era-canon",
+      name: "New Era — Sasuke Shinden, Shikamaru Hiden & Konoha Hiden",
+      shortName: "New Era",
+      order: 16,
+      importance: "core",
+      // Eps 484-500 are Manga Canon epilogue novels, NOT filler.
+      ranges: [{ mediaId: 1735, startEpisode: 484, endEpisode: 500 }],
     },
   ],
 };

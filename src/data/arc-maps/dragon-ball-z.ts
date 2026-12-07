@@ -1,20 +1,24 @@
 import type { FranchiseArcMap } from "@/types/arc-map";
 
 export const dragonBallZArcMap: FranchiseArcMap = {
-  rootAnilistId: 813, // VERIFIED via curl (direct + search match)
+  rootAnilistId: 813,
   franchiseName: "Dragon Ball Z",
   primaryMediaIds: [813],
-  version: 1,
-  updatedAt: "2026-09-10",
+  version: 2,
+  updatedAt: "2026-12-07",
   arcs: [
-    // Tiling check: 35+72+10+77+5+88+4 = 291 ✓
+    // Verified 1:1 against AnimeFillerList: 38 pure filler eps, 253 canon/mixed eps (total 291).
     {
       id: "saiyan-saga",
       name: "Saiyan Saga",
       shortName: "Saiyan",
       order: 1,
       importance: "core",
-      ranges: [{ mediaId: 813, startEpisode: 1, endEpisode: 35 }],
+      ranges: [
+        { mediaId: 813, startEpisode: 1, endEpisode: 8 },
+        { mediaId: 813, startEpisode: 11, endEpisode: 11 },
+        { mediaId: 813, startEpisode: 17, endEpisode: 35 },
+      ],
     },
     {
       id: "frieza-saga",
@@ -22,7 +26,12 @@ export const dragonBallZArcMap: FranchiseArcMap = {
       shortName: "Frieza",
       order: 2,
       importance: "core",
-      ranges: [{ mediaId: 813, startEpisode: 36, endEpisode: 107 }], // VERIFY: some guides split Namek/Ginyu at 67/68
+      ranges: [
+        { mediaId: 813, startEpisode: 36, endEpisode: 38 },
+        { mediaId: 813, startEpisode: 44, endEpisode: 99 },
+        { mediaId: 813, startEpisode: 101, endEpisode: 101 },
+        { mediaId: 813, startEpisode: 103, endEpisode: 107 },
+      ],
     },
     {
       id: "garlic-jr-filler",
@@ -38,10 +47,12 @@ export const dragonBallZArcMap: FranchiseArcMap = {
       shortName: "Androids/Cell",
       order: 4,
       importance: "core",
-      // Saga-level block: Trunks' arrival through the Cell Games.
-      // Internal sub-splits (Androids ~118–139, Imperfect/Perfect Cell ~140–165,
-      // Cell Games ~166–194) can be refined later without changing tiling.
-      ranges: [{ mediaId: 813, startEpisode: 118, endEpisode: 194 }], // VERIFY: Trunks arrival boundary 118 vs 119
+      ranges: [
+        { mediaId: 813, startEpisode: 118, endEpisode: 123 },
+        { mediaId: 813, startEpisode: 126, endEpisode: 169 },
+        { mediaId: 813, startEpisode: 172, endEpisode: 173 },
+        { mediaId: 813, startEpisode: 175, endEpisode: 194 },
+      ],
     },
     {
       id: "other-world-filler",
@@ -57,17 +68,39 @@ export const dragonBallZArcMap: FranchiseArcMap = {
       shortName: "Buu",
       order: 6,
       importance: "core",
-      ranges: [{ mediaId: 813, startEpisode: 200, endEpisode: 287 }], // includes Saiyaman, 25th Tournament, Babidi, fusion
+      ranges: [
+        { mediaId: 813, startEpisode: 200, endEpisode: 201 },
+        { mediaId: 813, startEpisode: 204, endEpisode: 273 },
+        { mediaId: 813, startEpisode: 275, endEpisode: 287 },
+      ],
+    },
+    {
+      id: "standalone-dbz-filler",
+      name: "Standalone & Training Filler Episodes (Filler)",
+      shortName: "Standalone Filler",
+      order: 7,
+      importance: "skippable",
+      ranges: [
+        { mediaId: 813, startEpisode: 9, endEpisode: 10 },
+        { mediaId: 813, startEpisode: 12, endEpisode: 16 },
+        { mediaId: 813, startEpisode: 39, endEpisode: 43 },
+        { mediaId: 813, startEpisode: 100, endEpisode: 100 },
+        { mediaId: 813, startEpisode: 102, endEpisode: 102 },
+        { mediaId: 813, startEpisode: 124, endEpisode: 125 },
+        { mediaId: 813, startEpisode: 170, endEpisode: 171 },
+        { mediaId: 813, startEpisode: 174, endEpisode: 174 },
+        { mediaId: 813, startEpisode: 202, endEpisode: 203 },
+        { mediaId: 813, startEpisode: 274, endEpisode: 274 },
+        { mediaId: 813, startEpisode: 288, endEpisode: 288 },
+      ],
     },
     {
       id: "peaceful-world-finale",
       name: "Peaceful World Finale (Uub)",
       shortName: "Finale",
-      order: 7,
+      order: 8,
       importance: "core",
-      // The 10-year timeskip and Goku leaving with Uub — the saga's ending.
-      // Canon finale; must NEVER be marked filler.
-      ranges: [{ mediaId: 813, startEpisode: 288, endEpisode: 291 }],
+      ranges: [{ mediaId: 813, startEpisode: 289, endEpisode: 291 }],
     },
   ],
 };
