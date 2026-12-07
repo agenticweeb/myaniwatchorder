@@ -9,6 +9,7 @@ import { callAIWithFallback } from "@/lib/ai-providers";
 import { searchAnime } from "@/lib/jikan-client";
 import { searchAniList } from "@/lib/anilist-client";
 import { findCuratedFranchise, curatedToV2Result } from "@/lib/knowledge/curated-franchises";
+import { enrichPathsWithJikanFiller } from "@/lib/anime/jikan-filler";
 import { selectBestAnimeMatch } from "@/lib/knowledge/title-matcher";
 import {
   AllowedTitle,
@@ -457,6 +458,7 @@ export async function generateIntelligentWatchOrder(params: OrchestratorParams):
     fallbackPaths = markAiringStatuses(fallbackPaths, graph as any);
     fallbackPaths = applyFiltersToPaths(fallbackPaths, params.preferences);
     fallbackPaths = applyPathPreference(fallbackPaths, params.preferences.preferredPath, params.preferences.mood);
+    await enrichPathsWithJikanFiller(fallbackPaths);
     
     const allFlat = fallbackPaths.flatMap((p: any) => p.groups.flatMap((g: any) => g.entries));
     const { text: totalText, minutes: totalMins } = calcDuration(allFlat as any);
@@ -556,6 +558,7 @@ export async function generateIntelligentWatchOrder(params: OrchestratorParams):
   enrichedPaths = markAiringStatuses(enrichedPaths, graph as any);
   let filteredPaths = applyFiltersToPaths(enrichedPaths, params.preferences);
   filteredPaths = applyPathPreference(filteredPaths, params.preferences.preferredPath, params.preferences.mood);
+  await enrichPathsWithJikanFiller(filteredPaths);
 
   const recommended =
     filteredPaths.find((p) => p.isRecommended)?.id ||

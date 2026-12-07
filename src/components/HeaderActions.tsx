@@ -244,10 +244,10 @@ export function HeaderActions() {
         ) : (
           <button
             onClick={() => setIsAuthOpen(true)}
-            className="flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-chrono-primary to-fuchsia-600 px-3.5 py-2 rounded-full transition-all"
+            className="flex items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border border-white/15 px-3 py-1.5 rounded-full hover:bg-white/[0.12] transition-all cursor-pointer"
           >
-            <UserPlus className="w-4 h-4" />
-            <span>Sign Up</span>
+            <UserPlus className="w-3.5 h-3.5 text-chrono-primary" />
+            <span>Sign In</span>
           </button>
         )}
         <button

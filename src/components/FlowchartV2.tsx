@@ -244,6 +244,35 @@ export default function FlowchartV2({
 
   const pathEntries =
     activePath?.groups.flatMap((g) => g.entries) || data.allEntriesFlat || [];
+  const visiblePathEntries = useMemo(
+    () => pathEntries.filter((e) => visibleTiers.has(e.tier)),
+    [pathEntries, visibleTiers]
+  );
+  const visibleEntriesCount = visiblePathEntries.length;
+  const visibleEpisodesCount = useMemo(
+    () =>
+      visiblePathEntries.reduce(
+        (sum, e) =>
+          sum +
+          (typeof (e as any).releasedEpisodeCount === "number"
+            ? (e as any).releasedEpisodeCount
+            : e.episodeCount ?? 1),
+        0
+      ),
+    [visiblePathEntries]
+  );
+  const visibleDurationText = useMemo(() => {
+    const mins = visiblePathEntries.reduce((sum, e) => {
+      const eps =
+        typeof (e as any).releasedEpisodeCount === "number"
+          ? (e as any).releasedEpisodeCount
+          : e.episodeCount ?? 1;
+      return sum + eps * (e.durationMinutes ?? 24);
+    }, 0);
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return h > 0 ? `${h}h ${m}m` : `${m}m`;
+  }, [visiblePathEntries]);
 
   const { progress, toggleWatched, getCompletionRate, registerTimeline } = useProgress(
     data.franchiseId
@@ -280,7 +309,7 @@ export default function FlowchartV2({
     () =>
       calculateTimeBudget(
         data.franchise,
-        pathEntries.map((e) => {
+        visiblePathEntries.map((e) => {
           // FIX: Strictly use releasedEpisodeCount for math to exclude upcoming episodes
           const releasedCount = typeof (e as any).releasedEpisodeCount === "number" 
             ? (e as any).releasedEpisodeCount 
@@ -298,7 +327,7 @@ export default function FlowchartV2({
         new Date(),
         { customSchedule } 
       ),
-    [data.franchise, pathEntries, customSchedule]
+    [data.franchise, visiblePathEntries, customSchedule]
   );
     const preferredPace = paceFromTimeBudget(timeBudget);
   
@@ -558,13 +587,29 @@ export default function FlowchartV2({
                   Confidence {Math.round(data.confidence)}%
                 </span>
                 {/* Verified Trust Signal */}
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-400">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  Verified: {data.graphStats?.totalNodesDiscovered || 0} AniList Relations
-                </span>
+                {data.aiProvider !== "deterministic-fallback" && data.confidence >= 70 ? (
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-400">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    Verified: {data.graphStats?.totalNodesDiscovered || 0} AniList Relations
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-amber-300">
+                    <Info className="w-3.5 h-3.5" />
+                    Graph Fallback ({data.graphStats?.totalNodesDiscovered || 0} AniList Nodes)
+                  </span>
+                )}
               </div>
-              <p className="text-[11px] text-emerald-400/80 max-w-3xl leading-relaxed mb-1">
-                Verified against AniList relations &amp; episode filler logs.
+              <p
+                className={cn(
+                  "text-[11px] max-w-3xl leading-relaxed mb-1",
+                  data.aiProvider !== "deterministic-fallback" && data.confidence >= 70
+                    ? "text-emerald-400/80"
+                    : "text-amber-300/80"
+                )}
+              >
+                {data.aiProvider !== "deterministic-fallback" && data.confidence >= 70
+                  ? "Verified against AniList relations & episode filler logs."
+                  : "Assembled via deterministic AniList relation graph (check episode notes for filler details)."}
               </p>
               {data.classificationReason && (
                 <p className="text-xs text-chrono-text-muted max-w-3xl leading-relaxed">
@@ -588,15 +633,15 @@ export default function FlowchartV2({
                 <span className="inline-flex items-center gap-1.5 text-chrono-text-muted">
                   <Clock className="w-3.5 h-3.5 text-chrono-primary" />
                   <strong className="text-chrono-text">
-                    {activePath?.totalTime || data.totalDuration}
+                    {visibleDurationText || activePath?.totalTime || data.totalDuration}
                   </strong>{" "}
                   this path
                 </span>
                 <span>
-                  {activePath?.totalEntries || data.totalEntries} titles
+                  {visibleEntriesCount} titles
                 </span>
                 <span>
-                  {activePath?.totalEpisodes || data.totalEpisodes} episodes
+                  {visibleEpisodesCount} episodes
                 </span>
               </div>
 
@@ -697,7 +742,7 @@ export default function FlowchartV2({
                   className={cn(
                     "flex-shrink-0 flex flex-col items-start gap-1.5 px-4 py-3 rounded-2xl border text-left transition-all min-w-[210px] max-w-[280px] cursor-pointer",
                     isActive
-                      ? "bg-white text-black border-white shadow-xl"
+                      ? "bg-chrono-primary/15 text-white border-chrono-primary shadow-lg shadow-chrono-primary/15"
                       : "bg-chrono-surface/80 text-zinc-300 border-chrono-border hover:border-chrono-primary/40"
                   )}
                 >
@@ -708,7 +753,7 @@ export default function FlowchartV2({
                         className={cn(
                           "text-[9px] font-bold px-1.5 py-0.5 rounded-full",
                           isActive
-                            ? "bg-black/10"
+                            ? "bg-chrono-primary/30 text-white"
                             : "bg-violet-500/20 text-violet-300"
                         )}
                       >
@@ -719,7 +764,7 @@ export default function FlowchartV2({
                   <span
                     className={cn(
                       "text-xs line-clamp-2 leading-snug",
-                      isActive ? "text-black/60" : "text-zinc-500"
+                      isActive ? "text-chrono-text-muted" : "text-zinc-500"
                     )}
                   >
                     {path.description}
@@ -727,7 +772,7 @@ export default function FlowchartV2({
                   <span
                     className={cn(
                       "text-[10px] mt-0.5 font-bold",
-                      isActive ? "text-black/50" : "text-zinc-600"
+                      isActive ? "text-chrono-primary" : "text-zinc-600"
                     )}
                   >
                     {path.totalTime}
@@ -762,6 +807,12 @@ export default function FlowchartV2({
           {activePath.groups.map((group, gIdx) => {
             const isOpen = expandedGroups.has(group.id);
             const isMain = group.timelineType === "main_timeline";
+            const groupVisibleEntries = group.entries.filter((e) => visibleTiers.has(e.tier));
+            const groupVisibleMins = groupVisibleEntries.reduce((s, e) => {
+              const eps = typeof (e as any).releasedEpisodeCount === "number" ? (e as any).releasedEpisodeCount : e.episodeCount ?? 1;
+              return s + eps * (e.durationMinutes ?? 24);
+            }, 0);
+            const groupVisibleTime = groupVisibleMins >= 60 ? `${Math.floor(groupVisibleMins / 60)}h ${groupVisibleMins % 60}m` : `${groupVisibleMins}m`;
             return (
               <div
                 key={group.id}
@@ -808,10 +859,10 @@ export default function FlowchartV2({
                   <div className="flex items-center gap-3 ml-3">
                     <div className="text-right hidden sm:block">
                       <div className="text-xs font-bold text-white">
-                        {group.totalEntries} titles
+                        {groupVisibleEntries.length} titles
                       </div>
                       <div className="text-[10px] text-zinc-500 font-mono">
-                        {group.totalTime}
+                        {groupVisibleTime}
                       </div>
                     </div>
                     <div

@@ -712,7 +712,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
               <input
                 ref={inputRef}
                 id="chrono-search"
-                type="search"
+                type="text"
                 maxLength={120}
                 autoComplete="off"
                 spellCheck={false}
@@ -757,7 +757,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
           <p className="mt-2 px-1 text-[11px] text-chrono-text-dim">Try a franchise name, even an obscure one. Select a result to customize your route.</p>
 
           {dropdownOpen && (results.length > 0 || isSearching || (debouncedQuery.length >= 3 && searchData?.success)) && (
-            <ul id={listboxId} role="listbox" className="absolute top-[calc(100%+0.5rem)] left-0 right-0 glass-card rounded-2xl overflow-hidden shadow-2xl z-[70] max-h-96 overflow-y-auto p-1.5">
+            <ul id={listboxId} role="listbox" className="absolute top-[calc(100%+0.5rem)] left-0 right-0 bg-[#0d0d16] border border-white/15 rounded-2xl overflow-hidden shadow-2xl z-[70] max-h-96 overflow-y-auto p-1.5 backdrop-blur-xl">
               {isSearching && results.length === 0 && (
                 <li className="p-4 text-center text-chrono-text-dim text-sm">
                   <Loader2 className="w-4 h-4 animate-spin inline-block mr-2" />
@@ -1217,6 +1217,20 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
               <button
                 type="button"
                 onClick={() => {
+                  if (!selected && finalData) {
+                    setSelected({
+                      malId: 0,
+                      anilistId: finalData.allEntriesFlat?.[0]?.anilistId || 0,
+                      title: finalData.franchise,
+                      type: "TV",
+                      imageUrl: finalData.franchiseImage || "",
+                      score: 0,
+                      synopsis: finalData.summary || "",
+                      genres: [],
+                      status: "Finished Airing",
+                      isFranchise: true,
+                    });
+                  }
                   setFinalData(null);
                   setError(null);
                 }}
@@ -1279,7 +1293,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
                 <h3 className="text-lg font-bold text-white">{tier.name}</h3>
                 <p className="text-xs text-[#a8a3b8] mt-1">{tier.description}</p>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {tier.anime.map((a) => {
                   const suggestion = initialSuggestions.find(s => s.title === a.title);
                   const imageUrl = suggestion?.imageUrl || "";

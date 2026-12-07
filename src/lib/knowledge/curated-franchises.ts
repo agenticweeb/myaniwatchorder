@@ -316,6 +316,15 @@ export const CURATED_FRANCHISES: CuratedFranchise[] = [
             ]
           },
           {
+            id: "thriller_bark_saga",
+            name: "Thriller Bark Saga (326-384)",
+            description: "Brook joins the crew, Gecko Moria, and Kuma's arrival",
+            timelineType: "main_timeline",
+            entries: [
+              { id: "ani_21_thriller_bark", title: "One Piece: Thriller Bark", format: "TV", episodes: 59, durationMinutes: 24, year: 2007, tier: "essential", tierReason: "Episodes 326-384, introduces Brook, Bartholomew Kuma, and Zoro's 'Nothing Happened'", whyWatch: "Essential bridge between Enies Lobby and Sabaody — Brook joins and Kuma sets up the Summit War.", imageUrl: "" }
+            ]
+          },
+          {
             id: "summit_war_saga",
             name: "Summit War Saga (385-516) with Strong World",
             description: "Impel Down to Marineford, plus first Oda movie",
@@ -501,7 +510,7 @@ export const CURATED_FRANCHISES: CuratedFranchise[] = [
             name: "Bleach: Original Run (Episodes 1-366)",
             description: "Substitute shinigami to the Fullbring arc",
             timelineType: "main_timeline",
-            orderNote: "Bount (64-91), Amagai (168-189), Zanpakutō Rebellion (230-265) and Reigai (317-342) are anime-original — skip all four without losing story.",
+            orderNote: "Bount (64-108), Amagai (168-189), Zanpakutō Rebellion (230-266) and Reigai (317-341) are the four major anime-original arcs — skip them cleanly, or check the Bleach Filler List for standalone filler episodes.",
             entries: [
               { id: "ani_269_agent", title: "Bleach: Agent of the Shinigami (Eps 1-20)", format: "TV", episodes: 20, durationMinutes: 24, year: 2004, anilistId: 269, malId: 269, tier: "essential", tierReason: "Premise setup — Ichigo inherits Rukia's powers and the spirit world opens", whyWatch: "The foundation: Ichigo, Rukia, hollows, and the Substitute Shinigami badge. Short and tight.", arcName: "Agent of the Shinigami" },
               { id: "ani_269_soul_society", title: "Bleach: Soul Society Arc (Eps 21-63)", format: "TV", episodes: 43, durationMinutes: 24, year: 2005, anilistId: 269, tier: "essential", tierReason: "The arc that made Bleach — rescue Rukia, the Gotei 13, and Aizen's masterstroke reveal", whyWatch: "Still one of the best arcs in shonen. Ichigo's bankai debut, Byakuya's reasons, and the betrayal that defines everything after.", arcName: "Soul Society" },

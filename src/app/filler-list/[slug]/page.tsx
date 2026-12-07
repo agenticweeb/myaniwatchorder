@@ -37,7 +37,10 @@ export async function generateMetadata({
 }
 
 function countEpisodes(ranges: Array<{ startEpisode: number; endEpisode: number }>) {
-  return ranges.reduce((sum, r) => sum + Math.max(0, r.endEpisode - r.startEpisode + 1), 0);
+  return ranges.reduce((sum, r) => {
+    if (!Number.isFinite(r.endEpisode)) return sum + 1;
+    return sum + Math.max(0, r.endEpisode - r.startEpisode + 1);
+  }, 0);
 }
 
 export default async function FillerListPage({
@@ -51,6 +54,9 @@ export default async function FillerListPage({
 
   const { arcMap } = entry;
   const sortedArcs = [...arcMap.arcs].sort((a, b) => a.order - b.order);
+  const hasOngoingRange = sortedArcs.some((a) =>
+    a.ranges.some((r) => !Number.isFinite(r.endEpisode))
+  );
   const totalEpisodes = sortedArcs.reduce((sum, a) => sum + countEpisodes(a.ranges), 0);
   const skippableEpisodes = sortedArcs
     .filter((a) => a.importance === "skippable")
@@ -92,7 +98,9 @@ export default async function FillerListPage({
 
           <div className="grid grid-cols-3 gap-3 pt-2">
             <div className="glass-card p-4 border border-chrono-border/30">
-              <div className="text-xl font-black text-white">{totalEpisodes}</div>
+              <div className="text-xl font-black text-white">
+                {hasOngoingRange ? `${totalEpisodes}+` : totalEpisodes}
+              </div>
               <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
                 Mapped Episodes
               </div>
@@ -157,17 +165,20 @@ export default async function FillerListPage({
                 {sortedArcs.map((arc) => {
                   const status = arc.importance || "core";
                   const rangeLabel = arc.ranges
-                    .map((r) =>
-                      r.startEpisode === r.endEpisode
+                    .map((r) => {
+                      if (!Number.isFinite(r.endEpisode)) {
+                        return `Eps ${r.startEpisode}–Ongoing`;
+                      }
+                      return r.startEpisode === r.endEpisode
                         ? `Ep ${r.startEpisode}`
-                        : `Eps ${r.startEpisode}–${r.endEpisode}`
-                    )
+                        : `Eps ${r.startEpisode}–${r.endEpisode}`;
+                    })
                     .join(", ");
                   return (
                     <tr key={arc.id} className="hover:bg-white/[0.02]">
-                      <td className="px-4 py-3 font-mono text-chrono-text-dim">{arc.order}</td>
+                      <td className="px-4 py-3 font-mono text-chrono-text-dim whitespace-nowrap">{arc.order}</td>
                       <td className="px-4 py-3 font-semibold text-white">{arc.name}</td>
-                      <td className="px-4 py-3 font-mono text-chrono-text-muted">{rangeLabel}</td>
+                      <td className="px-4 py-3 font-mono text-chrono-text-muted min-w-[115px]">{rangeLabel}</td>
                       <td className="px-4 py-3">
                         {status === "skippable" ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 text-[10px] font-bold uppercase text-rose-300">

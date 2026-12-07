@@ -10,6 +10,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Compass } from "lucide-react";
 import { getEditorialGuide } from "@/lib/seo/editorial-guides";
 import { EditorialGuideSection } from "@/components/EditorialGuideSection";
+import { FILLER_LISTS } from "@/lib/seo/filler-lists";
 
 // ISR: page renders at build time (or first request), then re-renders
 // at most every 6 hours. Googlebot gets instant HTML from the cache.
@@ -189,14 +190,23 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
       "height": 630,
     },
   };
+  const matchingFillerGuide = FILLER_LISTS.find((f) => f.watchOrderSlug === slug || f.slug === slug);
   return (
     <main className="min-h-dvh relative flex flex-col">
       <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
-        <div className="max-w-5xl mx-auto w-full px-4 py-3">
+        <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
           <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to MyAniWatchOrder
           </Link>
+          {matchingFillerGuide && (
+            <Link
+              href={`/filler-list/${matchingFillerGuide.slug}`}
+              className="text-xs font-bold text-chrono-primary hover:text-white transition-colors"
+            >
+              Episode Filler List →
+            </Link>
+          )}
         </div>
       </div>
 
@@ -310,7 +320,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
             <div className="glass-card p-5 rounded-xl border border-chrono-border/30">
               <h3 className="font-bold text-white mb-2">Can I skip filler in {franchise.name}?</h3>
               <p className="text-sm text-chrono-text-muted">
-                Yes. MyAniWatchOrder uses a 4-tier Smart Skip system (Essential, Recommended, Optional, Skip). By default, the timeline only shows Essential nodes. You can toggle "Recommended" or "Optional" in the timeline filters above to reveal more content.
+                Yes. MyAniWatchOrder uses a 4-tier Smart Skip system (Essential, Recommended, Optional, Skip). All tiers are shown by default so you see the complete map — toggle off &ldquo;Skip&rdquo; or &ldquo;Optional&rdquo; in the timeline filters above to hide non-essential entries{matchingFillerGuide ? ", or open the episode-by-episode filler list linked in the header" : ""}.
               </p>
             </div>
           </div>

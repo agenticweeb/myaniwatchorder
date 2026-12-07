@@ -31,7 +31,7 @@ export function AiringCarousel({ anime, onSelect }: Props) {
   return (
     <section className="w-full mb-12">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-xl font-bold text-white sm:text-2xl">Currently Airing</h2>
+        <h2 className="text-xl font-bold text-white sm:text-2xl">Airing &amp; Upcoming</h2>
         <div className="flex gap-2">
           <button onClick={() => scroll('left')} className="rounded-full bg-gray-800 p-2 text-white hover:bg-gray-700 cursor-pointer">
             <ChevronLeft size={20} />
