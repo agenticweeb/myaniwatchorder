@@ -2,89 +2,202 @@ import { NextResponse } from "next/server";
 import { redis } from "@/lib/redis";
 import { queryAniList } from "@/lib/anilist-client";
 import { callAIWithFallback } from "@/lib/ai-providers";
+import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 
 export const runtime = "nodejs";
 
-const SPOTLIGHT_POOL: Array<{ anilistId: number; title: string; angle: string }> = [
-  { anilistId: 21, title: "One Piece", angle: "the long-runner everyone asks about" },
-  { anilistId: 20, title: "Naruto", angle: "the filler problem, solved" },
-  { anilistId: 269, title: "Bleach", angle: "the TYBW comeback story" },
-  { anilistId: 10087, title: "Fate Series", angle: "the multiverse entry-point question" },
-  { anilistId: 9253, title: "Steins;Gate", angle: "the time-loop masterpiece" },
-  { anilistId: 16498, title: "Attack on Titan", angle: "the watch-order debate" },
-  { anilistId: 14719, title: "JoJo's Bizarre Adventure", angle: "the generational saga" },
-  { anilistId: 223, title: "Dragon Ball", angle: "the decades-spanning OG" },
-  { anilistId: 918, title: "Gintama", angle: "the 'it gets good at episode 58' legend" },
-  { anilistId: 6702, title: "Fairy Tail", angle: "the comfort-watch guild" },
-  { anilistId: 1, title: "Cowboy Bebop", angle: "the perfect gateway" },
-  { anilistId: 30, title: "Neon Genesis Evangelion", angle: "the ending discourse" },
-  { anilistId: 101348, title: "Vinland Saga", angle: "the revenge-to-peace arc" },
-  { anilistId: 101922, title: "Demon Slayer", angle: "the animation spectacle" },
-  { anilistId: 11061, title: "Hunter x Hunter", angle: "the chimera ant conversation" },
+const RECENT_KEY = "spotlight:recent";
+const LANE_KEY = "spotlight:last_lane";
+const LOOKBACK = 60;
+
+type DiscoveryLane = "trending" | "airing" | "hidden_gem" | "curated";
+
+const LANES: DiscoveryLane[] = ["trending", "airing", "hidden_gem", "curated"];
+
+const LANE_LABEL: Record<DiscoveryLane, string> = {
+  trending: "🔥 Trending Right Now",
+  airing: "📺 Currently Airing Standout",
+  hidden_gem: "💎 High-Rated Gem",
+  curated: "🧭 Watch-Order Essential",
+};
+
+const VOICE_ANGLES = [
+  "Text a friend who's burned out on generic seasonal shows and needs a real hook.",
+  "Give a blunt, zero-fluff pitch focusing on the tone, animation, or premise that separates it from everything else.",
+  "Frame it around why people sleep on it or hesitate to start, and why episode 1 immediately pays off.",
+  "Describe the exact mood/vibe of watching it at 1am without sounding like a synopsis.",
+  "Highlight the creative team/studio craft or character dynamic that makes it stick in your head.",
 ];
 
-const RECENT_KEY = "spotlight:recent";
-const LOOKBACK = 7;
+const MEDIA_FIELDS = `
+  id
+  title { english romaji }
+  coverImage { large }
+  bannerImage
+  averageScore
+  episodes
+  duration
+  format
+  status
+  season
+  seasonYear
+  genres
+  description(asHtml: false)
+  nextAiringEpisode { airingAt episode timeUntilAiring }
+  studios(isMain: true) { nodes { name } }
+`;
 
-const FAN_VOICE_PROMPT = `You are an anime fan posting in a Discord server, not a company account.
-Write like you're texting a friend who just asked "what should I watch."
-
-Hard rules:
-- Zero spoilers past episode 1 of the first entry.
-- No corporate phrases: never "check it out," "don't miss out," "click below."
-- Mention one concrete, specific detail about what makes it worth watching.
-- NEVER state specific episode numbers, filler counts, or arc boundaries — those live on the website.
-- 2-3 sentences maximum.
-
-Write the post now for this anime:`;
-
-const MEDIA_DETAILS_QUERY = `
-  query($id: Int) {
-    Media(id: $id, type: ANIME) {
-      id
-      title { english romaji }
-      coverImage { large }
-      bannerImage
-      averageScore
-      episodes
-      duration
-      format
-      status
-      season
-      seasonYear
-      genres
-      nextAiringEpisode { airingAt episode timeUntilAiring }
-      studios(isMain: true) { nodes { name } }
+const DYNAMIC_PAGE_QUERY = `
+  query($page: Int, $sort: [MediaSort], $status: MediaStatus, $minScore: Int, $maxPop: Int) {
+    Page(page: $page, perPage: 20) {
+      media(
+        type: ANIME
+        sort: $sort
+        status: $status
+        averageScore_greater: $minScore
+        popularity_lesser: $maxPop
+        isAdult: false
+        format_in: [TV, MOVIE, ONA]
+      ) {
+        ${MEDIA_FIELDS}
+      }
     }
   }
 `;
 
-async function pickUnrepeated(): Promise<{ anilistId: number; title: string; angle: string }> {
-  const recent = await redis.lrange(RECENT_KEY, 0, LOOKBACK - 1).catch(() => [] as string[]);
-  const eligible = SPOTLIGHT_POOL.filter((p) => !recent.includes(String(p.anilistId)));
-  const pool = eligible.length > 0 ? eligible : SPOTLIGHT_POOL;
-  const chosen = pool[Math.floor(Math.random() * pool.length)];
-  await redis.lpush(RECENT_KEY, String(chosen.anilistId)).catch(() => {});
-  await redis.ltrim(RECENT_KEY, 0, LOOKBACK - 1).catch(() => {});
-  return chosen;
-}
-
-async function fetchMediaDetails(anilistId: number) {
-  try {
-    const data = await queryAniList(MEDIA_DETAILS_QUERY, { id: anilistId });
-    return data?.Media || null;
-  } catch {
-    return null;
+const MEDIA_DETAILS_QUERY = `
+  query($id: Int) {
+    Media(id: $id, type: ANIME) {
+      ${MEDIA_FIELDS}
+    }
   }
+`;
+
+function cleanDescription(raw?: string | null): string {
+  if (!raw) return "";
+  return raw
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 280);
 }
 
-async function writeFanBlurb(title: string, angle: string): Promise<string> {
-  const fallback = `${title} — ${angle}. Worth every minute, and the watch order matters more than you'd think.`;
+async function pickNextLane(): Promise<DiscoveryLane> {
+  const last = await redis.get<string>(LANE_KEY).catch(() => null);
+  const idx = last ? LANES.indexOf(last as DiscoveryLane) : -1;
+  const next = LANES[(idx + 1) % LANES.length];
+  await redis.set(LANE_KEY, next).catch(() => {});
+  return next;
+}
+
+async function fetchCandidatesForLane(lane: DiscoveryLane): Promise<any[]> {
+  if (lane === "trending") {
+    const page = Math.floor(Math.random() * 3) + 1;
+    const data = await queryAniList(DYNAMIC_PAGE_QUERY, {
+      page,
+      sort: ["TRENDING_DESC"],
+      minScore: 70,
+    });
+    return data?.Page?.media || [];
+  }
+
+  if (lane === "airing") {
+    const page = Math.floor(Math.random() * 2) + 1;
+    const data = await queryAniList(DYNAMIC_PAGE_QUERY, {
+      page,
+      sort: ["POPULARITY_DESC"],
+      status: "RELEASING",
+      minScore: 72,
+    });
+    return data?.Page?.media || [];
+  }
+
+  if (lane === "hidden_gem") {
+    const page = Math.floor(Math.random() * 14) + 2; // pages 2..15 so it digs past top-20 staples
+    const data = await queryAniList(DYNAMIC_PAGE_QUERY, {
+      page,
+      sort: ["SCORE_DESC"],
+      minScore: 80,
+      maxPop: 180000,
+    });
+    return data?.Page?.media || [];
+  }
+
+  // Curated lane: pick from all 37 SEO_FRANCHISES with verified AniList IDs
+  const withIds = SEO_FRANCHISES.filter((f) => typeof f.anilistId === "number" && f.anilistId > 0);
+  const shuffled = [...withIds].sort(() => Math.random() - 0.5).slice(0, 6);
+  const results = await Promise.all(
+    shuffled.map(async (f) => {
+      try {
+        const d = await queryAniList(MEDIA_DETAILS_QUERY, { id: f.anilistId });
+        return d?.Media ? { ...d.Media, _seoSlug: f.slug, _franchiseName: f.name } : null;
+      } catch {
+        return null;
+      }
+    })
+  );
+  return results.filter(Boolean);
+}
+
+async function pickDynamicSpotlight(): Promise<{ media: any; lane: DiscoveryLane }> {
+  const recent = await redis.lrange(RECENT_KEY, 0, LOOKBACK - 1).catch(() => [] as string[]);
+  const recentSet = new Set(recent.map(String));
+
+  const primaryLane = await pickNextLane();
+  const tryOrder: DiscoveryLane[] = [
+    primaryLane,
+    ...LANES.filter((l) => l !== primaryLane),
+  ];
+
+  for (const lane of tryOrder) {
+    try {
+      const candidates = await fetchCandidatesForLane(lane);
+      const fresh = candidates.filter((m) => m?.id && !recentSet.has(String(m.id)));
+      const pool = fresh.length > 0 ? fresh : candidates;
+      if (pool.length > 0) {
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        await redis.lpush(RECENT_KEY, String(chosen.id)).catch(() => {});
+        await redis.ltrim(RECENT_KEY, 0, LOOKBACK - 1).catch(() => {});
+        return { media: chosen, lane };
+      }
+    } catch {
+      // try next lane
+    }
+  }
+
+  throw new Error("All dynamic AniList spotlight lanes returned empty.");
+}
+
+async function writeFanBlurb(media: any, lane: DiscoveryLane): Promise<string> {
+  const title = media?.title?.english || media?.title?.romaji || "This series";
+  const genres = (media?.genres || []).slice(0, 3).join(", ");
+  const synopsis = cleanDescription(media?.description);
+  const studio = media?.studios?.nodes?.[0]?.name || "";
+  const voice = VOICE_ANGLES[Math.floor(Math.random() * VOICE_ANGLES.length)];
+
+  const fallback = synopsis
+    ? `${synopsis.slice(0, 210)}${synopsis.length > 210 ? "..." : ""}`
+    : `${title} (${genres || "Anime"}) — worth adding to your queue if you want something distinct.`;
+
+  const prompt = `You are an anime fan posting a daily recommendation in a Discord server.
+Angle: ${voice}
+Lane context: ${LANE_LABEL[lane]}.
+
+Rules:
+- Zero spoilers past episode 1.
+- Never use corporate/clickbait phrases ("check it out", "don't miss out", "click below", "drop everything").
+- Do NOT state specific episode numbers, filler counts, or arc boundaries.
+- Do NOT repeat the title verbatim at the start — jump straight into the hook.
+- 2–3 sentences maximum, casual lowercase/natural Discord tone.
+
+Anime: ${title}
+Genres: ${genres || "Unknown"}
+Studio: ${studio || "Unknown"}
+Year: ${media?.seasonYear || "Unknown"}
+Premise: ${synopsis || "N/A"}`;
+
   try {
-    const res = await callAIWithFallback(
-      `${FAN_VOICE_PROMPT} ${title} (known for: ${angle}).`,
-      1
-    );
+    const res = await callAIWithFallback(prompt, 1);
     return res.content?.trim()?.slice(0, 500) || fallback;
   } catch {
     return fallback;
@@ -132,40 +245,35 @@ export async function GET(request: Request) {
   }
 
   try {
-    const pick = await pickUnrepeated();
-    const media = await fetchMediaDetails(pick.anilistId);
+    const { media, lane } = await pickDynamicSpotlight();
+    const title = media._franchiseName || media?.title?.english || media?.title?.romaji || "Anime Spotlight";
+    const blurb = await writeFanBlurb(media, lane);
 
-    const mediaTitle = media?.title?.english || media?.title?.romaji || "";
-    const normalizedPick = pick.title.toLowerCase().replace(/[^a-z0-9]/g, "");
-    const normalizedMedia = mediaTitle.toLowerCase().replace(/[^a-z0-9]/g, "");
-    // Guard against AniList ID drift: only accept media metadata if its title aligns
-    // with the curated pick (or is a known franchise starter like Fate/Zero for Fate Series).
-    const titleMatches =
-      !mediaTitle ||
-      normalizedMedia.includes(normalizedPick) ||
-      normalizedPick.includes(normalizedMedia) ||
-      (pick.anilistId === 10087 && normalizedMedia.includes("fate"));
+    const seoMatch =
+      media._seoSlug
+        ? { slug: media._seoSlug }
+        : SEO_FRANCHISES.find((f) => f.anilistId === media.id);
 
-    const safeMedia = titleMatches ? media : null;
-    const title = (safeMedia ? mediaTitle : pick.title) || pick.title;
-    const blurb = await writeFanBlurb(title, pick.angle);
+    const targetUrl = seoMatch
+      ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
+      : `https://aniwatchorder.cc/?id=${media.id}`;
 
-    const cover = safeMedia?.coverImage?.large || "";
-    const banner = safeMedia?.bannerImage || "";
-    const genres = (safeMedia?.genres || []).slice(0, 4);
-    const episodes = safeMedia?.episodes || "?";
-    const format = safeMedia?.format || "TV";
-    const studio = safeMedia?.studios?.nodes?.[0]?.name || "";
-    const season = safeMedia?.season ? `${safeMedia.season} ${safeMedia.seasonYear || ""}` : "";
-    const duration = safeMedia?.duration || 24;
-    const score = formatScore(safeMedia);
-    const airingStatus = formatAiringStatus(safeMedia);
+    const cover = media?.coverImage?.large || "";
+    const banner = media?.bannerImage || "";
+    const genres = (media?.genres || []).slice(0, 4);
+    const episodes = media?.episodes || "?";
+    const format = media?.format || "TV";
+    const studio = media?.studios?.nodes?.[0]?.name || "";
+    const season = media?.season ? `${media.season} ${media.seasonYear || ""}` : "";
+    const duration = media?.duration || 24;
+    const score = formatScore(media);
+    const airingStatus = formatAiringStatus(media);
 
     const embed: any = {
-      title: `spotlight: ${title}`,
+      title: `${LANE_LABEL[lane]}: ${title}`,
       description: blurb,
       color: 0x6366f1,
-      url: `https://aniwatchorder.cc/?q=${encodeURIComponent(title)}`,
+      url: targetUrl,
       ...(banner ? { image: { url: banner } } : cover ? { thumbnail: { url: cover } } : {}),
       fields: [
         {
@@ -188,10 +296,10 @@ export async function GET(request: Request) {
         },
         {
           name: "🔗 Get the Full Watch Order",
-          value: `👉 [aniwatchorder.cc](https://aniwatchorder.cc/?q=${encodeURIComponent(title)}) — spoiler-safe, filler-skipping, real finish dates`,
+          value: `👉 [Open ${title} Watch Order](${targetUrl}) — spoiler-safe timeline, filler skips & pace calculator`,
         },
       ],
-      footer: { text: "Daily spotlight • MyAniWatchOrder • aniwatchorder.cc" },
+      footer: { text: `Dynamic Spotlight (${lane}) • MyAniWatchOrder • aniwatchorder.cc` },
       timestamp: new Date().toISOString(),
     };
 
@@ -201,7 +309,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "Discord webhook failed" }, { status: 502 });
     }
 
-    return NextResponse.json({ success: true, spotlight: title });
+    return NextResponse.json({ success: true, spotlight: title, lane, anilistId: media.id });
   } catch (e: any) {
     return NextResponse.json({ error: e?.message || "Spotlight failed" }, { status: 500 });
   }
