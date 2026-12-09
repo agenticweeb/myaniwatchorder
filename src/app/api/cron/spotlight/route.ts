@@ -18,9 +18,9 @@ const SPOTLIGHT_POOL: Array<{ anilistId: number; title: string; angle: string }>
   { anilistId: 6702, title: "Fairy Tail", angle: "the comfort-watch guild" },
   { anilistId: 1, title: "Cowboy Bebop", angle: "the perfect gateway" },
   { anilistId: 30, title: "Neon Genesis Evangelion", angle: "the ending discourse" },
-  { anilistId: 9794, title: "Vinland Saga", angle: "the revenge-to-peace arc" },
+  { anilistId: 101348, title: "Vinland Saga", angle: "the revenge-to-peace arc" },
   { anilistId: 101922, title: "Demon Slayer", angle: "the animation spectacle" },
-  { anilistId: 21087, title: "Hunter x Hunter", angle: "the chimera ant conversation" },
+  { anilistId: 11061, title: "Hunter x Hunter", angle: "the chimera ant conversation" },
 ];
 
 const RECENT_KEY = "spotlight:recent";
@@ -133,25 +133,36 @@ export async function GET(request: Request) {
 
   try {
     const pick = await pickUnrepeated();
-    const [blurb, media] = await Promise.all([
-      writeFanBlurb(pick.title, pick.angle),
-      fetchMediaDetails(pick.anilistId),
-    ]);
+    const media = await fetchMediaDetails(pick.anilistId);
 
-    const title = media?.title?.english || media?.title?.romaji || pick.title;
-    const cover = media?.coverImage?.large || "";
-    const banner = media?.bannerImage || "";
-    const genres = (media?.genres || []).slice(0, 4);
-    const episodes = media?.episodes || "?";
-    const format = media?.format || "TV";
-    const studio = media?.studios?.nodes?.[0]?.name || "";
-    const season = media?.season ? `${media.season} ${media.seasonYear || ""}` : "";
-    const duration = media?.duration || 24;
-    const score = formatScore(media);
-    const airingStatus = formatAiringStatus(media);
+    const mediaTitle = media?.title?.english || media?.title?.romaji || "";
+    const normalizedPick = pick.title.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const normalizedMedia = mediaTitle.toLowerCase().replace(/[^a-z0-9]/g, "");
+    // Guard against AniList ID drift: only accept media metadata if its title aligns
+    // with the curated pick (or is a known franchise starter like Fate/Zero for Fate Series).
+    const titleMatches =
+      !mediaTitle ||
+      normalizedMedia.includes(normalizedPick) ||
+      normalizedPick.includes(normalizedMedia) ||
+      (pick.anilistId === 10087 && normalizedMedia.includes("fate"));
+
+    const safeMedia = titleMatches ? media : null;
+    const title = (safeMedia ? mediaTitle : pick.title) || pick.title;
+    const blurb = await writeFanBlurb(title, pick.angle);
+
+    const cover = safeMedia?.coverImage?.large || "";
+    const banner = safeMedia?.bannerImage || "";
+    const genres = (safeMedia?.genres || []).slice(0, 4);
+    const episodes = safeMedia?.episodes || "?";
+    const format = safeMedia?.format || "TV";
+    const studio = safeMedia?.studios?.nodes?.[0]?.name || "";
+    const season = safeMedia?.season ? `${safeMedia.season} ${safeMedia.seasonYear || ""}` : "";
+    const duration = safeMedia?.duration || 24;
+    const score = formatScore(safeMedia);
+    const airingStatus = formatAiringStatus(safeMedia);
 
     const embed: any = {
-      title: ` spotlight: ${title}`,
+      title: `spotlight: ${title}`,
       description: blurb,
       color: 0x6366f1,
       url: `https://aniwatchorder.cc/?q=${encodeURIComponent(title)}`,
