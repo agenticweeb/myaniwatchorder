@@ -1,43 +1,21 @@
 import { ImageResponse } from 'next/og';
 import { NextRequest } from 'next/server';
 import { redis } from '@/lib/redis';
-
-const ALLOWED_COVER_HOSTS = new Set([
-  "s4.anilist.co",
-  "cdn.myanimelist.net",
-  "media.kitsu.app",
-]);
-
-function sanitizeCoverUrl(raw: string | null): string | null {
-  if (!raw) return null;
-  if (raw.startsWith("/") && !raw.startsWith("//")) return raw;
-  try {
-    const parsed = new URL(raw);
-    if (parsed.protocol === "https:" && ALLOWED_COVER_HOSTS.has(parsed.hostname)) {
-      return parsed.toString();
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
+import { parseOgParams, ogCacheKey } from '@/lib/og-params';
 
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
 
-    const franchise = (searchParams.get('franchise') ?? 'Anime').slice(0, 80);
-    const rawEntries = searchParams.get('entries');
-    const rawHours = searchParams.get('hours');
-    const entries = rawEntries && rawEntries !== '0' ? rawEntries : '—';
-    const hours = rawHours && rawHours !== '0' ? `${rawHours}h` : '—';
-    const tierProfile = (searchParams.get('tier') ?? 'Essential').slice(0, 24);
-    const cover = sanitizeCoverUrl(searchParams.get('cover'));
+    // All params validated/bounded (see og-params.ts): numeric stats must
+    // be numbers, text is length-capped, cover host is allowlisted.
+    const { franchise, entries, hours, tier: tierProfile, cover } =
+      parseOgParams(searchParams);
 
     // ── CACHE READ: 24h TTL — first request generates, everything after
     //    (including social platform crawlers) gets instant response.
     //    This is the fix for the 5.9s response time killing thumbnails.
-    const cacheKey = `og:${Buffer.from(searchParams.toString()).toString("base64").slice(0, 180)}`;
+    const cacheKey = ogCacheKey({ franchise, entries, hours, tier: tierProfile, cover });
     try {
       const cached = await redis.get<string>(cacheKey);
       if (cached) {

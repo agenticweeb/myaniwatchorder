@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { redis } from "@/lib/redis";
 import { queryAniList } from "@/lib/anilist-client";
+import { verifyCronAuth } from "@/lib/security";
 // remove: import { getCurrentSeason } from "@/lib/discover/shelf-recipes";
 
 export const runtime = "nodejs";
@@ -35,8 +36,7 @@ const AIRING_QUERY = `
 `;
 
 export async function GET(request: Request) {
-  const auth = request.headers.get("authorization");
-  if (auth !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!verifyCronAuth(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

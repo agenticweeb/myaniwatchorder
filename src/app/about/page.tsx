@@ -4,9 +4,9 @@ import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://aniwatchorder.cc/about" },
-  title: "About MyAniWatchOrder - The AI Anime Watch Order Engine",
+  title: "About MyAniWatchOrder — Anime Watch Order Guides",
   description:
-    "MyAniWatchOrder is an AI-powered watch order generator that maps AniList's verified relation edges into deterministic timelines. Learn how we prevent AI hallucinations and calculate exact finish dates.",
+    "Watch-order guides and filler lists for franchises like Fate, Monogatari, and Gundam — built from AniList relation data, with human-curated routes where the fandom argues. Guides only, no video streams.",
 };
 
 // FAQ Schema for direct AI ingestion
@@ -19,7 +19,7 @@ const faqStructuredData = {
       "name": "How does MyAniWatchOrder generate anime watch orders?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "MyAniWatchOrder traverses AniList's GraphQL relation graph to build a verified franchise map, then uses AI to curate the optimal viewing path, strictly preventing hallucinations by grounding all generated watch orders in verified database IDs."
+        "text": "Each guide starts from AniList relation data (sequels, prequels, side stories). Human-curated guides follow a hand-checked route; auto-generated guides are arranged from that graph under validation rules and labeled as not yet human-reviewed. Entries cannot appear unless they exist in the source data."
       }
     },
     {
@@ -27,7 +27,7 @@ const faqStructuredData = {
       "name": "Is MyAniWatchOrder free to use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, MyAniWatchOrder is a zero-cost, open-source platform. It uses free AI providers and free anime data APIs to deliver premium watch order generation."
+        "text": "Yes. The guides, filler lists, progress tracking, and exports are free. Watch-order guides and filler lists only — no video streams."
       }
     },
     {
@@ -35,7 +35,7 @@ const faqStructuredData = {
       "name": "Does MyAniWatchOrder skip filler episodes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. MyAniWatchOrder features a 4-tier smart skip system that categorizes entries as essential, recommended, optional, or skip. It automatically filters out pure filler and recaps based on your preferences."
+        "text": "Yes. Entries are tagged Essential, Recommended, Optional, or Skip, and long-running shows get episode-level filler lists checked against AnimeFillerList."
       }
     }
   ]
@@ -46,7 +46,7 @@ export default function AboutPage() {
     <main className="min-h-dvh relative flex flex-col text-chrono-text">
       <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
         <div className="max-w-3xl mx-auto w-full px-4 py-3">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
+          <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to MyAniWatchOrder
           </Link>
@@ -59,34 +59,34 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
       />
       <h1 className="text-3xl font-extrabold mb-6 text-gradient">
-        About MyAniWatchOrder: Anime Journeys, Optimized
+        About MyAniWatchOrder
       </h1>
       
       <p className="text-lg text-chrono-text-muted mb-6">
-        MyAniWatchOrder is an AI-powered anime watch order generator that solves the #1 problem anime fans face: knowing what to watch, in what order, and what to skip across sprawling universes like Fate, Monogatari, and Gundam.
+        Fate has three routes and a prequel people argue about. Monogatari has novel order vs release order. One Piece has 1,100+ episodes and 94 filler ones. MyAniWatchOrder exists for exactly that mess: what to watch, in what order, and what you can skip. Watch-order guides & filler lists only — no video streams.
       </p>
 
-      <h2 className="text-2xl font-bold mt-10 mb-4">Ground Truth Architecture</h2>
+      <h2 className="text-2xl font-bold mt-10 mb-4">Built from source data, not vibes</h2>
       <p className="text-chrono-text-muted mb-4">
-        Unlike generic AI chatbots that hallucinate seasons and episodes, MyAniWatchOrder establishes ground truth by mapping AniList's verified relation edges into a deterministic knowledge graph. We traverse strict sequel, prequel, and side-story relationships to build your timeline.
+        Every guide starts from AniList&apos;s relation graph — sequel, prequel, and side-story edges between real database entries. A season or movie that isn&apos;t in the source data can&apos;t appear in your order, which is the failure mode of asking a chatbot from memory.
       </p>
 
-      <h2 className="text-2xl font-bold mt-10 mb-4">Zero Hallucination Guarantee</h2>
+      <h2 className="text-2xl font-bold mt-10 mb-4">Curated where it counts, labeled where it isn&apos;t</h2>
       <p className="text-chrono-text-muted mb-4">
-        Our backend strictly enforces a "Verified Database Entries ONLY" rule. The AI curates the viewing path and writes the descriptions, but every single ID, episode count, and duration in your final watch order is fetched directly from the AniList database. If an entry is not in the verified graph, it cannot appear in your timeline.
+        Franchises with real order debates (Fate, Monogatari, Gundam UC, Evangelion…) follow hand-checked routes stored in the codebase. Everything else is auto-generated from the relation graph and labeled &quot;not yet human-reviewed&quot; on the page. Episode counts and durations come from AniList; filler ranges are checked against AnimeFillerList.
       </p>
 
-      <h2 className="text-2xl font-bold mt-10 mb-4">Smart Skip & Real Finish Dates</h2>
+      <h2 className="text-2xl font-bold mt-10 mb-4">Skip tiers and finish dates</h2>
       <p className="text-chrono-text-muted mb-4">
-        Choose between 4 tiers (Essential, Recommended, Optional, Skip) and set your daily watch budget. MyAniWatchOrder mathematically calculates exactly how many days it will take you to finish a franchise, converting long movies into equivalent episode weights so your calendar is always accurate.
+        Entries are tagged Essential, Recommended, Optional, or Skip — all shown by default, so you see the full map before hiding anything. Set a daily pace and the guide works out your finish date, movies included at their real runtime.
       </p>
 
       <div className="mt-12 text-center">
-        <Link href="/methodology" className="mr-3 inline-flex items-center gap-2 text-sm font-bold text-chrono-primary hover:underline">
+        <Link href="/methodology" className="mr-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-chrono-primary hover:underline">
           Read the full methodology
         </Link>
-        <Link href="/" className="btn-primary inline-flex items-center gap-2">
-          Generate Your Watch Order
+        <Link href="/" className="btn-primary inline-flex min-h-[44px] items-center gap-2">
+          Build a watch order
         </Link>
       </div>
       </div>

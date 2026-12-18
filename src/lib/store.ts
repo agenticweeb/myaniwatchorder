@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { UserProgress } from "@/types";
+import { applyEpisodeProgress } from "@/lib/progress-sync";
 
 interface TimelineMetadata {
   totalEpisodes: number;
@@ -89,8 +90,9 @@ export const useWatchStore = create<WatchStoreState>()(
                 ...franchise.entries[entryId],
                 watched: isWatched,
                 episodesWatched: isWatched ? episodes : 0,
-                maxEpisodes: episodes, // <--- ADD THIS LINE
+                maxEpisodes: episodes,
                 watchedAt: isWatched ? new Date().toISOString() : undefined,
+                updatedAt: new Date().toISOString(),
               },
             },
             totalWatched: Math.max(0, franchise.totalWatched - oldEpisodes + (isWatched ? episodes : 0)),
@@ -113,12 +115,12 @@ export const useWatchStore = create<WatchStoreState>()(
             ...franchise,
             entries: {
               ...franchise.entries,
-              [entryId]: {
-                watched: clamped >= maxEpisodes,
-                episodesWatched: clamped,
-                maxEpisodes: maxEpisodes, // <--- ADD THIS LINE
-                watchedAt: clamped >= maxEpisodes ? new Date().toISOString() : franchise.entries[entryId]?.watchedAt,
-              },
+              [entryId]: applyEpisodeProgress(
+                franchise.entries[entryId],
+                clamped,
+                maxEpisodes,
+                new Date().toISOString()
+              ),
             },
             totalWatched: franchise.totalWatched - oldCount + clamped,
             lastUpdated: new Date().toISOString(),
@@ -138,8 +140,10 @@ export const useWatchStore = create<WatchStoreState>()(
             entries: {
               ...franchise.entries,
               [entryId]: {
+                ...{ watched: false, episodesWatched: 0, maxEpisodes: 0 },
                 ...franchise.entries[entryId],
                 rating: Math.max(1, Math.min(10, rating)),
+                updatedAt: new Date().toISOString(),
               },
             },
             lastUpdated: new Date().toISOString(),
@@ -158,8 +162,10 @@ export const useWatchStore = create<WatchStoreState>()(
             entries: {
               ...franchise.entries,
               [entryId]: {
+                ...{ watched: false, episodesWatched: 0, maxEpisodes: 0 },
                 ...franchise.entries[entryId],
                 notes: note,
+                updatedAt: new Date().toISOString(),
               },
             },
             lastUpdated: new Date().toISOString(),

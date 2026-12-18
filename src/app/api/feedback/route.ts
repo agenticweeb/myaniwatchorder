@@ -1,10 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkApiRateLimit, getClientIp } from "@/lib/security";
 
 export async function POST(req: NextRequest) {
   try {
+    const ip = getClientIp(req);
+    const allowed = await checkApiRateLimit(`feedback:${ip}`, 5, 300);
+    if (!allowed) {
+      return NextResponse.json({ success: false, error: "Too many submissions. Please wait." }, { status: 429 });
+    }
+
     const { feedbackType, message, contact, context } = await req.json();
 
-    if (!message?.trim()) {
+    if (typeof message !== "string" || !message.trim()) {
       return NextResponse.json({ success: false, error: "Message is required" }, { status: 400 });
     }
 
@@ -19,10 +26,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, localOnly: true });
     }
 
-    // Format the rich embed message for Discord
+    // Format the rich embed message for Discord (suppress @everyone/@here mentions)
     const discordPayload = {
       username: "MyAniWatchOrder Feedback Bot",
       avatar_url: "https://aniwatchorder.cc/apple-icon.png",
+      allowed_mentions: { parse: [] },
       embeds: [
         {
           title: `🎯 New ${feedbackType === "bug" ? "Bug Report" : "Feature Suggestion"}`,
@@ -54,6 +62,7 @@ export async function POST(req: NextRequest) {
     const response = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(10000),
       body: JSON.stringify(discordPayload),
     });
 

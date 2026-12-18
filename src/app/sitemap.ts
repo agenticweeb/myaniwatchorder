@@ -5,70 +5,40 @@ import { getCurrentSeasonSlug, getPreviousSeasonSlug } from '@/lib/anilist/get-s
 
 export const revalidate = 3600;
 
+// Google ignores <priority> and <changefreq>, and only uses <lastmod>
+// when it is consistently and verifiably accurate. So: no priority/
+// changeFrequency anywhere, and lastmod only where a real content
+// timestamp exists (arc-map updatedAt for filler pages). Franchise pages
+// have no per-page editorial timestamp in the data yet, so lastmod is
+// omitted rather than synthesized from build/serve time.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://aniwatchorder.cc';
 
-  // 1. Core static & directory pages
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/`,
-      changeFrequency: 'daily' as const,
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/watch-order`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/filler-list`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/methodology`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terms`,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3,
-    },
+    { url: `${baseUrl}/` },
+    { url: `${baseUrl}/watch-order` },
+    { url: `${baseUrl}/filler-list` },
+    { url: `${baseUrl}/about` },
+    { url: `${baseUrl}/methodology` },
+    { url: `${baseUrl}/privacy` },
+    { url: `${baseUrl}/terms` },
   ];
 
-  // 2. Franchise watch-order guides
-  const franchisePages: MetadataRoute.Sitemap = SEO_FRANCHISES.map(franchise => ({
+  const franchisePages: MetadataRoute.Sitemap = SEO_FRANCHISES.map((franchise) => ({
     url: `${baseUrl}/watch-order/${franchise.slug}`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.9,
   }));
 
-  // 3. Episode-level filler list pages
-  const fillerPages: MetadataRoute.Sitemap = FILLER_LISTS.map(item => ({
+  const fillerPages: MetadataRoute.Sitemap = FILLER_LISTS.map((item) => ({
     url: `${baseUrl}/filler-list/${item.slug}`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.85,
+    // Real data timestamp from the arc map itself.
+    lastModified: item.arcMap.updatedAt,
   }));
 
-  // 4. Season pages (current + previous)
   const seasonPages: MetadataRoute.Sitemap = [
     getCurrentSeasonSlug(),
     getPreviousSeasonSlug(),
-  ].map(slug => ({
+  ].map((slug) => ({
     url: `${baseUrl}/season/${slug}`,
-    changeFrequency: 'daily' as const,
-    priority: 0.8,
   }));
 
   return [...staticPages, ...franchisePages, ...fillerPages, ...seasonPages];

@@ -5,9 +5,11 @@
  * Flow: Search already done in orchestrator -> Build Graph -> Classify -> Prompt -> Validate
  */
 
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { generateIntelligentWatchOrder } from "@/lib/ai/orchestrator";
 import { redis } from "@/lib/redis";
+import { checkApiRateLimit, getClientIp } from "@/lib/security";
 import { WatchOrderResultV2 } from "@/types/intelligent";
 import { WatchOrderResult, WatchOrderEntry } from "@/types";
 
@@ -82,21 +84,33 @@ export async function POST(req: NextRequest) {
   const startTime = Date.now();
 
   try {
+    const ip = getClientIp(req);
+    const allowed = await checkApiRateLimit(`watch_order:${ip}`, 15, 60);
+    if (!allowed) {
+      return NextResponse.json(
+        { success: false, error: "Too many requests. Please wait a minute and try again." },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const { animeName, preferences, scope, id, malId, anilistId } = body as {
-      animeName: string;
-      preferences?: any;
+      animeName: unknown;
+      preferences?: Record<string, unknown>;
       scope?: "season" | "franchise";
       id?: number;
       malId?: number;
       anilistId?: number;
     };
 
-    if (!animeName?.trim()) {
-      return NextResponse.json({ success: false, error: "Anime name is required" }, { status: 400 });
+    if (typeof animeName !== "string" || !animeName.trim() || animeName.trim().length > 160) {
+      return NextResponse.json(
+        { success: false, error: "Anime name is required and must be under 160 characters" },
+        { status: 400 }
+      );
     }
 
-    const finalScope = scope || "franchise"; // default to franchise for mega franchises like Fate
+    const finalScope = scope === "season" ? "season" : "franchise";
 
     const defaultPrefs = {
       timeBudget: "regular",
@@ -110,9 +124,32 @@ export async function POST(req: NextRequest) {
       language: "english" as const,
     };
 
-    const finalPrefs = { ...defaultPrefs, ...(preferences || {}) };
+    const skipOptions = ["smart-skip", "watch-everything", "canon-only", "skip-all-filler"] as const;
+    const pathOptions = ["release", "chronological", "optimal", "manga"] as const;
+    const languageOptions = ["english", "japanese", "both"] as const;
 
-    const cacheKey = `v2_order_${animeName.toLowerCase().replace(/\s+/g, "_")}_${finalScope}_${JSON.stringify(finalPrefs)}_${id || anilistId || malId || ""}`;
+    const safePrefs = preferences && typeof preferences === "object" ? {
+      timeBudget: typeof preferences.timeBudget === "string" ? preferences.timeBudget.slice(0, 32) : defaultPrefs.timeBudget,
+      mood: Array.isArray(preferences.mood) ? preferences.mood.filter((m): m is string => typeof m === "string").slice(0, 5) : defaultPrefs.mood,
+      skipPreference: skipOptions.includes(preferences.skipPreference as typeof skipOptions[number]) ? preferences.skipPreference as typeof skipOptions[number] : defaultPrefs.skipPreference,
+      includeMovies: typeof preferences.includeMovies === "boolean" ? preferences.includeMovies : defaultPrefs.includeMovies,
+      includeOVAs: typeof preferences.includeOVAs === "boolean" ? preferences.includeOVAs : defaultPrefs.includeOVAs,
+      includeSpecials: typeof preferences.includeSpecials === "boolean" ? preferences.includeSpecials : defaultPrefs.includeSpecials,
+      includeRecaps: typeof preferences.includeRecaps === "boolean" ? preferences.includeRecaps : defaultPrefs.includeRecaps,
+      preferredPath: pathOptions.includes(preferences.preferredPath as typeof pathOptions[number]) ? preferences.preferredPath as typeof pathOptions[number] : defaultPrefs.preferredPath,
+      language: languageOptions.includes(preferences.language as typeof languageOptions[number]) ? preferences.language as typeof languageOptions[number] : defaultPrefs.language,
+    } : defaultPrefs;
+
+    const finalPrefs = { ...defaultPrefs, ...safePrefs };
+    const hashInput = JSON.stringify({
+      q: animeName.trim().toLowerCase(),
+      scope: finalScope,
+      prefs: finalPrefs,
+      id: typeof id === "number" ? id : null,
+      anilistId: typeof anilistId === "number" ? anilistId : null,
+      malId: typeof malId === "number" ? malId : null,
+    });
+    const cacheKey = `v2_order_${crypto.createHash("sha256").update(hashInput).digest("hex").slice(0, 32)}`;
     try {
       const cached = await redis.get<any>(cacheKey);
       if (cached) {
@@ -132,7 +169,7 @@ export async function POST(req: NextRequest) {
 
     // Resolve IDs: if id is provided from search UI, try to determine if it's anilist or mal
     let resolvedAnilistId = anilistId;
-    let resolvedMalId = malId;
+    const resolvedMalId = malId;
     if (id && !resolvedAnilistId && !resolvedMalId) {
       // Heuristic: anilist ids are usually > 10000 for recent, but we try both
       // The orchestrator will search and resolve anyway, so we pass as anilistId first
@@ -173,7 +210,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: error instanceof Error ? error.message : "Unknown error occurred",
+        error: "Unable to generate watch order right now. Please try again.",
         latency: Date.now() - startTime,
       },
       { status: 500 }

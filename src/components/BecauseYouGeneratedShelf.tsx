@@ -83,7 +83,7 @@ export function BecauseYouGeneratedShelf({ onSelect }: Props) {
             Because you generated {lastGenerated.title}
           </h2>
           <p className="mt-0.5 text-[11px] text-chrono-text-dim">
-            AniList's crowd-sourced "people who liked this also liked"
+            AniList&apos;s crowd-sourced &quot;people who liked this also liked&quot;
           </p>
         </div>
         <div className="hidden shrink-0 gap-1.5 opacity-0 transition-opacity group-hover/shelf:opacity-100 sm:flex">

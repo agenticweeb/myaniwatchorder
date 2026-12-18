@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
+import { FILLER_LISTS } from "@/lib/seo/filler-lists";
 import { Clock } from "lucide-react";
 import { InteractiveSearch } from "@/components/InteractiveSearch";
 import { fetchCurrentlyAiring } from "@/app/actions";
@@ -95,13 +96,13 @@ export default async function Page() {
   return (
     <main className="min-h-dvh relative flex flex-col">
       {/* Dismissible Brand Marquee Banner */}
-      <TopBanner />
+      <TopBanner guideCount={SEO_FRANCHISES.length} fillerCount={FILLER_LISTS.length} />
 
       <header className="sticky top-0 z-50 border-b border-chrono-border/20 bg-background/70 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
-              className="w-9 h-9 rounded-xl bg-gradient-to-br from-chrono-primary to-fuchsia-600 flex items-center justify-center shadow-lg shadow-chrono-primary/25"
+              className="w-9 h-9 rounded-xl bg-chrono-primary flex items-center justify-center shadow-lg shadow-chrono-primary/25"
               aria-hidden="true"
             >
               <Clock className="w-4 h-4 text-white" />
@@ -124,10 +125,45 @@ export default async function Page() {
       </header>
 
       {/* Primary Experience Container */}
-      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+        {/*
+          Server-rendered front door (Batch 1): H1, clarity line, verifiable
+          counts, and real guide links in the initial HTML, outside the
+          Suspense boundary. The interactive builder below is unchanged and
+          independently revertible — this block is purely additive.
+          Kept compact so search stays in the first 360x640 viewport.
+        */}
+        <div className="mx-auto w-full max-w-3xl">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Anime watch orders, without the guesswork
+          </h1>
+          <p className="mt-1.5 text-sm text-chrono-text-muted">
+            Watch-order guides &amp; filler lists only — no video streams.{" "}
+            {SEO_FRANCHISES.length} franchise guides · {FILLER_LISTS.length} filler lists,
+            spoiler-safe and checked against AniList data.
+          </p>
+          <nav aria-label="Popular watch order guides" className="mt-3 flex gap-2 overflow-x-auto pb-1">
+            {[
+              { label: "Fate watch order", href: "/watch-order/fate-series" },
+              { label: "Monogatari watch order", href: "/watch-order/monogatari-series" },
+              { label: "Naruto filler list", href: "/filler-list/naruto" },
+              { label: "One Piece filler list", href: "/filler-list/one-piece" },
+              { label: "Bleach filler list", href: "/filler-list/bleach" },
+              { label: "All guides", href: "/watch-order" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-chrono-border/60 bg-white/5 px-4 text-sm font-semibold text-white hover:border-chrono-primary/50 transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
         <ErrorBoundary>
           <Suspense fallback={<div className="h-48 w-full rounded-2xl skeleton" />}>
-            <InteractiveSearch initialSuggestions={suggestionsWithImages} airingAnime={airingAnime} />
+            <InteractiveSearch initialSuggestions={suggestionsWithImages} airingAnime={airingAnime} guideCount={SEO_FRANCHISES.length} fillerCount={FILLER_LISTS.length} />
           </Suspense>
         </ErrorBoundary>
       </section>
@@ -161,12 +197,12 @@ export default async function Page() {
               </li>
               <li>
                 <Link href="/watch-order" className="hover:text-chrono-primary transition-colors">
-                  All 37 Anime Watch Orders
+                  All {SEO_FRANCHISES.length} Anime Watch Orders
                 </Link>
               </li>
               <li>
                 <Link href="/filler-list" className="hover:text-chrono-primary transition-colors">
-                  13 Anime Filler Lists
+                  {FILLER_LISTS.length} Anime Filler Lists
                 </Link>
               </li>
               <li>
@@ -202,7 +238,7 @@ export default async function Page() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-[11px] bg-white/5 px-2.5 py-1 rounded-full border border-chrono-border/60 text-[#a8a3b8] hover:text-white hover:border-chrono-primary/40 transition-colors"
+                  className="inline-flex min-h-[44px] items-center text-xs bg-white/5 px-3.5 rounded-full border border-chrono-border/60 text-[#a8a3b8] hover:text-white hover:border-chrono-primary/40 transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -221,7 +257,7 @@ export default async function Page() {
             </Link>
           </div>
           <p className="text-[10px] text-chrono-text-dim">
-            © {new Date().getFullYear()} MyAniWatchOrder • Optimized by @agenticweeb
+            © {new Date().getFullYear()} MyAniWatchOrder • Watch-order guides &amp; filler lists only — no video streams.
           </p>
         </div>
       </footer>

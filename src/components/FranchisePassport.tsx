@@ -55,9 +55,9 @@ export function FranchisePassport({ franchises, userEmail, stats }: { franchises
             <p className="text-xs font-semibold text-chrono-text-dim">{userEmail}</p>
           </div>
           {primary ? (
-            <a href={`/?id=${primary.anilistId}`} className="btn-primary shrink-0 px-5 py-3 text-sm"><Play className="h-4 w-4 fill-current" /> Resume {primary.title}</a>
+            <Link href={`/?id=${primary.anilistId}`} className="btn-primary shrink-0 px-5 py-3 text-sm"><Play className="h-4 w-4 fill-current" /> Resume {primary.title}</Link>
           ) : (
-            <a href="/" className="btn-primary shrink-0 px-5 py-3 text-sm"><Search className="h-4 w-4" /> Find your next route</a>
+            <Link href="/" className="btn-primary shrink-0 px-5 py-3 text-sm"><Search className="h-4 w-4" /> Find your next route</Link>
           )}
         </div>
       </section>
@@ -92,14 +92,14 @@ export function FranchisePassport({ franchises, userEmail, stats }: { franchises
             ))}
           </div>
           <div className="text-center">
-            <a href="/" className="btn-primary inline-flex text-sm"><Sparkles className="h-4 w-4" /> Search any anime</a>
+            <Link href="/" className="btn-primary inline-flex text-sm"><Sparkles className="h-4 w-4" /> Search any anime</Link>
           </div>
         </section>
       ) : (
         <>
           <section className="space-y-4">
             <div className="flex items-end justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.22em] text-chrono-primary">Your next move</p><h2 className="mt-1 text-2xl font-black text-white">Continue watching</h2></div><span className="text-xs text-chrono-text-dim">{active.length} active {active.length === 1 ? "route" : "routes"}</span></div>
-            {active.length ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{active.slice(0, 4).map((franchise, index) => <JourneyCard key={franchise.franchiseId} franchise={franchise} index={index} />)}</div> : <div className="glass-card rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-6 text-center"><CheckCircle2 className="mx-auto h-8 w-8 text-emerald-400" /><h3 className="mt-3 text-lg font-bold text-white">Every route is complete.</h3><p className="mt-1 text-sm text-chrono-text-muted">Ready to find another universe?</p><a href="/?tab=discover" className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-chrono-primary hover:text-white">Open Discover <ArrowRight className="h-3.5 w-3.5" /></a></div>}
+            {active.length ? <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">{active.slice(0, 4).map((franchise, index) => <JourneyCard key={franchise.franchiseId} franchise={franchise} index={index} />)}</div> : <div className="glass-card rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-6 text-center"><CheckCircle2 className="mx-auto h-8 w-8 text-emerald-400" /><h3 className="mt-3 text-lg font-bold text-white">Every route is complete.</h3><p className="mt-1 text-sm text-chrono-text-muted">Ready to find another universe?</p><Link href="/?tab=discover" className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-chrono-primary hover:text-white">Open Discover <ArrowRight className="h-3.5 w-3.5" /></Link></div>}
           </section>
           {completed.length > 0 && <section className="space-y-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-400">Milestones</p><h2 className="mt-1 text-xl font-black text-white">Finished journeys</h2></div><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{completed.map((franchise) => <JourneyCard key={franchise.franchiseId} franchise={franchise} compact />)}</div></section>}
         </>

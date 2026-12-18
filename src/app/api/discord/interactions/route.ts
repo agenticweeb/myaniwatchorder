@@ -2,6 +2,7 @@ import { NextResponse, after } from "next/server";
 import nacl from "tweetnacl";
 import { searchAnimeAction, generateWatchOrderAction } from "@/app/actions";
 import { queryAniList } from "@/lib/anilist-client";
+import { resolveWatchOrderUrl } from "@/lib/discord-links";
 export const runtime = "nodejs";
 
 interface DiscordInteraction {
@@ -30,20 +31,33 @@ function verifyDiscordSignature(
   }
 }
 
-async function patchOriginal(interactionToken: string, payload: unknown): Promise<void> {
+async function patchOriginal(interactionToken: string, payload: unknown): Promise<boolean> {
   const appId = process.env.DISCORD_APPLICATION_ID!;
   const botToken = process.env.DISCORD_BOT_TOKEN!;
-  await fetch(
-    `https://discord.com/api/v10/webhooks/${appId}/${interactionToken}/messages/@original`,
-    {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bot ${botToken}`,
-      },
-      body: JSON.stringify(payload),
+  try {
+    const response = await fetch(
+      `https://discord.com/api/v10/webhooks/${appId}/${interactionToken}/messages/@original`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bot ${botToken}`,
+        },
+        body: JSON.stringify(payload),
+      }
+    );
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "");
+      console.error(
+        `[discord-bot] patchOriginal failed: HTTP ${response.status} ${detail.slice(0, 300)}`
+      );
+      return false;
     }
-  );
+    return true;
+  } catch (err) {
+    console.error("[discord-bot] patchOriginal network error:", err);
+    return false;
+  }
 }
 
 const RECOMMENDATIONS_QUERY = `
@@ -188,7 +202,7 @@ export async function POST(request: Request) {
                 description:
                   r.summary?.slice(0, 400) || `Complete watch order for ${r.franchise}`,
                 color: 0x6366f1,
-                url: `https://aniwatchorder.cc/?q=${encodeURIComponent(r.franchise)}`,
+                url: resolveWatchOrderUrl({ title: r.franchise, anilistId: resolved.anilistId }),
                 image: {
                   url: `https://aniwatchorder.cc/api/og?franchise=${encodeURIComponent(r.franchise)}&entries=${r.totalEntries}&hours=${Math.round(r.totalDurationMinutes / 60)}&tier=Essential${ogCoverParam}`,
                 },
@@ -210,12 +224,12 @@ export async function POST(request: Request) {
           });
         } else {
           await patchOriginal(interaction.token, {
-            content: `Couldn't generate a watch order for "${animeName}". Try visiting https://aniwatchorder.cc/?q=${encodeURIComponent(animeName)} to search manually.`,
+            content: `Couldn't generate a watch order for "${animeName}". Try ${resolveWatchOrderUrl({ title: animeName })} instead.`,
           });
         }
       } catch {
         await patchOriginal(interaction.token, {
-          content: `An error occurred while generating the watch order for "${animeName}". Try https://aniwatchorder.cc/?q=${encodeURIComponent(animeName)} instead.`,
+          content: `An error occurred while generating the watch order for "${animeName}". Try ${resolveWatchOrderUrl({ title: animeName })} instead.`,
         });
       }
     });
@@ -241,7 +255,7 @@ export async function POST(request: Request) {
 
         if (!resolved.anilistId) {
           await patchOriginal(interaction.token, {
-            content: `Couldn't find "${animeName}" on AniList. Double-check the spelling, or try https://aniwatchorder.cc/?q=${encodeURIComponent(animeName)}`,
+            content: `Couldn't find "${animeName}" on AniList. Double-check the spelling, or try ${resolveWatchOrderUrl({ title: animeName })}`,
           });
           return;
         }
@@ -278,7 +292,7 @@ export async function POST(request: Request) {
               title: `Because you watched ${sourceTitle}...`,
               description: "What the AniList community suggests watching next:",
               color: 0x6366f1,
-              url: `https://aniwatchorder.cc/?q=${encodeURIComponent(sourceTitle)}`,
+              url: resolveWatchOrderUrl({ title: sourceTitle, anilistId: resolved.anilistId }),
               ...(sourceCover ? { thumbnail: { url: sourceCover } } : {}),
               fields: recs.map((rec) => {
                 const recTitle = rec.title?.english || rec.title?.romaji || "Unknown";
@@ -289,7 +303,7 @@ export async function POST(request: Request) {
                 const fmt = rec.format || "TV";
                 return {
                   name: recTitle,
-                  value: `${score} · ${fmt} · ${eps}\n[Get its watch order →](https://aniwatchorder.cc/?q=${encodeURIComponent(recTitle)})`,
+                  value: `${score} · ${fmt} · ${eps}\n[Get its watch order →](${resolveWatchOrderUrl({ title: recTitle, anilistId: rec.id })})`,
                 };
               }),
               footer: { text: "Community recommendations via AniList • MyAniWatchOrder" },
@@ -328,7 +342,7 @@ export async function POST(request: Request) {
           const genres = (m.genres || []).slice(0, 2).join(", ") || "—";
           return {
             name: `${title}`,
-            value: `${score} · **Ep ${next.episode}** in ${countdown} · ${genres}`,
+            value: `${score} · **Ep ${next.episode}** in ${countdown} · ${genres}\n[Watch order →](${resolveWatchOrderUrl({ title, anilistId: m.id })})`,
             inline: false,
           };
         });

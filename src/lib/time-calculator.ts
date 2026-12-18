@@ -245,7 +245,7 @@ function calculateCustomScheduleFinish(
   schedule: CustomSchedule
 ): { daysCeil: number; finishDate: string; relativeLabel: string; activeMinutesPerWeek: number } {
   let remainingMinutes = watchableMinutes;
-  let dayCursor = localNoon(startDate);
+  const dayCursor = localNoon(startDate);
   let daysCount = 0;
 
   const daysOfWeek = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"] as const;

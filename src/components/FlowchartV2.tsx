@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { SEO_FRANCHISES as SEO_FRANCHISES_STATIC } from "@/lib/seo/franchises";
 import { WatchNextShelf } from "@/components/WatchNextShelf";
 import { groupByHeuristic } from "@/lib/grouping/heuristic-grouper";
@@ -50,21 +51,34 @@ import {
   calculateTimeBudget,
   paceFromTimeBudget,
 } from "@/lib/time-calculator";
-import { TimeBudgetCard } from "@/components/TimeBudgetCard";
+// Click-only export cards (html-to-image) load on demand, not in initial JS.
+const TimeBudgetCard = dynamic(
+  () => import("@/components/TimeBudgetCard").then((m) => m.TimeBudgetCard),
+  { ssr: false, loading: () => <div className="h-24 animate-pulse rounded-2xl bg-white/5" aria-hidden="true" /> }
+);
 import { useProgress } from "@/hooks/useProgress";
-import { cn, generateShareText } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { SuggestionImage } from "@/components/SuggestionImage";
 import {
   generateWatchCalendarIcs,
   downloadIcsFile,
 } from "@/lib/calendar-generator";
 import { buildFocusedResult } from "@/lib/focus-entry";
-import { ShareCard } from "@/components/ShareCard";
+const ShareCard = dynamic(
+  () => import("@/components/ShareCard").then((m) => m.ShareCard),
+  { ssr: false, loading: () => <div className="h-24 animate-pulse rounded-2xl bg-white/5" aria-hidden="true" /> }
+);
 import { FranchiseDNA } from "@/components/FranchiseDNA";
 import { SkipLedgerSignal } from "@/components/SkipLedgerSignal";
 import { computeDNA } from "@/lib/dna";
 import { RouteBrief } from "@/components/RouteBrief";
 import { saveRouteSnapshot } from "@/lib/route-snapshots";
+import { buildRedditMarkdown } from "@/lib/share/reddit-markdown";
+import {
+  buildShareUrl,
+  parseShareParam,
+  type SharedState,
+} from "@/lib/share/share-state";
 
 interface FlowchartV2Props {
   data: WatchOrderResultV2;
@@ -203,6 +217,12 @@ export default function FlowchartV2({
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [mdCopied, setMdCopied] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  // Shared-link snapshot (?s=): view-only until explicitly applied, so
+  // opening someone else's link never overwrites your own progress.
+  const [sharedState, setSharedState] = useState<SharedState | null>(null);
+  const [sharedDismissed, setSharedDismissed] = useState(false);
+  const [calError, setCalError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isCalOpen && !isShareOpen && !activeTrailerUrl) return;
@@ -218,7 +238,7 @@ export default function FlowchartV2({
   }, [isCalOpen, isShareOpen, activeTrailerUrl]);
   const [liveTimeBudget, setLiveTimeBudget] = useState<string>(timeBudget || "regular");
   const [isTimelineExpanded, setIsTimelineExpanded] = useState(false);
-  const [_, startTimelineTransition] = useTransition();
+  const [, startTimelineTransition] = useTransition();
   const INITIAL_VISIBLE_COUNT = 6;
   const [calStartDate, setCalStartDate] = useState(() => {
     const d = new Date();
@@ -274,7 +294,7 @@ export default function FlowchartV2({
     return h > 0 ? `${h}h ${m}m` : `${m}m`;
   }, [visiblePathEntries]);
 
-  const { progress, toggleWatched, getCompletionRate, registerTimeline } = useProgress(
+  const { progress, toggleWatched, updateProgress, getCompletionRate, registerTimeline } = useProgress(
     data.franchiseId
   );
   // Calculate the total episodes in the current timeline path
@@ -304,6 +324,52 @@ export default function FlowchartV2({
     });
   }, [activePath?.id, data.franchiseId, data.franchise, data.franchiseColor, heroImage, pathEntries.length, registerTimeline, totalTimelineEpisodes]);
   const completionRate = getCompletionRate(totalTimelineEpisodes);
+
+  useEffect(() => {
+    const shared = parseShareParam(window.location.search);
+    if (!shared) return;
+    setSharedState(shared);
+    if (shared.pathId && data.paths.some((p) => p.id === shared.pathId)) {
+      setActivePathId(shared.pathId);
+    }
+    // Mount-only: read the share param once per franchise view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.franchiseId]);
+
+  const sharedActive = sharedState !== null && !sharedDismissed;
+  const isEntryWatched = (entry: { id: string; episodeCount?: number }) => {
+    if (sharedActive && sharedState) {
+      return (sharedState.watched[entry.id] ?? 0) >= (entry.episodeCount || 1);
+    }
+    return !!progress?.entries[entry.id]?.watched;
+  };
+  const applySharedProgress = () => {
+    if (!sharedState) return;
+    for (const entry of pathEntries) {
+      const eps = sharedState.watched[entry.id];
+      if (typeof eps === "number" && eps > 0) {
+        updateProgress(entry.id, Math.min(eps, entry.episodeCount || eps), entry as never);
+      }
+    }
+    setSharedDismissed(true);
+  };
+  const currentShareUrl = () => {
+    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
+    const seoMatch = firstEntryId
+      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
+      : undefined;
+    const base = seoMatch
+      ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
+      : `${window.location.origin}${window.location.pathname}`;
+    const watched: Record<string, number> = {};
+    for (const [id, entryProgress] of Object.entries(progress?.entries ?? {})) {
+      const eps = entryProgress.watched
+        ? entryProgress.maxEpisodes || entryProgress.episodesWatched
+        : entryProgress.episodesWatched;
+      if (eps > 0) watched[id] = eps;
+    }
+    return buildShareUrl(base, { v: 1, pathId: activePath?.id, watched });
+  };
 
   const timeData = useMemo(
     () =>
@@ -358,15 +424,9 @@ export default function FlowchartV2({
   };
 
   const handleShare = async () => {
-    // Share the SEO slug page if one exists (has og:image for the link
-    // thumbnail). For non-SEO franchises, the current URL deep-links via ?id.
-    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
-    const seoMatch = firstEntryId
-      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
-      : undefined;
-    const shareUrl = seoMatch
-      ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
-      : window.location.href;
+    // Shared URLs carry path mode + watched progress (?s=) and land on
+    // the SEO guide when one exists (og:image thumbnail).
+    const shareUrl = currentShareUrl();
 
     const shareData = {
       title: `MyAniWatchOrder - ${data.franchise} Watch Order`,
@@ -387,16 +447,7 @@ export default function FlowchartV2({
   };
 
   const shareToPlatform = (platform: string) => {
-    // Match handleShare's URL — SEO slug when available, current URL otherwise.
-    // (Synchronous version — can't dynamic-import here, so derive the slug
-    // the same way the deep-link flow does and check against the known list)
-    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
-    const seoMatch = firstEntryId
-      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
-      : undefined;
-    const url = seoMatch
-      ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
-      : window.location.href;
+    const url = currentShareUrl();
     const title = `MyAniWatchOrder - ${data.franchise} Watch Order`;
     let shareUrl = '';
     
@@ -422,68 +473,74 @@ export default function FlowchartV2({
     setIsShareOpen(false);
   };
 
-  const handleCopyLink = () => {
-    // Same URL logic as the other share functions
-    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
-    const seoMatch = firstEntryId
-      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
-      : undefined;
-    const url = seoMatch
-      ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
-      : window.location.href;
-    navigator.clipboard.writeText(url);
-    setLinkCopied(true);
-    setTimeout(() => {
+  const handleCopyLink = async () => {
+    const url = currentShareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopyError(null);
+      setLinkCopied(true);
+      setTimeout(() => {
+        setLinkCopied(false);
+        setIsShareOpen(false);
+      }, 1500);
+    } catch {
       setLinkCopied(false);
-      setIsShareOpen(false);
-    }, 1500);
+      setCopyError("Copy failed — your browser blocked clipboard access. Copy the address bar URL instead.");
+    }
   };
 
-  const handleCopyMarkdown = () => {
-    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
-    const seoMatch = firstEntryId
-      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
-      : undefined;
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
-    const url = seoMatch
-      ? `${siteUrl}/watch-order/${seoMatch.slug}`
-      : window.location.href;
-    const lines = [
-      `### ${data.franchise} Watch Order (${activePath?.name || "Optimal"})`,
-      ``,
-      `| # | Title | Format | Eps | Tier |`,
-      `|---|---|---|---|---|`,
-      ...pathEntries.slice(0, 25).map((e, i) =>
-        `| ${i + 1} | ${e.title.replace(/\|/g, "/")} | ${e.format} | ${e.episodeCount || 1} | ${e.tier} |`
-      ),
-      ``,
-      `Full interactive timeline & filler guide: [MyAniWatchOrder](${url})`,
-    ];
-    navigator.clipboard.writeText(lines.join("\n"));
-    setMdCopied(true);
-    setTimeout(() => setMdCopied(false), 1800);
+  const handleCopyMarkdown = async () => {
+    const url = currentShareUrl();
+    const markdown = buildRedditMarkdown(
+      pathEntries.map((e) => ({
+        title: e.title,
+        format: e.format,
+        episodeCount: e.episodeCount,
+        tier: e.tier,
+        note: e.whyWatch || e.tierReason,
+      })),
+      { franchise: data.franchise, pathName: activePath?.name, url },
+    );
+    try {
+      await navigator.clipboard.writeText(markdown);
+      setCopyError(null);
+      setMdCopied(true);
+      setTimeout(() => setMdCopied(false), 1800);
+    } catch {
+      setMdCopied(false);
+      setCopyError("Copy failed — your browser blocked clipboard access.");
+    }
   };
 
   const handleExportCalendar = () => {
     const legacyEntries = pathEntries.map((e) => ({
       title: e.title,
-      episodes: e.episodeCount ?? 1,
-      durationMin: e.durationMinutes ?? 24,
+      episodeCount: e.episodeCount ?? 1,
+      durationMinutes: e.durationMinutes ?? 24,
       tier: e.tier,
     }));
-    const icsContent = generateWatchCalendarIcs(
-      data.franchise,
-      legacyEntries as any,
-      {
-        startDate: calStartDate,
-        episodesPerDay: calEpsPerDay,
-        watchStartTime: calStartTime,
-        customSchedule,
-      }
-    );
-    const slug = data.franchise.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    downloadIcsFile(`myaniwatchorder-${slug}-schedule.ics`, icsContent);
-    setIsCalOpen(false);
+    try {
+      const icsContent = generateWatchCalendarIcs(
+        data.franchise,
+        legacyEntries as Parameters<typeof generateWatchCalendarIcs>[1],
+        {
+          startDate: calStartDate,
+          episodesPerDay: calEpsPerDay,
+          watchStartTime: calStartTime,
+          customSchedule,
+        }
+      );
+      const slug = data.franchise.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      downloadIcsFile(`myaniwatchorder-${slug}-schedule.ics`, icsContent);
+      setCalError(null);
+      setIsCalOpen(false);
+    } catch (err) {
+      setCalError(
+        err instanceof Error
+          ? err.message
+          : "Couldn't build that schedule — check the custom schedule windows."
+      );
+    }
   };
 
   if (!data?.paths?.length) {
@@ -528,6 +585,31 @@ export default function FlowchartV2({
         )}
       </AnimatePresence>
 
+      {sharedActive && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3"
+        >
+          <p className="text-sm text-amber-100/90 flex-1 min-w-[220px]">
+            You&apos;re viewing a shared progress snapshot
+            {activePath ? ` on the ${activePath.name} path` : ""}. Your own
+            progress is untouched.
+          </p>
+          <button
+            onClick={applySharedProgress}
+            className="inline-flex min-h-[44px] items-center rounded-full bg-amber-500/20 px-4 text-sm font-bold text-amber-100 hover:bg-amber-500/30 transition-colors cursor-pointer"
+          >
+            Apply to my progress
+          </button>
+          <button
+            onClick={() => setSharedDismissed(true)}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-amber-500/30 px-4 text-sm font-semibold text-amber-100/80 hover:text-white transition-colors cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {/* Hero header */}
       {/* Dynamic border and ambient glow using --theme-accent */}
       <div 
@@ -559,6 +641,8 @@ export default function FlowchartV2({
                   src={heroImage}
                   alt={data.franchise}
                   franchise={data.franchise}
+                  priority
+                  size="large"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -916,7 +1000,7 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                                     index={idx + 1}
                                     isExpanded={expandedEntries.has(entry.id)}
                                     onToggle={() => toggleEntry(entry.id)}
-                                    isWatched={!!progress?.entries[entry.id]?.watched}
+                                    isWatched={isEntryWatched(entry)}
                                     onToggleWatched={() => toggleWatched(entry.id, entry as any)}
                                     onPlayTrailer={setActiveTrailerUrl}
                                     onFocus={() => {
@@ -942,7 +1026,7 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                                         index={startIndex + idx + 1}
                                         isExpanded={expandedEntries.has(entry.id)}
                                         onToggle={() => toggleEntry(entry.id)}
-                                        isWatched={!!progress?.entries[entry.id]?.watched}
+                                        isWatched={isEntryWatched(entry)}
                                         onToggleWatched={() => toggleWatched(entry.id, entry as any)}
                                         onPlayTrailer={setActiveTrailerUrl}
                                         onFocus={() => {
@@ -1038,7 +1122,7 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
 
         <SkipLedgerSignal mediaIds={(data.allEntriesFlat || []).map((entry) => entry.anilistId).filter((id): id is number => Boolean(id))} />
 
-        <ShareCard result={data} />
+        <ShareCard result={data} shareUrl={typeof window !== "undefined" ? currentShareUrl() : undefined} />
       </div>
 
       {/* Calendar modal */}
@@ -1120,6 +1204,11 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                   />
                 </div>
               </div>
+              {calError && (
+                <p role="alert" className="px-5 pt-4 text-xs font-semibold text-rose-300">
+                  {calError}
+                </p>
+              )}
               <div className="p-5 border-t border-chrono-border/40 flex justify-end gap-3 bg-chrono-surface/20">
                 <button
                   onClick={() => setIsCalOpen(false)}
@@ -1239,6 +1328,11 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                 {mdCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 {mdCopied ? "Copied Reddit/Discord Markdown!" : "Copy as Reddit / Discord Markdown"}
               </button>
+              {copyError && (
+                <p role="alert" className="text-xs font-semibold text-rose-300">
+                  {copyError}
+                </p>
+              )}
             </div>
           </div>
         </div>,

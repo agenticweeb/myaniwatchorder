@@ -86,7 +86,7 @@ export function OffYourUsualPathShelf({ onSelect }: Props) {
             Off Your Usual Path
           </h2>
           <p className="mt-0.5 text-[11px] text-chrono-text-dim">
-            You've explored {explored.join(", ")} — try {unexplored.join(", ")}
+            You&apos;ve explored {explored.join(", ")} — try {unexplored.join(", ")}
           </p>
         </div>
         <div className="hidden shrink-0 gap-1.5 opacity-0 transition-opacity group-hover/shelf:opacity-100 sm:flex">

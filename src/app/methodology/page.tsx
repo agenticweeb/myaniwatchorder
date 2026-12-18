@@ -4,7 +4,7 @@ import { ArrowLeft, CheckCircle2, Database, GitBranch, ShieldCheck, Sparkles } f
 
 export const metadata: Metadata = {
   title: "How MyAniWatchOrder Works — Sources and Methodology",
-  description: "Learn how MyAniWatchOrder combines AniList relation data, deterministic graph rules, AI-assisted arrangement, and editorial checks to build anime watch orders.",
+  description: "How MyAniWatchOrder builds watch orders: AniList relation data, hand-checked curated routes, filler ranges verified against AnimeFillerList, and honest labels on auto-generated guides.",
   alternates: { canonical: "https://aniwatchorder.cc/methodology" },
 };
 
@@ -36,17 +36,17 @@ export default function MethodologyPage() {
     <main className="min-h-dvh relative flex flex-col">
       <div className="sticky top-0 z-50 border-b border-chrono-border/20 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto w-full max-w-4xl px-4 py-3">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-chrono-text-muted transition-colors hover:text-white">
+          <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-chrono-text-muted transition-colors hover:text-white">
             <ArrowLeft className="h-4 w-4" /> Back to MyAniWatchOrder
           </Link>
         </div>
       </div>
 
       <article className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
-        <p className="text-[10px] font-black uppercase tracking-[0.25em] text-chrono-primary">Sources &amp; methodology</p>
+        <p className="text-xs font-black uppercase tracking-[0.25em] text-chrono-primary">Sources &amp; methodology</p>
         <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white break-words sm:text-5xl">How MyAniWatchOrder builds a watch order</h1>
         <p className="mt-5 max-w-3xl text-base leading-8 text-chrono-text-muted">
-          MyAniWatchOrder is designed for anime fans who want more than a generic chatbot answer. It combines a verified relation graph with deterministic validation and AI-assisted explanation, then presents the result as a route you can actually follow.
+          Short version: guides are built from AniList relation data, checked by validation rules, and labeled human-curated or auto-generated. Watch-order guides & filler lists only — no video streams.
         </p>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -60,12 +60,41 @@ export default function MethodologyPage() {
         </div>
 
         <section className="mt-10 rounded-2xl border border-chrono-border/25 bg-chrono-surface/25 p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-white">What “human-reviewed” means here</h2>
+          <h2 className="text-xl font-bold text-white">Human-curated vs. auto-generated guides</h2>
           <p className="mt-3 text-sm leading-7 text-chrono-text-muted">
-            The editorial route notes on the Fate, Monogatari, Steins;Gate, Gundam Universal Century, One Piece, Naruto, Bleach, Dragon Ball, Evangelion, and JoJo pages are deliberately separate from generated timeline output. They explain the viewing problem in plain language and should be checked against the displayed route whenever a franchise changes. The generated graph remains the source for current entry metadata; editorial notes explain how to choose a path.
+            Every guide page is labeled. <strong className="text-white">Human-curated guides</strong> (currently
+            Fate, Re:Zero, JoJo, One Piece, Naruto, Bleach, Monogatari, Steins;Gate, Gundam Universal Century,
+            Evangelion, and Attack on Titan) follow a hand-checked route stored in the codebase: entry order,
+            tiers, and spoiler-safe notes were written and verified by a person, and that route is the source
+            of truth — automation only enriches it with current AniList metadata (covers, scores, status).
+            If live data is unavailable, a curated guide still renders from that stored route.
           </p>
           <p className="mt-3 text-sm leading-7 text-chrono-text-muted">
-            If you spot a wrong relationship, missing entry, or misleading recommendation, use the feedback control on the site. Corrections are more valuable than adding another generic page.
+            <strong className="text-white">Auto-generated guides</strong> are built per request from the AniList
+            relation graph, arranged with AI assistance under deterministic validation, and are labeled
+            “not yet human-reviewed.” AI arrangement never invents titles or IDs outside the verified graph;
+            if AI output is incomplete, the guide falls back to deterministic graph order and says so on the
+            page. Degraded or partial guides show a warning and omit episode totals rather than presenting
+            incomplete counts as complete.
+          </p>
+          <h3 className="mt-6 text-base font-bold text-white">Reference sources</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-7 text-chrono-text-muted">
+            <li>AniList — relation graph (sequel/prequel/side-story edges), episode counts, formats, status.</li>
+            <li>MyAnimeList — cross-checked IDs and episode data where AniList is ambiguous.</li>
+            <li>AnimeFillerList — episode-level filler/canon classifications for filler lists, diffed against our arc maps by an automated verification script before changes ship.</li>
+            <li>Community wiki consensus (e.g. r/anime and franchise wikis) — the bar curated routes are checked against.</li>
+          </ul>
+          <h3 className="mt-6 text-base font-bold text-white">When orders disagree</h3>
+          <p className="mt-2 text-sm leading-7 text-chrono-text-muted">
+            Some franchises have no consensus order (Fate Zero-first vs. stay-night-first, Monogatari novel
+            vs. release order, Gundam 0079 TV vs. movie trilogy). Curated guides pick one route, name the
+            other camp in a route-debate note, and flag contested placements in the list itself instead of
+            pretending agreement exists. If a placement is unverified, the entry says so rather than
+            presenting a guessed ID or order as fact.
+          </p>
+          <p className="mt-3 text-sm leading-7 text-chrono-text-muted">
+            If you spot a wrong relationship, missing entry, or misleading recommendation, use the feedback
+            control on the site. Corrections are more valuable than adding another generic page.
           </p>
         </section>
 
@@ -73,7 +102,7 @@ export default function MethodologyPage() {
           <h2 className="text-xl font-bold text-white">Explore the guides</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {["fate-series", "monogatari-series", "steins-gate", "gundam-uc", "one-piece", "naruto", "bleach", "dragon-ball", "neon-genesis-evangelion", "jojo-bizarre-adventure"].map((slug) => (
-              <Link key={slug} href={`/watch-order/${slug}`} className="inline-flex items-center gap-2 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-4 py-2 text-xs font-bold text-chrono-primary hover:bg-chrono-primary/20">
+              <Link key={slug} href={`/watch-order/${slug}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-4 text-sm font-bold text-chrono-primary hover:bg-chrono-primary/20">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {slug.replaceAll("-", " ")}
               </Link>

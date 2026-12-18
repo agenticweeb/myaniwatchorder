@@ -39,46 +39,6 @@ export function estimateTime(episodes: number, durationMin: number = 24): string
   return `~${hours}h`;
 }
 
-// Generate share text for X (Twitter)
-export function generateShareText(
-  franchise: string,
-  entries: any[],
-  timeBudget: string
-): string {
-  const essential = entries.filter((e) => e.tier === "essential").length;
-  const total = entries.length;
-  const skipped = entries.filter((e) => e.tier === "skip").length;
-
-  return (
-    `Just planned my ${franchise} watch journey on MyAniWatchOrder 🎯\n\n` +
-    `📺 ${essential}/${total} essential entries\n` +
-    `⏱ ${timeBudget} budget\n` +
-    `🚫 ${skipped} smart skips identified\n\n` +
-    `Never watch anime wrong again → myaniwatchorder.app`
-  );
-}
-
-// Compress data for URL sharing (base64 encode)
-export function compressToUrl(data: any): string {
-  const json = JSON.stringify(data);
-  if (typeof window !== "undefined") {
-    return btoa(encodeURIComponent(json));
-  }
-  return Buffer.from(json).toString("base64");
-}
-
-// Decompress from URL hash
-export function decompressFromUrl(str: string): any {
-  try {
-    if (typeof window !== "undefined") {
-      return JSON.parse(decodeURIComponent(atob(str)));
-    }
-    return JSON.parse(Buffer.from(str, "base64").toString());
-  } catch {
-    return null;
-  }
-}
-
 /**
  * Safely extracts and cleans a JSON string returned by an LLM,
  * removing markdown wrappers or surrounding conversational text.

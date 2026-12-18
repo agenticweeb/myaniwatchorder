@@ -4,6 +4,7 @@ import { z } from "zod";
 import { generateIntelligentWatchOrder } from "@/lib/ai/orchestrator";
 import { queryAniList, searchAniList } from "@/lib/anilist-client";
 import { redis } from "@/lib/redis";
+import { decideCacheGate, SNAPSHOT_TTL_SECONDS } from "@/lib/cache-gate";
 import type { AnimeSearchResult } from "@/types";
 import type { WatchOrderResultV2 } from "@/types/intelligent";
 import { AniListUnavailableError } from "@/lib/knowledge/relation-graph";
@@ -466,19 +467,26 @@ export async function generateWatchOrderAction(
     ).length || 0;
     const enrichmentRate = totalEntries > 0 ? entriesWithImages / totalEntries : 0;
 
-    const degradedGraph = result.result.warnings?.some((warning) => warning.includes("rate-limited graph expansion")) || false;
-    const cacheTtl = enrichmentRate < 0.5 || degradedGraph ? 3600 : 604800;
+    // Degraded gate: AI-failed deterministic fallbacks, truncated/partial
+    // graphs, and low-enrichment results cache SHORT (1h) and never write
+    // or overwrite the 30-day snapshot. Only fully verified results earn
+    // the 7-day cache + snapshot (see src/lib/cache-gate.ts).
+    const gate = decideCacheGate({
+      provider: result.provider,
+      warnings: result.result.warnings,
+      enrichmentRate,
+    });
 
-    if (enrichmentRate < 0.5) {
+    if (gate.degraded) {
       console.warn(
-        `⚠️ Low enrichment for ${validated.animeName}: ${entriesWithImages}/${totalEntries} entries have images — caching 1h for self-heal`
+        `⚠️ Degraded result for ${validated.animeName} (${gate.reasons.join(", ")}) — caching ${gate.ttlSeconds}s, snapshot untouched`
       );
     }
 
     try {
-      await redis.set(cacheKey, { result: result.result, provider: result.provider, latency: result.latency }, { ex: cacheTtl });
-      if (!degradedGraph) {
-        await redis.set(snapshotKey, { result: result.result, provider: result.provider, prefHash }, { ex: 2592000 });
+      await redis.set(cacheKey, { result: result.result, provider: result.provider, latency: result.latency }, { ex: gate.ttlSeconds });
+      if (gate.writeSnapshot) {
+        await redis.set(snapshotKey, { result: result.result, provider: result.provider, prefHash }, { ex: SNAPSHOT_TTL_SECONDS });
       }
     } catch {
       /* Redis write failure is non-fatal */

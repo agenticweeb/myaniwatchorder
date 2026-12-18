@@ -19,7 +19,7 @@ export function NarrativeLoader({ franchiseQuery, estimatedTotalMs = 15000 }: Na
   const scaleFactor = estimatedTotalMs / totalNarrativeMs;
 
   useEffect(() => {
-    let timeouts: NodeJS.Timeout[] = [];
+    const timeouts: NodeJS.Timeout[] = [];
     let accumulatedMs = 0;
     
     narrative.phases.forEach((phase, index) => {

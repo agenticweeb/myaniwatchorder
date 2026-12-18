@@ -58,7 +58,24 @@ function parseArcMapFile(filePath) {
     }
     arcs.push({ id, name, order, importance, ranges });
   }
-  return { franchiseName, arcs };
+  // Scattered-episode filler ranges (Detective Conan) live outside arcs.
+  const fillerRanges = [];
+  const fillerBlock = src.match(/fillerRanges:\s*\[([\s\S]*?)\n\s*\],/);
+  if (fillerBlock) {
+    const rangeRegex = /startEpisode:\s*(\d+)\s*,\s*endEpisode:\s*(\d+|Infinity)/g;
+    let m;
+    while ((m = rangeRegex.exec(fillerBlock[1])) !== null) {
+      fillerRanges.push({
+        start: Number(m[1]),
+        end: m[2] === "Infinity" ? Infinity : Number(m[2]),
+      });
+    }
+  }
+  const verifiedThrough = Number(
+    src.match(/fillerVerifiedThrough:\s*(\d+)/)?.[1] || 0
+  );
+
+  return { franchiseName, arcs, fillerRanges, verifiedThrough };
 }
 
 function checkStructure(file, parsed) {
@@ -161,7 +178,7 @@ async function main() {
       console.error(`❌ [STRUCTURE] ${file} (${parsed.franchiseName}):`);
       for (const e of errors) console.error(`   - ${e}`);
     } else {
-      console.log(`✅ [STRUCTURE] ${file}: ${parsed.arcs.length} arcs, Eps 1-${maxEp}, ${skippableArcs.length} skippable arcs`);
+      console.log(`✅ [STRUCTURE] ${file}: ${parsed.arcs.length} arcs, Eps 1-${maxEp}, ${skippableArcs.length} skippable arcs${parsed.fillerRanges?.length ? `, ${parsed.fillerRanges.length} filler ranges` : ""}`);
     }
 
     if (syncCheck && AFL_SLUG_BY_FILE[file]) {
@@ -173,33 +190,45 @@ async function main() {
           continue;
         }
 
-        // Build map of episodes we currently mark skippable
+        // Episodes we flag as filler: skippable arcs + fillerRanges.
+        // "recommended" arcs (e.g. One Piece G-8) are acknowledged filler
+        // we deliberately tell viewers to keep — not a mismatch.
         const ourSkippable = new Set();
         for (const arc of skippableArcs) {
           for (const r of arc.ranges) {
             for (let ep = r.start; ep <= r.end; ep++) ourSkippable.add(ep);
           }
         }
+        for (const r of parsed.fillerRanges || []) {
+          for (let ep = r.start; ep <= r.end; ep++) ourSkippable.add(ep);
+        }
+        const acknowledgedFiller = new Set(ourSkippable);
+        for (const arc of parsed.arcs.filter((a) => a.importance === "recommended")) {
+          for (const r of arc.ranges) {
+            for (let ep = r.start; ep <= r.end; ep++) acknowledgedFiller.add(ep);
+          }
+        }
+        const syncMaxEp = Math.max(maxEp, parsed.verifiedThrough || 0);
 
         const aflFiller = [];
         const missedFiller = [];
         const falsePositiveMixedOrCanon = [];
 
         for (const [ep, type] of episodes.entries()) {
-          if (ep > maxEp) continue; // ongoing shows (e.g. One Piece / Conan) may have newer episodes
+          if (ep > syncMaxEp) continue; // past the verified range: airing/unverified tail
           const isPureFiller = type.toLowerCase() === "filler";
           if (isPureFiller) {
             aflFiller.push(ep);
-            if (!ourSkippable.has(ep)) missedFiller.push(ep);
+            if (!acknowledgedFiller.has(ep)) missedFiller.push(ep);
           } else if (ourSkippable.has(ep)) {
             falsePositiveMixedOrCanon.push({ ep, type });
           }
         }
 
         if (missedFiller.length === 0 && falsePositiveMixedOrCanon.length === 0) {
-          console.log(`   ✅ [SYNC] Matches ${aflSlug} (${aflFiller.length} pure filler eps in range 1-${maxEp})`);
+          console.log(`   ✅ [SYNC] Matches ${aflSlug} (${aflFiller.length} pure filler eps in range 1-${syncMaxEp})`);
         } else {
-          const skipModeNote = skippableArcs.length === 0 ? " (currently saga-only, 0 skippable arcs)" : "";
+          const skipModeNote = acknowledgedFiller.size === 0 ? " (currently saga-only, 0 filler flagged)" : "";
           console.warn(`   ⚠️  [SYNC] ${file}${skipModeNote}: AFL pure filler=${aflFiller.length}, ours=${ourSkippable.size}`);
           if (missedFiller.length > 0) {
             console.warn(`      Missed pure filler (${missedFiller.length} eps): ${compressRanges(missedFiller).join(", ")}`);
@@ -211,7 +240,7 @@ async function main() {
                 .join(", ")}`
             );
           }
-          if (skippableArcs.length > 0) {
+          if (acknowledgedFiller.size > 0) {
             // Strict check: if a map claims to be a filler list (has skippable arcs), mismatches fail --sync-check
             hasFailure = true;
           }

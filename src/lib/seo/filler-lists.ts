@@ -1,16 +1,16 @@
-import { onePieceArcMap } from "@/data/arc-maps/one-piece";
-import { narutoArcMap } from "@/data/arc-maps/naruto";
-import { shippudenArcMap } from "@/data/arc-maps/naruto-shippuden";
-import { bleachArcMap } from "@/data/arc-maps/bleach";
-import { dragonBallArcMap } from "@/data/arc-maps/dragon-ball";
-import { dragonBallZArcMap } from "@/data/arc-maps/dragon-ball-z";
-import { dragonBallGTArcMap } from "@/data/arc-maps/dragon-ball-gt";
-import { dragonBallSuperArcMap } from "@/data/arc-maps/dragon-ball-super";
-import { gintamaArcMap } from "@/data/arc-maps/gintama";
-import { gintamaPrimeArcMap } from "@/data/arc-maps/gintama-prime";
-import { gintamaDegreesArcMap } from "@/data/arc-maps/gintama-degrees";
-import { fairyTailArcMap } from "@/data/arc-maps/fairy-tail";
-import { detectiveConanArcMap } from "@/data/arc-maps/detective-conan";
+import { onePieceArcMap } from "../../data/arc-maps/one-piece.ts";
+import { narutoArcMap } from "../../data/arc-maps/naruto.ts";
+import { shippudenArcMap } from "../../data/arc-maps/naruto-shippuden.ts";
+import { bleachArcMap } from "../../data/arc-maps/bleach.ts";
+import { dragonBallArcMap } from "../../data/arc-maps/dragon-ball.ts";
+import { dragonBallZArcMap } from "../../data/arc-maps/dragon-ball-z.ts";
+import { dragonBallGTArcMap } from "../../data/arc-maps/dragon-ball-gt.ts";
+import { dragonBallSuperArcMap } from "../../data/arc-maps/dragon-ball-super.ts";
+import { gintamaArcMap } from "../../data/arc-maps/gintama.ts";
+import { gintamaPrimeArcMap } from "../../data/arc-maps/gintama-prime.ts";
+import { gintamaDegreesArcMap } from "../../data/arc-maps/gintama-degrees.ts";
+import { fairyTailArcMap } from "../../data/arc-maps/fairy-tail.ts";
+import { detectiveConanArcMap } from "../../data/arc-maps/detective-conan.ts";
 import type { FranchiseArcMap } from "@/types/arc-map";
 
 export interface FillerListEntry {
@@ -25,7 +25,7 @@ export const FILLER_LISTS: FillerListEntry[] = [
     slug: "one-piece",
     watchOrderSlug: "one-piece",
     arcMap: onePieceArcMap,
-    description: "Complete One Piece saga and episode breakdown from East Blue through Egghead — track every major story arc cleanly.",
+    description: "One Piece filler list: 83 skippable filler episodes flagged arc by arc (Warship Island to Uta's Past), G-8 marked worth watching, verified against AnimeFillerList.",
   },
   {
     slug: "naruto",
@@ -96,7 +96,7 @@ export const FILLER_LISTS: FillerListEntry[] = [
     slug: "detective-conan",
     watchOrderSlug: "detective-conan",
     arcMap: detectiveConanArcMap,
-    description: "Detective Conan (Case Closed) main-plot & Black Organization arc guide to navigate 1,100+ episodes.",
+    description: "Detective Conan filler list: 584 anime-original episodes flagged through ep 1,225 (verified against AnimeFillerList), plus the Black Organization era map.",
   },
 ];
 

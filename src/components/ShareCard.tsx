@@ -2,14 +2,17 @@
 
 import React, { useRef, useState } from "react";
 import { toPng } from "html-to-image";
-import { Download, Loader2, Sparkles, Image as ImageIcon, Clock, CheckCircle, Zap } from "lucide-react";
+import { Download, Loader2, Sparkles, Image as ImageIcon, Clock, CheckCircle, } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { computeTimeSavedReceipt } from "@/lib/share/share-state";
 
 interface ShareCardProps {
   result: any; // Accepts both legacy WatchOrderResult and V2 WatchOrderResultV2
+  /** Shareable URL carrying path mode + progress (?s=), printed on the receipt. */
+  shareUrl?: string;
 }
 
-export function ShareCard({ result }: ShareCardProps) {
+export function ShareCard({ result, shareUrl }: ShareCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
 
@@ -20,11 +23,10 @@ export function ShareCard({ result }: ShareCardProps) {
   const franchise = result.franchise;
   const franchiseImage = result.franchiseImage || entries[0]?.imageUrl || "";
 
-  // Calculate Viral Metrics: Skipped Episodes & Time Saved
-  const skippedEntries = entries.filter((e: any) => e.tier === "skip" || e.isFiller);
-  const skippedEpisodes = skippedEntries.reduce((sum: number, e: any) => sum + (e.episodeCount || 1), 0);
-  const skippedMinutes = skippedEntries.reduce((sum: number, e: any) => sum + (e.episodeCount || 1) * (e.durationMinutes || 24), 0);
-  const savedHours = Math.floor(skippedMinutes / 60);
+  // Time-Saved Receipt: real episodes x real durations from the entries.
+  const receipt = computeTimeSavedReceipt(entries);
+  const skippedEpisodes = receipt.skippedEpisodes;
+  const savedHours = receipt.savedHours;
 
   // Render up to 6 key steps on the static card to avoid infinite layout clipping
   const previewLimit = 6;
@@ -70,17 +72,17 @@ export function ShareCard({ result }: ShareCardProps) {
       <div className="text-center max-w-md">
         <h3 className="font-bold text-chrono-text text-sm flex items-center justify-center gap-1.5">
           <Sparkles className="w-4 h-4 text-chrono-accent animate-pulse" />
-          Export Watch Card
+          Time-Saved Receipt
         </h3>
         <p className="text-xs text-chrono-text-dim mt-1">
-          Export your optimized path with time-saving stats. Perfect for sharing on Twitter/X, Discord, or Reddit.
+          Canon episodes kept vs filler hours skipped, computed from this exact path. The card prints your shareable link — path mode and progress included.
         </p>
       </div>
 
       <button
         onClick={handleDownload}
         disabled={downloading}
-        className="btn-primary py-2.5 px-5 text-xs font-bold inline-flex items-center gap-2 shadow-lg shadow-chrono-primary/10 transition-transform active:scale-95"
+        className="btn-primary min-h-[44px] px-5 text-sm font-bold inline-flex items-center gap-2 shadow-lg shadow-chrono-primary/10 transition-transform active:scale-95"
       >
         {downloading ? (
           <>
@@ -90,7 +92,7 @@ export function ShareCard({ result }: ShareCardProps) {
         ) : (
           <>
             <Download className="w-4 h-4" />
-            <span>Download Brag Card</span>
+            <span>Download receipt</span>
           </>
         )}
       </button>
@@ -125,7 +127,7 @@ export function ShareCard({ result }: ShareCardProps) {
               )}
               <div>
                 <span className="text-[10px] font-black tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-2.5 py-1 rounded-md">
-                  Anime Journey Map
+                  Time-Saved Receipt
                 </span>
                 <h2 className="text-3xl font-extrabold text-white mt-2 tracking-tight">
                   {franchise}
@@ -149,25 +151,28 @@ export function ShareCard({ result }: ShareCardProps) {
           </div>
 
           {/* VIRAL BRAG METRICS BLOCK */}
-          {savedHours > 0 || skippedEpisodes > 0 ? (
-            <div className="my-6 p-5 rounded-xl bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 flex items-center justify-between relative z-10">
-              <div className="flex flex-col items-center text-center w-1/2">
-                <span className="text-4xl font-black text-white">{skippedEpisodes}</span>
-                <span className="text-xs text-zinc-400 uppercase tracking-wider mt-1">Episodes Skipped</span>
-              </div>
-              <div className="w-px h-12 bg-white/10 mx-4" />
-              <div className="flex flex-col items-center text-center w-1/2">
-                <span className="text-4xl font-black text-indigo-400 flex items-center gap-1">
-                  <Clock className="w-6 h-6" /> {savedHours}h
-                </span>
-                <span className="text-xs text-zinc-400 uppercase tracking-wider mt-1">Time Saved</span>
-              </div>
+          <div className="my-6 p-5 rounded-xl bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 flex items-center justify-between relative z-10">
+            <div className="flex flex-col items-center text-center w-1/3">
+              <span className="text-4xl font-black text-emerald-400">{receipt.canonEpisodes}</span>
+              <span className="text-xs text-zinc-400 uppercase tracking-wider mt-1">Canon Episodes Kept</span>
             </div>
-          ) : (
-            <div className="my-6 p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center gap-3 relative z-10">
-              <CheckCircle className="w-6 h-6 text-emerald-400" />
-              <span className="text-lg font-black text-white uppercase tracking-wider">100% Canon Path · Zero Filler</span>
+            <div className="w-px h-12 bg-white/10 mx-4" />
+            <div className="flex flex-col items-center text-center w-1/3">
+              <span className="text-4xl font-black text-white">{skippedEpisodes}</span>
+              <span className="text-xs text-zinc-400 uppercase tracking-wider mt-1">Filler Episodes Skipped</span>
             </div>
+            <div className="w-px h-12 bg-white/10 mx-4" />
+            <div className="flex flex-col items-center text-center w-1/3">
+              <span className="text-4xl font-black text-indigo-400 flex items-center gap-1">
+                <Clock className="w-6 h-6" /> {savedHours}h
+              </span>
+              <span className="text-xs text-zinc-400 uppercase tracking-wider mt-1">Time Saved</span>
+            </div>
+          </div>
+          {skippedEpisodes === 0 && (
+            <p className="mb-6 flex items-center justify-center gap-2 text-sm font-semibold text-emerald-300 relative z-10">
+              <CheckCircle className="w-4 h-4" /> No skippable entries in this path
+            </p>
           )}
 
           {/* Preview list */}
@@ -248,10 +253,11 @@ export function ShareCard({ result }: ShareCardProps) {
               <span className="font-extrabold text-sm tracking-tight text-white">MyAniWatchOrder</span>
             </div>
 
-            <div className="text-right">
-              <span className="text-[10px] text-zinc-500 block uppercase font-bold tracking-wider">Created by</span>
-              <span className="text-xs font-black text-indigo-400 tracking-widest uppercase">agenticweeb</span>
-              <span className="text-[9px] text-zinc-500 block mt-0.5 font-semibold">aniwatchorder.cc</span>
+            <div className="text-right max-w-[420px]">
+              <span className="text-[10px] text-zinc-500 block uppercase font-bold tracking-wider">This exact path + progress</span>
+              <span className="text-[11px] font-semibold text-indigo-300 break-all">
+                {shareUrl || "aniwatchorder.cc"}
+              </span>
             </div>
           </div>
         </div>

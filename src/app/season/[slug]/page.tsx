@@ -10,6 +10,7 @@ import {
 } from "@/lib/anilist/get-season-anime";
 import { SuggestionImage } from "@/components/SuggestionImage";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
+import { seasonLinks } from "@/lib/seo/internal-links";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -30,14 +31,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: `${seasonName} ${parsed.seasonYear} Anime Watch Orders — MyAniWatchOrder`,
-    description: `Every notable ${seasonName} ${parsed.seasonYear} anime with instant spoiler-safe watch order generation. Scores, genres, airing status, and smart-skip tiers for ${seasonName} ${parsed.seasonYear} shows.`,
+    description: `${seasonName} ${parsed.seasonYear} anime with scores and airing status, each linked to its spoiler-safe watch order. Guides only — no video streams.`,
     alternates: {
       canonical: `https://aniwatchorder.cc/season/${slug}`,
     },
     openGraph: {
       title: `${seasonName} ${parsed.seasonYear} Anime — Watch Orders`,
-      description: `Spoiler-safe watch orders for ${seasonName} ${parsed.seasonYear} anime. Any show, one click.`,
+      description: `Spoiler-safe watch orders for ${seasonName} ${parsed.seasonYear} anime.`,
+      url: `https://aniwatchorder.cc/season/${slug}`,
       type: "article",
+      images: [
+        {
+          url: `https://aniwatchorder.cc/api/og?franchise=${encodeURIComponent(`${seasonName} ${parsed.seasonYear} Anime`)}&tier=Season`,
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${seasonName} ${parsed.seasonYear} Anime — Watch Orders`,
+      description: `Spoiler-safe watch orders for ${seasonName} ${parsed.seasonYear} anime.`,
+      images: [
+        `https://aniwatchorder.cc/api/og?franchise=${encodeURIComponent(`${seasonName} ${parsed.seasonYear} Anime`)}&tier=Season`,
+      ],
     },
   };
 }
@@ -56,7 +73,7 @@ export default async function SeasonPage({ params }: Props) {
     <main className="min-h-dvh relative flex flex-col">
       <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
+          <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to MyAniWatchOrder
           </Link>
@@ -65,19 +82,20 @@ export default async function SeasonPage({ params }: Props) {
 
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
         <div className="mb-8">
-          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-chrono-primary">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-chrono-primary">
             {isCurrent ? "Currently Airing" : "Archive"}
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-2">
             {seasonName} {parsed.seasonYear} Anime — Watch Orders
           </h1>
           <p className="text-chrono-text-muted text-sm mt-3 max-w-2xl leading-relaxed">
-            Every notable {seasonName} {parsed.seasonYear} anime with instant spoiler-safe
-            watch order generation. Click any show to get its full order — filler
-            skipping, episode counts, and real finish dates included.
+            The {seasonName} {parsed.seasonYear} lineup, ranked by AniList
+            popularity. Pick a show for its full watch order — skip tiers,
+            episode counts, and a finish date at your pace. Watch-order
+            guides &amp; filler lists only — no video streams.
           </p>
           {isCurrent && (
-            <p className="text-[11px] text-chrono-text-dim mt-2">
+            <p className="text-xs text-chrono-text-dim mt-2">
               Updated automatically as the season progresses · {shows.length} shows tracked
             </p>
           )}
@@ -143,13 +161,39 @@ export default async function SeasonPage({ params }: Props) {
 
         <div className="mt-12 glass-card rounded-2xl border border-chrono-border/20 p-6 text-center">
           <p className="text-sm text-chrono-text-muted">
-            Looking for a franchise not listed here?{" "}
-            <Link href="/" className="text-chrono-primary font-bold hover:underline">
+            Not seeing your show?{" "}
+            <Link href="/" className="inline-flex min-h-[44px] items-center text-chrono-primary font-bold hover:underline">
               Search any anime
             </Link>{" "}
-            — we cover every franchise, obscure or mainstream.
+            or browse the{" "}
+            <Link href="/watch-order" className="inline-flex min-h-[44px] items-center text-chrono-primary font-bold hover:underline">
+              franchise guides
+            </Link>
+            .
           </p>
         </div>
+
+        <nav aria-label="Related guides" className="mt-10 space-y-3">
+          <h2 className="text-lg font-bold text-white">Related guides</h2>
+          <ul className="flex flex-wrap gap-2">
+            {[
+              ...seasonLinks(getCurrentSeasonSlug(), getPreviousSeasonSlug()).filter(
+                (link) => link.href !== `/season/${slug}`
+              ),
+              { href: "/watch-order", label: "All watch order guides" },
+              { href: "/filler-list", label: "All filler lists" },
+            ].map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/40 bg-white/5 px-4 text-sm font-semibold text-chrono-text-muted hover:text-white hover:border-chrono-primary/50 transition-colors"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </main>
   );

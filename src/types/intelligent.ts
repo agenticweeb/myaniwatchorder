@@ -71,6 +71,10 @@ export interface InnerOrder {
   totalEpisodes: number;
   canonEpisodes: number;
   fillerEpisodes: number;
+  /** True when episode data stops early (e.g. Jikan page cap) — totals are partial. */
+  truncated?: boolean;
+  /** Where the ranges came from: "arc-map" | "jikan". */
+  source?: string;
   ranges: InnerEpisodeRange[];
   skipEpisodes: number[]; // explicit list for quick lookup
   watchEpisodes: number[]; // explicit list

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ProgressSync } from "@/components/ProgressSync";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     template: "%s · MyAniWatchOrder",
   },
   description:
-    "Generate spoiler-safe, database-grounded anime watch orders for any franchise. Skip filler, calculate exact finish dates, and map complex timelines like Fate, Monogatari, and Gundam in seconds.",
+    "Spoiler-safe anime watch orders and filler lists, checked against AniList data. Watch-order guides & filler lists only — no video streams.",
   applicationName: "MyAniWatchOrder",
   authors: [{ name: "agenticweeb", url: "https://x.com/agenticweeb" }],
   keywords: [
@@ -79,18 +80,29 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    title: "MyAniWatchOrder — Never Watch Anime In The Wrong Order Again",
+    title: "MyAniWatchOrder — Anime Watch Order Guides & Filler Lists",
     description:
-      "The ultimate grounded watch-order engine. AI-powered pathfinding, relation graph mapping, and smart skip for any anime franchise.",
+      "Spoiler-safe watch orders for Fate, Monogatari, Gundam and more, with episode-level filler lists. Guides only — no video streams.",
     siteName: "MyAniWatchOrder",
     url: siteUrl,
+    images: [
+      {
+        url: `${siteUrl}/api/og?franchise=${encodeURIComponent("Anime Watch Order Guides")}`,
+        width: 1200,
+        height: 630,
+        alt: "MyAniWatchOrder — anime watch order guides and filler lists",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     creator: "@agenticweeb",
     title: "MyAniWatchOrder — Anime Watch Order Engine",
     description:
-      "Spoiler-safe paths, smart skip, and real finish dates for any franchise.",
+      "Spoiler-safe watch orders and filler lists. Guides only — no video streams.",
+    images: [
+      `${siteUrl}/api/og?franchise=${encodeURIComponent("Anime Watch Order Guides")}`,
+    ],
   },
   robots: {
     index: true,
@@ -135,6 +147,7 @@ export default function RootLayout({
             <Providers>
               <ProgressSync />
               {children}
+              <SiteFooter />
             </Providers>
           </NuqsAdapter>
         </div>

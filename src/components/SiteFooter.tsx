@@ -1,0 +1,47 @@
+import Link from "next/link";
+import {
+  getCurrentSeasonSlug,
+  getPreviousSeasonSlug,
+} from "@/lib/anilist/get-season-anime";
+import { seasonLinks } from "@/lib/seo/internal-links";
+
+/**
+ * Server-rendered internal-link cluster on every page: indexes, current
+ * + previous season, about/methodology, legal. Together with the
+ * /watch-order and /filler-list directories (which list every guide),
+ * this leaves zero sitemap URLs orphaned.
+ */
+export function SiteFooter() {
+  const seasons = seasonLinks(getCurrentSeasonSlug(), getPreviousSeasonSlug());
+  const links = [
+    { href: "/watch-order", label: "All watch order guides" },
+    { href: "/filler-list", label: "All filler lists" },
+    ...seasons,
+    { href: "/about", label: "About" },
+    { href: "/methodology", label: "Methodology" },
+    { href: "/privacy", label: "Privacy" },
+    { href: "/terms", label: "Terms" },
+  ];
+  return (
+    <footer className="relative z-10 border-t border-chrono-border/20 mt-16">
+      <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-8 space-y-4">
+        <nav aria-label="Site" className="flex flex-wrap gap-x-2 gap-y-1">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-semibold text-chrono-text-muted hover:text-white transition-colors"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <p className="text-xs text-chrono-text-dim">
+          MyAniWatchOrder — watch-order guides &amp; filler lists only, no
+          video streams. Episode data from AniList; filler ranges checked
+          against AnimeFillerList.
+        </p>
+      </div>
+    </footer>
+  );
+}
