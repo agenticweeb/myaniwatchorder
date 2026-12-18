@@ -8,9 +8,11 @@
     "prebuild": "node scripts/verify-filler-maps.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "verify:filler": "node scripts/verify-filler-maps.mjs",
-    "verify:filler:sync": "node scripts/verify-filler-maps.mjs --sync-check"
+    "verify:filler:sync": "node scripts/verify-filler-maps.mjs --sync-check",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.110",

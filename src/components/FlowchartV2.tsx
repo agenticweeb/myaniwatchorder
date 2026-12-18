@@ -65,6 +65,7 @@ import { SkipLedgerSignal } from "@/components/SkipLedgerSignal";
 import { computeDNA } from "@/lib/dna";
 import { RouteBrief } from "@/components/RouteBrief";
 import { saveRouteSnapshot } from "@/lib/route-snapshots";
+import { buildRedditMarkdown } from "@/lib/share/reddit-markdown";
 
 interface FlowchartV2Props {
   data: WatchOrderResultV2;
@@ -203,6 +204,7 @@ export default function FlowchartV2({
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   const [mdCopied, setMdCopied] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isCalOpen && !isShareOpen && !activeTrailerUrl) return;
@@ -422,7 +424,7 @@ export default function FlowchartV2({
     setIsShareOpen(false);
   };
 
-  const handleCopyLink = () => {
+  const handleCopyLink = async () => {
     // Same URL logic as the other share functions
     const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
     const seoMatch = firstEntryId
@@ -431,15 +433,21 @@ export default function FlowchartV2({
     const url = seoMatch
       ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
       : window.location.href;
-    navigator.clipboard.writeText(url);
-    setLinkCopied(true);
-    setTimeout(() => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopyError(null);
+      setLinkCopied(true);
+      setTimeout(() => {
+        setLinkCopied(false);
+        setIsShareOpen(false);
+      }, 1500);
+    } catch {
       setLinkCopied(false);
-      setIsShareOpen(false);
-    }, 1500);
+      setCopyError("Copy failed — your browser blocked clipboard access. Copy the address bar URL instead.");
+    }
   };
 
-  const handleCopyMarkdown = () => {
+  const handleCopyMarkdown = async () => {
     const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
     const seoMatch = firstEntryId
       ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
@@ -448,20 +456,25 @@ export default function FlowchartV2({
     const url = seoMatch
       ? `${siteUrl}/watch-order/${seoMatch.slug}`
       : window.location.href;
-    const lines = [
-      `### ${data.franchise} Watch Order (${activePath?.name || "Optimal"})`,
-      ``,
-      `| # | Title | Format | Eps | Tier |`,
-      `|---|---|---|---|---|`,
-      ...pathEntries.slice(0, 25).map((e, i) =>
-        `| ${i + 1} | ${e.title.replace(/\|/g, "/")} | ${e.format} | ${e.episodeCount || 1} | ${e.tier} |`
-      ),
-      ``,
-      `Full interactive timeline & filler guide: [MyAniWatchOrder](${url})`,
-    ];
-    navigator.clipboard.writeText(lines.join("\n"));
-    setMdCopied(true);
-    setTimeout(() => setMdCopied(false), 1800);
+    const markdown = buildRedditMarkdown(
+      pathEntries.map((e) => ({
+        title: e.title,
+        format: e.format,
+        episodeCount: e.episodeCount,
+        tier: e.tier,
+        note: e.whyWatch || e.tierReason,
+      })),
+      { franchise: data.franchise, pathName: activePath?.name, url },
+    );
+    try {
+      await navigator.clipboard.writeText(markdown);
+      setCopyError(null);
+      setMdCopied(true);
+      setTimeout(() => setMdCopied(false), 1800);
+    } catch {
+      setMdCopied(false);
+      setCopyError("Copy failed — your browser blocked clipboard access.");
+    }
   };
 
   const handleExportCalendar = () => {
@@ -1239,6 +1252,11 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                 {mdCopied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                 {mdCopied ? "Copied Reddit/Discord Markdown!" : "Copy as Reddit / Discord Markdown"}
               </button>
+              {copyError && (
+                <p role="alert" className="text-xs font-semibold text-rose-300">
+                  {copyError}
+                </p>
+              )}
             </div>
           </div>
         </div>,

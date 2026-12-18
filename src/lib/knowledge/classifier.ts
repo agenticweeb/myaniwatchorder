@@ -51,8 +51,8 @@ const REMAKE_TITLES=["fullmetal alchemist","hunter x hunter","fruits basket","sh
 
 export function classifyAnimeShape(graph: RelationGraph, allowed: AllowedTitle[], rootTitle: string): ShapeDetectionResult {
   const lower=rootTitle.toLowerCase(); const signals=collectSignals(graph);
-  let scores: Record<AnimeShape,number>={ mega_franchise:0, long_runner:0, canon_movie_sandwich:0, route_branching:0, remake_divergence:0, single_core:0 };
-  let reasons:string[]=[];
+  const scores: Record<AnimeShape,number>={ mega_franchise:0, long_runner:0, canon_movie_sandwich:0, route_branching:0, remake_divergence:0, single_core:0 };
+  const reasons:string[]=[];
 
   // ── STRONG OVERRIDES FIRST ────────────────────────────────
   if (lower.includes("fate")) {

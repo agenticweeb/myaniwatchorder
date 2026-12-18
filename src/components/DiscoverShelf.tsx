@@ -102,7 +102,7 @@ export function DiscoverShelf({ recipe, onSelect }: DiscoverShelfProps) {
       <section>
         {header}
         <div className="glass-card flex items-center justify-between gap-4 rounded-xl p-4">
-          <span className="text-xs text-chrono-text-dim">Couldn't load this shelf.</span>
+          <span className="text-xs text-chrono-text-dim">Couldn&apos;t load this shelf.</span>
           <button
             type="button"
             onClick={() => refetch()}

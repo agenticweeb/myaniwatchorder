@@ -378,7 +378,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
             <p className="mt-5 text-center text-xs text-zinc-400">
               {mode === "login" ? (
                 <>
-                  Don't have an account?{" "}
+                  Don&apos;t have an account?{" "}
                   <button
                     type="button"
                     onClick={() => { setMode("signup"); setErrorMsg(null); setStatus("idle"); }}

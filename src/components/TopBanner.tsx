@@ -5,7 +5,7 @@ import Link from "next/link";
 import { X, Volume2, VolumeX } from "lucide-react";
 import { useWatchStore } from "@/lib/store";
 
-export function TopBanner() {
+export function TopBanner({ guideCount, fillerCount }: { guideCount: number; fillerCount: number }) {
   const [dismissed, setDismissed] = useState(false);
   const { isAudioEnabled, toggleAudio } = useWatchStore();
 
@@ -17,8 +17,8 @@ export function TopBanner() {
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
           <p className="truncate text-chrono-text-muted font-medium">
-            <span className="font-semibold text-white">37 franchise watch orders</span>
-            <span className="hidden sm:inline text-chrono-text-dim"> · 13 verified filler guides — no spoilers</span>
+            <span className="font-semibold text-white">{guideCount} franchise watch orders</span>
+            <span className="hidden sm:inline text-chrono-text-dim"> · {fillerCount} filler guides — no spoilers</span>
           </p>
           <Link
             href="/filler-list"
@@ -32,7 +32,7 @@ export function TopBanner() {
           <button
             type="button"
             onClick={toggleAudio}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-chrono-text-dim hover:text-white hover:border-white/20 transition-colors cursor-pointer"
+            className="inline-flex h-11 w-11 sm:h-7 sm:w-7 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-chrono-text-dim hover:text-white hover:border-white/20 transition-colors cursor-pointer"
             aria-label={isAudioEnabled ? "Disable audio cues" : "Enable audio cues"}
             title={isAudioEnabled ? "Mute UI cues" : "Enable UI cues"}
           >
@@ -41,7 +41,7 @@ export function TopBanner() {
           <button
             type="button"
             onClick={() => setDismissed(true)}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-chrono-text-dim hover:text-white hover:border-white/20 transition-colors cursor-pointer"
+            className="inline-flex h-11 w-11 sm:h-7 sm:w-7 items-center justify-center rounded-md border border-white/10 bg-white/[0.03] text-chrono-text-dim hover:text-white hover:border-white/20 transition-colors cursor-pointer"
             aria-label="Dismiss banner"
           >
             <X className="w-3.5 h-3.5" />

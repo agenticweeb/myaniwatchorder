@@ -950,7 +950,7 @@ function markAiringStatuses(paths: WatchOrderPathV2[], graph: RelationGraph): Wa
       ...g,
       entries: g.entries.map((e) => {
         const node = e.anilistId ? nodeMap.get(e.anilistId) : null;
-        let status = (node?.status || e.status || "").toUpperCase();
+        const status = (node?.status || e.status || "").toUpperCase();
         
         // FIX: Removed the hardcoded "season 2" string blacklist. 
         // It was breaking Jujutsu Kaisen Season 2. Trust AniList's status field.

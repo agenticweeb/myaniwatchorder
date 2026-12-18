@@ -151,6 +151,14 @@ export default async function FillerListPage({
           <h2 id="arc-table-heading" className="text-lg font-bold text-white">
             Episode-by-Episode Arc Table
           </h2>
+          <p className="text-xs leading-5 text-chrono-text-dim">
+            Status labels: <strong className="text-emerald-300">Canon</strong> (story
+            episodes), <strong className="text-sky-300">Recommended</strong> (worth
+            watching), <strong className="text-rose-300">Filler / Skip</strong>{" "}
+            (skippable). Mixed canon/filler episodes are grouped with the arc they
+            belong to — this map does not yet split manga-canon vs anime-canon at
+            the individual-episode level.
+          </p>
           <div className="overflow-x-auto rounded-2xl border border-chrono-border/30 bg-chrono-surface/35">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-[10px] uppercase tracking-wider text-chrono-text-dim">

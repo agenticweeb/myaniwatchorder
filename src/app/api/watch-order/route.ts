@@ -169,7 +169,7 @@ export async function POST(req: NextRequest) {
 
     // Resolve IDs: if id is provided from search UI, try to determine if it's anilist or mal
     let resolvedAnilistId = anilistId;
-    let resolvedMalId = malId;
+    const resolvedMalId = malId;
     if (id && !resolvedAnilistId && !resolvedMalId) {
       // Heuristic: anilist ids are usually > 10000 for recent, but we try both
       // The orchestrator will search and resolve anyway, so we pass as anilistId first

@@ -11,6 +11,9 @@ import { Compass } from "lucide-react";
 import { getEditorialGuide } from "@/lib/seo/editorial-guides";
 import { EditorialGuideSection } from "@/components/EditorialGuideSection";
 import { FILLER_LISTS } from "@/lib/seo/filler-lists";
+import { CompactOrderTable } from "@/components/CompactOrderTable";
+import { decideColdFailure } from "@/lib/cold-failure";
+import { debateLineFor } from "@/lib/share/reddit-markdown";
 
 // ISR: page renders at build time (or first request), then re-renders
 // at most every 6 hours. Googlebot gets instant HTML from the cache.
@@ -97,28 +100,15 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
         "Served from curated ground truth — live data enrichment is temporarily unavailable.",
       ];
       console.log(`🛟 Curated fallback rendered for slug page: ${franchise.name}`);
-    } else {
-      return (
-        <main className="min-h-dvh relative flex flex-col">
-          <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
-            <div className="max-w-5xl mx-auto w-full px-4 py-3">
-              <div className="flex items-center gap-4">
-                <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
-                  <ArrowLeft className="w-4 h-4" />
-                  Back to Home
-                </Link>
-                <Link href="/?tab=discover" className="inline-flex items-center gap-1.5 text-xs font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-3 py-1 rounded-full border border-chrono-primary/20">
-                  <Compass className="w-3.5 h-3.5" />
-                  Discover
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-            <h1 className="text-3xl font-extrabold mb-4">{franchise.h1}</h1>
-            <p className="text-chrono-text-muted">We're currently calculating the optimal path for this franchise. Please check back shortly.</p>
-          </div>
-        </main>
+    } else if (decideColdFailure({ hasCuratedFallback: false }) === "throw") {
+      // Cold failure with no curated fallback: throw to error.tsx.
+      // Spike-verified (see src/lib/cold-failure.ts): HTTP 500, no-store,
+      // non-indexable, retryable — never an indexable thin 200, and a 500
+      // does not drop an already-indexed page the way a 404 would.
+      // generateMetadata cannot know generation failed, but the error
+      // response replaces the document, so no indexable page is served.
+      throw new Error(
+        `Watch order for ${franchise.name} is temporarily unavailable. Please try again in a few minutes.`
       );
     }
   }
@@ -225,7 +215,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
         />
 
         <div className="mb-8 text-center">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gradient mb-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
             {franchise.h1}
           </h1>
           <p className="text-chrono-text-muted max-w-2xl mx-auto">
@@ -233,63 +223,80 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
           </p>
         </div>
 
+        {(() => {
+          const isCurated = Boolean(findCuratedFranchise(franchise.name));
+          const firstEntry = result.paths[0]?.groups?.flatMap((g) => g.entries)?.[0];
+          const debateLine = debateLineFor(franchise.name);
+          return (
+            <section
+              aria-label="Direct answer"
+              className="mx-auto mb-10 max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 text-left"
+            >
+              <p className="text-sm leading-6 text-chrono-text-muted">
+                {editorialGuide
+                  ? editorialGuide.intro
+                  : firstEntry
+                    ? `Start with ${firstEntry.title}. The full ${franchise.name} order below covers ${result.totalEntries} entries and ${result.totalEpisodes} episodes (${result.totalDuration}), with each entry tagged Essential, Recommended, Optional, or Skip.`
+                    : franchise.description}
+              </p>
+              {debateLine && (
+                <p className="mt-2 text-sm leading-6 text-chrono-text-muted">{debateLine}</p>
+              )}
+              <p className="mt-3 text-xs font-semibold text-white">
+                {isCurated
+                  ? "Human-curated guide — route checked against AniList relation data and community consensus."
+                  : "Auto-generated guide — built from AniList relation data, not yet human-reviewed."}
+              </p>
+              <p className="mt-1 text-xs text-chrono-text-dim">
+                Sources: AniList relation graph{isCurated ? ", curated route notes" : ""}.{" "}
+                <Link href="/methodology" className="font-bold text-chrono-primary hover:underline">
+                  How this guide is built
+                </Link>
+                . Watch-order guides &amp; filler lists only — no video streams.
+              </p>
+              {result.warnings?.length > 0 && (
+                <div
+                  role="alert"
+                  className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-5 text-amber-200"
+                >
+                  <strong>Heads up:</strong> {result.warnings.join(" ")}
+                </div>
+              )}
+            </section>
+          );
+        })()}
+
         <ErrorBoundary>
           <FlowchartV2 data={result} timeBudget="regular" />
         </ErrorBoundary>
 
-        {/* Full SSR Watch-Order Reference Table — ensures every entry, tier, and filler range is crawlable without JS clicks */}
+        {/* Compact SSR watch-order table + hide-titles spoiler toggle.
+            Rendered to HTML on the server; every entry is crawlable. */}
         {result.paths[0]?.groups?.length > 0 && (
-          <section className="max-w-4xl mx-auto mt-14 space-y-4" aria-labelledby="complete-order-table-title">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="complete-order-table-title" className="text-xl font-extrabold text-white">
-                Complete {franchise.name} Watch Order ({result.paths[0].name})
-              </h2>
-              <span className="text-xs text-chrono-text-dim">
-                {result.totalEntries} entries · {result.totalEpisodes} episodes · {result.totalDuration}
-              </span>
-            </div>
-            <div className="overflow-x-auto rounded-2xl border border-chrono-border/30 bg-chrono-surface/30">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-[10px] uppercase tracking-wider text-chrono-text-dim">
-                  <tr>
-                    <th className="px-4 py-3">#</th>
-                    <th className="px-4 py-3">Title</th>
-                    <th className="px-4 py-3">Format</th>
-                    <th className="px-4 py-3">Episodes</th>
-                    <th className="px-4 py-3">Tier</th>
-                    <th className="px-4 py-3">Notes</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-chrono-border/15">
-                  {result.paths[0].groups
-                    .flatMap((g) => g.entries)
-                    .map((entry, idx) => (
-                      <tr key={`${entry.id}-${idx}`} className="align-top hover:bg-white/[0.02]">
-                        <td className="px-4 py-3 font-mono text-chrono-text-dim">{idx + 1}</td>
-                        <td className="px-4 py-3 font-bold text-white">{entry.title}</td>
-                        <td className="px-4 py-3 text-chrono-text-muted">{entry.format}</td>
-                        <td className="px-4 py-3 font-mono text-chrono-text-muted">
-                          {entry.episodeRange ? `Eps ${entry.episodeRange}` : `${entry.episodeCount || 1}`}
-                        </td>
-                        <td className="px-4 py-3 uppercase font-bold text-chrono-primary">{entry.tier}</td>
-                        <td className="px-4 py-3 text-chrono-text-dim max-w-md">
-                          {entry.whyWatch || entry.tierReason}
-                          {entry.innerOrder?.ranges?.length ? (
-                            <span className="block mt-1 text-[11px] text-chrono-text-muted">
-                              Arcs:{" "}
-                              {entry.innerOrder.ranges
-                                .slice(0, 12)
-                                .map((r) => `Ep ${r.start}-${r.end} (${r.type})`)
-                                .join(" · ")}
-                            </span>
-                          ) : null}
-                        </td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
+          <CompactOrderTable
+            franchiseName={franchise.name}
+            pathName={result.paths[0].name}
+            totalEntries={result.totalEntries}
+            totalEpisodes={result.totalEpisodes}
+            totalDuration={result.totalDuration}
+            entries={result.paths[0].groups
+              .flatMap((g) => g.entries)
+              .map((entry) => ({
+                id: entry.id,
+                title: entry.title,
+                format: entry.format,
+                episodeCount: entry.episodeCount,
+                episodeRange: entry.episodeRange,
+                tier: entry.tier,
+                note: entry.whyWatch || entry.tierReason,
+                arcRanges: entry.innerOrder?.ranges?.length
+                  ? entry.innerOrder.ranges
+                      .slice(0, 12)
+                      .map((r) => `Ep ${r.start}-${r.end} (${r.type})`)
+                      .join(" · ")
+                  : undefined,
+              }))}
+          />
         )}
 
         {editorialGuide && <EditorialGuideSection guide={editorialGuide} />}

@@ -101,11 +101,13 @@ const EXCLUDE_OPTIONS: { name: string; kind: "tag" | "genre" }[] = [
   { name: "Ecchi", kind: "genre" },
 ];
 interface InteractiveSearchProps {
-  initialSuggestions: any[]; 
+  initialSuggestions: any[];
   airingAnime?: any[];
+  guideCount?: number;
+  fillerCount?: number;
 }
 
-export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: InteractiveSearchProps) {
+export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideCount, fillerCount }: InteractiveSearchProps) {
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const { play } = useAudioCue();
@@ -703,7 +705,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
               <h2 className="mt-1 text-xl font-extrabold tracking-tight text-white sm:text-2xl">Search any anime</h2>
               <p className="mt-1 text-xs text-chrono-text-muted sm:text-sm">Find a franchise, then get the watch order that makes sense.</p>
             </div>
-            <span className="hidden rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-[10px] font-bold text-violet-200 sm:inline-flex">10,000+ titles</span>
+            <span className="hidden rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-[10px] font-bold text-violet-200 sm:inline-flex">{guideCount ? `${guideCount} guides` : "Franchise guides"}</span>
           </div>
           <label htmlFor="chrono-search" className="sr-only">Search any anime title</label>
           <div role="search" aria-label="Search for an anime watch order" className="rounded-2xl border border-chrono-primary/35 bg-chrono-surface/70 p-2 shadow-2xl shadow-chrono-primary/10 ring-1 ring-white/5">
@@ -806,7 +808,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
       )}
 
       {/* Grounded Intelligence hero — supporting context follows the primary action. */}
-      {activeTab === "builder" && !selected && !finalData && <CinematicHero />}
+      {activeTab === "builder" && !selected && !finalData && <CinematicHero guideCount={guideCount} fillerCount={fillerCount} />}
 
       {/* Tab 2 Discover Stage with IMDb-Grade Filter controls */}
       {hasVisitedDiscover && (
@@ -855,12 +857,12 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
             }}
           />
           {/* CTA: Direct users to the filter section */}
-          <div className="relative overflow-hidden rounded-2xl border border-chrono-primary/30 bg-gradient-to-r from-chrono-primary/10 to-fuchsia-600/10 p-5 sm:p-6">
+          <div className="relative overflow-hidden rounded-2xl border border-chrono-primary/30 bg-chrono-primary/10 p-5 sm:p-6">
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <h3 className="text-base sm:text-lg font-bold text-white">Find your next favorite</h3>
                 <p className="text-xs text-chrono-text-muted mt-1">
-                  Filter 10,000+ anime by genre, score, era, and language — your discovery, your rules.
+                  Filter anime by genre, score, era, and language.
                 </p>
               </div>
               <button
@@ -1018,7 +1020,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
                   {/* Filter the slop — fatigue mutes (Phase 2) */}
                   <div className="md:col-span-3 space-y-2 pt-4 border-t border-chrono-border/10">
                     <label className="text-xs font-bold text-chrono-text-muted uppercase tracking-wider block">
-                      Filter the slop — hide what you're tired of
+                      Filter the slop — hide what you&apos;re tired of
                     </label>
                     <div className="flex flex-wrap gap-1.5">
                       {EXCLUDE_OPTIONS.map((opt) => {
@@ -1061,7 +1063,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
             ) : discoverList.length === 0 ? (
               discoverIsError ? (
                 <div className="glass-card p-8 text-center space-y-3 rounded-2xl md:col-span-3">
-                  <p className="text-sm text-chrono-text-muted">Couldn't reach AniList just now.</p>
+                  <p className="text-sm text-chrono-text-muted">Couldn&apos;t reach AniList just now.</p>
                   <button
                     type="button"
                     onClick={() => discoverRefetch()}
@@ -1141,7 +1143,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [] }: Inte
               </button>
             ) : discoverList.length > 0 && !discoverLoading ? (
               <p className="text-[11px] uppercase tracking-widest text-chrono-text-dim py-4">
-                You've reached the end of these filters
+                You&apos;ve reached the end of these filters
               </p>
             ) : null}
           </div>

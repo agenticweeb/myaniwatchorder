@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { queryAniList } from "@/lib/anilist-client";
@@ -127,13 +128,13 @@ export default async function AccountPage() {
     <main className="min-h-dvh relative flex flex-col">
       <header className="sticky top-0 z-50 border-b border-chrono-border/30 bg-background/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-          <a href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-chrono-text-muted hover:text-white transition-colors">
+          <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-chrono-text-muted hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to finder
-          </a>
+          </Link>
           <div className="flex items-center gap-2">
-            <a href="/?tab=discover" className="inline-flex items-center gap-2 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-xs font-bold text-chrono-primary hover:bg-chrono-primary/20 transition-colors">
+            <Link href="/?tab=discover" className="inline-flex items-center gap-2 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-xs font-bold text-chrono-primary hover:bg-chrono-primary/20 transition-colors">
               <Compass className="w-3.5 h-3.5" /> Discover anime
-            </a>
+            </Link>
             <AccountSignOutButton />
           </div>
         </div>

@@ -8,6 +8,7 @@
 
 import { RawRelationNode, RelationGraph, AllowedTitle, EntryFormat } from "@/types/intelligent";
 import { redis } from "@/lib/redis";
+import { retryDelayMs } from "@/lib/anilist-retry";
 
 function parseFormat(f?: string | null, ty?: string | null): EntryFormat {
   const raw = (f || ty || "TV").toUpperCase();
@@ -53,17 +54,11 @@ async function fetchWithRetry(body: any, retries = 3) {
   let lastError = "unknown error";
   for (let a = 0; a <= retries; a++) {
     try {
-      try {
-        const cooldown = await redis.get<string>("anilist:relation-cooldown");
-        if (cooldown) throw new AniListUnavailableError("temporarily rate limited — using the verified graph frontier instead");
-      } catch (error) {
-        if (error instanceof AniListUnavailableError) throw error;
-        /* Redis outage must not block the live request. */
-      }
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
+        signal: AbortSignal.timeout(8000),
         next: { revalidate: 3600 } as any
       });
 
@@ -73,25 +68,31 @@ async function fetchWithRetry(body: any, retries = 3) {
         // e.g. "The AniList API has been temporarily disabled due to severe
         // stability issues." Surface the REAL reason, never swallow it.
         if (j?.errors?.length && !j?.data) {
-          throw new AniListUnavailableError(j?.errors?.[0]?.message || "GraphQL error");
+          throw new AniListUnavailableError(j?.errors[0]?.message || "GraphQL error");
         }
         // A null here is a legitimate "not found" (e.g. unknown media id)
         return j?.data ?? null;
       }
 
-      // Retryable statuses
-      if (res.status === 429) {
-        try { await redis.set("anilist:relation-cooldown", "1", { ex: 20 }); } catch { /* best effort */ }
-        const w = Math.min(800 + Math.pow(2, a) * 600 + Math.random() * 400, 7000);
-        console.warn(`AniList 429 retry ${a + 1} wait ${Math.round(w)}ms`);
-        await sleep(w);
-        lastError = "rate limited (429)";
+      // Retryable statuses: per-request backoff honoring Retry-After.
+      // (The old global Redis cooldown self-poisoned retries and blocked
+      // every franchise for one franchise's 429 — see anilist-retry.ts.)
+      const { delayMs } = retryDelayMs({
+        status: res.status,
+        attempt: a,
+        retries,
+        retryAfterHeader: res.headers.get("retry-after"),
+      });
+      if (delayMs !== null) {
+        console.warn(`AniList ${res.status} retry ${a + 1}/${retries} wait ${Math.round(delayMs)}ms`);
+        lastError = res.status === 429 ? "rate limited (429)" : `server error (${res.status})`;
+        await sleep(delayMs);
         continue;
       }
-      if (res.status >= 500 && a < retries) {
-        await sleep(400 * (a + 1));
-        lastError = `server error (${res.status})`;
-        continue;
+      if (res.status === 429 || res.status >= 500) {
+        // Retries exhausted on a retryable status.
+        lastError = res.status === 429 ? "rate limited (429)" : `server error (${res.status})`;
+        break;
       }
 
       // Non-retryable HTTP failure (403 outage, 400, ...) — extract
@@ -105,7 +106,7 @@ async function fetchWithRetry(body: any, retries = 3) {
       throw new AniListUnavailableError(detail);
     } catch (e: any) {
       if (e instanceof AniListUnavailableError) throw e; // never retry a hard failure
-      lastError = e?.message || "network error";
+      lastError = e?.name === "TimeoutError" ? "request timed out" : e?.message || "network error";
       if (a === retries) break;
       await sleep(350 * (a + 1));
     }

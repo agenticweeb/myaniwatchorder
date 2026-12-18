@@ -68,12 +68,12 @@ export default function AboutPage() {
 
       <h2 className="text-2xl font-bold mt-10 mb-4">Ground Truth Architecture</h2>
       <p className="text-chrono-text-muted mb-4">
-        Unlike generic AI chatbots that hallucinate seasons and episodes, MyAniWatchOrder establishes ground truth by mapping AniList's verified relation edges into a deterministic knowledge graph. We traverse strict sequel, prequel, and side-story relationships to build your timeline.
+        Unlike generic AI chatbots that hallucinate seasons and episodes, MyAniWatchOrder establishes ground truth by mapping AniList&apos;s verified relation edges into a deterministic knowledge graph. We traverse strict sequel, prequel, and side-story relationships to build your timeline.
       </p>
 
       <h2 className="text-2xl font-bold mt-10 mb-4">Zero Hallucination Guarantee</h2>
       <p className="text-chrono-text-muted mb-4">
-        Our backend strictly enforces a "Verified Database Entries ONLY" rule. The AI curates the viewing path and writes the descriptions, but every single ID, episode count, and duration in your final watch order is fetched directly from the AniList database. If an entry is not in the verified graph, it cannot appear in your timeline.
+        Our backend strictly enforces a &quot;Verified Database Entries ONLY&quot; rule. The AI curates the viewing path and writes the descriptions, but every single ID, episode count, and duration in your final watch order is fetched directly from the AniList database. If an entry is not in the verified graph, it cannot appear in your timeline.
       </p>
 
       <h2 className="text-2xl font-bold mt-10 mb-4">Smart Skip & Real Finish Dates</h2>
