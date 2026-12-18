@@ -9,6 +9,7 @@ import { generateText } from "ai";
 import { createOpenAI } from "@ai-sdk/openai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { AIProvider } from "@/types";
+import { aiCircuitBreaker, AI_CHAIN_BUDGET_MS } from "@/lib/ai-circuit";
 
 // ── Provider Definitions (Kept for backwards compat) ───────────────────────────────────
 export const AI_PROVIDERS: AIProvider[] = [
@@ -196,6 +197,15 @@ export async function callAIWithFallback(
       console.log(`⚠️ ${p.name}: Key missing, skipping...`);
       continue;
     }
+    if (aiCircuitBreaker.isDisabled(p.name)) {
+      console.log(`⚠️ ${p.name}: disabled by circuit breaker (permanent config/auth/model error earlier this process), skipping...`);
+      continue;
+    }
+    const remainingMs = AI_CHAIN_BUDGET_MS - (Date.now() - startTime);
+    if (remainingMs <= 0) {
+      console.warn(`⚠️ AI chain budget (${AI_CHAIN_BUDGET_MS}ms) exhausted before ${p.name}; falling back.`);
+      break;
+    }
 
     try {
       const { text, finishReason } = await generateText({
@@ -204,7 +214,7 @@ export async function callAIWithFallback(
         maxOutputTokens: 4000,
         temperature: 0.1,
         // Lowered to 10s to prevent 30s hangs if a provider is unresponsive
-        abortSignal: AbortSignal.timeout(10000) 
+        abortSignal: AbortSignal.timeout(Math.min(10000, remainingMs)) 
       });
 
       if (text && text.trim().length > 0 && finishReason !== "length") {
@@ -215,7 +225,11 @@ export async function callAIWithFallback(
         console.warn(`⚠️ ${p.name} returned empty or truncated text. Falling back...`);
       }
     } catch (error: any) {
-      console.error(`❌ ${p.name} failed:`, error.message || error);
+      const message = error.message || String(error);
+      console.error(`❌ ${p.name} failed:`, message);
+      if (aiCircuitBreaker.recordFailure(p.name, message)) {
+        console.warn(`⚠️ ${p.name}: permanent provider error — disabled for this process. Check env key/model/endpoint.`);
+      }
     }
   }
 

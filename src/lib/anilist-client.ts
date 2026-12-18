@@ -1,9 +1,12 @@
 import { AnimeSearchResult } from "@/types";
+import { isBuildPhase, BUILD_MAX_RETRIES, BUILD_MAX_RETRY_WAIT_MS } from "@/lib/build-phase";
 const ENDPOINT = "https://graphql.anilist.co";
 
 async function sleep(ms:number){ return new Promise(r=>setTimeout(r,ms)); }
 
 export async function queryAniList(query: string, variables: Record<string, any> = {}, retries = 3) {
+  const buildPhase = isBuildPhase();
+  if (buildPhase) retries = Math.min(retries, BUILD_MAX_RETRIES);
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(ENDPOINT, {
@@ -27,7 +30,7 @@ export async function queryAniList(query: string, variables: Record<string, any>
         return json.data;
       }
       if (res.status === 429) {
-        const wait = Math.min(1000 * Math.pow(2, attempt) + Math.random()*500, 8000);
+        const wait = Math.min(1000 * Math.pow(2, attempt) + Math.random()*500, buildPhase ? BUILD_MAX_RETRY_WAIT_MS : 8000);
         console.warn(`AniList 429, retry ${attempt+1}/${retries} after ${Math.round(wait)}ms`);
         await sleep(wait);
         continue;

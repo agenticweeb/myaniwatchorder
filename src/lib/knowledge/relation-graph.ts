@@ -9,6 +9,7 @@
 import { RawRelationNode, RelationGraph, AllowedTitle, EntryFormat } from "@/types/intelligent";
 import { redis } from "@/lib/redis";
 import { retryDelayMs } from "@/lib/anilist-retry";
+import { isBuildPhase, BUILD_MAX_RETRIES } from "@/lib/build-phase";
 import {
   classifyRelationEdge,
   isAnimeFormat,
@@ -41,6 +42,10 @@ export class AniListUnavailableError extends Error {
 }
 
 async function fetchWithRetry(body: any, retries = 3) {
+  // Build prerender: cap retries so a 429 storm cannot compound across
+  // the BFS and blow the per-page static-generation budget.
+  const buildPhase = isBuildPhase();
+  if (buildPhase) retries = Math.min(retries, BUILD_MAX_RETRIES);
   let lastError = "unknown error";
   for (let a = 0; a <= retries; a++) {
     try {
@@ -72,6 +77,7 @@ async function fetchWithRetry(body: any, retries = 3) {
         attempt: a,
         retries,
         retryAfterHeader: res.headers.get("retry-after"),
+        buildPhase,
       });
       if (delayMs !== null) {
         console.warn(`AniList ${res.status} retry ${a + 1}/${retries} wait ${Math.round(delayMs)}ms`);

@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Safety margin only: the primary fix is the 25s per-page build deadline
+  // + skipped AI + capped AniList retries during prerender (PR #16 preview
+  // failed when pages exceeded the default 60s). 120s absorbs a slow
+  // curated/shell render on a cold build machine without masking hangs —
+  // the deadline still bounds generation itself.
+  staticPageGenerationTimeout: 120,
   poweredByHeader: false,
   // Consolidate all legacy domains onto the custom domain (301 = pass authority).
   // Without this, the old vercel.app URLs serve duplicate content and whatever

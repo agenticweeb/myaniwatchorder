@@ -205,3 +205,47 @@ device-measured):
   locally; Search Console/Bing baseline is an owner task (§d.1).
 - Shared `?s=`/`?cu=` snapshots are point-in-time; they don't live-sync
   across devices (by design).
+
+## Addendum (2026-12-18): PR #16 preview build failure — root cause + fix
+
+The first Vercel preview build of this branch (`ca7763d`) failed, and the
+CI `verify (push)` check timed out, while `verify (pull_request)` passed.
+Root cause, from the build log: prerendering 37 `/watch-order/[slug]`
+pages ran the full AniList relation-graph BFS + AI provider chain per slug
+with no per-page deadline. AniList rate-limited the build IP (429s with
+Retry-After waits up to 15s, 3 retries, compounding across the BFS), and
+three of four AI providers were dead in the environment (Groq: invalid API
+key; OpenRouter: retired `stealth/ox-alpha` model; GitHub Models: DNS
+ENOTFOUND for `models.inference.ai.azure.com`), so each page burned ~16s
+exhausting the provider chain before the deterministic fallback. The
+degraded cache gate worked as designed (1h TTL, snapshot untouched), but
+`/watch-order/dragon-ball` exceeded Next's 60s static-generation budget on
+all 3 attempts and failed the build.
+
+Fix (build-phase budgets, `src/lib/build-phase.ts`):
+
+- **AI skipped during prerender** — deterministic/curated order, marked
+  degraded (1h TTL, no snapshot), so ISR revalidation enriches with AI at
+  runtime within the hour.
+- **25s per-page build deadline** racing generation; on timeout the page
+  renders curated ground truth or the direct-answer shell. Runtime cold
+  failure still throws (Batch 1 behavior unchanged).
+- **Build-phase AniList retry cap** — max 1 retry, wait capped at 2s
+  (runtime still honors Retry-After up to 15s).
+- **Consecutive-deadline circuit** — after 3 straight build timeouts,
+  remaining pages skip generation immediately instead of each paying the
+  deadline sequentially.
+- **Runtime AI circuit breaker** (`src/lib/ai-circuit.ts`) — a provider
+  failing with a permanent auth/config/model/DNS error is disabled for the
+  process lifetime; total chain budget capped at 20s. Transient timeouts
+  never disable a provider.
+- `staticPageGenerationTimeout: 120` as safety margin only; the deadline
+  is the primary bound.
+
+Owner env actions (code degrades gracefully regardless, but AI enrichment
+needs at least one healthy provider): rotate or remove `GROQ_API_KEY`
+(current value rejected as invalid); replace the OpenRouter model
+(`stealth/ox-alpha` is retired — pick a current model slug); check the
+GitHub Models endpoint/token (`models.inference.ai.azure.com` did not
+resolve from the build region). Google Gemini was the only provider that
+responded during the preview build.

@@ -15,6 +15,13 @@ import { CatchUpBridge } from "@/components/CatchUpBridge";
 import { OrderDebateDiff } from "@/components/OrderDebateDiff";
 import { debateForSlug } from "@/lib/seo/order-debates";
 import { decideColdFailure } from "@/lib/cold-failure";
+import {
+  isBuildPhase,
+  withDeadline,
+  BUILD_PAGE_DEADLINE_MS,
+  DeadlineExceededError,
+  buildFailureCircuit,
+} from "@/lib/build-phase";
 import { debateLineFor } from "@/lib/share/reddit-markdown";
 import { isDegradedResult } from "@/lib/cache-gate";
 import {
@@ -111,18 +118,34 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
 
   let result;
   try {
-    const actionResult = await generateWatchOrderAction({
+    if (isBuildPhase() && buildFailureCircuit.exhausted) {
+      // AniList storm at build: stop paying the deadline per page.
+      throw new Error("Build generation circuit open — prerendering fallback for ISR replacement.");
+    }
+    const generation = generateWatchOrderAction({
       animeName: franchise.name,
       anilistId: franchise.anilistId,
       scope: "franchise",
       preferences: defaultPrefs,
     });
+    // Build prerender races a hard deadline (PR #16 preview: AniList 429
+    // storm + dead AI providers pushed pages past Next's 60s budget and
+    // failed the build). On timeout the catch below renders curated
+    // ground truth or the direct-answer shell; ISR replaces it within 1h.
+    // Runtime is unchanged: cold failure still throws (Batch 1).
+    const actionResult = isBuildPhase()
+      ? await withDeadline(generation, BUILD_PAGE_DEADLINE_MS)
+      : await generation;
     
     if (!actionResult.success) {
       throw new Error(actionResult.error || "Failed to generate watch order");
     }
+    if (isBuildPhase()) buildFailureCircuit.recordSuccess();
     result = actionResult.data.dataV2;
   } catch (e) {
+    if (isBuildPhase() && e instanceof DeadlineExceededError) {
+      buildFailureCircuit.recordFailure();
+    }
     console.error(`Failed to generate SEO page for ${franchise.name}:`, e);
     const curated = findCuratedFranchise(franchise.name);
     if (curated) {
@@ -131,7 +154,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
         "Served from curated ground truth — live data enrichment is temporarily unavailable.",
       ];
       console.log(`🛟 Curated fallback rendered for slug page: ${franchise.name}`);
-    } else if (process.env.NEXT_PHASE === "phase-production-build") {
+    } else if (isBuildPhase()) {
       // Build-time generation failure must not fail the whole build
       // (spike: throwing during prerender does). Render the direct-answer
       // shell below; ISR revalidation replaces it with the full guide.

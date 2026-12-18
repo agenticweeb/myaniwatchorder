@@ -6,6 +6,7 @@ import { buildRelationGraph, findAllowedTitleById, findAllowedTitleByFuzzy } fro
 import { classifyAnimeShape, getGroupTemplateForShape } from "@/lib/knowledge/classifier";
 import { buildPromptForShape, createGenerationPayload } from "@/lib/ai/prompts";
 import { callAIWithFallback } from "@/lib/ai-providers";
+import { isBuildPhase } from "@/lib/build-phase";
 import { searchAnime } from "@/lib/jikan-client";
 import { searchAniList } from "@/lib/anilist-client";
 import { findCuratedFranchise, curatedToV2Result } from "@/lib/knowledge/curated-franchises";
@@ -436,7 +437,15 @@ export async function generateIntelligentWatchOrder(params: OrchestratorParams):
   let aiData: AIGeneratedOrderV2 | null = null;
   let aiProviderName = "deterministic-fallback";
 
-  try {
+  if (isBuildPhase()) {
+    // Prerendering 37 pages must not run the AI provider chain per slug:
+    // dead providers burned ~16s/page and failed the Vercel preview build
+    // (PR #16). Deterministic graph order is marked degraded (1h TTL,
+    // no snapshot), so ISR revalidation enriches with AI at runtime.
+    warnings.push(
+      "AI enrichment pending. Falling back to deterministic graph order for now — this guide regenerates automatically."
+    );
+  } else try {
     const aiResponse = await callAIWithFallback(prompt, 2);
     aiProviderName = aiResponse.provider;
     aiData = cleanAndParseJSON(aiResponse.content);
