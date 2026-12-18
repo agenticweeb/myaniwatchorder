@@ -7,11 +7,13 @@ import { findCuratedFranchise, curatedToV2Result } from "@/lib/knowledge/curated
 import { generateWatchOrderAction } from "@/app/actions";
 import FlowchartV2 from "@/components/FlowchartV2";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { Compass } from "lucide-react";
 import { getEditorialGuide } from "@/lib/seo/editorial-guides";
 import { EditorialGuideSection } from "@/components/EditorialGuideSection";
 import { FILLER_LISTS } from "@/lib/seo/filler-lists";
 import { CompactOrderTable } from "@/components/CompactOrderTable";
+import { CatchUpBridge } from "@/components/CatchUpBridge";
+import { OrderDebateDiff } from "@/components/OrderDebateDiff";
+import { debateForSlug } from "@/lib/seo/order-debates";
 import { decideColdFailure } from "@/lib/cold-failure";
 import { debateLineFor } from "@/lib/share/reddit-markdown";
 import { isDegradedResult } from "@/lib/cache-gate";
@@ -378,6 +380,57 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
               }))}
           />
         )}
+
+        {/* Catch-Up Bridge: drop-off point → minimum-canon path. */}
+        {result.paths[0]?.groups?.length > 0 && (
+          <CatchUpBridge
+            franchiseName={franchise.name}
+            slug={slug}
+            entries={result.paths[0].groups
+              .flatMap((g) => g.entries)
+              .map((entry) => ({
+                id: entry.id,
+                title: entry.title,
+                format: entry.format,
+                episodeCount: entry.episodeCount,
+                durationMinutes: entry.durationMinutes,
+                tier: entry.tier,
+                isFiller: entry.isFiller,
+                innerOrder: entry.innerOrder
+                  ? {
+                      totalEpisodes: entry.innerOrder.totalEpisodes,
+                      canonEpisodes: entry.innerOrder.canonEpisodes,
+                      fillerEpisodes: entry.innerOrder.fillerEpisodes,
+                      ranges: entry.innerOrder.ranges?.map((r) => ({
+                        start: r.start,
+                        end: r.end,
+                        type: r.type,
+                      })),
+                    }
+                  : undefined,
+              }))}
+          />
+        )}
+
+        {/* Order Debate Diff for contested curated franchises.
+            Summary, camps, and divergence points are in the initial HTML. */}
+        {(() => {
+          const debate = debateForSlug(slug);
+          if (!debate) return null;
+          // Strip spoilerNotes before they reach the client component so
+          // they never appear in initial HTML / RSC payload.
+          const { divergences, ...rest } = debate;
+          const publicDebate = {
+            ...rest,
+            divergences: divergences.map(({ point, detail }) => ({
+              point,
+              detail,
+            })),
+          };
+          return (
+            <OrderDebateDiff debate={publicDebate} canonicalUrl={canonicalUrl} />
+          );
+        })()}
 
         {editorialGuide && <EditorialGuideSection guide={editorialGuide} />}
 
