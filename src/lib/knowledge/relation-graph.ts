@@ -9,24 +9,14 @@
 import { RawRelationNode, RelationGraph, AllowedTitle, EntryFormat } from "@/types/intelligent";
 import { redis } from "@/lib/redis";
 import { retryDelayMs } from "@/lib/anilist-retry";
+import {
+  classifyRelationEdge,
+  isAnimeFormat,
+  isRecapRelation,
+  parseEntryFormat,
+  pickValidatedRoot,
+} from "@/lib/relation-edges";
 
-function parseFormat(f?: string | null, ty?: string | null): EntryFormat {
-  const raw = (f || ty || "TV").toUpperCase();
-  if (raw === "MOVIE") return "MOVIE";
-  if (raw === "OVA") return "OVA";
-  if (raw === "ONA") return "ONA";
-  if (raw === "SPECIAL") return "SPECIAL";
-  if (raw === "TV_SHORT") return "TV" as any;
-  if (raw === "MUSIC") return "SPECIAL";
-  if (["MANGA", "NOVEL", "LIGHT_NOVEL", "ONE_SHOT", "DOUJIN", "DOUJINSHI", "MANHWA", "MANHUA"].includes(raw)) return "MANGA" as any;
-  return "TV";
-}
-
-function isAnimeFormat(f?: string | null) {
-  if (!f) return true;
-  const x = f.toUpperCase();
-  return !["MANGA", "NOVEL", "LIGHT_NOVEL", "ONE_SHOT", "DOUJIN", "DOUJINSHI", "MANHWA", "MANHUA", "MUSIC"].includes(x);
-}
 
 function sleep(ms: number) {
   return new Promise(r => setTimeout(r, ms));
@@ -138,10 +128,13 @@ async function fetchAniListMedia(id: number): Promise<any | null> {
   return media;
 }
 
-async function searchAniListForRoot(search: string, perPage = 5): Promise<any | null> {
+async function searchAniListForRoot(search: string, perPage = 10): Promise<any | null> {
   const data = await fetchWithRetry({ query: SEARCH_Q, variables: { search, perPage } });
   const results = (data?.Page?.media || []).filter((m: any) => isAnimeFormat(m.format));
-  return results[0] || null;
+  // Title validation: popularity order alone can attach the wrong franchise
+  // (generic-word titles, remakes). Only a result whose title actually
+  // matches the query may become the root; otherwise fail truthfully.
+  return pickValidatedRoot(search, results);
 }
 
 function anilistToRaw(node: any, depth: number, relType?: string, src?: number): RawRelationNode {
@@ -173,10 +166,6 @@ function anilistToRaw(node: any, depth: number, relType?: string, src?: number):
   } as any;
 }
 
-const FRANCHISE_RELATIONS = [
-  'SEQUEL', 'PREQUEL', 'PARENT', 'SIDE_STORY', 
-  'SPIN_OFF', 'ALTERNATIVE', 'ADAPTATION'
-];
 
 // Node budget for the BFS. Deep CHAINS (Gintama: 7-deep sequel line, ~25 nodes)
 // need maxDepth 8 — but DENSE graphs (Detective Conan: 20+ movies, Magic Kaito,
@@ -210,6 +199,7 @@ function flagSuspiciousEntries(root: RawRelationNode, nodes: Map<number, RawRela
     if (node.depth === 0) continue;
     const nodeFlags: string[] = [];
     const relType = (node.relationType || "").toUpperCase();
+    if (isRecapRelation(relType)) nodeFlags.push(`recap-compilation:${relType.toLowerCase()}`);
 
     // FIX: Flag studio mismatch for ALL entries and include the actual studio names
     const nodeStudios = (node as any).studios || [];
@@ -256,8 +246,12 @@ export async function buildRelationGraph(params: BuildGraphParams) {
   }
   
   if (!root) {
-    const bestMatch = await searchAniListForRoot(params.title, 5);
-    if (!bestMatch) throw new Error(`No anime found for "${params.title}"`);
+    const bestMatch = await searchAniListForRoot(params.title, 10);
+    if (!bestMatch) {
+      throw new Error(
+        `No anime found for "${params.title}" (search results did not validate against the requested title)`
+      );
+    }
     const media = await fetchAniListMedia(bestMatch.id);
     if (media && isAnimeFormat(media.format)) {
       rootMedia = media;
@@ -274,71 +268,117 @@ export async function buildRelationGraph(params: BuildGraphParams) {
   
   nodes.set(root.anilistId, root);
   
+  // Bounded-concurrency BFS: fetch each frontier level in parallel batches
+  // (max 5 in flight, each fetch has an 8s timeout) but process edges in
+  // deterministic frontier order, so results do not depend on network timing.
+  const BFS_CONCURRENCY = 5;
+  let depthTruncated = 0;
+  let budgetTruncated = false;
+
   while (queue.length > 0) {
-    const { id: currentId, depth } = queue.shift()!;
-    
-    if (visited.has(currentId) || depth >= maxDepth) continue;
-    visited.add(currentId);
+    // Collect the next frontier: deduped, unvisited, within depth budget.
+    const frontier: Array<{ id: number; depth: number }> = [];
+    const seenInFrontier = new Set<number>();
+    while (queue.length > 0 && frontier.length < BFS_CONCURRENCY) {
+      const item = queue.shift()!;
+      if (visited.has(item.id) || seenInFrontier.has(item.id)) continue;
+      if (item.depth >= maxDepth) {
+        // Included as a node, never expanded: its sequels may be missing.
+        // Flagged explicitly below instead of silently truncating.
+        if (item.depth > 0) depthTruncated += 1;
+        continue;
+      }
+      seenInFrontier.add(item.id);
+      frontier.push(item);
+    }
+    if (frontier.length === 0) continue;
 
     // Node budget: stop expanding once the graph is large enough. The root's
     // core franchise (sequel chains + direct relations) always fits well
     // inside this budget; only distant crossover webs get cut.
-    if (visited.size > MAX_GRAPH_NODES) {
-      warnings.push(`Graph capped at ${MAX_GRAPH_NODES} nodes — distant crossover relations skipped`);
+    if (visited.size + frontier.length > MAX_GRAPH_NODES) {
+      budgetTruncated = true;
       break;
     }
-    
-    let media: any | null = null;
-    try {
-      // The root was already fetched during resolution. Reusing that response
-      // saves one expensive request and avoids immediately rate-limiting a
-      // large franchise before traversal even starts.
-      media = currentId === root.anilistId && rootMedia
-        ? rootMedia
-        : await fetchAniListMedia(currentId);
-    } catch (error) {
-      if (error instanceof AniListUnavailableError && nodes.size >= 3) {
-        warnings.push("AniList rate-limited graph expansion. Stopped at the verified relation frontier; no unverified titles were added.");
-        break;
-      }
-      throw error;
-    }
-    if (!media) {
-      warnings.push(`Failed to fetch relations for ID ${currentId}`);
-      continue;
-    }
-    
-    if (!nodes.has(media.id)) {
-      nodes.set(media.id, anilistToRaw(media, depth));
-    }
-    
-    for (const edge of media.relations?.edges || []) {
-      const relationType = (edge.relationType || "unknown").toUpperCase();
-      const relatedNode = edge.node;
-      
-      if (!relatedNode?.id) continue;
-      if (!isAnimeFormat(relatedNode.format)) {
-        warnings.push(`Skipped non-anime ${relatedNode.format}: ${relatedNode.title?.romaji}`);
-        continue;
-      }
-      
-      if (!FRANCHISE_RELATIONS.includes(relationType)) {
-        if (relationType === 'CHARACTER' || relationType === 'OTHER') {
-          warnings.push(`Crossover pruned: ${relatedNode.title?.romaji} (${relationType})`);
+    for (const item of frontier) visited.add(item.id);
+
+    const fetched = await Promise.allSettled(
+      frontier.map(async (item) => {
+        // The root was already fetched during resolution. Reusing that
+        // response saves one expensive request and avoids immediately
+        // rate-limiting a large franchise before traversal even starts.
+        const media =
+          item.id === root.anilistId && rootMedia
+            ? rootMedia
+            : await fetchAniListMedia(item.id);
+        return { item, media };
+      }),
+    );
+
+    let frontierFailed = false;
+    for (const outcome of fetched) {
+      if (outcome.status === "rejected") {
+        const error = outcome.reason;
+        if (error instanceof AniListUnavailableError && nodes.size >= 3) {
+          warnings.push(
+            "AniList rate-limited graph expansion. Stopped at the verified relation frontier; partial graph — no unverified titles were added.",
+          );
+          frontierFailed = true;
+          continue;
         }
+        throw error;
+      }
+      const { item, media } = outcome.value;
+      const { id: currentId, depth } = item;
+      if (!media) {
+        warnings.push(`Failed to fetch relations for ID ${currentId}`);
         continue;
       }
-      
-      edges.push({ from: currentId, to: relatedNode.id, type: relationType });
-      
-      if (!nodes.has(relatedNode.id)) {
-        nodes.set(relatedNode.id, anilistToRaw(relatedNode, depth + 1, relationType, currentId));
+      if (!nodes.has(media.id)) {
+        nodes.set(media.id, anilistToRaw(media, depth));
       }
-      
-      if (!visited.has(relatedNode.id)) {
-        queue.push({ id: relatedNode.id, depth: depth + 1 });
+      for (const edge of media.relations?.edges || []) {
+        const relationType = (edge.relationType || "unknown").toUpperCase();
+        const relatedNode = edge.node;
+        if (!relatedNode?.id) continue;
+        if (!isAnimeFormat(relatedNode.format)) {
+          warnings.push(`Skipped non-anime ${relatedNode.format}: ${relatedNode.title?.romaji}`);
+          continue;
+        }
+        const classified = classifyRelationEdge(relationType);
+        if (classified.action === "exclude-warn") {
+          // Nothing drops silently: crossover and unrecognized relation
+          // types are pruned with a named warning. SUMMARY / COMPILATION /
+          // CONTAINS are included above and flagged recap-style instead.
+          warnings.push(
+            `Crossover pruned: ${relatedNode.title?.romaji} (${relationType})`,
+          );
+          continue;
+        }
+        edges.push({ from: currentId, to: relatedNode.id, type: relationType });
+        if (!nodes.has(relatedNode.id)) {
+          nodes.set(
+            relatedNode.id,
+            anilistToRaw(relatedNode, depth + 1, relationType, currentId),
+          );
+        }
+        if (!visited.has(relatedNode.id)) {
+          queue.push({ id: relatedNode.id, depth: depth + 1 });
+        }
       }
     }
+    if (frontierFailed) break;
+  }
+
+  if (budgetTruncated) {
+    warnings.push(
+      `Graph capped at ${MAX_GRAPH_NODES} nodes (node budget) — partial graph, distant crossover relations skipped`,
+    );
+  }
+  if (depthTruncated > 0) {
+    warnings.push(
+      `Depth limit ${maxDepth} reached for ${depthTruncated} entr${depthTruncated === 1 ? "y" : "ies"} — partial graph, deeper sequels may be missing`,
+    );
   }
 
   const flags = flagSuspiciousEntries(root, nodes);
@@ -365,7 +405,7 @@ export async function buildRelationGraph(params: BuildGraphParams) {
         title: node.title,
         normalizedTitle: node.title.toLowerCase().replace(/[^a-z0-9]/g, ""),
         aliases: Array.from(new Set(aliases)),
-        format: parseFormat(node.format, node.type),
+        format: parseEntryFormat(node.format, node.type) as EntryFormat,
         episodes: node.episodes,
         duration: node.duration,
         year: (node as any).year,

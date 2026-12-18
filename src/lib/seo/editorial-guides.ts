@@ -44,15 +44,15 @@ export const EDITORIAL_GUIDES: Record<string, EditorialGuide> = {
   "monogatari-series": {
     slug: "monogatari-series",
     eyebrow: "Editorial route notes",
-    intro: "Monogatari rewards a deliberate order because its arcs are released out of chronological sequence. The release order is usually the best first experience, while a chronological path is better for a second pass.",
+    intro: "Start with Bakemonogatari, then the Kizumonogatari films. This guide follows the light-novel order — the order the story was written to be read — rather than strict chronology, which would put the prequel films first and flatten later reveals.",
     sections: [
       {
         heading: "The recommended first watch",
-        body: "Use the release-oriented path beginning with Bakemonogatari. The franchise introduces its mysteries, character voices, and visual language in the order the audience originally received them.",
+        body: "Bakemonogatari first, Kizumonogatari second, then Nisemonogatari and Nekomonogatari: Kuro into Second Season. Hanamonogatari sits inside Second Season (after episode 11), and the recap episodes (6, 11, 16) are skippable. Koyomimonogatari and the Owari seasons close the main run; Off & Monster Season is the newest continuation.",
       },
       {
-        heading: "Release order versus chronology",
-        body: "Chronological order can place backstory before the series has established why it matters. For a first watch, that can flatten reveals and make character arcs harder to follow. Choose chronology when you already know the major mysteries and want to study the timeline.",
+        heading: "Novel order versus release order — an honest disagreement",
+        body: "There is no single consensus. Release order (Kizumonogatari films after Second Season, as they aired) is the other camp and preserves the original audience experience. Novel order places Kizu right after Bake, as written. Strict chronological order is a rewatch tool, not a first watch. This guide picks novel order and says so; the placement of Koyomimonogatari relative to Owari is likewise contested and flagged in the list.",
       },
       {
         heading: "The small entries matter",

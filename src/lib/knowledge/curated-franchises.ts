@@ -4,7 +4,7 @@
  * This is the source of truth that AI cannot override. Hallucination impossible for these.
  */
 
-import { WatchOrderResultV2, WatchOrderPathV2, WatchOrderGroup, WatchOrderEntryV2, EntryTier } from "@/types/intelligent";
+import type { WatchOrderResultV2, WatchOrderPathV2, WatchOrderGroup, WatchOrderEntryV2, EntryTier } from "@/types/intelligent";
 
 export interface CuratedEntry {
   id: string; // ani_xxx
@@ -555,6 +555,214 @@ export const CURATED_FRANCHISES: CuratedFranchise[] = [
         ]
       }
     ]
+  },
+  {
+    keywords: ["monogatari", "bakemonogatari"],
+    franchise: "Monogatari Series",
+    classification: "mega_franchise",
+    summary: "Start with Bakemonogatari, then the Kizumonogatari films. This guide follows light-novel order — Kizu after Bake, Hanamonogatari inside Second Season — not strict chronology, which would put the prequel first and flatten later reveals.",
+    whyConfusing: "Arcs are told out of chronological order, seasons split around specials, and recap episodes renumber releases. Release order vs novel order is a genuine disagreement; this guide picks novel order and flags contested placements.",
+    totalEpisodes: 0,
+    paths: [
+      {
+        id: "monogatari_novel_order",
+        name: "Light-Novel Order (Recommended)",
+        description: "The order the story was written to be read. Release order is the other camp.",
+        bestFor: ["First-time viewers", "Spoiler-safe route"],
+        isRecommended: true,
+        groups: [
+          {
+            id: "monogatari_main",
+            name: "Main Story — Novel Order",
+            description: "Bake, Kizu, Nise, Neko Kuro, Second Season with Hanamonogatari inserted, then the Owari run.",
+            timelineType: "main_timeline",
+            orderNote: "Second Season recap episodes 6, 11 and 16 are skippable; Blu-ray numbering removes them (23 eps). Koyomimonogatari placement before Owari follows novel publication order and is contested — release order watches Owari first.",
+            entries: [
+              { id: "ani_5081", title: "Bakemonogatari", format: "TV", episodes: 15, durationMinutes: 24, year: 2009, anilistId: 5081, malId: 5081, tier: "essential", tierReason: "Entry point; introduces the cast and rules", whyWatch: "Start here. Episodes 13-15 were web-only releases but are part of the season.", imageUrl: "" },
+              { id: "ani_9260", title: "Kizumonogatari I: Tekketsu-hen", format: "MOVIE", episodes: 1, durationMinutes: 64, year: 2016, anilistId: 9260, malId: 9260, tier: "essential", tierReason: "Prequel film trilogy, part 1 — novel order places it after Bake", whyWatch: "How it started. Watch after Bakemonogatari, not before, despite chronology.", watchAfter: "After Bakemonogatari" },
+              { id: "ani_21399", title: "Kizumonogatari II: Nekketsu-hen", format: "MOVIE", episodes: 1, durationMinutes: 69, year: 2016, anilistId: 21399, malId: 31757, tier: "essential", tierReason: "Prequel film trilogy, part 2", whyWatch: "Middle of the Kizu trilogy." },
+              { id: "mono_kizu3", title: "Kizumonogatari III: Reiketsu-hen", format: "MOVIE", episodes: 1, durationMinutes: 83, year: 2017, malId: 31758, tier: "essential", tierReason: "Prequel film trilogy finale", whyWatch: "Closes the prequel arc before Nisemonogatari." },
+              { id: "mono_nise", title: "Nisemonogatari", format: "TV", episodes: 11, durationMinutes: 24, year: 2012, malId: 11597, tier: "essential", tierReason: "Direct continuation after Bake/Kizu", whyWatch: "The sisters' arcs; keeps the main thread moving." },
+              { id: "ani_15689", title: "Nekomonogatari: Kuro", format: "TV", episodes: 4, durationMinutes: 24, year: 2012, anilistId: 15689, malId: 15689, tier: "essential", tierReason: "Sets up Second Season", whyWatch: "Short season that Second Season builds on directly." },
+              { id: "ani_17074a", title: "Monogatari Series: Second Season (Episodes 1-11)", format: "TV", episodes: 11, durationMinutes: 24, year: 2013, anilistId: 17074, malId: 17074, tier: "essential", tierReason: "First half of Second Season; recap episodes 6 and 11 are skippable", whyWatch: "Watch episodes 1-11 (skip recaps 6 and 11), then pause for Hanamonogatari." },
+              { id: "ani_20593", title: "Hanamonogatari", format: "TV", episodes: 5, durationMinutes: 24, year: 2014, anilistId: 20593, malId: 21855, tier: "essential", tierReason: "Novel order places it inside Second Season, after episode 11", whyWatch: "Insert here, between Second Season episodes 11 and 12.", watchAfter: "After Second Season episode 11" },
+              { id: "ani_17074b", title: "Monogatari Series: Second Season (Episodes 12-26)", format: "TV", episodes: 15, durationMinutes: 24, year: 2013, anilistId: 17074, malId: 17074, tier: "essential", tierReason: "Second half of Second Season; recap episode 16 is skippable", whyWatch: "Finish Second Season (skip recap 16). Blu-ray numbering differs — recaps removed." },
+              { id: "mono_tsuki", title: "Tsukimonogatari", format: "TV", episodes: 4, durationMinutes: 24, year: 2014, malId: 28025, tier: "essential", tierReason: "Bridge into the Owari run", whyWatch: "Short season that sets up the endgame." },
+              { id: "ani_21520", title: "Koyomimonogatari", format: "ONA", episodes: 12, durationMinutes: 13, year: 2016, anilistId: 21520, malId: 32268, tier: "recommended", tierReason: "Short episodes; placement contested — novel order puts it before Owari, release order after", whyWatch: "Contested placement, flagged honestly: its final episodes set up Owari 2nd Season, so watch it before that at the latest." },
+              { id: "mono_owari", title: "Owarimonogatari", format: "TV", episodes: 12, durationMinutes: 24, year: 2015, malId: 31181, tier: "essential", tierReason: "Main endgame season (13 if the split first episode is counted separately)", whyWatch: "The mystery threads start closing." },
+              { id: "mono_owari2", title: "Owarimonogatari 2nd Season", format: "TV", episodes: 7, durationMinutes: 24, year: 2017, malId: 35247, tier: "essential", tierReason: "Finale of the main run", whyWatch: "Watch after Koyomimonogatari's final episodes." },
+              { id: "ani_100815", title: "Zoku Owarimonogatari", format: "OVA", episodes: 6, durationMinutes: 24, year: 2018, anilistId: 100815, malId: 36999, tier: "recommended", tierReason: "Epilogue to the main run", whyWatch: "A coda after the finale; theatrical 2018, home/TV 2019." },
+              { id: "ani_173533", title: "Monogatari Series: Off & Monster Season", format: "ONA", episodes: 14, durationMinutes: 24, year: 2024, anilistId: 173533, malId: 57864, tier: "recommended", tierReason: "Newest continuation", whyWatch: "Watch last; assumes the full main run." },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    keywords: ["steins;gate", "steins gate", "steinsgate"],
+    franchise: "Steins;Gate",
+    classification: "canon_movie_sandwich",
+    summary: "Watch the original Steins;Gate first, then the OVA and optional movie, then episode 23β into Steins;Gate 0. The split route (pausing at episode 22) is the other camp.",
+    whyConfusing: "Steins;Gate 0 is an alternate-worldline continuation, not a prequel, and an alternate episode 23 (23β) is the bridge into it. Watching 0 first spoils the original's turning points.",
+    totalEpisodes: 0,
+    paths: [
+      {
+        id: "steins_gate_default",
+        name: "Default Order (Recommended)",
+        description: "Original series complete, then extras, then 23β and 0.",
+        bestFor: ["First-time viewers"],
+        isRecommended: true,
+        groups: [
+          {
+            id: "steins_gate_main",
+            name: "Main Timeline",
+            description: "S1, OVA, optional movie, 23β, Steins;Gate 0.",
+            timelineType: "main_timeline",
+            orderNote: "Split-route alternative: S1 episodes 1-22, then 23β and Steins;Gate 0, then S1 episodes 23-24. It trades pacing for chronology and is not the default here.",
+            entries: [
+              { id: "ani_9253", title: "Steins;Gate", format: "TV", episodes: 24, durationMinutes: 24, year: 2011, anilistId: 9253, malId: 9253, tier: "essential", tierReason: "The original series — always first, complete", whyWatch: "Establishes the cast, rules, and turning points everything else builds on." },
+              { id: "ani_10863", title: "Steins;Gate: Oukoubakko no Poriomania (OVA)", format: "OVA", episodes: 1, durationMinutes: 24, year: 2012, anilistId: 10863, malId: 10863, tier: "recommended", tierReason: "Episode 25 epilogue OVA", whyWatch: "A warm epilogue right after the finale.", watchAfter: "After Steins;Gate episode 24" },
+              { id: "ani_11577", title: "Steins;Gate: Fuka Ryouiki no Déjà vu (Movie)", format: "MOVIE", episodes: 1, durationMinutes: 90, year: 2013, anilistId: 11577, malId: 11577, tier: "optional", tierReason: "Optional movie sequel; not required for 0", whyWatch: "Enjoyable continuation, safe to skip before Steins;Gate 0." },
+              { id: "ani_21624", title: "Steins;Gate: Kyoukaimenjou no Missing Link – Divide By Zero (Episode 23β)", format: "SPECIAL", episodes: 1, durationMinutes: 24, year: 2015, anilistId: 21624, malId: 32188, tier: "essential", tierReason: "Alternate episode 23 that leads directly into Steins;Gate 0", whyWatch: "The bridge episode. Watch immediately before Steins;Gate 0.", watchAfter: "Before Steins;Gate 0" },
+              { id: "steins_gate_0", title: "Steins;Gate 0", format: "TV", episodes: 23, durationMinutes: 24, year: 2018, malId: 30484, tier: "essential", tierReason: "Alternate-worldline continuation", whyWatch: "Only after the original series and 23β." },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    keywords: ["gundam universal century", "gundam uc", "mobile suit gundam"],
+    franchise: "Gundam Universal Century",
+    classification: "mega_franchise",
+    summary: "Start with Mobile Suit Gundam 0079 (TV, or the movie trilogy instead — not both), then Zeta TV, ZZ, and Char's Counterattack. Unicorn and Hathaway continue the timeline; The Origin is a later prequel to watch after, never first.",
+    whyConfusing: "Four decades of connected conflicts, compilation films that change endings, and alternate-universe series with the same name. Zeta's A New Translation films rewrite the ending and break continuity into ZZ — skip them on a first watch.",
+    totalEpisodes: 0,
+    paths: [
+      {
+        id: "gundam_uc_core",
+        name: "Universal Century Core Path",
+        description: "0079 through Hathaway, with optional side stories marked.",
+        bestFor: ["First-time viewers", "UC completionists"],
+        isRecommended: true,
+        groups: [
+          {
+            id: "gundam_uc_main",
+            name: "Main UC Timeline",
+            description: "One Year War through Hathaway.",
+            timelineType: "main_timeline",
+            orderNote: "0079: TV series or the 1981-82 movie trilogy — either/or, not both. Zeta: TV only; A New Translation compilation films change the ending and are skip-tier (not listed as entries).",
+            entries: [
+              { id: "ani_80", title: "Mobile Suit Gundam (0079)", format: "TV", episodes: 43, durationMinutes: 24, year: 1979, anilistId: 80, malId: 80, tier: "essential", tierReason: "The One Year War; foundation of the UC. Movie trilogy is an either/or alternative", whyWatch: "Start here. 42 episodes in most international releases (episode 15 removed at the director's request)." },
+              { id: "gundam_zeta", title: "Mobile Suit Zeta Gundam", format: "TV", episodes: 50, durationMinutes: 24, year: 1985, malId: 85, tier: "essential", tierReason: "Direct sequel generation; TV version only", whyWatch: "Watch the TV series. Skip the A New Translation compilation films — they change the ending and break continuity into ZZ." },
+              { id: "gundam_zz", title: "Mobile Suit Gundam ZZ", format: "TV", episodes: 47, durationMinutes: 24, year: 1986, malId: 86, tier: "essential", tierReason: "Direct Zeta sequel", whyWatch: "Lighter early tone, essential connective tissue to Char's Counterattack." },
+              { id: "gundam_cca", title: "Mobile Suit Gundam: Char's Counterattack", format: "MOVIE", episodes: 1, durationMinutes: 125, year: 1988, malId: 87, tier: "essential", tierReason: "UC 0093 finale of the original rivalry", whyWatch: "The theatrical climax of the 0079-Zeta-ZZ arc." },
+              { id: "gundam_unicorn", title: "Mobile Suit Gundam Unicorn", format: "OVA", episodes: 7, durationMinutes: 60, year: 2010, malId: 6336, tier: "essential", tierReason: "UC 0096 continuation; OVA version preferred over RE:0096 TV re-edit", whyWatch: "Seven feature-length OVAs. RE:0096 is a TV re-edit of the same material — either/or, not a sequel." },
+              { id: "gundam_narrative", title: "Mobile Suit Gundam Narrative", format: "MOVIE", episodes: 1, durationMinutes: 89, year: 2018, malId: 37764, tier: "recommended", tierReason: "UC 0097 Unicorn epilogue", whyWatch: "Slots between Unicorn and Hathaway." },
+              { id: "gundam_hathaway1", title: "Mobile Suit Gundam: Hathaway", format: "MOVIE", episodes: 1, durationMinutes: 95, year: 2021, malId: 37765, tier: "essential", tierReason: "UC 0105, part 1 of the Hathaway trilogy", whyWatch: "The current UC frontier." },
+              { id: "ani_113971", title: "Mobile Suit Gundam Hathaway: The Sorcery of Nymph Circe", format: "MOVIE", episodes: 1, durationMinutes: 100, year: 2026, anilistId: 113971, malId: 38716, tier: "essential", tierReason: "Hathaway part 2, released January 2026 in Japan", whyWatch: "Part 3 is unreleased with no announced date — this is where the UC currently ends." },
+            ],
+          },
+          {
+            id: "gundam_uc_optional",
+            name: "Optional Side Stories & Late UC",
+            description: "Watch after the core path; none are entry points.",
+            timelineType: "side_story",
+            entries: [
+              { id: "ani_10937", title: "Mobile Suit Gundam: The Origin", format: "OVA", episodes: 6, durationMinutes: 60, year: 2015, anilistId: 10937, malId: 10937, tier: "optional", tierReason: "Prequel made decades later — after 0079/Char's Counterattack, never first", whyWatch: "Assumes and spoils 0079. Rewarding only after the core path.", watchAfter: "After Char's Counterattack" },
+              { id: "gundam_thunderbolt", title: "Mobile Suit Gundam Thunderbolt", format: "ONA", episodes: 4, durationMinutes: 18, year: 2015, malId: 31973, tier: "optional", tierReason: "Alternate-UC side story", whyWatch: "Standalone side story after 0079; compilation films are either/or alternatives." },
+              { id: "gundam_f91", title: "Mobile Suit Gundam F91", format: "MOVIE", episodes: 1, durationMinutes: 115, year: 1991, malId: 88, tier: "optional", tierReason: "Late UC (0123), largely standalone", whyWatch: "After the core path." },
+              { id: "gundam_victory", title: "Mobile Suit Victory Gundam", format: "TV", episodes: 51, durationMinutes: 24, year: 1993, malId: 89, tier: "optional", tierReason: "Late UC (0153), largely standalone", whyWatch: "The far end of the UC timeline." },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    keywords: ["evangelion", "neon genesis evangelion"],
+    franchise: "Neon Genesis Evangelion",
+    classification: "canon_movie_sandwich",
+    summary: "Watch the TV series including episodes 25-26, then The End of Evangelion — both endings are essential and concurrent. Death & Rebirth is a recap (skip). The Rebuild films are a separate continuity, watched after.",
+    whyConfusing: "Two endings that supplement rather than replace each other, a recap film often mistaken for required viewing, and a film tetralogy that retells then diverges from the TV continuity.",
+    totalEpisodes: 0,
+    paths: [
+      {
+        id: "evangelion_default",
+        name: "TV + End of Evangelion, Then Rebuild",
+        description: "Original continuity complete, then the Rebuild continuity.",
+        bestFor: ["First-time viewers"],
+        isRecommended: true,
+        groups: [
+          {
+            id: "evangelion_main",
+            name: "Original Continuity",
+            description: "TV series and its film ending.",
+            timelineType: "main_timeline",
+            entries: [
+              { id: "ani_30", title: "Neon Genesis Evangelion", format: "TV", episodes: 26, durationMinutes: 24, year: 1995, anilistId: 30, malId: 30, tier: "essential", tierReason: "The TV series, including episodes 25-26", whyWatch: "Do not skip the TV ending — it is the internal half of the conclusion. Director's Cut episodes 21-24 preferred where available." },
+              { id: "eva_death", title: "Neon Genesis Evangelion: Death & Rebirth", format: "MOVIE", episodes: 1, durationMinutes: 115, year: 1997, malId: 31, tier: "skip", tierReason: "Recap of episodes 1-24 plus a rough cut of End of Evangelion's first part", whyWatch: "Skip on a first watch; nothing here is required.", skipWarning: "Recap only — no story loss." },
+              { id: "ani_32", title: "The End of Evangelion", format: "MOVIE", episodes: 1, durationMinutes: 87, year: 1997, anilistId: 32, malId: 32, tier: "essential", tierReason: "Episodes 25'/26' — the external, concurrent ending", whyWatch: "Watch immediately after the TV series. It supplements episodes 25-26; it does not replace them.", watchAfter: "After TV episode 26" },
+            ],
+          },
+          {
+            id: "evangelion_rebuild",
+            name: "Rebuild Continuity",
+            description: "Separate retelling continuity; watch after End of Evangelion.",
+            timelineType: "alternate_timeline",
+            entries: [
+              { id: "ani_2759", title: "Evangelion: 1.0 You Are (Not) Alone", format: "MOVIE", episodes: 1, durationMinutes: 98, year: 2007, anilistId: 2759, malId: 2759, tier: "recommended", tierReason: "Rebuild part 1 — separate continuity", whyWatch: "Home-video cut 1.11 is the same entry." },
+              { id: "ani_3784", title: "Evangelion: 2.0 You Can (Not) Advance", format: "MOVIE", episodes: 1, durationMinutes: 108, year: 2009, anilistId: 3784, malId: 3784, tier: "recommended", tierReason: "Rebuild part 2; begins diverging", whyWatch: "Home-video cut 2.22 is the same entry." },
+              { id: "ani_3785", title: "Evangelion: 3.0 You Can (Not) Redo", format: "MOVIE", episodes: 1, durationMinutes: 96, year: 2012, anilistId: 3785, malId: 3785, tier: "recommended", tierReason: "Rebuild part 3; breaks from TV continuity", whyWatch: "Home-video cut 3.33 is the same entry." },
+              { id: "ani_3786", title: "Evangelion: 3.0+1.0 Thrice Upon a Time", format: "MOVIE", episodes: 1, durationMinutes: 155, year: 2021, anilistId: 3786, malId: 3786, tier: "recommended", tierReason: "Rebuild finale", whyWatch: "Nods back to TV/End of Evangelion, so original-first order matters." },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    keywords: ["attack on titan", "shingeki no kyojin"],
+    franchise: "Attack on Titan",
+    classification: "long_runner",
+    summary: "Watch the seasons straight through in release order to the Final Chapters specials. Recap movies are skip-tier; OVAs are optional side stories placed after their seasons to stay spoiler-safe.",
+    whyConfusing: "Season naming (Final Season has four parts across TV and specials), recap movies that look like sequels, and OVA numbering that invites spoiler-hostile chronological placement.",
+    totalEpisodes: 0,
+    paths: [
+      {
+        id: "aot_release_order",
+        name: "Release Order (Recommended)",
+        description: "Seasons 1-4 straight through, OVAs after their seasons, recap movies skipped.",
+        bestFor: ["First-time viewers"],
+        isRecommended: true,
+        groups: [
+          {
+            id: "aot_main",
+            name: "Main Story",
+            description: "All four seasons plus the Final Chapters specials.",
+            timelineType: "main_timeline",
+            orderNote: "Episode totals: 89 numbered episodes counting the specials as 88-89, or 94 in the episodic re-cut. Recap movies (Crimson Bow and Arrow, Wings of Freedom, Roar of Awakening, Chronicle) are skip-tier refreshers, not sequels.",
+            entries: [
+              { id: "ani_16498", title: "Attack on Titan Season 1", format: "TV", episodes: 25, durationMinutes: 24, year: 2013, anilistId: 16498, malId: 16498, tier: "essential", tierReason: "Episodes 1-25; skip the 13.5 recap", whyWatch: "Start here." },
+              { id: "aot_ova", title: "Attack on Titan OVA (Ilse's Notebook / A Sudden Visitor / Distress)", format: "OVA", episodes: 3, durationMinutes: 24, year: 2013, malId: 18397, tier: "optional", tierReason: "Side stories; Ilse's Notebook is the substantive one. AniList ID unverified, omitted", whyWatch: "Optional after Season 1, despite 3.25/3.5/3.75 numbering.", watchAfter: "After Season 1" },
+              { id: "aot_no_regrets", title: "Attack on Titan: No Regrets", format: "OVA", episodes: 2, durationMinutes: 24, year: 2014, malId: 25781, tier: "optional", tierReason: "Levi backstory OVA", whyWatch: "Best of the OVAs; after Season 1, not first despite chronology." },
+              { id: "aot_s2", title: "Attack on Titan Season 2", format: "TV", episodes: 12, durationMinutes: 24, year: 2017, malId: 25777, tier: "essential", tierReason: "Episodes 26-37", whyWatch: "Direct continuation." },
+              { id: "ani_99634", title: "Attack on Titan: Lost Girls", format: "OVA", episodes: 3, durationMinutes: 24, year: 2017, anilistId: 99634, malId: 36106, tier: "optional", tierReason: "Side-story OVAs", whyWatch: "Optional after Season 2." },
+              { id: "ani_99147", title: "Attack on Titan Season 3", format: "TV", episodes: 12, durationMinutes: 24, year: 2018, anilistId: 99147, malId: 35760, tier: "essential", tierReason: "Episodes 38-49", whyWatch: "Direct continuation." },
+              { id: "ani_104578", title: "Attack on Titan Season 3 Part 2", format: "TV", episodes: 10, durationMinutes: 24, year: 2019, anilistId: 104578, malId: 38524, tier: "essential", tierReason: "Episodes 50-59", whyWatch: "Direct continuation." },
+              { id: "ani_110277", title: "Attack on Titan: The Final Season", format: "TV", episodes: 16, durationMinutes: 24, year: 2020, anilistId: 110277, malId: 40028, tier: "essential", tierReason: "Episodes 60-75", whyWatch: "Direct continuation." },
+              { id: "ani_131681", title: "Attack on Titan: The Final Season Part 2", format: "TV", episodes: 12, durationMinutes: 24, year: 2022, anilistId: 131681, malId: 48583, tier: "essential", tierReason: "Episodes 76-87", whyWatch: "Direct continuation." },
+              { id: "ani_146984", title: "Attack on Titan: Final Chapters Special 1", format: "SPECIAL", episodes: 1, durationMinutes: 61, year: 2023, anilistId: 146984, malId: 51535, tier: "essential", tierReason: "Finale part 1 (episodes 88-90 in the episodic cut)", whyWatch: "Essential — this is the ending, not a bonus special." },
+              { id: "ani_162314", title: "Attack on Titan: Final Chapters Special 2", format: "SPECIAL", episodes: 1, durationMinutes: 85, year: 2023, anilistId: 162314, malId: 51535, tier: "essential", tierReason: "Finale part 2 (episodes 91-94 in the episodic cut)", whyWatch: "The conclusion." },
+              { id: "ani_20691", title: "Attack on Titan Part I: Crimson Bow and Arrow", format: "MOVIE", episodes: 1, durationMinutes: 120, year: 2014, anilistId: 20691, malId: 23775, tier: "skip", tierReason: "Recap movie, episodes 1-13", whyWatch: "Skip — recap only.", skipWarning: "No new story." },
+              { id: "aot_wings", title: "Attack on Titan Part II: Wings of Freedom", format: "MOVIE", episodes: 1, durationMinutes: 120, year: 2015, malId: 23777, tier: "skip", tierReason: "Recap movie, episodes 14-25", whyWatch: "Skip — recap only.", skipWarning: "No new story." },
+              { id: "aot_chronicle", title: "Attack on Titan: Chronicle", format: "MOVIE", episodes: 1, durationMinutes: 122, year: 2020, malId: 42091, tier: "skip", tierReason: "Recap movie, Seasons 1-3", whyWatch: "Refresher only; skip on a first watch.", skipWarning: "No new story." },
+            ],
+          },
+        ],
+      },
+    ],
   },
 ];
 

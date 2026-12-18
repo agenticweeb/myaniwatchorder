@@ -60,12 +60,41 @@ export default function MethodologyPage() {
         </div>
 
         <section className="mt-10 rounded-2xl border border-chrono-border/25 bg-chrono-surface/25 p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-white">What “human-reviewed” means here</h2>
+          <h2 className="text-xl font-bold text-white">Human-curated vs. auto-generated guides</h2>
           <p className="mt-3 text-sm leading-7 text-chrono-text-muted">
-            The editorial route notes on the Fate, Monogatari, Steins;Gate, Gundam Universal Century, One Piece, Naruto, Bleach, Dragon Ball, Evangelion, and JoJo pages are deliberately separate from generated timeline output. They explain the viewing problem in plain language and should be checked against the displayed route whenever a franchise changes. The generated graph remains the source for current entry metadata; editorial notes explain how to choose a path.
+            Every guide page is labeled. <strong className="text-white">Human-curated guides</strong> (currently
+            Fate, Re:Zero, JoJo, One Piece, Naruto, Bleach, Monogatari, Steins;Gate, Gundam Universal Century,
+            Evangelion, and Attack on Titan) follow a hand-checked route stored in the codebase: entry order,
+            tiers, and spoiler-safe notes were written and verified by a person, and that route is the source
+            of truth — automation only enriches it with current AniList metadata (covers, scores, status).
+            If live data is unavailable, a curated guide still renders from that stored route.
           </p>
           <p className="mt-3 text-sm leading-7 text-chrono-text-muted">
-            If you spot a wrong relationship, missing entry, or misleading recommendation, use the feedback control on the site. Corrections are more valuable than adding another generic page.
+            <strong className="text-white">Auto-generated guides</strong> are built per request from the AniList
+            relation graph, arranged with AI assistance under deterministic validation, and are labeled
+            “not yet human-reviewed.” AI arrangement never invents titles or IDs outside the verified graph;
+            if AI output is incomplete, the guide falls back to deterministic graph order and says so on the
+            page. Degraded or partial guides show a warning and omit episode totals rather than presenting
+            incomplete counts as complete.
+          </p>
+          <h3 className="mt-6 text-base font-bold text-white">Reference sources</h3>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-7 text-chrono-text-muted">
+            <li>AniList — relation graph (sequel/prequel/side-story edges), episode counts, formats, status.</li>
+            <li>MyAnimeList — cross-checked IDs and episode data where AniList is ambiguous.</li>
+            <li>AnimeFillerList — episode-level filler/canon classifications for filler lists, re-verified by an automated weekly check.</li>
+            <li>Community wiki consensus (e.g. r/anime and franchise wikis) — the bar curated routes are checked against.</li>
+          </ul>
+          <h3 className="mt-6 text-base font-bold text-white">When orders disagree</h3>
+          <p className="mt-2 text-sm leading-7 text-chrono-text-muted">
+            Some franchises have no consensus order (Fate Zero-first vs. stay-night-first, Monogatari novel
+            vs. release order, Gundam 0079 TV vs. movie trilogy). Curated guides pick one route, name the
+            other camp in a route-debate note, and flag contested placements in the list itself instead of
+            pretending agreement exists. If a placement is unverified, the entry says so rather than
+            presenting a guessed ID or order as fact.
+          </p>
+          <p className="mt-3 text-sm leading-7 text-chrono-text-muted">
+            If you spot a wrong relationship, missing entry, or misleading recommendation, use the feedback
+            control on the site. Corrections are more valuable than adding another generic page.
           </p>
         </section>
 

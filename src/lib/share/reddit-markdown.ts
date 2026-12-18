@@ -45,11 +45,23 @@ const DEBATE_LINES: Array<{ match: RegExp; line: string }> = [
   },
   {
     match: /monogatari/i,
-    line: "Route note: this follows release order, which is how the mysteries were originally revealed. Chronological (novel) order is the other camp and works better on a rewatch.",
+    line: "Route note: this follows light-novel order (Kizumonogatari right after Bakemonogatari, Hanamonogatari inside Second Season). Release order is the other camp; strict chronology is a rewatch order, not a first watch.",
   },
   {
     match: /gundam/i,
-    line: "Route note: Universal Century entries below are the main timeline; alternate-universe series (Witch from Mercury, Iron-Blooded Orphans) stand alone and can be watched any time.",
+    line: "Route note: 0079 TV (or the movie trilogy instead — not both), Zeta TV not the A New Translation compilation films, then ZZ and Char's Counterattack. The Origin is a later prequel: watch it after, never first. Alternate-universe series stand alone.",
+  },
+  {
+    match: /steins/i,
+    line: "Route note: original series first, then the OVA and movie, then episode 23β into Steins;Gate 0. The split route (pausing the original at episode 22) is the other camp and trades pacing for chronology.",
+  },
+  {
+    match: /evangelion/i,
+    line: "Route note: TV series including episodes 25-26, then End of Evangelion — both endings are essential and concurrent, neither replaces the other. Death & Rebirth is a recap (skip). The Rebuild films are a separate continuity, watched after.",
+  },
+  {
+    match: /attack on titan|shingeki/i,
+    line: "Route note: release order, seasons straight through to the Final Chapters specials. Recap movies are skip-tier; OVAs are optional side stories placed after their seasons to stay spoiler-safe.",
   },
   {
     match: /haruhi/i,

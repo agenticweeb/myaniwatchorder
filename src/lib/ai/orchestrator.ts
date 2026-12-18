@@ -1004,8 +1004,9 @@ function buildDeterministicPaths(
     const isMovieLike = format === "MOVIE" || format === "OVA";
     let tier: any = "essential";
     if (rel.includes("spin") || rel.includes("character") || format === "SPECIAL") tier = "optional";
-    if (rel.includes("summary") || rel.includes("other")) tier = "skip";
-    if (isMovieLike && (rel.includes("sequel") || rel.includes("side") || rel.includes("parent") || shape === "canon_movie_sandwich")) {
+    const isRecap = ["summary", "compilation", "contains", "other"].some((r) => rel.includes(r));
+    if (isRecap) tier = "skip";
+    if (!isRecap && isMovieLike && (rel.includes("sequel") || rel.includes("side") || rel.includes("parent") || shape === "canon_movie_sandwich")) {
       tier = "essential";
     }
     const cover = node?.coverImage;

@@ -14,12 +14,32 @@ import { FILLER_LISTS } from "@/lib/seo/filler-lists";
 import { CompactOrderTable } from "@/components/CompactOrderTable";
 import { decideColdFailure } from "@/lib/cold-failure";
 import { debateLineFor } from "@/lib/share/reddit-markdown";
+import { isDegradedResult } from "@/lib/cache-gate";
 
-// ISR: page renders at build time (or first request), then re-renders
-// at most every 6 hours. Googlebot gets instant HTML from the cache.
-// The action's internal Redis cache (7-day TTL) handles data freshness.
-export const revalidate = 21600;
-export const dynamicParams = true;
+// Caching (Batch 2 diagnosis): this route previously built as ƒ Dynamic
+// despite `revalidate` because (1) there was no generateStaticParams, so
+// Next had no param set to prerender, and (2) generation performs uncached
+// POST fetches (AniList GraphQL, AI providers) plus Redis reads, which opt
+// a route out of static rendering. `revalidate` alone never engaged ISR.
+//
+// Intentional behavior now: every known SEO slug is prerendered at build
+// (generateStaticParams + dynamicParams=false; unknown slugs 404) and
+// revalidated at most hourly. 1h matches the degraded-result Redis TTL, so
+// a degraded page cannot outlive its data cache by much. If generation
+// fails during build (AniList unreachable), the build still succeeds: the
+// page renders curated ground truth where available, otherwise a real
+// direct-answer shell (never the old thin "calculating" page) that ISR
+// replaces on the next revalidation. At runtime, cold failure with no
+// curated fallback still throws (Batch 1: HTTP 500, no-store, non-indexable).
+export const revalidate = 3600;
+export const dynamicParams = false;
+// Bounded upstream budget: graph BFS (5-way, 8s/fetch) + AI providers must
+// fail fast to curated/snapshot fallbacks instead of hanging the request.
+export const maxDuration = 60;
+
+export function generateStaticParams() {
+  return SEO_FRANCHISES.map((franchise) => ({ slug: franchise.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -100,6 +120,12 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
         "Served from curated ground truth — live data enrichment is temporarily unavailable.",
       ];
       console.log(`🛟 Curated fallback rendered for slug page: ${franchise.name}`);
+    } else if (process.env.NEXT_PHASE === "phase-production-build") {
+      // Build-time generation failure must not fail the whole build
+      // (spike: throwing during prerender does). Render the direct-answer
+      // shell below; ISR revalidation replaces it with the full guide.
+      console.warn(`Build-time generation unavailable for ${franchise.name}; prerendering shell for ISR replacement.`);
+      result = null;
     } else if (decideColdFailure({ hasCuratedFallback: false }) === "throw") {
       // Cold failure with no curated fallback: throw to error.tsx.
       // Spike-verified (see src/lib/cold-failure.ts): HTTP 500, no-store,
@@ -116,6 +142,43 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
   const canonicalUrl = `${siteUrl}/watch-order/${franchise.slug}`;
 
+  if (!result) {
+    // Build-phase shell (see caching note above). Real content only:
+    // H1, description, editorial direct answer where available, honest
+    // status. No counts, no schema totals, no fake timeline.
+    return (
+      <main className="min-h-dvh relative flex flex-col">
+        <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
+          <div className="mb-8 text-center">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">{franchise.h1}</h1>
+            <p className="text-chrono-text-muted max-w-2xl mx-auto">{franchise.description}</p>
+          </div>
+          <section aria-label="Direct answer" className="mx-auto max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 text-left">
+            <p className="text-sm leading-6 text-chrono-text-muted">
+              {editorialGuide ? editorialGuide.intro : franchise.description}
+            </p>
+            <p className="mt-3 text-xs font-semibold text-white">
+              Auto-generated guide — built from AniList relation data, not yet human-reviewed.
+            </p>
+            <div role="alert" className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-5 text-amber-200">
+              <strong>Heads up:</strong> the full timeline is temporarily unavailable while live data recovers. It regenerates automatically — check back shortly.
+            </div>
+            <p className="mt-3 text-xs text-chrono-text-dim">
+              Watch-order guides &amp; filler lists only — no video streams.
+            </p>
+          </section>
+        </div>
+      </main>
+    );
+  }
+
+  // Degraded/partial results: totals are not complete counts and must not
+  // be asserted in structured data or the visible FAQ.
+  const degraded = isDegradedResult({
+    provider: result.aiProvider,
+    warnings: result.warnings,
+  });
+
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -128,14 +191,18 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
           "text": `MyAniWatchOrder recommends using the ${result.paths[0]?.name || 'Optimal'} path to preserve story reveals and skip filler. The complete guide and timeline are provided above.`
         }
       },
-      {
-        "@type": "Question",
-        "name": `How many episodes are in ${franchise.name}?`,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": `There are ${result.totalEpisodes} watchable episodes across ${result.totalEntries} entries in this franchise, taking approximately ${result.totalDuration} to complete.`
-        }
-      }
+      ...(degraded
+        ? []
+        : [
+            {
+              "@type": "Question",
+              "name": `How many episodes are in ${franchise.name}?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `There are ${result.totalEpisodes} watchable episodes across ${result.totalEntries} entries in this franchise, taking approximately ${result.totalDuration} to complete.`
+              }
+            },
+          ])
     ]
   };
   
@@ -168,7 +235,9 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
   // (ogImageUrl lives in generateMetadata scope — rebuild it here with
   // the same construction, using the franchise's coverImage)
   const schemaCoverParam = franchise.coverImage ? `&cover=${encodeURIComponent(franchise.coverImage)}` : "";
-  const schemaImageUrl = `${siteUrl}/api/og?franchise=${encodeURIComponent(franchise.name)}&entries=${result.totalEntries}&hours=${Math.round(result.totalDurationMinutes / 60)}&tier=Essential${schemaCoverParam}`;
+  const schemaImageUrl = degraded
+    ? `${siteUrl}/api/og?franchise=${encodeURIComponent(franchise.name)}&tier=Essential${schemaCoverParam}`
+    : `${siteUrl}/api/og?franchise=${encodeURIComponent(franchise.name)}&entries=${result.totalEntries}&hours=${Math.round(result.totalDurationMinutes / 60)}&tier=Essential${schemaCoverParam}`;
   const imageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -236,7 +305,9 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
                 {editorialGuide
                   ? editorialGuide.intro
                   : firstEntry
-                    ? `Start with ${firstEntry.title}. The full ${franchise.name} order below covers ${result.totalEntries} entries and ${result.totalEpisodes} episodes (${result.totalDuration}), with each entry tagged Essential, Recommended, Optional, or Skip.`
+                    ? degraded
+                      ? `Start with ${firstEntry.title}. The ${franchise.name} order below tags each entry Essential, Recommended, Optional, or Skip. Totals are omitted while this guide is in a degraded state.`
+                      : `Start with ${firstEntry.title}. The full ${franchise.name} order below covers ${result.totalEntries} entries and ${result.totalEpisodes} episodes (${result.totalDuration}), with each entry tagged Essential, Recommended, Optional, or Skip.`
                     : franchise.description}
               </p>
               {debateLine && (
@@ -318,12 +389,14 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
                 MyAniWatchOrder recommends the {result.paths[0]?.name || "Optimal"} path. This order preserves major story reveals and character development arcs. The complete guide and interactive timeline are provided above.
               </p>
             </div>
-            <div className="glass-card p-5 rounded-xl border border-chrono-border/30">
-              <h3 className="font-bold text-white mb-2">How many episodes are in {franchise.name}?</h3>
-              <p className="text-sm text-chrono-text-muted">
-                The franchise contains {result.totalEpisodes} watchable episodes across {result.totalEntries} entries, taking approximately {result.totalDuration} to complete.
-              </p>
-            </div>
+            {!degraded && (
+              <div className="glass-card p-5 rounded-xl border border-chrono-border/30">
+                <h3 className="font-bold text-white mb-2">How many episodes are in {franchise.name}?</h3>
+                <p className="text-sm text-chrono-text-muted">
+                  The franchise contains {result.totalEpisodes} watchable episodes across {result.totalEntries} entries, taking approximately {result.totalDuration} to complete.
+                </p>
+              </div>
+            )}
             <div className="glass-card p-5 rounded-xl border border-chrono-border/30">
               <h3 className="font-bold text-white mb-2">Can I skip filler in {franchise.name}?</h3>
               <p className="text-sm text-chrono-text-muted">
