@@ -14,7 +14,7 @@ import { aiCircuitBreaker, AI_CHAIN_BUDGET_MS } from "@/lib/ai-circuit";
 // ── Provider Definitions (Kept for backwards compat) ───────────────────────────────────
 export const AI_PROVIDERS: AIProvider[] = [
   { name: "groq-direct", endpoint: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b", apiKeyEnv: "GROQ_API_KEY", priority: 1, headers: {} },
-  { name: "google-gemini", endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent", model: "gemini-1.5-flash-latest", apiKeyEnv: "GOOGLE_AI_API_KEY", priority: 2, headers: {} },
+  { name: "google-gemini", endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", model: "gemini-3.5-flash-lite", apiKeyEnv: "GOOGLE_AI_API_KEY", priority: 2, headers: {} },
   { name: "openrouter-groq", endpoint: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct", apiKeyEnv: "OPENROUTER_API_KEY", priority: 3, headers: {} }
 ];
 
@@ -167,27 +167,18 @@ export async function callAIWithFallback(
     apiKey: process.env.OPENROUTER_API_KEY,
     name: "openrouter",
     headers: {
-      "HTTP-Referer": "https://myaniwatchorder.app",
+      "HTTP-Referer": "https://aniwatchorder.cc",
       "X-Title": "MyAniWatchOrder",
     },
   });
 
-  const github = createOpenAI({
-    baseURL: "https://models.inference.ai.azure.com",
-    apiKey: process.env.GITHUB_MODELS_TOKEN,
-    name: "github",
-    headers: {
-      "User-Agent": "MyAniWatchOrder",
-    },
-  });
 
-  // 2. Provider Chain (Groq -> Google -> OpenRouter -> GitHub)
+  // 2. Provider Chain (Groq -> Google -> OpenRouter). GitHub Models removed 2026-12-18: service discontinued, key deleted.
   const providers = [
     { name: "groq", model: groq("openai/gpt-oss-120b"), apiKey: process.env.GROQ_API_KEY },
     { name: "google", model: google("gemini-3.5-flash-lite"), apiKey: process.env.GOOGLE_AI_API_KEY },
-    // FIX: Switched to stealth/ox-alpha
-    { name: "openrouter", model: openrouter("stealth/ox-alpha"), apiKey: process.env.OPENROUTER_API_KEY },
-    { name: "github", model: github("gpt-4o-mini"), apiKey: process.env.GITHUB_MODELS_TOKEN }
+    // stealth/ox-alpha was retired by OpenRouter; use the same Llama 3.3 70B as the direct chain above.
+    { name: "openrouter", model: openrouter("meta-llama/llama-3.3-70b-instruct"), apiKey: process.env.OPENROUTER_API_KEY }
   ];
 
   console.log(`[AI] Prompt length: ${prompt.length} chars, ~${Math.ceil(prompt.length / 4)} tokens`);
