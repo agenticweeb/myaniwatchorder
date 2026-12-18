@@ -1,4 +1,5 @@
 import { getCuratedArcMap } from '@/data/arc-maps';
+import { expandArc } from '@/lib/anime/arc-inner-order';
 import type { WatchOrderEntryV2 } from '@/types/intelligent';
 
 export interface ArcGroup {
@@ -25,20 +26,20 @@ export function groupByHeuristic(entries: WatchOrderEntryV2[], rootAnilistId?: n
         // If this entry is the long runner we have a map for, split it
         if (curatedMap.primaryMediaIds.includes(entry.anilistId || 0)) {
           for (const arc of curatedMap.arcs) {
-            const range = arc.ranges[0];
-            const start = range.startEpisode;
-            // If endEpisode is Infinity, use the entry's total episodes
-            const end = range.endEpisode === Infinity ? (entry.episodeCount || 9999) : range.endEpisode;
-            const count = start > end ? 0 : (end - start + 1);
-            
-            // Create a synthetic entry for this arc
+            // All ranges, not just ranges[0] — multi-range arcs interleave
+            // filler blocks that must not disappear from the count.
+            const expanded = expandArc(arc, entry.episodeCount);
+
+            // Create a synthetic entry for this arc. Tier comes from the
+            // arc's importance, never inherited from the parent entry.
             const arcEntry: WatchOrderEntryV2 = {
               ...entry,
               id: `${entry.id}-${arc.id}`,
               title: arc.name, // Title becomes "East Blue Saga"
               arcName: arc.shortName || arc.name,
-              episodeRange: `${start}-${end}`,
-              episodeCount: count,
+              episodeRange: expanded.episodeRange,
+              episodeCount: expanded.episodeCount,
+              tier: expanded.tier,
               // Arcs inherit the parent's watchAfter (e.g. "Watch after Jump
               // Festa 2005 Special") — meaningless on a sub-arc of the same
               // series. Sequence position already conveys the ordering.

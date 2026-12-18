@@ -238,6 +238,8 @@ export interface EntryProgress {
   rating?: number;
   notes?: string;
   watchedAt?: string;
+  /** Last local modification; drives recency-aware sync merge. */
+  updatedAt?: string;
 }
 
 // ── AI Response Types ──────────────────────────────────────

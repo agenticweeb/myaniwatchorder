@@ -1,108 +1,150 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useWatchStore } from "@/lib/store";
 import type { UserProgress } from "@/types";
+import {
+  buildUpsertPayload,
+  cloudIsNewer,
+  createDebouncedSaver,
+  mergeProgress,
+  type DebouncedSaver,
+} from "@/lib/progress-sync";
 
-function mergeProgress(
-  local: Record<string, UserProgress>,
-  remote: Record<string, UserProgress> | null | undefined
-): Record<string, UserProgress> {
-  const merged = { ...remote, ...local } as Record<string, UserProgress>;
-  for (const [id, cloud] of Object.entries(remote || {})) {
-    const browser = local[id];
-    if (!browser) {
-      merged[id] = cloud;
-      continue;
-    }
-    const entries = { ...cloud.entries };
-    for (const [entryId, cloudEntry] of Object.entries(cloud.entries || {})) {
-      const browserEntry = browser.entries?.[entryId];
-      if (!browserEntry) continue;
-      const browserCount = browserEntry.episodesWatched || 0;
-      const cloudCount = cloudEntry.episodesWatched || 0;
-      entries[entryId] = browserCount >= cloudCount ? browserEntry : cloudEntry;
-    }
-    for (const [entryId, browserEntry] of Object.entries(browser.entries || {})) {
-      if (!entries[entryId]) entries[entryId] = browserEntry;
-    }
-    const totalWatched = Object.values(entries).reduce((sum, entry) => sum + (entry.episodesWatched || 0), 0);
-    merged[id] = {
-      ...cloud,
-      ...browser,
-      entries,
-      totalWatched,
-      totalEpisodes: Math.max(cloud.totalEpisodes || 0, browser.totalEpisodes || 0),
-      totalEntries: Math.max(cloud.totalEntries || 0, browser.totalEntries || 0),
-      lastUpdated: new Date(Math.max(Date.parse(cloud.lastUpdated || ""), Date.parse(browser.lastUpdated || ""))).toISOString(),
-    };
-  }
-  return merged;
-}
+type ProgressMap = Record<string, UserProgress>;
 
+/**
+ * Account sync for watch progress.
+ *
+ * Owner-verified schema (2026-12-18): public.user_progress has UNIQUE(user_id)
+ * and RLS allowing SELECT/INSERT/UPDATE/DELETE where auth.uid() = user_id.
+ * The on_auth_user_created trigger does NOT create a user_progress row, so
+ * writes must upsert on conflict user_id — a plain update silently matched
+ * zero rows for every new account.
+ */
 export function ProgressSync() {
   const progressMap = useWatchStore((state) => state.progressMap);
   const replaceProgressMap = useWatchStore((state) => state.replaceProgressMap);
+  const [syncError, setSyncError] = useState<string | null>(null);
   const hydratedRef = useRef(false);
   const userIdRef = useRef<string | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastCloudWriteRef = useRef<number>(0);
+  const saverRef = useRef<DebouncedSaver<ProgressMap> | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
     let cancelled = false;
+
+    const reportError = (context: string, message: string) => {
+      console.error(`[ProgressSync] ${context}: ${message}`);
+      if (!cancelled) {
+        setSyncError("Progress couldn't sync to your account. It's saved on this device and will retry.");
+      }
+    };
+
+    const saveToCloud = async (userId: string, snapshot: ProgressMap) => {
+      // Stale-tab guard: if another tab/device wrote after our last known
+      // cloud write, merge with the cloud copy instead of clobbering it.
+      const { data: cloudRow, error: readError } = await supabase
+        .from("user_progress")
+        .select("progress_data, updated_at")
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (readError) {
+        reportError("read before save", readError.message);
+        return;
+      }
+      let toSave = snapshot;
+      if (cloudRow && cloudIsNewer(cloudRow.updated_at, lastCloudWriteRef.current)) {
+        toSave = mergeProgress(snapshot, cloudRow.progress_data || {});
+        if (!cancelled && userIdRef.current === userId) {
+          replaceProgressMap(toSave);
+        }
+      }
+      const nowIso = new Date().toISOString();
+      const { error } = await supabase
+        .from("user_progress")
+        .upsert(buildUpsertPayload(userId, toSave, nowIso), { onConflict: "user_id" });
+      if (error) {
+        reportError("upsert", error.message);
+        return;
+      }
+      lastCloudWriteRef.current = Date.parse(nowIso);
+      if (!cancelled) setSyncError(null);
+    };
+
+    saverRef.current = createDebouncedSaver<ProgressMap>({
+      delayMs: 900,
+      save: saveToCloud,
+    });
+
     const hydrate = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (cancelled) return;
+      if (authError) reportError("getUser", authError.message);
+      const previousUserId = userIdRef.current;
       userIdRef.current = user?.id ?? null;
+      if (previousUserId && previousUserId !== userIdRef.current) {
+        // Account changed: any pending save belongs to the old account.
+        saverRef.current?.cancel();
+      }
       if (!user) {
         hydratedRef.current = true;
         return;
       }
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from("user_progress")
-        .select("progress_data")
-        .eq("id", user.id)
-        .single();
+        .select("progress_data, updated_at")
+        .eq("user_id", user.id)
+        .maybeSingle();
       if (cancelled) return;
+      if (error) {
+        reportError("hydrate read", error.message);
+        hydratedRef.current = true;
+        return;
+      }
       const current = useWatchStore.getState().progressMap;
       const merged = mergeProgress(current, data?.progress_data || {});
       replaceProgressMap(merged);
       hydratedRef.current = true;
-      await supabase
-        .from("user_progress")
-        .update({ progress_data: merged, updated_at: new Date().toISOString() })
-        .eq("id", user.id);
+      await saveToCloud(user.id, merged);
     };
+
     void hydrate();
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") void hydrate();
+      if (event === "SIGNED_IN") void hydrate();
       if (event === "SIGNED_OUT") {
+        // Drop any pending debounced save — it must never land on the
+        // next account that signs in on this device.
+        saverRef.current?.cancel();
         userIdRef.current = null;
         hydratedRef.current = true;
       }
-      if (session?.user) userIdRef.current = session.user.id;
+      if (session?.user && event === "TOKEN_REFRESHED") {
+        userIdRef.current = session.user.id;
+      }
     });
     return () => {
       cancelled = true;
+      saverRef.current?.cancel();
       listener.subscription.unsubscribe();
     };
   }, [replaceProgressMap]);
 
   useEffect(() => {
     if (!hydratedRef.current || !userIdRef.current) return;
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(async () => {
-      const supabase = createClient();
-      await supabase
-        .from("user_progress")
-        .update({ progress_data: progressMap, updated_at: new Date().toISOString() })
-        .eq("id", userIdRef.current);
-    }, 900);
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
+    // Capture the active user_id with the snapshot at schedule time.
+    saverRef.current?.schedule(userIdRef.current, progressMap);
   }, [progressMap]);
 
-  return null;
+  if (!syncError) return null;
+  return (
+    <div
+      role="status"
+      className="fixed bottom-4 left-4 z-[120] max-w-sm rounded-xl border border-amber-400/40 bg-zinc-950 px-4 py-3 text-xs font-semibold text-amber-200 shadow-2xl"
+    >
+      {syncError}
+    </div>
+  );
 }

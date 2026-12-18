@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { SEO_FRANCHISES as SEO_FRANCHISES_STATIC } from "@/lib/seo/franchises";
 import { WatchNextShelf } from "@/components/WatchNextShelf";
 import { groupByHeuristic } from "@/lib/grouping/heuristic-grouper";
@@ -50,7 +51,11 @@ import {
   calculateTimeBudget,
   paceFromTimeBudget,
 } from "@/lib/time-calculator";
-import { TimeBudgetCard } from "@/components/TimeBudgetCard";
+// Click-only export cards (html-to-image) load on demand, not in initial JS.
+const TimeBudgetCard = dynamic(
+  () => import("@/components/TimeBudgetCard").then((m) => m.TimeBudgetCard),
+  { ssr: false, loading: () => <div className="h-24 animate-pulse rounded-2xl bg-white/5" aria-hidden="true" /> }
+);
 import { useProgress } from "@/hooks/useProgress";
 import { cn, generateShareText } from "@/lib/utils";
 import { SuggestionImage } from "@/components/SuggestionImage";
@@ -59,7 +64,10 @@ import {
   downloadIcsFile,
 } from "@/lib/calendar-generator";
 import { buildFocusedResult } from "@/lib/focus-entry";
-import { ShareCard } from "@/components/ShareCard";
+const ShareCard = dynamic(
+  () => import("@/components/ShareCard").then((m) => m.ShareCard),
+  { ssr: false, loading: () => <div className="h-24 animate-pulse rounded-2xl bg-white/5" aria-hidden="true" /> }
+);
 import { FranchiseDNA } from "@/components/FranchiseDNA";
 import { SkipLedgerSignal } from "@/components/SkipLedgerSignal";
 import { computeDNA } from "@/lib/dna";
@@ -205,6 +213,7 @@ export default function FlowchartV2({
   const [linkCopied, setLinkCopied] = useState(false);
   const [mdCopied, setMdCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
+  const [calError, setCalError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isCalOpen && !isShareOpen && !activeTrailerUrl) return;
@@ -220,7 +229,7 @@ export default function FlowchartV2({
   }, [isCalOpen, isShareOpen, activeTrailerUrl]);
   const [liveTimeBudget, setLiveTimeBudget] = useState<string>(timeBudget || "regular");
   const [isTimelineExpanded, setIsTimelineExpanded] = useState(false);
-  const [_, startTimelineTransition] = useTransition();
+  const [, startTimelineTransition] = useTransition();
   const INITIAL_VISIBLE_COUNT = 6;
   const [calStartDate, setCalStartDate] = useState(() => {
     const d = new Date();
@@ -480,23 +489,32 @@ export default function FlowchartV2({
   const handleExportCalendar = () => {
     const legacyEntries = pathEntries.map((e) => ({
       title: e.title,
-      episodes: e.episodeCount ?? 1,
-      durationMin: e.durationMinutes ?? 24,
+      episodeCount: e.episodeCount ?? 1,
+      durationMinutes: e.durationMinutes ?? 24,
       tier: e.tier,
     }));
-    const icsContent = generateWatchCalendarIcs(
-      data.franchise,
-      legacyEntries as any,
-      {
-        startDate: calStartDate,
-        episodesPerDay: calEpsPerDay,
-        watchStartTime: calStartTime,
-        customSchedule,
-      }
-    );
-    const slug = data.franchise.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    downloadIcsFile(`myaniwatchorder-${slug}-schedule.ics`, icsContent);
-    setIsCalOpen(false);
+    try {
+      const icsContent = generateWatchCalendarIcs(
+        data.franchise,
+        legacyEntries as Parameters<typeof generateWatchCalendarIcs>[1],
+        {
+          startDate: calStartDate,
+          episodesPerDay: calEpsPerDay,
+          watchStartTime: calStartTime,
+          customSchedule,
+        }
+      );
+      const slug = data.franchise.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      downloadIcsFile(`myaniwatchorder-${slug}-schedule.ics`, icsContent);
+      setCalError(null);
+      setIsCalOpen(false);
+    } catch (err) {
+      setCalError(
+        err instanceof Error
+          ? err.message
+          : "Couldn't build that schedule — check the custom schedule windows."
+      );
+    }
   };
 
   if (!data?.paths?.length) {
@@ -572,6 +590,8 @@ export default function FlowchartV2({
                   src={heroImage}
                   alt={data.franchise}
                   franchise={data.franchise}
+                  priority
+                  size="large"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -1133,6 +1153,11 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                   />
                 </div>
               </div>
+              {calError && (
+                <p role="alert" className="px-5 pt-4 text-xs font-semibold text-rose-300">
+                  {calError}
+                </p>
+              )}
               <div className="p-5 border-t border-chrono-border/40 flex justify-end gap-3 bg-chrono-surface/20">
                 <button
                   onClick={() => setIsCalOpen(false)}

@@ -9,7 +9,17 @@ type Props = {
   franchise?: string;
   className?: string;
   ratio?: 'portrait' | 'landscape' | 'square';
+  /** Above-the-fold primary cover: eager load, high fetch priority. */
+  priority?: boolean;
+  /** Thumbnail slots get the AniList medium variant instead of large. */
+  size?: 'small' | 'large';
 };
+
+/** Downgrade AniList large covers to medium for small thumbnail slots. */
+export function coverVariant(src: string, size: 'small' | 'large'): string {
+  if (size === 'small') return src.replace('/cover/large/', '/cover/medium/');
+  return src;
+}
 
 const ASPECTS = {
   portrait:  'aspect-[2/3]',
@@ -43,6 +53,8 @@ export function SuggestionImage({
   franchise = '',
   className,
   ratio = 'portrait',
+  priority = false,
+  size = 'small',
 }: Props) {
   const [errorCount, setErrorCount] = useState(0);
   const onError = useCallback(() => {
@@ -88,16 +100,19 @@ export function SuggestionImage({
   // Failover architecture:
   // Tier 1: Load direct CDN image with referrer blockers
   // Tier 2: Fetch image through server-side proxy
-  const resolvedSrc = errorCount === 1 
-    ? `/api/image-proxy?url=${encodeURIComponent(src)}` 
-    : src;
+  const sizedSrc = coverVariant(src, size);
+  const resolvedSrc = errorCount === 1
+    ? `/api/image-proxy?url=${encodeURIComponent(sizedSrc)}`
+    : sizedSrc;
 
   return (
+    // eslint-disable-next-line @next/next/no-img-element -- AniList CDN covers with proxy failover; next/image optimizer is disabled site-wide
     <img
       src={resolvedSrc}
       alt={alt}
       onError={onError}
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : 'auto'}
       referrerPolicy="no-referrer"
       className={cn(ASPECTS[ratio], 'object-cover rounded-lg', className)}
     />

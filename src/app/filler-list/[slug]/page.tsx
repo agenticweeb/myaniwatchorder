@@ -152,12 +152,19 @@ export default async function FillerListPage({
             Episode-by-Episode Arc Table
           </h2>
           <p className="text-xs leading-5 text-chrono-text-dim">
-            Status labels: <strong className="text-emerald-300">Canon</strong> (story
-            episodes), <strong className="text-sky-300">Recommended</strong> (worth
+            How to read this: filler guides usually split episodes into{" "}
+            <strong className="text-emerald-300">Manga Canon</strong>,{" "}
+            <strong className="text-teal-300">Mixed Canon/Filler</strong>,{" "}
+            <strong className="text-sky-300">Anime Canon</strong>, and{" "}
+            <strong className="text-rose-300">Filler</strong>. This arc map is
+            verified against AnimeFillerList ranges, but it stores arc-level
+            importance only — <strong className="text-emerald-300">Canon</strong>{" "}
+            (core story arcs, manga-canon and mixed episodes grouped with their
+            arc), <strong className="text-sky-300">Recommended</strong> (worth
             watching), <strong className="text-rose-300">Filler / Skip</strong>{" "}
-            (skippable). Mixed canon/filler episodes are grouped with the arc they
-            belong to — this map does not yet split manga-canon vs anime-canon at
-            the individual-episode level.
+            (skippable). It does not yet split manga-canon vs mixed vs
+            anime-canon at the individual-episode level, so treat “Canon” here
+            as “watch it,” not as a claim about the source material.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-chrono-border/30 bg-chrono-surface/35">
             <table className="w-full text-left text-xs sm:text-sm">

@@ -26,7 +26,7 @@ interface RouteBriefProps {
   onPlayTrailer: (url: string) => void;
 }
 
-export function RouteBrief({ franchise, summary, firstEntry, totalEntries, totalEpisodes, totalTime, essentialEntries, optionalEntries, progress, onPlayTrailer }: RouteBriefProps) {
+export function RouteBrief({ summary, firstEntry, totalEntries, totalEpisodes, totalTime, essentialEntries, optionalEntries, progress, onPlayTrailer }: RouteBriefProps) {
   if (!firstEntry) return null;
   const trailerUrl = firstEntry.trailerUrl || null;
   return (
@@ -35,7 +35,7 @@ export function RouteBrief({ franchise, summary, firstEntry, totalEntries, total
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="flex w-full items-center gap-3 sm:w-[42%] sm:min-w-0">
           <div className="h-24 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/30 shadow-xl sm:h-20 sm:w-14">
-            <SuggestionImage src={firstEntry.imageUrl} alt={firstEntry.title} franchise={firstEntry.title} className="h-full w-full object-cover" />
+            <SuggestionImage src={firstEntry.imageUrl} alt={firstEntry.title} franchise={firstEntry.title} priority className="h-full w-full object-cover" />
           </div>
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-chrono-primary"><Route className="h-3.5 w-3.5" /> Route brief</p>
