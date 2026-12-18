@@ -57,7 +57,7 @@ const TimeBudgetCard = dynamic(
   { ssr: false, loading: () => <div className="h-24 animate-pulse rounded-2xl bg-white/5" aria-hidden="true" /> }
 );
 import { useProgress } from "@/hooks/useProgress";
-import { cn, generateShareText } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { SuggestionImage } from "@/components/SuggestionImage";
 import {
   generateWatchCalendarIcs,
@@ -74,6 +74,11 @@ import { computeDNA } from "@/lib/dna";
 import { RouteBrief } from "@/components/RouteBrief";
 import { saveRouteSnapshot } from "@/lib/route-snapshots";
 import { buildRedditMarkdown } from "@/lib/share/reddit-markdown";
+import {
+  buildShareUrl,
+  parseShareParam,
+  type SharedState,
+} from "@/lib/share/share-state";
 
 interface FlowchartV2Props {
   data: WatchOrderResultV2;
@@ -213,6 +218,10 @@ export default function FlowchartV2({
   const [linkCopied, setLinkCopied] = useState(false);
   const [mdCopied, setMdCopied] = useState(false);
   const [copyError, setCopyError] = useState<string | null>(null);
+  // Shared-link snapshot (?s=): view-only until explicitly applied, so
+  // opening someone else's link never overwrites your own progress.
+  const [sharedState, setSharedState] = useState<SharedState | null>(null);
+  const [sharedDismissed, setSharedDismissed] = useState(false);
   const [calError, setCalError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -285,7 +294,7 @@ export default function FlowchartV2({
     return h > 0 ? `${h}h ${m}m` : `${m}m`;
   }, [visiblePathEntries]);
 
-  const { progress, toggleWatched, getCompletionRate, registerTimeline } = useProgress(
+  const { progress, toggleWatched, updateProgress, getCompletionRate, registerTimeline } = useProgress(
     data.franchiseId
   );
   // Calculate the total episodes in the current timeline path
@@ -315,6 +324,52 @@ export default function FlowchartV2({
     });
   }, [activePath?.id, data.franchiseId, data.franchise, data.franchiseColor, heroImage, pathEntries.length, registerTimeline, totalTimelineEpisodes]);
   const completionRate = getCompletionRate(totalTimelineEpisodes);
+
+  useEffect(() => {
+    const shared = parseShareParam(window.location.search);
+    if (!shared) return;
+    setSharedState(shared);
+    if (shared.pathId && data.paths.some((p) => p.id === shared.pathId)) {
+      setActivePathId(shared.pathId);
+    }
+    // Mount-only: read the share param once per franchise view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.franchiseId]);
+
+  const sharedActive = sharedState !== null && !sharedDismissed;
+  const isEntryWatched = (entry: { id: string; episodeCount?: number }) => {
+    if (sharedActive && sharedState) {
+      return (sharedState.watched[entry.id] ?? 0) >= (entry.episodeCount || 1);
+    }
+    return !!progress?.entries[entry.id]?.watched;
+  };
+  const applySharedProgress = () => {
+    if (!sharedState) return;
+    for (const entry of pathEntries) {
+      const eps = sharedState.watched[entry.id];
+      if (typeof eps === "number" && eps > 0) {
+        updateProgress(entry.id, Math.min(eps, entry.episodeCount || eps), entry as never);
+      }
+    }
+    setSharedDismissed(true);
+  };
+  const currentShareUrl = () => {
+    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
+    const seoMatch = firstEntryId
+      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
+      : undefined;
+    const base = seoMatch
+      ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
+      : `${window.location.origin}${window.location.pathname}`;
+    const watched: Record<string, number> = {};
+    for (const [id, entryProgress] of Object.entries(progress?.entries ?? {})) {
+      const eps = entryProgress.watched
+        ? entryProgress.maxEpisodes || entryProgress.episodesWatched
+        : entryProgress.episodesWatched;
+      if (eps > 0) watched[id] = eps;
+    }
+    return buildShareUrl(base, { v: 1, pathId: activePath?.id, watched });
+  };
 
   const timeData = useMemo(
     () =>
@@ -369,15 +424,9 @@ export default function FlowchartV2({
   };
 
   const handleShare = async () => {
-    // Share the SEO slug page if one exists (has og:image for the link
-    // thumbnail). For non-SEO franchises, the current URL deep-links via ?id.
-    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
-    const seoMatch = firstEntryId
-      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
-      : undefined;
-    const shareUrl = seoMatch
-      ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
-      : window.location.href;
+    // Shared URLs carry path mode + watched progress (?s=) and land on
+    // the SEO guide when one exists (og:image thumbnail).
+    const shareUrl = currentShareUrl();
 
     const shareData = {
       title: `MyAniWatchOrder - ${data.franchise} Watch Order`,
@@ -398,16 +447,7 @@ export default function FlowchartV2({
   };
 
   const shareToPlatform = (platform: string) => {
-    // Match handleShare's URL — SEO slug when available, current URL otherwise.
-    // (Synchronous version — can't dynamic-import here, so derive the slug
-    // the same way the deep-link flow does and check against the known list)
-    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
-    const seoMatch = firstEntryId
-      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
-      : undefined;
-    const url = seoMatch
-      ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
-      : window.location.href;
+    const url = currentShareUrl();
     const title = `MyAniWatchOrder - ${data.franchise} Watch Order`;
     let shareUrl = '';
     
@@ -434,14 +474,7 @@ export default function FlowchartV2({
   };
 
   const handleCopyLink = async () => {
-    // Same URL logic as the other share functions
-    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
-    const seoMatch = firstEntryId
-      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
-      : undefined;
-    const url = seoMatch
-      ? `https://aniwatchorder.cc/watch-order/${seoMatch.slug}`
-      : window.location.href;
+    const url = currentShareUrl();
     try {
       await navigator.clipboard.writeText(url);
       setCopyError(null);
@@ -457,14 +490,7 @@ export default function FlowchartV2({
   };
 
   const handleCopyMarkdown = async () => {
-    const firstEntryId = data.allEntriesFlat?.[0]?.anilistId;
-    const seoMatch = firstEntryId
-      ? SEO_FRANCHISES_STATIC.find((f) => f.anilistId === firstEntryId)
-      : undefined;
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
-    const url = seoMatch
-      ? `${siteUrl}/watch-order/${seoMatch.slug}`
-      : window.location.href;
+    const url = currentShareUrl();
     const markdown = buildRedditMarkdown(
       pathEntries.map((e) => ({
         title: e.title,
@@ -558,6 +584,31 @@ export default function FlowchartV2({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {sharedActive && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3"
+        >
+          <p className="text-sm text-amber-100/90 flex-1 min-w-[220px]">
+            You&apos;re viewing a shared progress snapshot
+            {activePath ? ` on the ${activePath.name} path` : ""}. Your own
+            progress is untouched.
+          </p>
+          <button
+            onClick={applySharedProgress}
+            className="inline-flex min-h-[44px] items-center rounded-full bg-amber-500/20 px-4 text-sm font-bold text-amber-100 hover:bg-amber-500/30 transition-colors cursor-pointer"
+          >
+            Apply to my progress
+          </button>
+          <button
+            onClick={() => setSharedDismissed(true)}
+            className="inline-flex min-h-[44px] items-center rounded-full border border-amber-500/30 px-4 text-sm font-semibold text-amber-100/80 hover:text-white transition-colors cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Hero header */}
       {/* Dynamic border and ambient glow using --theme-accent */}
@@ -949,7 +1000,7 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                                     index={idx + 1}
                                     isExpanded={expandedEntries.has(entry.id)}
                                     onToggle={() => toggleEntry(entry.id)}
-                                    isWatched={!!progress?.entries[entry.id]?.watched}
+                                    isWatched={isEntryWatched(entry)}
                                     onToggleWatched={() => toggleWatched(entry.id, entry as any)}
                                     onPlayTrailer={setActiveTrailerUrl}
                                     onFocus={() => {
@@ -975,7 +1026,7 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                                         index={startIndex + idx + 1}
                                         isExpanded={expandedEntries.has(entry.id)}
                                         onToggle={() => toggleEntry(entry.id)}
-                                        isWatched={!!progress?.entries[entry.id]?.watched}
+                                        isWatched={isEntryWatched(entry)}
                                         onToggleWatched={() => toggleWatched(entry.id, entry as any)}
                                         onPlayTrailer={setActiveTrailerUrl}
                                         onFocus={() => {
@@ -1071,7 +1122,7 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
 
         <SkipLedgerSignal mediaIds={(data.allEntriesFlat || []).map((entry) => entry.anilistId).filter((id): id is number => Boolean(id))} />
 
-        <ShareCard result={data} />
+        <ShareCard result={data} shareUrl={typeof window !== "undefined" ? currentShareUrl() : undefined} />
       </div>
 
       {/* Calendar modal */}

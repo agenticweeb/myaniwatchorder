@@ -66,9 +66,21 @@ export function arcMapToInnerOrder(
   const skipEpisodes: number[] = [];
   const watchEpisodes: number[] = [];
 
+  // Scattered-episode filler (Detective Conan): exact ranges subtracted
+  // from whichever arc contains them.
+  const fillerSet = new Set<number>();
+  for (const range of arcMap.fillerRanges ?? []) {
+    if (range.mediaId !== mediaId) continue;
+    const end =
+      range.endEpisode === Infinity
+        ? entryEpisodeCount || range.startEpisode
+        : range.endEpisode;
+    for (let ep = range.startEpisode; ep <= end; ep++) fillerSet.add(ep);
+  }
+
   const arcs = [...arcMap.arcs].sort((a, b) => a.order - b.order);
   for (const arc of arcs) {
-    const isFiller = arc.importance === "skippable";
+    const isFillerArc = arc.importance === "skippable";
     for (const range of arc.ranges) {
       if (range.mediaId !== mediaId) continue;
       const end =
@@ -76,20 +88,35 @@ export function arcMapToInnerOrder(
           ? entryEpisodeCount || range.startEpisode
           : range.endEpisode;
       if (end < range.startEpisode) continue;
-      ranges.push({
-        start: range.startEpisode,
-        end,
-        type: isFiller ? "pure_filler" : "canon",
-        title: arc.name,
-      });
-      const count = end - range.startEpisode + 1;
-      if (isFiller) {
-        fillerEpisodes += count;
-        for (let ep = range.startEpisode; ep <= end; ep++) skipEpisodes.push(ep);
-      } else {
-        canonEpisodes += count;
-        for (let ep = range.startEpisode; ep <= end; ep++) watchEpisodes.push(ep);
+      // Split the arc range at filler boundaries so ranges stay honest.
+      let segmentStart = range.startEpisode;
+      let segmentFiller = isFillerArc || fillerSet.has(segmentStart);
+      const flush = (segmentEnd: number) => {
+        if (segmentEnd < segmentStart) return;
+        ranges.push({
+          start: segmentStart,
+          end: segmentEnd,
+          type: segmentFiller ? "pure_filler" : "canon",
+          title: segmentFiller && !isFillerArc ? `${arc.name} (filler)` : arc.name,
+        });
+        const count = segmentEnd - segmentStart + 1;
+        if (segmentFiller) {
+          fillerEpisodes += count;
+          for (let ep = segmentStart; ep <= segmentEnd; ep++) skipEpisodes.push(ep);
+        } else {
+          canonEpisodes += count;
+          for (let ep = segmentStart; ep <= segmentEnd; ep++) watchEpisodes.push(ep);
+        }
+      };
+      for (let ep = range.startEpisode + 1; ep <= end; ep++) {
+        const epFiller = isFillerArc || fillerSet.has(ep);
+        if (epFiller !== segmentFiller) {
+          flush(ep - 1);
+          segmentStart = ep;
+          segmentFiller = epFiller;
+        }
       }
+      flush(end);
     }
   }
 

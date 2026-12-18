@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ProgressSync } from "@/components/ProgressSync";
+import { SiteFooter } from "@/components/SiteFooter";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -146,6 +147,7 @@ export default function RootLayout({
             <Providers>
               <ProgressSync />
               {children}
+              <SiteFooter />
             </Providers>
           </NuqsAdapter>
         </div>

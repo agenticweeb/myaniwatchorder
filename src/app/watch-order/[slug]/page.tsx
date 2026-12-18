@@ -15,6 +15,15 @@ import { CompactOrderTable } from "@/components/CompactOrderTable";
 import { decideColdFailure } from "@/lib/cold-failure";
 import { debateLineFor } from "@/lib/share/reddit-markdown";
 import { isDegradedResult } from "@/lib/cache-gate";
+import {
+  fillerLinksForFranchise,
+  relatedFranchiseLinks,
+  seasonLinks,
+} from "@/lib/seo/internal-links";
+import {
+  getCurrentSeasonSlug,
+  getPreviousSeasonSlug,
+} from "@/lib/anilist/get-season-anime";
 
 // Caching (Batch 2 diagnosis): this route previously built as ƒ Dynamic
 // despite `revalidate` because (1) there was no generateStaticParams, so
@@ -254,14 +263,14 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
     <main className="min-h-dvh relative flex flex-col">
       <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
+          <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to MyAniWatchOrder
           </Link>
           {matchingFillerGuide && (
             <Link
               href={`/filler-list/${matchingFillerGuide.slug}`}
-              className="text-xs font-bold text-chrono-primary hover:text-white transition-colors"
+              className="inline-flex min-h-[44px] items-center text-sm font-bold text-chrono-primary hover:text-white transition-colors"
             >
               Episode Filler List →
             </Link>
@@ -288,7 +297,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
             {franchise.h1}
           </h1>
           <p className="text-chrono-text-muted max-w-2xl mx-auto">
-            {franchise.description} Compiled from verified AniList relation graphs and community-tested watch orders.
+            {franchise.description} Entry order, skip tiers, and episode counts below.
           </p>
         </div>
 
@@ -400,7 +409,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
             <div className="glass-card p-5 rounded-xl border border-chrono-border/30">
               <h3 className="font-bold text-white mb-2">Can I skip filler in {franchise.name}?</h3>
               <p className="text-sm text-chrono-text-muted">
-                Yes. MyAniWatchOrder uses a 4-tier Smart Skip system (Essential, Recommended, Optional, Skip). All tiers are shown by default so you see the complete map — toggle off &ldquo;Skip&rdquo; or &ldquo;Optional&rdquo; in the timeline filters above to hide non-essential entries{matchingFillerGuide ? ", or open the episode-by-episode filler list linked in the header" : ""}.
+                Yes. Entries are tagged Essential, Recommended, Optional, or Skip. All tiers are shown by default so you see the complete map — toggle off &ldquo;Skip&rdquo; or &ldquo;Optional&rdquo; in the timeline filters above to hide non-essential entries{matchingFillerGuide ? ", or open the episode-by-episode filler list linked in the header" : ""}.
               </p>
             </div>
           </div>
@@ -413,6 +422,28 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
             </p>
           )}
         </div>
+
+        <nav aria-label="Related guides" className="mx-auto mt-14 max-w-3xl space-y-3">
+          <h2 className="text-lg font-bold text-white">Related guides</h2>
+          <ul className="flex flex-wrap gap-2">
+            {[
+              ...fillerLinksForFranchise(slug),
+              { href: "/watch-order", label: "All watch order guides" },
+              { href: "/filler-list", label: "All filler lists" },
+              ...seasonLinks(getCurrentSeasonSlug(), getPreviousSeasonSlug()),
+              ...relatedFranchiseLinks(slug, 6),
+            ].map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/40 bg-white/5 px-4 text-sm font-semibold text-chrono-text-muted hover:text-white hover:border-chrono-primary/50 transition-colors"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </main>
   );

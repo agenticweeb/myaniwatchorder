@@ -8,8 +8,31 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 export const metadata: Metadata = {
   title: "Anime Filler Lists & Canon Episode Guides (2026)",
   description:
-    "Verified episode-by-episode filler lists and canon arc guides for One Piece, Naruto, Naruto Shippuden, Bleach, Dragon Ball, Gintama, Fairy Tail, and Detective Conan.",
+    "Episode-by-episode filler lists for One Piece, Naruto, Naruto Shippuden, Bleach, Dragon Ball, Gintama, Fairy Tail, and Detective Conan — checked against AnimeFillerList.",
   alternates: { canonical: `${siteUrl}/filler-list` },
+  openGraph: {
+    title: "Anime Filler Lists & Canon Episode Guides · MyAniWatchOrder",
+    description:
+      "Episode-by-episode filler lists for One Piece, Naruto, Bleach, Dragon Ball, Gintama, Fairy Tail, and Detective Conan — verified against AnimeFillerList.",
+    url: `${siteUrl}/filler-list`,
+    type: "website",
+    images: [
+      {
+        url: `${siteUrl}/api/og?franchise=${encodeURIComponent("Anime Filler Lists")}&entries=${FILLER_LISTS.length}&tier=Filler`,
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Anime Filler Lists & Canon Episode Guides · MyAniWatchOrder",
+    description:
+      "Episode-by-episode filler lists, verified against AnimeFillerList.",
+    images: [
+      `${siteUrl}/api/og?franchise=${encodeURIComponent("Anime Filler Lists")}&entries=${FILLER_LISTS.length}&tier=Filler`,
+    ],
+  },
 };
 
 export default function FillerListDirectoryPage() {
@@ -17,11 +40,11 @@ export default function FillerListDirectoryPage() {
     <main className="min-h-dvh relative flex flex-col">
       <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
+          <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to MyAniWatchOrder
           </Link>
-          <Link href="/watch-order" className="text-xs font-semibold text-chrono-primary hover:underline">
+          <Link href="/watch-order" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-chrono-primary hover:underline">
             All Watch Orders
           </Link>
         </div>
@@ -29,14 +52,14 @@ export default function FillerListDirectoryPage() {
 
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-8">
         <header className="space-y-3">
-          <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-chrono-primary">
+          <p className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.2em] text-chrono-primary">
             <Layers className="w-3.5 h-3.5" /> Episode-Level Guides
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
             Anime Filler Lists &amp; Arc Guides
           </h1>
           <p className="text-sm sm:text-base text-chrono-text-muted max-w-2xl leading-relaxed">
-            Exact episode ranges for long-running series — skip non-canon filler blocks cleanly or jump straight to major story arcs.
+            Exact episode ranges for the long-runners. Skip the filler blocks, keep the arcs that matter. Watch-order guides & filler lists only — no video streams.
           </p>
         </header>
 
@@ -44,6 +67,10 @@ export default function FillerListDirectoryPage() {
           {FILLER_LISTS.map((item) => {
             const totalArcs = item.arcMap.arcs.length;
             const skippableArcs = item.arcMap.arcs.filter((a) => a.importance === "skippable").length;
+            const scatteredFiller = (item.arcMap.fillerRanges ?? []).reduce(
+              (sum, r) => sum + Math.max(0, r.endEpisode - r.startEpisode + 1),
+              0
+            );
             return (
               <Link
                 key={item.slug}
@@ -51,13 +78,15 @@ export default function FillerListDirectoryPage() {
                 className="glass-card p-5 border border-chrono-border/30 hover:border-chrono-primary/50 transition-all group flex flex-col justify-between gap-4"
               >
                 <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-chrono-primary">
-                    {skippableArcs > 0
-                      ? `${totalArcs} arcs · ${skippableArcs} skippable`
-                      : `${totalArcs} story arcs · Episode guide`}
+                  <span className="text-[11px] font-black uppercase tracking-wider text-chrono-primary">
+                    {scatteredFiller > 0
+                      ? `${totalArcs} eras · ${scatteredFiller} filler episodes flagged`
+                      : skippableArcs > 0
+                        ? `${totalArcs} arcs · ${skippableArcs} skippable`
+                        : `${totalArcs} story arcs · Episode guide`}
                   </span>
                   <h2 className="text-base font-bold text-white group-hover:text-chrono-primary transition-colors mt-1">
-                    {skippableArcs > 0
+                    {skippableArcs > 0 || scatteredFiller > 0
                       ? `${item.arcMap.franchiseName} Filler List`
                       : `${item.arcMap.franchiseName} Arc Guide`}
                   </h2>

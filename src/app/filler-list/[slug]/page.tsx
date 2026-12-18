@@ -3,6 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, SkipForward } from "lucide-react";
 import { FILLER_LISTS, getFillerListBySlug } from "@/lib/seo/filler-lists";
+import {
+  relatedFranchiseLinks,
+  siblingFillerLinks,
+  watchOrderLinkForFiller,
+} from "@/lib/seo/internal-links";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 
@@ -23,6 +28,17 @@ export async function generateMetadata({
   if (!entry) return {};
   const title = `${entry.arcMap.franchiseName} Filler List & Canon Episode Guide (2026)`;
   const canonical = `${siteUrl}/filler-list/${entry.slug}`;
+  const skippableEpisodes =
+    entry.arcMap.arcs
+      .filter((a) => a.importance === "skippable")
+      .reduce((sum, a) => sum + countEpisodes(a.ranges), 0) +
+    countEpisodes(entry.arcMap.fillerRanges ?? []);
+  const savedHours = Math.round((skippableEpisodes * 24) / 60);
+  const ogImageUrl =
+    `${siteUrl}/api/og?franchise=${encodeURIComponent(`${entry.arcMap.franchiseName} Filler List`)}` +
+    `&entries=${entry.arcMap.arcs.length}` +
+    (savedHours > 0 ? `&hours=${savedHours}` : "") +
+    `&tier=Filler`;
   return {
     title,
     description: entry.description,
@@ -32,6 +48,13 @@ export async function generateMetadata({
       description: entry.description,
       url: canonical,
       type: "article",
+      images: [{ url: ogImageUrl, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: entry.description,
+      images: [ogImageUrl],
     },
   };
 }
@@ -57,24 +80,28 @@ export default async function FillerListPage({
   const hasOngoingRange = sortedArcs.some((a) =>
     a.ranges.some((r) => !Number.isFinite(r.endEpisode))
   );
-  const totalEpisodes = sortedArcs.reduce((sum, a) => sum + countEpisodes(a.ranges), 0);
-  const skippableEpisodes = sortedArcs
-    .filter((a) => a.importance === "skippable")
-    .reduce((sum, a) => sum + countEpisodes(a.ranges), 0);
+  const arcEpisodes = sortedArcs.reduce((sum, a) => sum + countEpisodes(a.ranges), 0);
+  const totalEpisodes = Math.max(arcEpisodes, arcMap.fillerVerifiedThrough ?? 0);
+  const scatteredFillerEpisodes = countEpisodes(arcMap.fillerRanges ?? []);
+  const skippableEpisodes =
+    sortedArcs
+      .filter((a) => a.importance === "skippable")
+      .reduce((sum, a) => sum + countEpisodes(a.ranges), 0) +
+    scatteredFillerEpisodes;
   const fillerPct = totalEpisodes > 0 ? Math.round((skippableEpisodes / totalEpisodes) * 100) : 0;
 
   return (
     <main className="min-h-dvh relative flex flex-col">
       <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
-          <Link href="/filler-list" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
+          <Link href="/filler-list" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             All Filler Lists
           </Link>
           {entry.watchOrderSlug && (
             <Link
               href={`/watch-order/${entry.watchOrderSlug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-chrono-primary hover:text-white transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-chrono-primary hover:text-white transition-colors"
             >
               Full Watch Order <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -84,8 +111,8 @@ export default async function FillerListPage({
 
       <div className="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-8">
         <header className="space-y-3">
-          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-chrono-primary">
-            Verified Arc &amp; Filler Breakdown · Updated {arcMap.updatedAt}
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-chrono-primary">
+            Arc &amp; filler breakdown · Updated {arcMap.updatedAt}
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
             {skippableEpisodes > 0
@@ -95,6 +122,16 @@ export default async function FillerListPage({
           <p className="text-sm sm:text-base text-chrono-text-muted leading-relaxed">
             {entry.description}
           </p>
+          {arcMap.fillerVerifiedThrough ? (
+            <p className="text-xs leading-5 text-chrono-text-dim">
+              Filler flags verified through episode{" "}
+              {arcMap.fillerVerifiedThrough.toLocaleString()} against
+              AnimeFillerList. Episodes after that are still airing and not
+              yet filler-checked — they are not counted as canon or filler
+              here. Watch-order guides &amp; filler lists only — no video
+              streams.
+            </p>
+          ) : null}
 
           <div className="grid grid-cols-3 gap-3 pt-2">
             <div className="glass-card p-4 border border-chrono-border/30">
@@ -165,6 +202,9 @@ export default async function FillerListPage({
             (skippable). It does not yet split manga-canon vs mixed vs
             anime-canon at the individual-episode level, so treat “Canon” here
             as “watch it,” not as a claim about the source material.
+            {scatteredFillerEpisodes > 0
+              ? ` For ${arcMap.franchiseName}, filler is scattered single cases rather than arcs: ${scatteredFillerEpisodes} anime-original episodes are flagged individually in the counts above, inside the era blocks below.`
+              : ""}
           </p>
           <div className="overflow-x-auto rounded-2xl border border-chrono-border/30 bg-chrono-surface/35">
             <table className="w-full text-left text-xs sm:text-sm">
@@ -224,11 +264,34 @@ export default async function FillerListPage({
           </div>
           <Link
             href={entry.watchOrderSlug ? `/watch-order/${entry.watchOrderSlug}` : `/?q=${encodeURIComponent(arcMap.franchiseName)}`}
-            className="btn-primary text-xs px-4 py-2.5 shrink-0"
+            className="btn-primary inline-flex min-h-[44px] items-center text-sm px-4 shrink-0"
           >
             Open Interactive Watch Order <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
+        <nav aria-label="Related guides" className="space-y-3">
+          <h2 className="text-lg font-bold text-white">Related guides</h2>
+          <ul className="flex flex-wrap gap-2">
+            {[
+              ...(watchOrderLinkForFiller(entry.slug)
+                ? [watchOrderLinkForFiller(entry.slug) as { href: string; label: string }]
+                : []),
+              ...siblingFillerLinks(entry.slug),
+              { href: "/filler-list", label: "All filler lists" },
+              { href: "/watch-order", label: "All watch order guides" },
+              ...relatedFranchiseLinks(entry.watchOrderSlug ?? entry.slug, 4),
+            ].map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/40 bg-white/5 px-4 text-sm font-semibold text-chrono-text-muted hover:text-white hover:border-chrono-primary/50 transition-colors"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </main>
   );

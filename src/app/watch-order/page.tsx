@@ -10,7 +10,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 export const metadata: Metadata = {
   title: "All Anime Watch Order Guides (2026)",
   description:
-    "Browse spoiler-safe, database-grounded watch order guides for Fate, Monogatari, Gundam, One Piece, Naruto, Bleach, Steins;Gate, and 30+ major anime franchises.",
+    "Spoiler-safe watch order guides for Fate, Monogatari, Gundam, One Piece, Naruto, Bleach, Steins;Gate, and 30 more franchises — with filler skip tiers.",
   alternates: { canonical: `${siteUrl}/watch-order` },
   openGraph: {
     title: "All Anime Watch Order Guides · MyAniWatchOrder",
@@ -18,6 +18,22 @@ export const metadata: Metadata = {
       "Spoiler-safe watch order guides, filler skip tiers, and chronological vs release-order breakdowns.",
     url: `${siteUrl}/watch-order`,
     type: "website",
+    images: [
+      {
+        url: `${siteUrl}/api/og?franchise=${encodeURIComponent("Anime Watch Order Guides")}&entries=${SEO_FRANCHISES.length}&tier=Guides`,
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "All Anime Watch Order Guides · MyAniWatchOrder",
+    description:
+      "Spoiler-safe watch order guides, filler skip tiers, and chronological vs release-order breakdowns.",
+    images: [
+      `${siteUrl}/api/og?franchise=${encodeURIComponent("Anime Watch Order Guides")}&entries=${SEO_FRANCHISES.length}&tier=Guides`,
+    ],
   },
 };
 
@@ -29,11 +45,11 @@ export default function WatchOrderDirectoryPage() {
     <main className="min-h-dvh relative flex flex-col">
       <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
-          <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
+          <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to MyAniWatchOrder
           </Link>
-          <Link href="/filler-list" className="inline-flex items-center gap-1.5 text-xs font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-3 py-1 rounded-full border border-chrono-primary/20">
+          <Link href="/filler-list" className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-4 rounded-full border border-chrono-primary/20">
             <Layers className="w-3.5 h-3.5" />
             Filler Lists
           </Link>
@@ -42,14 +58,14 @@ export default function WatchOrderDirectoryPage() {
 
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-12">
         <header className="space-y-3">
-          <p className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-chrono-primary">
+          <p className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.2em] text-chrono-primary">
             <Compass className="w-3.5 h-3.5" /> Franchise Directory
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
             Anime Watch Order Guides
           </h1>
           <p className="text-sm sm:text-base text-chrono-text-muted max-w-2xl leading-relaxed">
-            Every guide is grounded in verified AniList relation graphs with spoiler-safe default routes, filler skip tiers, and episode-level breakdowns.
+            Default routes are spoiler-safe; every entry is tagged Essential, Recommended, Optional, or Skip. Built from AniList relation data, with human-curated routes where the fandom argues. Watch-order guides & filler lists only — no video streams.
           </p>
         </header>
 
@@ -78,13 +94,13 @@ export default function WatchOrderDirectoryPage() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="text-[9px] font-black uppercase tracking-wider text-chrono-primary">
+                      <span className="text-[11px] font-black uppercase tracking-wider text-chrono-primary">
                         {item.tag}
                       </span>
                       <h3 className="text-sm font-bold text-white group-hover:text-chrono-primary transition-colors truncate">
                         {franchise.name}
                       </h3>
-                      <p className="text-[11px] text-chrono-text-dim line-clamp-2 mt-0.5">
+                      <p className="text-xs text-chrono-text-dim line-clamp-2 mt-0.5">
                         {franchise.description}
                       </p>
                     </div>
@@ -118,7 +134,7 @@ export default function WatchOrderDirectoryPage() {
                     <h3 className="text-sm font-bold text-white group-hover:text-chrono-primary transition-colors truncate">
                       {franchise.name}
                     </h3>
-                    <p className="text-[11px] text-chrono-text-dim line-clamp-2 mt-0.5">
+                    <p className="text-xs text-chrono-text-dim line-clamp-2 mt-0.5">
                       {franchise.description}
                     </p>
                   </div>

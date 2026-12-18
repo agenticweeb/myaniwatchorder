@@ -13,7 +13,7 @@ export const SEO_FRANCHISES: SeoFranchise[] = [
     name: "Fate Series",
     anilistId: 10087,
     coverImage: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx10087-M4Hd9qrHGrXk.png",
-    description: "The ultimate Fate series watch order guide. Learn how to watch Fate/stay night, Fate/Zero, Unlimited Blade Works, and Heaven's Feel in the correct, spoiler-safe order.",
+    description: "Fate watch order: how to watch Fate/stay night, Fate/Zero, Unlimited Blade Works, and Heaven's Feel in the correct, spoiler-safe order.",
     h1: "Fate Series Watch Order Guide"
   },
   {
@@ -45,7 +45,7 @@ export const SEO_FRANCHISES: SeoFranchise[] = [
     name: "Neon Genesis Evangelion",
     anilistId: 30,
     coverImage: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx30-AI1zr74Dh4ye.jpg",
-    description: "The ultimate Evangelion watch order. Navigate the original TV series, End of Evangelion, and the Rebuild tetralogy without confusion.",
+    description: "Evangelion watch order: navigate the original TV series, End of Evangelion, and the Rebuild tetralogy without confusion.",
     h1: "Evangelion Watch Order Guide"
   },
   {
@@ -85,7 +85,7 @@ export const SEO_FRANCHISES: SeoFranchise[] = [
     name: "Naruto",
     anilistId: 20,
     coverImage: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20-dE6UHbFFg1A5.jpg",
-    description: "The ultimate Naruto watch order guide. Skip the massive multi-season blocks of non-canon filler with our exact episode ranges.",
+    description: "Naruto watch order with exact filler ranges — skip the post-Sasuke-Retrieval filler block and the Shippuden anime-original arcs.",
     h1: "Naruto Watch Order Guide"
   },
   {
