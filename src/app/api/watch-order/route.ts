@@ -124,16 +124,20 @@ export async function POST(req: NextRequest) {
       language: "english" as const,
     };
 
+    const skipOptions = ["smart-skip", "watch-everything", "canon-only", "skip-all-filler"] as const;
+    const pathOptions = ["release", "chronological", "optimal", "manga"] as const;
+    const languageOptions = ["english", "japanese", "both"] as const;
+
     const safePrefs = preferences && typeof preferences === "object" ? {
       timeBudget: typeof preferences.timeBudget === "string" ? preferences.timeBudget.slice(0, 32) : defaultPrefs.timeBudget,
       mood: Array.isArray(preferences.mood) ? preferences.mood.filter((m): m is string => typeof m === "string").slice(0, 5) : defaultPrefs.mood,
-      skipPreference: preferences.skipPreference === "completionist" || preferences.skipPreference === "strict" ? preferences.skipPreference : defaultPrefs.skipPreference,
+      skipPreference: skipOptions.includes(preferences.skipPreference as typeof skipOptions[number]) ? preferences.skipPreference as typeof skipOptions[number] : defaultPrefs.skipPreference,
       includeMovies: typeof preferences.includeMovies === "boolean" ? preferences.includeMovies : defaultPrefs.includeMovies,
       includeOVAs: typeof preferences.includeOVAs === "boolean" ? preferences.includeOVAs : defaultPrefs.includeOVAs,
       includeSpecials: typeof preferences.includeSpecials === "boolean" ? preferences.includeSpecials : defaultPrefs.includeSpecials,
       includeRecaps: typeof preferences.includeRecaps === "boolean" ? preferences.includeRecaps : defaultPrefs.includeRecaps,
-      preferredPath: typeof preferences.preferredPath === "string" ? preferences.preferredPath.slice(0, 32) : defaultPrefs.preferredPath,
-      language: typeof preferences.language === "string" ? preferences.language.slice(0, 32) : defaultPrefs.language,
+      preferredPath: pathOptions.includes(preferences.preferredPath as typeof pathOptions[number]) ? preferences.preferredPath as typeof pathOptions[number] : defaultPrefs.preferredPath,
+      language: languageOptions.includes(preferences.language as typeof languageOptions[number]) ? preferences.language as typeof languageOptions[number] : defaultPrefs.language,
     } : defaultPrefs;
 
     const finalPrefs = { ...defaultPrefs, ...safePrefs };

@@ -101,7 +101,15 @@ export async function getSeasonAnime(season: string, year: number): Promise<Seas
   
   const query = isCurrentSeason ? AIRING_NOW_QUERY : SEASON_QUERY;
   const variables = isCurrentSeason ? {} : { season: seasonEnum, seasonYear: year };
-  const data = await queryAniList(query, variables);
+  let data;
+  try {
+    data = await queryAniList(query, variables);
+  } catch (e) {
+    // AniList outage/timeout must not fail prerendering (or 500 the ISR page);
+    // the season page already renders an empty state for [].
+    console.error("Failed to fetch season anime:", e);
+    return [];
+  }
   return (data?.Page?.media || []).map((m: any) => ({
     anilistId: m.id,
     title: m.title?.english || m.title?.romaji || "Unknown",
