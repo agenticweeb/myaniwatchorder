@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { redis } from "@/lib/redis";
 import { queryAniList } from "@/lib/anilist-client";
+import { verifyCronAuth } from "@/lib/security";
 
 export const runtime = "nodejs";
 
@@ -34,9 +35,7 @@ function daysUntil(airingAt: number): string {
 }
 
 export async function GET(request: Request) {
-  const auth = request.headers.get("authorization");
-  const expected = `Bearer ${process.env.CRON_SECRET}`;
-  if (auth !== expected) {
+  if (!verifyCronAuth(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

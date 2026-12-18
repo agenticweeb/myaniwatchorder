@@ -3,6 +3,7 @@ import { redis } from "@/lib/redis";
 import { queryAniList } from "@/lib/anilist-client";
 import { callAIWithFallback } from "@/lib/ai-providers";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
+import { verifyCronAuth } from "@/lib/security";
 
 export const runtime = "nodejs";
 
@@ -238,9 +239,7 @@ async function postToDiscord(payload: unknown): Promise<boolean> {
 }
 
 export async function GET(request: Request) {
-  const auth = request.headers.get("authorization");
-  const expected = `Bearer ${process.env.CRON_SECRET}`;
-  if (auth !== expected) {
+  if (!verifyCronAuth(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { fetchShelfPage } from '@/lib/discover/shelf-service';
+import { verifyCronAuth } from '@/lib/security';
 
 // These shelves barely change day-to-day — pre-computing them
 // means the read path (user visiting Discover) never hits AniList.
@@ -12,8 +13,7 @@ const EVERGREEN_SHELF_IDS = [
 
 export async function GET(request: Request) {
   // Vercel signs cron requests with this header — reject anything else
-  const authHeader = request.headers.get('authorization');
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!verifyCronAuth(request)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 
