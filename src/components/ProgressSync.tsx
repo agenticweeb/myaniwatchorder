@@ -17,11 +17,10 @@ type ProgressMap = Record<string, UserProgress>;
 /**
  * Account sync for watch progress.
  *
- * Schema: public.user_progress primary key is id (= auth user id; account,
- * settings, and generation-history all key by id), UNIQUE(user_id), RLS
- * auth.uid() = user_id. The on_auth_user_created trigger does NOT create a
- * row, so writes must upsert including BOTH id and user_id, conflict on id.
- * (Batch 3 upserted user_id only and inserts failed on the id PK.)
+ * Schema (verified live 2026-12-19): public.user_progress primary key is
+ * id (= auth user id); there is NO user_id column. The on_auth_user_created
+ * trigger does NOT create a row, so writes must upsert {id, ...} conflict
+ * on id. (Batch 3 assumed a user_id column; PostgREST rejected it.)
  */
 export function ProgressSync() {
   const progressMap = useWatchStore((state) => state.progressMap);

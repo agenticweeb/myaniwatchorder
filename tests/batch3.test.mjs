@@ -87,11 +87,10 @@ test("updateProgress helper preserves rating and notes", () => {
   assert.equal(next.updatedAt, "2026-12-18T00:00:00.000Z");
 });
 
-test("upsert payload includes id PK and user_id", () => {
+test("upsert payload is id-keyed with no user_id column", () => {
   const payload = buildUpsertPayload("user-123", { fate: franchise() }, "2026-12-18T00:00:00.000Z");
-  assert.deepEqual(Object.keys(payload).sort(), ["id", "progress_data", "updated_at", "user_id"]);
+  assert.deepEqual(Object.keys(payload).sort(), ["id", "progress_data", "updated_at"]);
   assert.equal(payload.id, "user-123");
-  assert.equal(payload.user_id, "user-123");
 });
 
 test("stale-tab guard: cloud newer than last known write triggers merge path", () => {
