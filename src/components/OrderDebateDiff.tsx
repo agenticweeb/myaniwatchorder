@@ -52,7 +52,7 @@ export function OrderDebateDiff({
   return (
     <section
       aria-label={`${debate.franchise} order debate`}
-      className="mx-auto mt-10 max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 text-left"
+      className="mx-auto mt-12 max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 sm:p-6 text-left"
     >
       <h2 className="text-xl font-bold text-white">Order Debate Diff</h2>
       <p className="mt-1 text-sm font-semibold text-white">{debate.question}</p>
