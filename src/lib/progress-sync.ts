@@ -130,6 +130,9 @@ export function applyEpisodeProgress(
 }
 
 export interface ProgressUpsertPayload {
+  /** Primary key of user_progress; equals the auth user id (account/settings/
+   * generation-history all key rows by id). Omitting it fails inserts. */
+  id: string;
   user_id: string;
   progress_data: Record<string, UserProgress>;
   updated_at: string;
@@ -140,7 +143,7 @@ export function buildUpsertPayload(
   progressMap: Record<string, UserProgress>,
   nowIso: string
 ): ProgressUpsertPayload {
-  return { user_id: userId, progress_data: progressMap, updated_at: nowIso };
+  return { id: userId, user_id: userId, progress_data: progressMap, updated_at: nowIso };
 }
 
 /**

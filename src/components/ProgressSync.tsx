@@ -17,11 +17,11 @@ type ProgressMap = Record<string, UserProgress>;
 /**
  * Account sync for watch progress.
  *
- * Owner-verified schema (2026-12-18): public.user_progress has UNIQUE(user_id)
- * and RLS allowing SELECT/INSERT/UPDATE/DELETE where auth.uid() = user_id.
- * The on_auth_user_created trigger does NOT create a user_progress row, so
- * writes must upsert on conflict user_id — a plain update silently matched
- * zero rows for every new account.
+ * Schema: public.user_progress primary key is id (= auth user id; account,
+ * settings, and generation-history all key by id), UNIQUE(user_id), RLS
+ * auth.uid() = user_id. The on_auth_user_created trigger does NOT create a
+ * row, so writes must upsert including BOTH id and user_id, conflict on id.
+ * (Batch 3 upserted user_id only and inserts failed on the id PK.)
  */
 export function ProgressSync() {
   const progressMap = useWatchStore((state) => state.progressMap);
@@ -39,7 +39,7 @@ export function ProgressSync() {
     const reportError = (context: string, message: string) => {
       console.error(`[ProgressSync] ${context}: ${message}`);
       if (!cancelled) {
-        setSyncError("Progress couldn't sync to your account. It's saved on this device and will retry.");
+        setSyncError(`Progress couldn't sync to your account (${message}). It's saved on this device and will retry.`);
       }
     };
 
@@ -49,7 +49,7 @@ export function ProgressSync() {
       const { data: cloudRow, error: readError } = await supabase
         .from("user_progress")
         .select("progress_data, updated_at")
-        .eq("user_id", userId)
+        .eq("id", userId)
         .maybeSingle();
       if (readError) {
         reportError("read before save", readError.message);
@@ -65,7 +65,7 @@ export function ProgressSync() {
       const nowIso = new Date().toISOString();
       const { error } = await supabase
         .from("user_progress")
-        .upsert(buildUpsertPayload(userId, toSave, nowIso), { onConflict: "user_id" });
+        .upsert(buildUpsertPayload(userId, toSave, nowIso), { onConflict: "id" });
       if (error) {
         reportError("upsert", error.message);
         return;
@@ -102,7 +102,7 @@ export function ProgressSync() {
       const { data, error } = await supabase
         .from("user_progress")
         .select("progress_data, updated_at")
-        .eq("user_id", user.id)
+        .eq("id", user.id)
         .maybeSingle();
       if (cancelled) return;
       if (error) {
