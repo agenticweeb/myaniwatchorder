@@ -34,8 +34,10 @@ export async function syncGenerationToServer(entry: GeneratedFranchise): Promise
 
     const { error: writeError } = await supabase
       .from("user_progress")
-      .update({ generation_history: updated })
-      .eq("id", user.id);
+      .upsert(
+        { id: user.id, user_id: user.id, generation_history: updated },
+        { onConflict: "id" }
+      );
 
     if (writeError) console.warn("[syncGeneration] write failed:", writeError.message);
   } catch {
