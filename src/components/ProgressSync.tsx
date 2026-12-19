@@ -82,7 +82,13 @@ export function ProgressSync() {
     const hydrate = async () => {
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (cancelled) return;
-      if (authError) reportError("getUser", authError.message);
+      // No session is a normal logged-out state, not a sync failure:
+      // getUser() returns AuthSessionMissingError when nobody is signed in.
+      const sessionMissing =
+        authError?.name === "AuthSessionMissingError" ||
+        /auth session missing/i.test(authError?.message ?? "");
+      if (authError && !sessionMissing) reportError("getUser", authError.message);
+      if (!user && !cancelled) setSyncError(null);
       const previousUserId = userIdRef.current;
       userIdRef.current = user?.id ?? null;
       if (previousUserId && previousUserId !== userIdRef.current) {
@@ -120,6 +126,7 @@ export function ProgressSync() {
         saverRef.current?.cancel();
         userIdRef.current = null;
         hydratedRef.current = true;
+        setSyncError(null);
       }
       if (session?.user && event === "TOKEN_REFRESHED") {
         userIdRef.current = session.user.id;
