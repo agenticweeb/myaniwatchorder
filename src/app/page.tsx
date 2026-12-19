@@ -125,7 +125,7 @@ export default async function Page() {
       </header>
 
       {/* Primary Experience Container */}
-      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
         {/*
           Server-rendered front door (Batch 1): H1, clarity line, verifiable
           counts, and real guide links in the initial HTML, outside the
@@ -137,12 +137,12 @@ export default async function Page() {
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             Anime watch orders, without the guesswork
           </h1>
-          <p className="mt-1.5 text-sm text-chrono-text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-chrono-text-muted">
             Watch-order guides &amp; filler lists only — no video streams.{" "}
             {SEO_FRANCHISES.length} franchise guides · {FILLER_LISTS.length} filler lists,
             spoiler-safe and checked against AniList data.
           </p>
-          <nav aria-label="Popular watch order guides" className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          <nav aria-label="Popular watch order guides" className="mt-4 flex flex-wrap gap-2.5">
             {[
               { label: "Fate watch order", href: "/watch-order/fate-series" },
               { label: "Monogatari watch order", href: "/watch-order/monogatari-series" },

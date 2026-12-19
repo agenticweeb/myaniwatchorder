@@ -164,7 +164,7 @@ export function CatchUpBridge({
   return (
     <section
       aria-label="Catch-up bridge"
-      className="mx-auto mt-10 max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 text-left"
+      className="mx-auto mt-12 max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 sm:p-6 text-left"
     >
       <h2 className="text-xl font-bold text-white">Catch-Up Bridge</h2>
       <p className="mt-1 text-sm leading-6 text-chrono-text-muted">

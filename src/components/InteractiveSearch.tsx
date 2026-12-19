@@ -338,10 +338,11 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
       if (!response.ok || !payload.success) throw new Error(payload.error || "Vibe Search could not find grounded matches.");
       setVibeMatches(payload.data || []);
       const filters: string[] = payload.interpretation?.appliedFilters || [];
+      const relaxed: string[] = payload.interpretation?.relaxed || [];
       const count = payload.interpretation?.resultCount || 0;
       setVibeInterpretation(
         count > 0
-          ? `${filters.length ? filters.join(" · ") : "AniList metadata"} (${count} grounded matches)`
+          ? `${filters.length ? filters.join(" · ") : "AniList metadata"} (${count} grounded matches${relaxed.length ? `; relaxed: ${relaxed.join(", ")}` : ""})`
           : ""
       );
     } catch (error) {
@@ -659,7 +660,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
   };
 
   return (
-    <div className="space-y-8 w-full relative">
+    <div className="space-y-10 w-full relative">
       {/* Tabs Selector */}
       {!selected && !finalData && (
         <div className="flex justify-center border-b border-chrono-border/20 max-w-md mx-auto relative">
@@ -818,7 +819,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
             // site header and (being later in the DOM) painted ABOVE it — content
             // slid over the header while scrolling, worst on mobile. Without it,
             // the header (z-50) cleanly overlays all Discover content.
-            "space-y-6 max-w-5xl mx-auto relative",
+            "space-y-8 max-w-5xl mx-auto relative",
             // No animate-fade-in here: CSS animations RESTART on
             // display:none -> block, so preserved shelves/grid visibly
             // re-faded on every tab return — the "fuzzy" flash. Keep-alive
@@ -836,13 +837,13 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-chrono-primary">Grounded matches</p>
                   <h3 id="grounded-vibe-results" className="mt-1 text-base font-black text-white">Results that actually follow your request</h3>
-                  <p className="mt-1 text-[11px] text-chrono-text-dim">Matched from AniList metadata and recommendations, not a popularity guess.</p>
+                  <p className="mt-1 text-xs leading-relaxed text-chrono-text-dim">Matched from AniList metadata and recommendations, not a popularity guess.</p>
                 </div>
                 {vibeLoading && <Loader2 className="mt-1 h-4 w-4 animate-spin text-chrono-primary" />}
               </div>
               {vibeError && <p className="mt-3 rounded-xl border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">{vibeError}</p>}
               {!vibeLoading && !vibeError && vibeMatches.length === 0 && <p className="mt-3 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">No candidates met every constraint. Try relaxing one requirement instead of showing misleading near-matches.</p>}
-              {vibeMatches.length > 0 && <div className="mt-4 flex gap-3 overflow-x-auto pb-2">{vibeMatches.map((card) => <div key={card.anilistId} className="w-[140px] shrink-0 sm:w-[160px]"><DiscoverCard card={card} onSelect={handleSelectDiscoverCard} /><div className="mt-2 space-y-1">{card.vibeReasons?.slice(0, 2).map((reason) => <p key={reason} className="text-[10px] leading-snug text-chrono-text-dim">✓ {reason}</p>)}</div></div>)}</div>}
+              {vibeMatches.length > 0 && <div className="mt-4 flex gap-3 overflow-x-auto pb-2">{vibeMatches.map((card) => <div key={card.anilistId} className="w-[140px] shrink-0 sm:w-[160px]"><DiscoverCard card={card} onSelect={handleSelectDiscoverCard} /><div className="mt-2 space-y-1">{card.vibeReasons?.slice(0, 3).map((reason) => <p key={reason} className="text-[11px] leading-snug text-chrono-text-dim">✓ {reason}</p>)}</div></div>)}</div>}
             </section>
           )}
 
@@ -871,7 +872,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                   const filterBar = document.querySelector('[data-filter-bar]');
                   filterBar?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }}
-                className="flex items-center gap-2 text-xs font-bold text-white bg-chrono-primary px-4 py-2.5 rounded-full hover:bg-chrono-primary/90 transition-colors cursor-pointer shrink-0"
+                className="flex min-h-[44px] items-center gap-2 text-xs font-bold text-white bg-chrono-primary px-4 py-2.5 rounded-full hover:bg-chrono-primary/90 transition-colors cursor-pointer shrink-0"
               >
                 <SlidersHorizontal className="w-4 h-4" />
                 <span className="hidden sm:inline">Open Advanced Filters</span>
@@ -884,7 +885,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
             <button
               type="button"
               onClick={() => setShowFilters(!showFilters)}
-              className="btn-secondary py-2.5 px-4 text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
+              className="btn-secondary min-h-[44px] py-2.5 px-4 text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
             >
               <SlidersHorizontal className="w-4 h-4 text-chrono-primary" />
               <span>{showFilters ? "Hide Dynamic Filters" : "Show Deep Filters"}</span>
