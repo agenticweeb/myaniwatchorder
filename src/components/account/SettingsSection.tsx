@@ -23,7 +23,7 @@ export function SettingsSection({ initialSettings }: { initialSettings: Settings
       const supabase = createClient();
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Not signed in");
-      const { error } = await supabase.from("user_progress").upsert({ id: user.id, user_id: user.id, settings: next }, { onConflict: "id" });
+      const { error } = await supabase.from("user_progress").upsert({ id: user.id, settings: next }, { onConflict: "id" });
       if (error) throw error;
       setSaved(true); setTimeout(() => setSaved(false), 2000);
     } catch {

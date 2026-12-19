@@ -35,7 +35,7 @@ export async function syncGenerationToServer(entry: GeneratedFranchise): Promise
     const { error: writeError } = await supabase
       .from("user_progress")
       .upsert(
-        { id: user.id, user_id: user.id, generation_history: updated },
+        { id: user.id, generation_history: updated },
         { onConflict: "id" }
       );
 
