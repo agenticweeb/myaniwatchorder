@@ -153,6 +153,12 @@ export function HeaderActions() {
           Filler Lists
         </Link>
         <Link
+          href="/charts/2026"
+          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+        >
+          Charts
+        </Link>
+        <Link
           href="/watchlist"
           className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
         >

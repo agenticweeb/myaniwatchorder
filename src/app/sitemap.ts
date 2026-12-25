@@ -22,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/methodology` },
     { url: `${baseUrl}/privacy` },
     { url: `${baseUrl}/terms` },
+    { url: `${baseUrl}/charts/2026` },
+    { url: `${baseUrl}/charts/2027` },
   ];
 
   const franchisePages: MetadataRoute.Sitemap = SEO_FRANCHISES.map((franchise) => ({
