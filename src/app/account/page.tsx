@@ -47,6 +47,7 @@ export default async function AccountPage() {
 
   const progressData = profile?.progress_data || {};
   const franchises = Object.entries(progressData)
+    .filter(([key]) => !key.startsWith("__"))
     .map(([franchiseId, raw]: [string, any]) => {
       const anilistId = parseInt(franchiseId.replace("fr_", ""), 10);
       const entries = Object.values(raw.entries || {}) as any[];

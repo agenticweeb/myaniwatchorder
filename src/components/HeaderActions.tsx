@@ -50,7 +50,7 @@ function TelegramIcon() {
 const SOCIALS = [
   { name: "Discord", handle: "Join the community", href: "https://discord.gg/xXQYPUNum", icon: <DiscordIcon /> },
   { name: "GitHub", handle: "agenticweeb", href: "https://github.com/agenticweeb/myaniwatchorder", icon: <GitHubIcon /> },
-  { name: "X / Twitter", handle: "@agenticweeb", href: "https://x.com/agenticweeb", icon: <XIcon /> },
+  { name: "X / Twitter", handle: "@WatchOrderHQ", href: "https://x.com/WatchOrderHQ", icon: <XIcon /> },
   { name: "Telegram", handle: "Updates & announcements", href: "https://t.me/myanimewatchorder", icon: <TelegramIcon /> },
 ];
 
@@ -151,6 +151,12 @@ export function HeaderActions() {
           className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
         >
           Filler Lists
+        </Link>
+        <Link
+          href="/watchlist"
+          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+        >
+          Watchlist
         </Link>
         <Link
           href="/?tab=discover"
@@ -269,6 +275,13 @@ export function HeaderActions() {
           >
             <Compass className="w-4 h-4" />
             Discover
+          </Link>
+          <Link
+            href="/watchlist"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
+          >
+            Watchlist
           </Link>
           <Link
             href="/about"

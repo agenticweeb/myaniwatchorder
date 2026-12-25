@@ -5,6 +5,12 @@ import { createClient } from "@/lib/supabase/client";
 import { useWatchStore } from "@/lib/store";
 import type { UserProgress } from "@/types";
 import {
+  mergeWatchlist,
+  packProgressData,
+  unpackProgressData,
+  type WatchlistMap,
+} from "@/lib/watchlist";
+import {
   buildUpsertPayload,
   cloudIsNewer,
   createDebouncedSaver,
@@ -13,6 +19,7 @@ import {
 } from "@/lib/progress-sync";
 
 type ProgressMap = Record<string, UserProgress>;
+type SyncSnapshot = { progressMap: ProgressMap; watchlist: WatchlistMap };
 
 /**
  * Account sync for watch progress.
@@ -24,12 +31,14 @@ type ProgressMap = Record<string, UserProgress>;
  */
 export function ProgressSync() {
   const progressMap = useWatchStore((state) => state.progressMap);
+  const watchlist = useWatchStore((state) => state.watchlist);
   const replaceProgressMap = useWatchStore((state) => state.replaceProgressMap);
+  const replaceWatchlist = useWatchStore((state) => state.replaceWatchlist);
   const [syncError, setSyncError] = useState<string | null>(null);
   const hydratedRef = useRef(false);
   const userIdRef = useRef<string | null>(null);
   const lastCloudWriteRef = useRef<number>(0);
-  const saverRef = useRef<DebouncedSaver<ProgressMap> | null>(null);
+  const saverRef = useRef<DebouncedSaver<SyncSnapshot> | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
@@ -42,7 +51,7 @@ export function ProgressSync() {
       }
     };
 
-    const saveToCloud = async (userId: string, snapshot: ProgressMap) => {
+    const saveToCloud = async (userId: string, snapshot: SyncSnapshot) => {
       // Stale-tab guard: if another tab/device wrote after our last known
       // cloud write, merge with the cloud copy instead of clobbering it.
       const { data: cloudRow, error: readError } = await supabase
@@ -56,15 +65,20 @@ export function ProgressSync() {
       }
       let toSave = snapshot;
       if (cloudRow && cloudIsNewer(cloudRow.updated_at, lastCloudWriteRef.current)) {
-        toSave = mergeProgress(snapshot, cloudRow.progress_data || {});
+        const cloud = unpackProgressData<UserProgress>(cloudRow.progress_data);
+        toSave = {
+          progressMap: mergeProgress(snapshot.progressMap, cloud.progressMap),
+          watchlist: mergeWatchlist(snapshot.watchlist, cloud.watchlist),
+        };
         if (!cancelled && userIdRef.current === userId) {
-          replaceProgressMap(toSave);
+          replaceProgressMap(toSave.progressMap);
+          replaceWatchlist(toSave.watchlist);
         }
       }
       const nowIso = new Date().toISOString();
       const { error } = await supabase
         .from("user_progress")
-        .upsert(buildUpsertPayload(userId, toSave, nowIso), { onConflict: "id" });
+        .upsert(buildUpsertPayload(userId, packProgressData(toSave.progressMap, toSave.watchlist), nowIso), { onConflict: "id" });
       if (error) {
         reportError("upsert", error.message);
         return;
@@ -73,7 +87,7 @@ export function ProgressSync() {
       if (!cancelled) setSyncError(null);
     };
 
-    saverRef.current = createDebouncedSaver<ProgressMap>({
+    saverRef.current = createDebouncedSaver<SyncSnapshot>({
       delayMs: 900,
       save: saveToCloud,
     });
@@ -109,9 +123,14 @@ export function ProgressSync() {
         hydratedRef.current = true;
         return;
       }
-      const current = useWatchStore.getState().progressMap;
-      const merged = mergeProgress(current, data?.progress_data || {});
-      replaceProgressMap(merged);
+      const state = useWatchStore.getState();
+      const cloud = unpackProgressData<UserProgress>(data?.progress_data);
+      const merged: SyncSnapshot = {
+        progressMap: mergeProgress(state.progressMap, cloud.progressMap),
+        watchlist: mergeWatchlist(state.watchlist, cloud.watchlist),
+      };
+      replaceProgressMap(merged.progressMap);
+      replaceWatchlist(merged.watchlist);
       hydratedRef.current = true;
       await saveToCloud(user.id, merged);
     };
@@ -136,13 +155,13 @@ export function ProgressSync() {
       saverRef.current?.cancel();
       listener.subscription.unsubscribe();
     };
-  }, [replaceProgressMap]);
+  }, [replaceProgressMap, replaceWatchlist]);
 
   useEffect(() => {
     if (!hydratedRef.current || !userIdRef.current) return;
     // Capture the active user_id with the snapshot at schedule time.
-    saverRef.current?.schedule(userIdRef.current, progressMap);
-  }, [progressMap]);
+    saverRef.current?.schedule(userIdRef.current, { progressMap, watchlist });
+  }, [progressMap, watchlist]);
 
   if (!syncError) return null;
   return (

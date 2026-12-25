@@ -145,7 +145,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
             {/* Prominent Corner Watermark */}
             <div className="text-right flex flex-col items-end">
               <span className="text-[10px] font-bold tracking-wider text-zinc-500 uppercase">Curated by</span>
-              <span className="text-sm font-black text-indigo-400 uppercase tracking-widest mt-0.5">@agenticweeb</span>
+              <span className="text-sm font-black text-indigo-400 uppercase tracking-widest mt-0.5">@WatchOrderHQ</span>
               <span className="text-[10px] text-zinc-500 tracking-wider font-semibold mt-0.5">aniwatchorder.cc</span>
             </div>
           </div>

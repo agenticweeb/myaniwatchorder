@@ -163,6 +163,7 @@ export function CatchUpBridge({
 
   return (
     <section
+      id="catch-up"
       aria-label="Catch-up bridge"
       className="mx-auto mt-12 max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 sm:p-6 text-left"
     >

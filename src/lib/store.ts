@@ -2,6 +2,13 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { UserProgress } from "@/types";
 import { applyEpisodeProgress } from "@/lib/progress-sync";
+import {
+  addToWatchlist,
+  removeFromWatchlist,
+  setWatchlistStatus,
+  type WatchlistMap,
+  type WatchlistStatus,
+} from "@/lib/watchlist";
 
 interface TimelineMetadata {
   totalEpisodes: number;
@@ -13,6 +20,11 @@ interface TimelineMetadata {
 
 interface WatchStoreState {
   progressMap: Record<string, UserProgress>;
+  watchlist: WatchlistMap;
+  addWatchlist: (input: { slug: string; anilistId?: number; title: string; coverImage?: string }, status?: WatchlistStatus) => void;
+  setWatchlistStatus: (slug: string, status: WatchlistStatus) => void;
+  removeWatchlist: (slug: string) => void;
+  replaceWatchlist: (watchlist: WatchlistMap) => void;
   // Audio Settings
   isAudioEnabled: boolean;
   toggleAudio: () => void;
@@ -30,6 +42,20 @@ export const useWatchStore = create<WatchStoreState>()(
   persist(
     (set, get) => ({
       progressMap: {},
+      watchlist: {},
+      addWatchlist: (input, status) =>
+        set((state) => ({
+          watchlist: addToWatchlist(state.watchlist, input, new Date().toISOString(), status),
+        })),
+      setWatchlistStatus: (slug, status) =>
+        set((state) => ({
+          watchlist: setWatchlistStatus(state.watchlist, slug, status, new Date().toISOString()),
+        })),
+      removeWatchlist: (slug) =>
+        set((state) => ({
+          watchlist: removeFromWatchlist(state.watchlist, slug, new Date().toISOString()),
+        })),
+      replaceWatchlist: (watchlist) => set({ watchlist }),
       
       // Audio Settings Implementation
       isAudioEnabled: false, // Default to false (browser autoplay policy)
