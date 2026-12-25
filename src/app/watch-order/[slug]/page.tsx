@@ -12,6 +12,7 @@ import { EditorialGuideSection } from "@/components/EditorialGuideSection";
 import { FILLER_LISTS } from "@/lib/seo/filler-lists";
 import { CompactOrderTable } from "@/components/CompactOrderTable";
 import { CatchUpBridge } from "@/components/CatchUpBridge";
+import { WatchlistButton } from "@/components/WatchlistButton";
 import { OrderDebateDiff } from "@/components/OrderDebateDiff";
 import { debateForSlug } from "@/lib/seo/order-debates";
 import { decideColdFailure } from "@/lib/cold-failure";
@@ -324,6 +325,9 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
           <p className="text-chrono-text-muted max-w-2xl mx-auto">
             {franchise.description} Entry order, skip tiers, and episode counts below.
           </p>
+          <div className="mt-5 flex justify-center">
+            <WatchlistButton slug={franchise.slug} anilistId={franchise.anilistId} title={franchise.name} coverImage={franchise.coverImage} />
+          </div>
         </div>
 
         {(() => {

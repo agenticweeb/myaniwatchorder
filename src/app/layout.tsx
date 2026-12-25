@@ -31,7 +31,7 @@ const structuredData = {
       "url": siteUrl,
       "logo": `${siteUrl}/apple-icon.png`,
       "sameAs": [
-        "https://x.com/agenticweeb",
+        "https://x.com/WatchOrderHQ",
         "https://github.com/agenticweeb/myaniwatchorder"
       ]
     },
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   description:
     "Spoiler-safe anime watch orders and filler lists, checked against AniList data. Watch-order guides & filler lists only — no video streams.",
   applicationName: "MyAniWatchOrder",
-  authors: [{ name: "agenticweeb", url: "https://x.com/agenticweeb" }],
+  authors: [{ name: "agenticweeb", url: "https://x.com/WatchOrderHQ" }],
   keywords: [
     "anime watch order",
     "Fate watch order",
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@agenticweeb",
+    creator: "@WatchOrderHQ",
     title: "MyAniWatchOrder — Anime Watch Order Engine",
     description:
       "Spoiler-safe watch orders and filler lists. Guides only — no video streams.",

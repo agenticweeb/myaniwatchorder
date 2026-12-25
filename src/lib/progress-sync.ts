@@ -133,13 +133,13 @@ export interface ProgressUpsertPayload {
   /** Primary key of user_progress; equals the auth user id. There is NO
    * user_id column (verified live 2026-12-19: PostgREST schema-cache error). */
   id: string;
-  progress_data: Record<string, UserProgress>;
+  progress_data: Record<string, unknown>;
   updated_at: string;
 }
 
 export function buildUpsertPayload(
   userId: string,
-  progressMap: Record<string, UserProgress>,
+  progressMap: Record<string, unknown>,
   nowIso: string
 ): ProgressUpsertPayload {
   return { id: userId, progress_data: progressMap, updated_at: nowIso };

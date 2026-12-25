@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, SkipForward } from "lucide-react";
 import { FILLER_LISTS, getFillerListBySlug } from "@/lib/seo/filler-lists";
+import { SEO_FRANCHISES } from "@/lib/seo/franchises";
+import { WatchlistButton } from "@/components/WatchlistButton";
 import {
   relatedFranchiseLinks,
   siblingFillerLinks,
@@ -122,6 +124,12 @@ export default async function FillerListPage({
           <p className="text-sm sm:text-base text-chrono-text-muted leading-relaxed">
             {entry.description}
           </p>
+          <WatchlistButton
+            slug={entry.watchOrderSlug ?? entry.slug}
+            anilistId={SEO_FRANCHISES.find((f) => f.slug === (entry.watchOrderSlug ?? entry.slug))?.anilistId}
+            title={entry.arcMap.franchiseName}
+            coverImage={SEO_FRANCHISES.find((f) => f.slug === (entry.watchOrderSlug ?? entry.slug))?.coverImage}
+          />
           {arcMap.fillerVerifiedThrough ? (
             <p className="text-xs leading-5 text-chrono-text-dim">
               Filler flags verified through episode{" "}
