@@ -16,6 +16,7 @@ export function SiteFooter() {
   const links = [
     { href: "/watch-order", label: "All watch order guides" },
     { href: "/filler-list", label: "All filler lists" },
+    { href: "/charts/2026", label: "Best anime of 2026" },
     ...seasons,
     { href: "/about", label: "About" },
     { href: "/methodology", label: "Methodology" },
