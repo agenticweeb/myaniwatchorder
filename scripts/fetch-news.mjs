@@ -3,7 +3,7 @@
  *  Headline + short summary + source link + credit only. Never full articles.
  *  Usage: node scripts/fetch-news.mjs [--dry-run] */
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,7 +40,44 @@ export function categorize(title, summary = "") {
   if (/\b(announc|reveals|adaptation|greenlit|premiere|debut|casts|joins cast)\b/.test(t)) return "announcement";
   return "other";
 }
-export function parseRss(xml, source) {
+export function extractImage(block) {
+  const patterns = [
+    /<media:thumbnail[^>]*\burl=["']([^"']+)["']/i,
+    /<media:content[^>]*\burl=["']([^"']+)["']/i,
+    /<media:thumbnail[^>]*>\s*(https?:\/\/[^<\s]+)\s*<\/media:thumbnail>/i,
+    /<enclosure[^>]*\burl=["']([^"']+)["'][^>]*type=["']image\//i,
+    /<enclosure[^>]*type=["']image\/[^"']*["'][^>]*\burl=["']([^"']+)["']/i,
+    /&lt;img[^&]*?src=(?:&quot;|")([^"&]+)(?:&quot;|")/i,
+    /<img[^>]*\bsrc=["']([^"']+)["']/i,
+  ];
+  for (const re of patterns) {
+    const m = block.match(re);
+    if (m) { const u = decodeEntities(m[1]).trim(); if (/^https:\/\//.test(u)) return u; }
+  }
+  return null;
+}
+/** Franchise slug/name pairs parsed from the site's own SEO list, stays in sync. */
+export function loadFranchises(root = process.cwd()) {
+  try {
+    const src = readFileSync(path.join(root, "src/lib/seo/franchises.ts"), "utf8");
+    return [...src.matchAll(/slug:\s*"([^"]+)",\s*\n\s*name:\s*"([^"]+)"/g)]
+      .map((m) => ({ slug: m[1], name: m[2] }));
+  } catch { return []; }
+}
+const norm = (t) => t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+export function matchFranchise(title, franchises) {
+  const hay = ` ${norm(title)} `;
+  let best = null;
+  for (const f of franchises) {
+    const aliases = new Set([f.name, f.name.split(/[:/]/)[0], f.name.replace(/\bSeries\b/i, ""), f.slug.replace(/-/g, " ")]);
+    for (const a of aliases) {
+      const n = norm(a);
+      if (n.length >= 4 && hay.includes(` ${n} `) && (!best || n.length > best.len)) best = { slug: f.slug, len: n.length };
+    }
+  }
+  return best?.slug ?? null;
+}
+export function parseRss(xml, source, franchises = []) {
   const items = [];
   for (const m of String(xml).matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)) {
     const b = m[1];
@@ -56,6 +93,8 @@ export function parseRss(xml, source) {
       title, summary, url, source,
       publishedAt: Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString(),
       category: categorize(title, summary),
+      image: extractImage(b),
+      franchiseSlug: matchFranchise(title, franchises),
     });
   }
   return items;
@@ -74,7 +113,12 @@ export function titleSimilarity(a, b) {
 export function dedupeNews(feedItems) {
   const kept = [];
   for (const item of feedItems) {
-    if (kept.some((k) => k.url === item.url || titleSimilarity(k.title, item.title) >= 0.75)) continue;
+    const dup = kept.find((k) => k.url === item.url || titleSimilarity(k.title, item.title) >= 0.75);
+    if (dup) { // ANN wins the headline, duplicate may carry the image
+      if (!dup.image && item.image) dup.image = item.image;
+      if (!dup.franchiseSlug && item.franchiseSlug) dup.franchiseSlug = item.franchiseSlug;
+      continue;
+    }
     kept.push(item);
   }
   return kept.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 60);
@@ -83,11 +127,12 @@ export function dedupeNews(feedItems) {
 async function main() {
   const dry = process.argv.includes("--dry-run");
   const all = [];
+  const franchises = loadFranchises();
   for (const feed of FEEDS) {
     try {
       const res = await fetch(feed.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; MyAniWatchOrder/1.0)" }, signal: AbortSignal.timeout(20000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const items = parseRss(await res.text(), feed.source);
+      const items = parseRss(await res.text(), feed.source, franchises);
       console.log(`${feed.source}: ${items.length} items`);
       all.push(...items);
     } catch (e) {

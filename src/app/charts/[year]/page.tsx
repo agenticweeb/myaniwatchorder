@@ -67,6 +67,15 @@ function ChartSection({
             className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
           >
             <span className="w-8 text-lg font-black text-amber-400">{entry.rank}</span>
+            {entry.coverImage ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={entry.coverImage} alt="" loading="lazy"
+                   className="h-20 w-14 shrink-0 rounded-lg object-cover" />
+            ) : (
+              <span aria-hidden className="flex h-20 w-14 shrink-0 items-center justify-center rounded-lg bg-[#141318] text-lg font-black text-amber-400/70">
+                {entry.title.slice(0, 1)}
+              </span>
+            )}
             <span className="min-w-0 flex-1">
               <span className="block truncate font-bold text-white">{entry.title}</span>
               <span className="block text-xs text-zinc-400">
@@ -76,6 +85,11 @@ function ChartSection({
                   ? ` · score ${entry.scoreDelta > 0 ? "+" : ""}${entry.scoreDelta} in 7d`
                   : ""}
               </span>
+              {entry.score != null ? (
+                <span className="mt-2 block h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/10" aria-hidden>
+                  <span className="block h-full rounded-full bg-amber-400" style={{ width: `${entry.score}%` }} />
+                </span>
+              ) : null}
             </span>
             <WatchlistButton
               slug={entry.slug}
@@ -117,13 +131,41 @@ export default async function YearChartPage({
           : chart.source === "live"
             ? "live fetch, snapshot pending"
             : "temporarily unavailable"}
-        ). Scores move daily; argue accordingly.
+        ). Scores move daily; argue accordingly. Cover art via AniList.
       </p>
       {chart.source === "unavailable" ? (
         <p className="mt-6 rounded-xl border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">
           Chart data is temporarily unavailable. The daily snapshot will refill
           this page — no fake numbers in the meantime.
         </p>
+      ) : null}
+      <nav aria-label="Chart views"
+        className="sticky top-0 z-40 -mx-4 mt-8 flex gap-2 overflow-x-auto border-y border-white/10 bg-black/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+        {[["#top-rated", "Top Rated"], ["#most-popular", "Most Popular"], ["#non-sequel", "Non-Sequel"], ["#risers", "Risers"]].map(([href, label]) => (
+          <a key={href} href={href}
+             className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
+            {label}
+          </a>
+        ))}
+      </nav>
+      {chart.views.topRated.length >= 3 ? (
+        <section aria-label="Top 3 podium" className="mt-10 grid grid-cols-3 items-end gap-3 sm:gap-5">
+          {[chart.views.topRated[1], chart.views.topRated[0], chart.views.topRated[2]].map((entry, i) => (
+            <div key={entry.anilistId} className="text-center">
+              {entry.coverImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={entry.coverImage} alt={`${entry.title} cover`}
+                     className={`mx-auto w-full rounded-2xl object-cover ${i === 1 ? "aspect-[3/4.4] ring-2 ring-amber-400" : "aspect-[3/4]"}`} />
+              ) : null}
+              <p className="mt-3 text-2xl">{["🥈", "🥇", "🥉"][i]}</p>
+              <p className="mt-1 line-clamp-2 text-sm font-black text-white sm:text-base">{entry.title}</p>
+              <p className="text-sm font-bold text-amber-400">{entry.score ?? "—"}% · {entry.popularity.toLocaleString()} lists</p>
+              <div className="mt-2 flex justify-center">
+                <WatchlistButton slug={entry.slug} anilistId={entry.anilistId} title={entry.title} coverImage={entry.coverImage || undefined} />
+              </div>
+            </div>
+          ))}
+        </section>
       ) : null}
       <ChartSection
         id="top-rated"

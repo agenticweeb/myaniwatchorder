@@ -43,13 +43,14 @@ export function formatDiscord(item) {
     url: item.url, color: 0xf5a623,
     footer: { text: `via ${item.source} · aniwatchorder.cc/news` },
     timestamp: item.publishedAt,
+    ...(item.image ? { image: { url: item.image } } : {}),
   }] };
 }
 export function formatXPack(item) {
   const main = `${hookFor(item)}\n\n${item.title}\n\n${questionFor(item)}`;
   return [
     `🧵 X PACK — post 1/2 (main, no link):\n\n${[...main].length <= 280 ? main : [...main].slice(0, 277).join("") + "..."}`,
-    `X PACK — post 2/2 (self-reply link):\n\nSource (${item.source}): ${item.url}\nMore anime news + watch orders: https://aniwatchorder.cc/news`,
+    `X PACK — post 2/2 (self-reply link):\n\nSource (${item.source}): ${item.url}\nMore anime news + watch orders: https://aniwatchorder.cc/news${item.image ? `\nAttach image: ${item.image}` : ""}`,
   ];
 }
 export function pickUnposted(items, published) {
@@ -72,11 +73,26 @@ async function postBluesky(item) {
     facets.push({ index: { byteStart: start, byteEnd: start + enc.encode(m[0]).length },
       features: [{ $type: "app.bsky.richtext.facet#link", uri: m[0] }] });
   }
+  let embed = { $type: "app.bsky.embed.external", external: { uri: item.url, title: item.title.slice(0, 200), description: item.summary.slice(0, 200) } };
+  if (item.image) {
+    try {
+      const imgRes = await fetch(item.image, { signal: AbortSignal.timeout(15000) });
+      const bytes = Buffer.from(await imgRes.arrayBuffer());
+      const type = imgRes.headers.get("content-type") || "image/jpeg";
+      if (imgRes.ok && bytes.length > 0 && bytes.length < 2_000_000 && type.startsWith("image/")) {
+        const up = await (await fetch(`${api}/com.atproto.repo.uploadBlob`, {
+          method: "POST", headers: { Authorization: `Bearer ${session.accessJwt}`, "Content-Type": type }, body: bytes,
+        })).json();
+        if (up.blob) embed = { $type: "app.bsky.embed.images",
+          images: [{ image: up.blob, alt: item.title.slice(0, 300), aspectRatio: { width: 16, height: 9 } }] };
+      }
+    } catch { /* external embed fallback stays */ }
+  }
   const rec = await (await fetch(`${api}/com.atproto.repo.createRecord`, {
     method: "POST", headers: { Authorization: `Bearer ${session.accessJwt}`, "Content-Type": "application/json" },
     body: JSON.stringify({ repo: session.did, collection: "app.bsky.feed.post",
       record: { $type: "app.bsky.feed.post", text, facets,
-        embed: { $type: "app.bsky.embed.external", external: { uri: item.url, title: item.title.slice(0, 200), description: item.summary.slice(0, 200) } },
+        embed,
         createdAt: new Date().toISOString() } }),
   })).json();
   if (!rec.uri) throw new Error(`Bluesky post failed ${JSON.stringify(rec).slice(0, 200)}`);
@@ -89,6 +105,21 @@ async function postDiscord(item) {
     body: JSON.stringify(formatDiscord(item)), signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`Discord HTTP ${res.status}`);
   return `HTTP ${res.status}`;
+}
+async function relayPhoto(item, chatId) {
+  const { RELAY_URL, RELAY_SECRET } = process.env;
+  if (!RELAY_URL || !RELAY_SECRET) throw new Error("RELAY_URL/RELAY_SECRET missing");
+  const imgRes = await fetch(item.image, { signal: AbortSignal.timeout(15000) });
+  if (!imgRes.ok) throw new Error(`image fetch HTTP ${imgRes.status}`);
+  const bytes = Buffer.from(await imgRes.arrayBuffer());
+  if (bytes.length >= 10_000_000) throw new Error("image too large for Telegram photo");
+  const res = await fetch(`${RELAY_URL.replace(/\/$/, "")}/send-photo`, {
+    method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${RELAY_SECRET}` },
+    body: JSON.stringify({ filename: "news.jpg", caption: formatTelegram(item).slice(0, 1024),
+      content_b64: bytes.toString("base64"), chat_id: chatId }), signal: AbortSignal.timeout(30000) });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || !body.ok) throw new Error(`Relay photo HTTP ${res.status} ${JSON.stringify(body).slice(0, 200)}`);
+  return `photo message_id ${body.result?.message_id}`;
 }
 async function relayNotify(text, chatId) {
   const { RELAY_URL, RELAY_SECRET } = process.env;
@@ -115,15 +146,17 @@ async function main() {
   if (!item) { console.log("No unposted news items."); return; }
   console.log(`Pick: [${item.category}] ${item.title} (${item.source})`);
   if (dry) {
-    console.log(JSON.stringify({ channels, bluesky: formatBluesky(item), discord: formatDiscord(item),
-      telegram: formatTelegram(item), xpack: formatXPack(item) }, null, 1));
+    console.log(JSON.stringify({ channels, image: item.image ?? null, franchiseSlug: item.franchiseSlug ?? null,
+      bluesky: formatBluesky(item), discord: formatDiscord(item),
+      telegram: item.image ? { route: "/send-photo", caption: formatTelegram(item) } : { route: "/notify", text: formatTelegram(item) },
+      xpack: formatXPack(item) }, null, 1));
     return;
   }
   const done = [];
   const runners = {
     bluesky: () => postBluesky(item),
     discord: () => postDiscord(item),
-    telegram: () => relayNotify(formatTelegram(item), "@WatchOrderHQ"),
+    telegram: () => item.image ? relayPhoto(item, "@WatchOrderHQ") : relayNotify(formatTelegram(item), "@WatchOrderHQ"),
     xpack: async () => { const [a, b] = formatXPack(item); await relayNotify(a); return relayNotify(b); },
   };
   for (const ch of channels) {
