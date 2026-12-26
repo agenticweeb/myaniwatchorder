@@ -33,13 +33,23 @@ export function isPermanentProviderError(message: string): boolean {
 
 export class ProviderCircuitBreaker {
   private disabled = new Set<string>();
+  private cooldownUntil = new Map<string, number>();
 
-  isDisabled(name: string): boolean {
-    return this.disabled.has(name);
+  isDisabled(name: string, now: number = Date.now()): boolean {
+    if (this.disabled.has(name)) return true;
+    return (this.cooldownUntil.get(name) ?? 0) > now;
   }
 
-  /** Record a failure; returns true if the provider is now disabled. */
-  recordFailure(name: string, message: string): boolean {
+  /** Record a failure; returns true if the provider is now disabled.
+   *  429/rate-limit: cooldown (Retry-After seconds if present, else 60s),
+   *  never permanent. 401/403/404-model: permanent for process lifetime. */
+  recordFailure(name: string, message: string, now: number = Date.now()): boolean {
+    if (/\b429\b|rate.?limit|quota/i.test(message)) {
+      const retry = message.match(/retry[- ]after[:\s]+(\d+)/i);
+      const waitMs = retry ? Number(retry[1]) * 1000 : 60_000;
+      this.cooldownUntil.set(name, now + Math.min(waitMs, 3_600_000));
+      return false;
+    }
     if (isPermanentProviderError(message)) {
       this.disabled.add(name);
       return true;
@@ -49,6 +59,7 @@ export class ProviderCircuitBreaker {
 
   reset(): void {
     this.disabled.clear();
+    this.cooldownUntil.clear();
   }
 }
 

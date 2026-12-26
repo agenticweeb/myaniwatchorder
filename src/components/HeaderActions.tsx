@@ -159,6 +159,12 @@ export function HeaderActions() {
           Charts
         </Link>
         <Link
+          href="/news"
+          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+        >
+          News
+        </Link>
+        <Link
           href="/watchlist"
           className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
         >
