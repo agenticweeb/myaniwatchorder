@@ -14,6 +14,8 @@ import { SEO_TIERS } from "@/lib/seo/tiers";
 import { HowItWorks } from "@/components/HowItWorks";
 import { HeaderActions } from "@/components/HeaderActions";
 import { getCurrentSeasonSlug } from "@/lib/anilist/get-season-anime";
+import { getNews, relativeTime, CATEGORY_LABELS } from "@/lib/news";
+import { getYearChart } from "@/lib/charts/year-chart";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 
@@ -77,6 +79,8 @@ export default async function Page() {
     .map(s => s.anilistId as number);
 
   // 2. Fetch currently airing + batch images in parallel so cold/ISR renders never stall sequentially
+  const newsItems = getNews().items.slice(0, 3);
+  const chartTop5 = (await getYearChart(2026).catch(() => null))?.views.topRated.slice(0, 5) ?? [];
   const [airingRes, imagesRes] = await Promise.allSettled([
     fetchCurrentlyAiring(),
     getBatchMediaImages(idsToFetch),
@@ -167,6 +171,69 @@ export default async function Page() {
           </Suspense>
         </ErrorBoundary>
       </section>
+
+      {(newsItems.length > 0 || chartTop5.length > 0) && (
+        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-12 space-y-10">
+          {newsItems.length > 0 && (
+            <div>
+              <div className="flex items-end justify-between gap-4">
+                <h2 className="text-2xl font-black text-white">🔥 Anime news, fresh off the wire</h2>
+                <Link href="/news" className="shrink-0 text-sm font-bold text-amber-400 hover:text-amber-300">All news →</Link>
+              </div>
+              <div className="mt-5 grid gap-5 sm:grid-cols-3">
+                {newsItems.map((item) => (
+                  <article key={item.id} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] hover:border-amber-400/40 transition-colors">
+                    <Link href="/news" className="block">
+                      {item.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={item.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                      ) : (
+                        <div aria-hidden className="flex aspect-[16/9] w-full items-center justify-center bg-[#141318] text-sm font-black uppercase tracking-widest text-amber-400/80">
+                          {CATEGORY_LABELS[item.category] ?? "Anime News"}
+                        </div>
+                      )}
+                    </Link>
+                    <div className="p-4">
+                      <p className="text-[11px] font-black uppercase tracking-wide text-amber-400">
+                        {CATEGORY_LABELS[item.category] ?? "News"} · {relativeTime(item.publishedAt)}
+                      </p>
+                      <a href={item.url} target="_blank" rel="noopener noreferrer"
+                         className="mt-1 block font-bold leading-snug text-white hover:text-amber-300">{item.title}</a>
+                      <p className="mt-1 text-xs text-zinc-500">via {item.source}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+          {chartTop5.length > 0 && (
+            <div>
+              <div className="flex items-end justify-between gap-4">
+                <h2 className="text-2xl font-black text-white">📊 Best Anime of 2026 — Top 5</h2>
+                <Link href="/charts/2026" className="shrink-0 text-sm font-bold text-amber-400 hover:text-amber-300">Full chart →</Link>
+              </div>
+              <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-5">
+                {chartTop5.map((entry) => (
+                  <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                    <Link href="/charts/2026" className="block">
+                      {entry.coverImage ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                      ) : (
+                        <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{entry.rank}</div>
+                      )}
+                    </Link>
+                    <div className="p-3">
+                      <p className="text-xs font-black text-amber-400">#{entry.rank} · {entry.score ?? "—"}%</p>
+                      <p className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-white">{entry.title}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* How It Works — onboarding for new users (Runway #2) */}
       <HowItWorks />

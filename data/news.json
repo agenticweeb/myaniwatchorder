@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T21:20:40.045Z",
+ "generatedAt": "2026-12-26T21:56:46.191Z",
  "items": [
   {
    "id": "ae53fbd114e8ece4",
@@ -8,7 +8,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-26/horror-manga-creator-hideshi-hino-dies-at-80/.245246",
    "source": "Anime News Network",
    "publishedAt": "2026-12-26T18:47:33.000Z",
-   "category": "other"
+   "category": "other",
+   "image": "https://cdn.myanimelist.net/s/common/uploaded_files/1798304562-9475ae29e763695c8e43f84fb3862267.jpeg",
+   "franchiseSlug": null
   },
   {
    "id": "42aaf7d6f2995610",
@@ -17,7 +19,9 @@
    "url": "https://animecorner.me/black-clover-season-2-ending-chapter-where-to-continue-manga/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-26T17:33:41.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "0877d71f4acbdb56",
@@ -26,7 +30,9 @@
    "url": "https://animecorner.me/black-clover-season-2-finale-answer-kaf-thank-you-video/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-26T15:57:39.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "a4441b9503d6a860",
@@ -35,7 +41,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-26/black-clover-anime-gets-final-season/.245241",
    "source": "Anime News Network",
    "publishedAt": "2026-12-26T15:14:27.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": "https://a.storyblok.com/f/178900/1000x563/94a1846dab/black-clover-season-2.jpeg",
+   "franchiseSlug": null
   },
   {
    "id": "13987918e13fad07",
@@ -44,7 +52,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/you-and-i-are-polar-opposites-and-the-ramparts-of-ice-release-collab-visual-celebrating-series-finales",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T14:54:00.000Z",
-   "category": "other"
+   "category": "other",
+   "image": "https://a.storyblok.com/f/178900/1280x905/2a76a6cc71/you-and-i-are-polar-opposites-collab.png",
+   "franchiseSlug": null
   },
   {
    "id": "a6c1dbb0f89b4017",
@@ -53,7 +63,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/cosmic-princess-kaguya-spinoff-anime-adaptation-live-concert-and-more",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T14:46:00.000Z",
-   "category": "announcement"
+   "category": "announcement",
+   "image": "https://a.storyblok.com/f/178900/1920x1080/c88f80074c/chou-kaguya-meshi-anime.png",
+   "franchiseSlug": null
   },
   {
    "id": "b75b44cb7c746899",
@@ -62,7 +74,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-26/a-tale-of-the-secret-saint-anime-gets-2nd-season/.245238",
    "source": "Anime News Network",
    "publishedAt": "2026-12-26T14:13:19.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "eda28bbbe2afc37a",
@@ -71,7 +85,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-26/cosmic-princess-kaguya-film-spinoff-manga-gets-anime/.245237",
    "source": "Anime News Network",
    "publishedAt": "2026-12-26T14:04:52.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "62420f127edd1a3f",
@@ -80,7 +96,9 @@
    "url": "https://myanimelist.net/news/75097229?_location=rss",
    "source": "MyAnimeList",
    "publishedAt": "2026-12-26T14:01:32.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": "https://cdn.myanimelist.net/s/common/uploaded_files/1798293665-10a0fd1ea1f92a9b596cd88a1edf0b68.jpeg",
+   "franchiseSlug": null
   },
   {
    "id": "5ccbe49a60414e85",
@@ -89,7 +107,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/a-tale-of-the-secret-saint-season-2-anime-announced",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T13:56:00.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": "https://a.storyblok.com/f/178900/960x540/5100a76fb8/a_tale_of_the_secret_saint_header2.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "cb877b19ca8195ee",
@@ -98,7 +118,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/from-far-away-and-red-river-anime-collaboration-visual",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T13:51:00.000Z",
-   "category": "other"
+   "category": "other",
+   "image": "https://a.storyblok.com/f/178900/1920x1080/1415f14e63/from-far-away-ending-hero.png",
+   "franchiseSlug": null
   },
   {
    "id": "d3f7b593a094c216",
@@ -107,7 +129,9 @@
    "url": "https://myanimelist.net/news/75097208?_location=rss",
    "source": "MyAnimeList",
    "publishedAt": "2026-12-26T13:43:03.000Z",
-   "category": "announcement"
+   "category": "announcement",
+   "image": "https://cdn.myanimelist.net/s/common/uploaded_files/1798292548-bc0536d6e9b990b534c8d2ead33640ea.jpeg",
+   "franchiseSlug": null
   },
   {
    "id": "4961e63387d69532",
@@ -116,7 +140,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/mobile-suit-gundam-rg-xarx-zero-anime-trailer-cast-mobile-suit-details",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T13:43:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/1920x1080/43043b9a8c/gundam-rg-hero.png",
+   "franchiseSlug": null
   },
   {
    "id": "b2cb5b4f7102dfa9",
@@ -125,7 +151,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-26/gundam-rg-xarx-zero-anime-new-trailer-unveils-more-cast-mobile-suits/.245213",
    "source": "Anime News Network",
    "publishedAt": "2026-12-26T13:35:59.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "5af9237b8e360069",
@@ -134,7 +162,9 @@
    "url": "https://myanimelist.net/news/75097102?_location=rss",
    "source": "MyAnimeList",
    "publishedAt": "2026-12-26T12:50:18.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://cdn.myanimelist.net/s/common/uploaded_files/1798289286-9720fe9978d04ed8c1afc2dc520c076b.jpeg",
+   "franchiseSlug": null
   },
   {
    "id": "6c6ff2221b6b077c",
@@ -143,7 +173,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/the-vermilion-mask-anime-first-cour-finale-illustration",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T12:46:00.000Z",
-   "category": "announcement"
+   "category": "announcement",
+   "image": "https://a.storyblok.com/f/178900/1920x1080/7a1eb1310d/vermillion-mask-ep12.jpeg",
+   "franchiseSlug": null
   },
   {
    "id": "dcd936368bcbfe57",
@@ -152,7 +184,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/murcielago-anime-hinako-tozakura-character-trailer",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T12:41:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/1280x720/fddcf56228/murcielago_header5.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "8019f50095cf0c36",
@@ -161,7 +195,9 @@
    "url": "https://animecorner.me/gundam-con-2027-english-livestream-schedule/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-26T12:18:27.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "113406b659158bf8",
@@ -170,7 +206,9 @@
    "url": "https://animecorner.me/blue-box-season-2-finale-episode-37-preview/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-26T08:33:15.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "7b19c4f3f842c087",
@@ -179,7 +217,9 @@
    "url": "https://animecorner.me/animejapan-2027-manga-poll-how-to-vote-and-all-48-nominees/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-26T08:00:39.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "254cc8816001ba33",
@@ -188,7 +228,9 @@
    "url": "https://animecorner.me/detective-conan-30th-movie-futari-no-sherlock-teaser-april-2027/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-26T07:32:31.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": null,
+   "franchiseSlug": "detective-conan"
   },
   {
    "id": "22ae6b0c55868e7a",
@@ -197,7 +239,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/my-dress-up-darling-season-2-anime-opening-song-collab-music-video-spira-spica",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T02:04:00.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": "https://a.storyblok.com/f/178900/960x540/0fb7756df1/spira-spica-my-dress-up-darling-collab-mv.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "6054140bbfe4d79e",
@@ -206,7 +250,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/voice-actor-hina-aoki-new-music-video-arena-a5",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T01:16:00.000Z",
-   "category": "other"
+   "category": "other",
+   "image": "https://a.storyblok.com/f/178900/960x540/1e9824f1a4/hina-aoki-arena-a5-mv.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "f00bbc1515b57bfe",
@@ -215,7 +261,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/are-you-a-jirai-girl-chihara-san-anime-music-project-6th-music-video-sayonara-princess",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T00:34:00.000Z",
-   "category": "other"
+   "category": "other",
+   "image": "https://a.storyblok.com/f/178900/960x540/822d83cbd8/mai-chihara-sayonara-princess-mv.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "374c1fb5d02a00c0",
@@ -224,7 +272,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/26/ghost-meets-gal-season-2-anime-announced-for-2027",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-26T00:30:00.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": "https://a.storyblok.com/f/178900/960x540/45dc9b216c/ghost-meets-gal-season-2.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "fa8426869ab669fb",
@@ -233,7 +283,9 @@
    "url": "https://animecorner.me/kagurabachi-anime-jump-festa-2027-stage-highlights-cast-comments-world-tour-finale/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T23:12:07.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "75cf78f7489be747",
@@ -242,7 +294,9 @@
    "url": "https://animecorner.me/tokyo-revengers-season-4-ends-with-three-stories-about-hanma-sanzu-and-kakucho/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T21:58:52.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "9dc90bb378bc3d69",
@@ -251,7 +305,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-25/seven-seas-licenses-a-big-rabbit-has-taken-a-liking-to-me-manga-17-more-titles/.244636",
    "source": "Anime News Network",
    "publishedAt": "2026-12-25T21:55:34.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "345fa58a3c32ec63",
@@ -260,7 +316,9 @@
    "url": "https://animecorner.me/chainsaw-man-assassins-arc-trailer-hand-drawn-kazutaka-sugiyama/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T21:29:08.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": null,
+   "franchiseSlug": "chainsaw-man"
   },
   {
    "id": "6ec377feb70a8ab9",
@@ -269,7 +327,9 @@
    "url": "https://animecorner.me/17-new-anime-to-watch-in-winter-2027/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T19:51:51.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": "one-piece"
   },
   {
    "id": "2f33444ae26b1d14",
@@ -278,7 +338,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/a-certain-scientific-railgun-gun-f-season-4-anime-special-title-video",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T17:32:00.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": "https://a.storyblok.com/f/178900/960x539/1b97963ef1/a_certain_scientific_railgun_f_title_logo.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "bd4136b9113e81ed",
@@ -287,7 +349,9 @@
    "url": "https://www.animenewsnetwork.com/daily-briefs/2026-12-25/a-certain-scientific-railgun-season-4-new-teaser-announces-title/.245230",
    "source": "Anime News Network",
    "publishedAt": "2026-12-25T16:22:03.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "1ab68069b3edeb4d",
@@ -296,7 +360,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-25/i-lost-my-adventurer-license-anime-new-video-unveils-mono-no-aware-ending-song/.245229",
    "source": "Anime News Network",
    "publishedAt": "2026-12-25T16:03:48.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "5ea3d222164d9f9b",
@@ -305,7 +371,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/firefly-wedding-season-2-anime-announced-for-2027",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T15:53:00.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": "https://a.storyblok.com/f/178900/1920x1080/ed1d04b784/firefly_wedding_episode12_header.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "c911a01fcfae71e4",
@@ -314,7 +382,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/the-vermilion-mask-anime-collaboration-music-video",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T15:40:00.000Z",
-   "category": "announcement"
+   "category": "announcement",
+   "image": "https://a.storyblok.com/f/178900/1460x821/8fd0f3f16d/the-_vermillion_mask_firestarter_collab_music_video_header.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "78df13f04f542f6d",
@@ -323,7 +393,9 @@
    "url": "https://myanimelist.net/news/75094328?_location=rss",
    "source": "MyAnimeList",
    "publishedAt": "2026-12-25T15:30:34.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": "https://cdn.myanimelist.net/s/common/uploaded_files/1798212462-f2469a90028635e33f48aaaf7a542187.jpeg",
+   "franchiseSlug": null
   },
   {
    "id": "f8c52648f4b6a523",
@@ -332,7 +404,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/sometimes-even-reality-is-a-lie-anime-teaser-visual",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T15:06:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/960x540/7916eec534/sometimes_even_reality_is_a_lie_header2.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "c0c53621f45c3ccf",
@@ -341,7 +415,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-25/firefly-wedding-anime-gets-2nd-season-in-2027/.245204",
    "source": "Anime News Network",
    "publishedAt": "2026-12-25T15:00:00.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "6ebc143a195b9eac",
@@ -350,7 +426,9 @@
    "url": "https://animecorner.me/demon-slayer-celebrates-christmas-2026-with-new-illustration-by-ufotable/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T14:24:42.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": "demon-slayer"
   },
   {
    "id": "c90c14efd8a47b9b",
@@ -359,7 +437,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/2026-anime-holiday-christmas-visuals-illustrations-roundup",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T13:56:00.000Z",
-   "category": "other"
+   "category": "other",
+   "image": "https://a.storyblok.com/f/178900/1064x599/dddad9ceba/even-the-student-council-has-its-holes-holiday-art-2026.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "d3b5d50b1826159b",
@@ -368,7 +448,9 @@
    "url": "https://animecorner.me/11-anime-sequels-to-watch-in-winter-2027/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T12:58:53.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "a9c6cd97b7e7b371",
@@ -377,7 +459,9 @@
    "url": "https://animecorner.me/one-punch-man-season-3-part-2-hulu-netflix-disney-plus-crunchyroll/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T12:45:56.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": null,
+   "franchiseSlug": "one-punch-man"
   },
   {
    "id": "fe9482dce50f7f46",
@@ -386,7 +470,9 @@
    "url": "https://animecorner.me/fall-2026-anime-rankings-week-12/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T12:30:00.000Z",
-   "category": "renewal"
+   "category": "renewal",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "e24053642435733e",
@@ -395,7 +481,9 @@
    "url": "https://myanimelist.net/news/75093902?_location=rss",
    "source": "MyAnimeList",
    "publishedAt": "2026-12-25T12:12:17.000Z",
-   "category": "other"
+   "category": "other",
+   "image": "https://cdn.myanimelist.net/s/common/uploaded_files/1798200032-b441dfd26b5fa2f929f423cb2c796102.jpeg",
+   "franchiseSlug": null
   },
   {
    "id": "b2160b779198a74b",
@@ -404,7 +492,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/i-got-a-cheat-skill-in-another-world-and-became-unrivaled-in-the-real-world-too-2nd-season-anime-key-visual",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T11:25:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/960x540/018401e2d1/i-got-a-cheat-skill-in-another-world-and-became-unrivaled-in-the-real-world-too-2nd-season.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "a9df59c0b7bbf254",
@@ -413,7 +503,9 @@
    "url": "https://animecorner.me/i-got-a-cheat-skill-in-another-world-iseleve-season-2-reveals-second-key-visual/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T11:12:55.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "891891c10d37f5e9",
@@ -422,7 +514,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/promise-me-the-spotlight-anime-trailer",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T10:50:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/960x540/43c5aff5bb/promise-me-the-spotlight.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "e36e607cf6a9a4b2",
@@ -431,7 +525,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/the-cat-and-the-dragon-season-2-anime-key-visual",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T10:10:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/1460x821/51582d9753/the-cat-and-the-dragon-season-2.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "18abf9047c0f37b7",
@@ -440,7 +536,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/i-lost-my-adventurers-license-but-its-fine-because-i-have-an-adorable-daughter-now-anime-ending-theme-song-trailer",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T09:40:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/960x540/760c5575a6/i-lost-my-adventurers-license-but-its-fine-because-i-have-an-adorable-daughter-now.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "eb8bf46dd7c221a7",
@@ -449,7 +547,9 @@
    "url": "https://animecorner.me/a-1-pictures-bless-anime-gets-same-day-english-dub-on-crunchyroll-january-8/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T09:30:36.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "5acb170be3b38f43",
@@ -458,7 +558,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-25/booty-royale-never-go-down-without-a-fight-anime-video-previews-theme-song/.245218",
    "source": "Anime News Network",
    "publishedAt": "2026-12-25T06:50:11.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "51873e1778529576",
@@ -467,7 +569,9 @@
    "url": "https://animecorner.me/japan-plans-content-industry-support-organization-anime-manga-games-piracy/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T06:31:26.000Z",
-   "category": "other"
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "b3a60fe18aa6b8c6",
@@ -476,7 +580,9 @@
    "url": "https://animecorner.me/suikoden-anime-part-2-trailer-january-2027/",
    "source": "Anime Corner",
    "publishedAt": "2026-12-25T05:58:17.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "09ab9a49e7809c38",
@@ -485,7 +591,9 @@
    "url": "https://myanimelist.net/news/75093239?_location=rss",
    "source": "MyAnimeList",
    "publishedAt": "2026-12-25T05:34:23.000Z",
-   "category": "other"
+   "category": "other",
+   "image": "https://cdn.myanimelist.net/s/common/uploaded_files/1798176798-b896c37aee31770a6cb2c8c4fe302592.jpeg",
+   "franchiseSlug": null
   },
   {
    "id": "d674dc6d99dd3a7e",
@@ -494,7 +602,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/seven-seas-entertainment-12-days-of-licenses-titles",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T03:54:00.000Z",
-   "category": "announcement"
+   "category": "announcement",
+   "image": "https://a.storyblok.com/f/178900/960x540/9a33f309d1/seven-seas-logo.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "efc6dec974ace993",
@@ -503,7 +613,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-24/promise-me-the-spotlight-anime-streams-1st-promo-video/.245196",
    "source": "Anime News Network",
    "publishedAt": "2026-12-25T03:00:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": null,
+   "franchiseSlug": null
   },
   {
    "id": "733c78f2713cae0b",
@@ -512,7 +624,9 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-24/otaku-vampire-love-bite-anime-casts-kana-ichinose/.245210",
    "source": "Anime News Network",
    "publishedAt": "2026-12-25T01:07:47.000Z",
-   "category": "announcement"
+   "category": "announcement",
+   "image": "https://a.storyblok.com/f/178900/960x540/305bd38a7b/otaku-vampire-love-bite-header.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "3f1d2fe3c0cb5ce0",
@@ -521,7 +635,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/25/mera-death-the-strange-love-between-me-and-the-reaper-anime-trailer-3-theme-songs",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-25T01:01:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/960x540/9c374d32c9/mera-death-trailer-3.png",
+   "franchiseSlug": null
   },
   {
    "id": "0ee5e6f5f163cebc",
@@ -530,7 +646,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/24/otherworldly-munchkin-lets-speedrun-the-dungeon-with-only-1-hp-anime-new-cast-members",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-24T13:13:00.000Z",
-   "category": "announcement"
+   "category": "announcement",
+   "image": "https://a.storyblok.com/f/178900/1460x821/d17b65acb7/otherworldly_munchkin_serena_sherwood_header.jpg",
+   "franchiseSlug": null
   },
   {
    "id": "b5be77e25d079357",
@@ -539,7 +657,9 @@
    "url": "https://crunchyroll.com/news/latest/2026/12/24/arcanadea-anime-unveils-main-trailer",
    "source": "Crunchyroll News",
    "publishedAt": "2026-12-24T12:27:00.000Z",
-   "category": "trailer"
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/1460x821/a7507d6899/arcanadea_ermeda_header.jpg",
+   "franchiseSlug": null
   }
  ]
 }

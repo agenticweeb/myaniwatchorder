@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' https://www.clarity.ms https://*.clarity.ms",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://s4.anilist.co https://cdn.myanimelist.net https://media.kitsu.app https://img.youtube.com https://i.ytimg.com https://*.clarity.ms",
+      "img-src 'self' data: blob: https://s4.anilist.co https://cdn.myanimelist.net https://media.kitsu.app https://img.youtube.com https://i.ytimg.com https://a.storyblok.com https://animecorner.me https://www.animenewsnetwork.com https://*.clarity.ms",
       "font-src 'self' data:",
       "connect-src 'self' https://graphql.anilist.co https://api.jikan.moe https://*.supabase.co https://*.clarity.ms https://www.clarity.ms",
       "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",

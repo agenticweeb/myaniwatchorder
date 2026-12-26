@@ -56,7 +56,8 @@ export async function GET(request: NextRequest) {
           </div>
           <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", marginTop: 36, gap: 14 }}>
+        <div style={{ display: "flex", marginTop: 36, gap: 48 }}>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 13 }}>
           {entries.length === 0 ? (
             <div style={{ display: "flex", fontSize: 36, color: "#a8a3b8" }}>
               {cardText(chart.risersNotice ?? "Collecting data - chart unlocks soon.")}
@@ -65,7 +66,7 @@ export async function GET(request: NextRequest) {
             entries.map((entry) => (
               <div
                 key={entry.anilistId}
-                style={{ display: "flex", alignItems: "baseline", gap: 28, fontSize: 38 }}
+                style={{ display: "flex", alignItems: "baseline", gap: 24, fontSize: 35 }}
               >
                 <div style={{ display: "flex", width: 64, color: "#f5a623", fontWeight: 900 }}>{entry.rank}</div>
                 <div style={{ display: "flex", flex: 1, fontWeight: 700 }}>
@@ -81,6 +82,23 @@ export async function GET(request: NextRequest) {
               </div>
             ))
           )}
+          </div>
+          {entries.slice(0, 3).some((e) => e.coverImage) ? (
+            <div style={{ display: "flex", gap: 18 }}>
+              {entries.slice(0, 3).map((entry) => (
+                <div key={`cover-${entry.anilistId}`} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+                  {entry.coverImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={entry.coverImage} alt="" width={168} height={238}
+                         style={{ display: "flex", borderRadius: 16, objectFit: "cover" }} />
+                  ) : (
+                    <div style={{ display: "flex", width: 168, height: 238, borderRadius: 16, background: "#1a191f" }} />
+                  )}
+                  <div style={{ display: "flex", fontSize: 30, fontWeight: 900, color: "#f5a623" }}>{`#${entry.rank}`}</div>
+                </div>
+              ))}
+            </div>
+          ) : null}
         </div>
         <div
           style={{
