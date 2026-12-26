@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/terms` },
     { url: `${baseUrl}/charts/2026` },
     { url: `${baseUrl}/charts/2027` },
+    { url: `${baseUrl}/charts/filler-hall-of-shame` },
     { url: `${baseUrl}/news` },
   ];
 

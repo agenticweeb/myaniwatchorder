@@ -235,6 +235,13 @@ export default async function Page() {
         </section>
       )}
 
+      <section className="mx-auto w-full max-w-5xl px-4 sm:px-6 pb-4">
+        <Link href="/charts/filler-hall-of-shame" className="block rounded-2xl border border-red-400/40 bg-red-400/10 px-5 py-4 hover:border-red-400/70 transition-colors">
+          <span className="text-lg font-black text-white">🏆 Filler Hall of Shame</span>
+          <span className="mt-1 block text-sm text-zinc-300">Detective Conan is 47.7% filler. Which anime wastes the most of your life? Ranked, with hours saved.</span>
+        </Link>
+      </section>
+
       {/* How It Works — onboarding for new users (Runway #2) */}
       <HowItWorks />
 
