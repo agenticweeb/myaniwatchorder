@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { WatchlistButton } from "@/components/WatchlistButton";
 import {
   getYearChart,
@@ -39,12 +40,14 @@ function ChartSection({
   blurb,
   entries,
   notice,
+  metric,
 }: {
   id: string;
   title: string;
   blurb: string;
   entries: ChartEntry[];
   notice?: string | null;
+  metric?: "favourites" | "trending" | "divergence";
 }) {
   return (
     <section id={id} className="mt-12">
@@ -84,6 +87,13 @@ function ChartSection({
                 {entry.scoreDelta != null
                   ? ` · score ${entry.scoreDelta > 0 ? "+" : ""}${entry.scoreDelta} in 7d`
                   : ""}
+                {metric === "favourites"
+                  ? ` · ${entry.favourites.toLocaleString()} favourites`
+                  : metric === "trending"
+                    ? ` · trending ${entry.trending.toLocaleString()}`
+                    : metric === "divergence" && entry.divergence != null
+                      ? ` · loved by few +${entry.divergence}`
+                      : ""}
               </span>
               {entry.score != null ? (
                 <span className="mt-2 block h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/10" aria-hidden>
@@ -116,9 +126,29 @@ export default async function YearChartPage({
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-      <h1 className="text-4xl font-black text-white">Best Anime of {year}</h1>
+      <nav aria-label="Charts" className="flex flex-wrap gap-2">
+        {[
+          ["/charts/2026", "2026"],
+          ["/charts/2027", "2027"],
+          ["/charts/filler-hall-of-shame", "Filler Hall of Shame"],
+        ].map(([href, label]) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={href === `/charts/${year}` ? "page" : undefined}
+            className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold ${
+              href === `/charts/${year}`
+                ? "border-amber-400/60 text-amber-300"
+                : "border-white/15 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300"
+            }`}
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
+      <h1 className="mt-8 text-4xl font-black text-white">Best Anime of {year}</h1>
       <p className="mt-3 text-zinc-300">
-        Four charts, one data source. Top rated and non-sequel standouts require
+        Seven charts, one data source. Top rated and non-sequel standouts require
         at least {POPULARITY_FLOOR.toLocaleString()} AniList list adds, so tiny
         samples never top the chart. Non-sequel means no prequel entry exists —
         start cold, zero homework. Specials and recaps stay out.
@@ -141,7 +171,7 @@ export default async function YearChartPage({
       ) : null}
       <nav aria-label="Chart views"
         className="sticky top-0 z-40 -mx-4 mt-8 flex gap-2 overflow-x-auto border-y border-white/10 bg-black/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
-        {[["#top-rated", "Top Rated"], ["#most-popular", "Most Popular"], ["#non-sequel", "Non-Sequel"], ["#risers", "Risers"]].map(([href, label]) => (
+        {[["#top-rated", "Top Rated"], ["#most-popular", "Most Popular"], ["#non-sequel", "Non-Sequel"], ["#most-favourited", "Most Favourited"], ["#trending", "Trending"], ["#hidden-gems", "Hidden Gems"], ["#risers", "Risers"]].map(([href, label]) => (
           <a key={href} href={href}
              className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
             {label}
@@ -184,6 +214,27 @@ export default async function YearChartPage({
         title="Non-Sequel Standouts"
         blurb="No prequel, no homework. Start episode 1 tonight."
         entries={chart.views.nonSequel}
+      />
+      <ChartSection
+        id="most-favourited"
+        title="Most Favourited"
+        blurb="Not just watched — claimed. AniList favourites, raw count."
+        entries={chart.views.mostFavourited}
+        metric="favourites"
+      />
+      <ChartSection
+        id="trending"
+        title="Trending Now"
+        blurb={`AniList trending score${chart.snapshotDate ? `, snapshot ${chart.snapshotDate}` : ""}. Momentum, not merit.`}
+        entries={chart.views.trending}
+        metric="trending"
+      />
+      <ChartSection
+        id="hidden-gems"
+        title="Hidden Gems"
+        blurb="Score 75+ but the crowd has not found them yet. Loved by few, ignored by many."
+        entries={chart.views.hiddenGems}
+        metric="divergence"
       />
       <ChartSection
         id="risers"

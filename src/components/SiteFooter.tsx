@@ -17,6 +17,7 @@ export function SiteFooter() {
     { href: "/watch-order", label: "All watch order guides" },
     { href: "/filler-list", label: "All filler lists" },
     { href: "/charts/2026", label: "Best anime of 2026" },
+    { href: "/charts/filler-hall-of-shame", label: "Filler Hall of Shame" },
     { href: "/news", label: "Anime news" },
     ...seasons,
     { href: "/about", label: "About" },

@@ -7,7 +7,15 @@
  */
 
 export const POPULARITY_FLOOR = 5000;
-export const CHART_VIEWS = ["top-rated", "most-popular", "non-sequel", "risers"] as const;
+export const CHART_VIEWS = [
+  "top-rated",
+  "most-popular",
+  "non-sequel",
+  "risers",
+  "most-favourited",
+  "trending",
+  "hidden-gems",
+] as const;
 export type ChartView = (typeof CHART_VIEWS)[number];
 
 export interface SnapshotItem {
@@ -37,10 +45,13 @@ export interface ChartEntry {
   score: number | null;
   popularity: number;
   favourites: number;
+  trending: number;
   format: string;
   coverImage: string;
   scoreDelta?: number;
   popularityDelta?: number;
+  /** Hidden gems: score percentile minus popularity percentile. */
+  divergence?: number;
 }
 
 export interface Snapshot {
@@ -60,6 +71,9 @@ export interface YearChart {
     mostPopular: ChartEntry[];
     nonSequel: ChartEntry[];
     risers: ChartEntry[];
+    mostFavourited: ChartEntry[];
+    trending: ChartEntry[];
+    hiddenGems: ChartEntry[];
   };
   risersNotice: string | null;
 }
@@ -100,6 +114,7 @@ function toEntry(item: SnapshotItem, rank: number, extra?: Partial<ChartEntry>):
     score: item.averageScore ?? null,
     popularity: item.popularity ?? 0,
     favourites: item.favourites ?? 0,
+    trending: item.trending ?? 0,
     format: item.format ?? "TV",
     coverImage: item.coverImage?.large ?? "",
     ...extra,
@@ -148,6 +163,75 @@ export function rankNonSequel(items: SnapshotItem[], limit = 20): ChartEntry[] {
     .sort(byScore)
     .slice(0, limit)
     .map((i, idx) => toEntry(i, idx + 1));
+}
+
+export function rankMostFavourited(items: SnapshotItem[], limit = 20): ChartEntry[] {
+  return items
+    .filter((i) => (i.favourites ?? 0) > 0)
+    .sort(
+      (a, b) =>
+        (b.favourites ?? 0) - (a.favourites ?? 0) ||
+        (b.popularity ?? 0) - (a.popularity ?? 0)
+    )
+    .slice(0, limit)
+    .map((i, idx) => toEntry(i, idx + 1));
+}
+
+export function rankTrending(items: SnapshotItem[], limit = 20): ChartEntry[] {
+  return items
+    .filter((i) => (i.trending ?? 0) > 0)
+    .sort(
+      (a, b) =>
+        (b.trending ?? 0) - (a.trending ?? 0) ||
+        (b.popularity ?? 0) - (a.popularity ?? 0)
+    )
+    .slice(0, limit)
+    .map((i, idx) => toEntry(i, idx + 1));
+}
+
+export const HIDDEN_GEM_MIN_SCORE = 75;
+export const HIDDEN_GEM_POPULARITY_FLOOR = 1000;
+
+/** Percentile rank (0-100) of value within values; ties share the middle. */
+export function percentileRank(values: number[], value: number): number {
+  if (values.length === 0) return 0;
+  const below = values.filter((v) => v < value).length;
+  const equal = values.filter((v) => v === value).length;
+  return ((below + equal / 2) / values.length) * 100;
+}
+
+/**
+ * Hidden gems: score >= 75 with a small popularity floor, ranked by
+ * divergence = score percentile - popularity percentile within the
+ * eligible pool. High divergence = loved by its few viewers, ignored
+ * by the crowd. Percentiles keep the two scales comparable.
+ */
+export function rankHiddenGems(items: SnapshotItem[], limit = 20): ChartEntry[] {
+  const eligible = items.filter(
+    (i) =>
+      i.averageScore != null &&
+      i.averageScore >= HIDDEN_GEM_MIN_SCORE &&
+      (i.popularity ?? 0) >= HIDDEN_GEM_POPULARITY_FLOOR
+  );
+  const scores = eligible.map((i) => i.averageScore as number);
+  const pops = eligible.map((i) => i.popularity ?? 0);
+  return eligible
+    .map((i) => ({
+      item: i,
+      divergence:
+        Math.round(
+          (percentileRank(scores, i.averageScore as number) -
+            percentileRank(pops, i.popularity ?? 0)) *
+            10
+        ) / 10,
+    }))
+    .sort(
+      (a, b) =>
+        b.divergence - a.divergence ||
+        (b.item.averageScore ?? 0) - (a.item.averageScore ?? 0)
+    )
+    .slice(0, limit)
+    .map((r, idx) => toEntry(r.item, idx + 1, { divergence: r.divergence }));
 }
 
 function addDays(dateIso: string, days: number): string {
@@ -234,6 +318,9 @@ export function buildYearChart(
       mostPopular: rankMostPopular(items),
       nonSequel: rankNonSequel(items),
       risers: risers.entries,
+      mostFavourited: rankMostFavourited(items),
+      trending: rankTrending(items),
+      hiddenGems: rankHiddenGems(items),
     },
     risersNotice: risers.notice,
   };
@@ -320,6 +407,9 @@ export const VIEW_LABELS: Record<ChartView, string> = {
   "most-popular": "Most Popular",
   "non-sequel": "Non-Sequel Standouts",
   risers: "Biggest Risers (7d)",
+  "most-favourited": "Most Favourited",
+  trending: "Trending Now",
+  "hidden-gems": "Hidden Gems",
 };
 
 export function entriesForView(chart: YearChart, view: ChartView): ChartEntry[] {
@@ -332,5 +422,11 @@ export function entriesForView(chart: YearChart, view: ChartView): ChartEntry[] 
       return chart.views.nonSequel;
     case "risers":
       return chart.views.risers;
+    case "most-favourited":
+      return chart.views.mostFavourited;
+    case "trending":
+      return chart.views.trending;
+    case "hidden-gems":
+      return chart.views.hiddenGems;
   }
 }

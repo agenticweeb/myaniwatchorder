@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
+import { buildFillerShameTable } from "@/lib/charts/filler-shame";
 import {
   entriesForView,
   getYearChart,
@@ -25,11 +26,53 @@ function cardText(t: string): string {
 /** 1600x900 chart card. Ink-black, paper-white, amber. No gradients. */
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
+  if (searchParams.get("view") === "filler-shame") {
+    const rows = buildFillerShameTable().ranked.slice(0, 10);
+    return new ImageResponse(
+      (
+        <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0e0e10", color: "#f4efe6", padding: "56px 72px", fontFamily: "sans-serif" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+            <div style={{ display: "flex", fontSize: 54, fontWeight: 900 }}>Filler Hall of Shame</div>
+            <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+          </div>
+          <div style={{ display: "flex", marginTop: 36, gap: 48 }}>
+            <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 13 }}>
+              {rows.map((row, i) => (
+                <div key={row.rootAnilistId} style={{ display: "flex", alignItems: "baseline", gap: 24, fontSize: 35 }}>
+                  <div style={{ display: "flex", width: 64, color: "#f87171", fontWeight: 900 }}>{i + 1}</div>
+                  <div style={{ display: "flex", flex: 1, fontWeight: 700 }}>{cardText(row.franchiseName)}</div>
+                  <div style={{ display: "flex", color: "#f87171", fontSize: 32 }}>{`${row.fillerPct}% filler`}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{ display: "flex", gap: 18 }}>
+              {rows.slice(0, 3).map((row, i) => (
+                <div key={`cover-${row.rootAnilistId}`} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+                  {row.coverImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={row.coverImage} alt="" width={168} height={238} style={{ display: "flex", borderRadius: 16, objectFit: "cover" }} />
+                  ) : (
+                    <div style={{ display: "flex", width: 168, height: 238, borderRadius: 16, background: "#1a191f" }} />
+                  )}
+                  <div style={{ display: "flex", fontSize: 30, fontWeight: 900, color: "#f87171" }}>{`#${i + 1}`}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a8a3b8" }}>
+            <div style={{ display: "flex" }}>aniwatchorder.cc/charts/filler-hall-of-shame</div>
+            <div style={{ display: "flex" }}>Skippable filler only - G-8 kept</div>
+          </div>
+        </div>
+      ),
+      { width: 1600, height: 900, headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" } }
+    );
+  }
   const year = parseChartYear(searchParams.get("year"));
   const view = parseChartView(searchParams.get("view") ?? "top-rated");
   if (year == null || view == null) {
     return Response.json(
-      { error: "Invalid year or view. Use year=YYYY&view=top-rated|most-popular|non-sequel|risers" },
+      { error: "Invalid year or view. Use year=YYYY&view=top-rated|most-popular|non-sequel|risers|most-favourited|trending|hidden-gems|filler-shame" },
       { status: 400 }
     );
   }
@@ -75,9 +118,15 @@ export async function GET(request: NextRequest) {
                 <div style={{ display: "flex", color: "#a8a3b8", fontSize: 32 }}>
                   {entry.scoreDelta != null
                     ? `${entry.scoreDelta > 0 ? "+" : ""}${entry.scoreDelta} pts`
-                    : entry.score != null
-                      ? `${entry.score}%`
-                      : "-"}
+                    : view === "most-favourited"
+                      ? `${entry.favourites.toLocaleString()} favs`
+                      : view === "trending"
+                        ? `trend ${entry.trending.toLocaleString()}`
+                        : view === "hidden-gems" && entry.divergence != null
+                          ? `loved +${entry.divergence}`
+                          : entry.score != null
+                            ? `${entry.score}%`
+                            : "-"}
                 </div>
               </div>
             ))
