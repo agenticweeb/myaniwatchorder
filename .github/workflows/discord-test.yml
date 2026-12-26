@@ -1,0 +1,14 @@
+name: Discord chart test
+on:
+  workflow_dispatch:
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/push-chart-discord.mjs --year 2026 --view top-rated
+        env:
+          DISCORD_POST_WEBHOOK: ${{ secrets.DISCORD_POST_WEBHOOK }}
