@@ -1,0 +1,30 @@
+name: News fetch + publish
+on:
+  schedule:
+    - cron: "23 6,12,18 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-news.mjs
+      - run: node scripts/publish-news.mjs
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          DISCORD_POST_WEBHOOK: ${{ secrets.DISCORD_POST_WEBHOOK }}
+          RELAY_URL: ${{ secrets.RELAY_URL }}
+          RELAY_SECRET: ${{ secrets.RELAY_SECRET }}
+      - name: Commit news state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json data/published.json
+          git diff --cached --quiet || git commit -m "data: news $(date -u +%F-%H%M)"
+          git push
