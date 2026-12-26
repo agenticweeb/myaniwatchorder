@@ -10,6 +10,18 @@ import {
 
 export const runtime = "nodejs";
 
+/** Satori default font lacks some glyphs (curly quotes, em dashes, CJK):
+ *  a title containing one 500s the whole card in prod. Render ASCII-safe. */
+function cardText(t: string): string {
+  return t
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/[^\x20-\x7E]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 /** 1600x900 chart card. Ink-black, paper-white, amber. No gradients. */
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -40,14 +52,14 @@ export async function GET(request: NextRequest) {
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
           <div style={{ fontSize: 54, fontWeight: 900 }}>
-            {`Best Anime of ${year} — ${VIEW_LABELS[view]}`}
+            {`Best Anime of ${year} - ${VIEW_LABELS[view]}`}
           </div>
           <div style={{ fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 36, gap: 14 }}>
           {entries.length === 0 ? (
             <div style={{ fontSize: 36, color: "#a8a3b8" }}>
-              {chart.risersNotice ?? "Collecting data — chart unlocks soon."}
+              {cardText(chart.risersNotice ?? "Collecting data - chart unlocks soon.")}
             </div>
           ) : (
             entries.map((entry) => (
@@ -57,14 +69,14 @@ export async function GET(request: NextRequest) {
               >
                 <div style={{ width: 64, color: "#f5a623", fontWeight: 900 }}>{entry.rank}</div>
                 <div style={{ flex: 1, fontWeight: 700 }}>
-                  {entry.title.length > 52 ? `${entry.title.slice(0, 52)}…` : entry.title}
+                  {cardText(entry.title).length > 52 ? `${cardText(entry.title).slice(0, 52)}...` : cardText(entry.title)}
                 </div>
                 <div style={{ color: "#a8a3b8", fontSize: 32 }}>
                   {entry.scoreDelta != null
                     ? `${entry.scoreDelta > 0 ? "+" : ""}${entry.scoreDelta} pts`
                     : entry.score != null
                       ? `${entry.score}%`
-                      : "—"}
+                      : "-"}
                 </div>
               </div>
             ))
