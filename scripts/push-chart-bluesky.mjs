@@ -6,7 +6,7 @@ const dry = args.includes("--dry-run");
 const get = (k, d = "") => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 
 const text = args.includes("--test")
-  ? "Fate has 3 entry points and every fan swears theirs is the only correct one.\n\nUBW first? Zero first? Deen 2006 for the brave?\n\nWe chart watch orders, filler math, anime news & year-end rankings. No video streams, just receipts: https://aniwatchorder.cc/charts/2026\n\nDefend your route 👇"
+  ? "Re:ZERO Season 4 sits at 90% and Frieren only ranks 4th.\n\nBest Anime of 2026 so far, AniList scores, popularity floor applied. Full chart + watch orders: https://aniwatchorder.cc/charts/2026\n\nWhich ranking starts a fight? 👇"
   : get("--text");
 const imageUrl = get("--image-url", "https://aniwatchorder.cc/api/chart-card?year=2026&view=top-rated");
 const alt = get("--alt", "Best Anime of 2026 chart card from aniwatchorder.cc");
@@ -44,7 +44,7 @@ if (imageUrl) {
     method: "POST", headers: { ...auth, "Content-Type": "image/png" }, body: bytes,
   })).json();
   if (!up.blob) { console.error("Upload failed:", JSON.stringify(up)); process.exit(1); }
-  embed = { $type: "app.bsky.embed.images", images: [{ image: up.blob, alt }] };
+  embed = { $type: "app.bsky.embed.images", images: [{ image: up.blob, alt, aspectRatio: { width: 1600, height: 900 } }] };
 }
 
 const rec = await (await fetch(`${api}/com.atproto.repo.createRecord`, {
