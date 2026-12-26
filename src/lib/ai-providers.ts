@@ -13,10 +13,17 @@ import { aiCircuitBreaker, AI_CHAIN_BUDGET_MS } from "@/lib/ai-circuit";
 
 // ── Provider Definitions (Kept for backwards compat) ───────────────────────────────────
 export const AI_PROVIDERS: AIProvider[] = [
-  { name: "groq-direct", endpoint: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b", apiKeyEnv: "GROQ_API_KEY", priority: 1, headers: {} },
-  { name: "google-gemini", endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", model: "gemini-3.5-flash-lite", apiKeyEnv: "GOOGLE_AI_API_KEY", priority: 2, headers: {} },
-  { name: "openrouter-groq", endpoint: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct", apiKeyEnv: "OPENROUTER_API_KEY", priority: 3, headers: {} }
+  { name: "cerebras", endpoint: "https://api.cerebras.ai/v1/chat/completions", model: "gpt-oss-120b", apiKeyEnv: "CEREBRAS_API_KEY", priority: 1, headers: {} },
+  { name: "groq-direct", endpoint: "https://api.groq.com/openai/v1/chat/completions", model: "openai/gpt-oss-120b", apiKeyEnv: "GROQ_API_KEY", priority: 2, headers: {} },
+  { name: "google-gemini", endpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", model: "gemini-3.5-flash-lite", apiKeyEnv: "GOOGLE_AI_API_KEY", priority: 3, headers: {} },
+  { name: "mistral", endpoint: "https://api.mistral.ai/v1/chat/completions", model: "mistral-small-latest", apiKeyEnv: "MISTRAL_API_KEY", priority: 4, headers: {} },
+  { name: "cloudflare-workers-ai", endpoint: "https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions", model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast", apiKeyEnv: "CLOUDFLARE_AI_TOKEN", priority: 5, headers: {} },
+  { name: "openrouter-groq", endpoint: "https://openrouter.ai/api/v1/chat/completions", model: "meta-llama/llama-3.3-70b-instruct", apiKeyEnv: "OPENROUTER_API_KEY", priority: 6, headers: {} }
 ];
+
+/** Chain order, exported for tests. Free-tier quotas stack; circuit breaker
+ *  disables permanent failures (401/403/404 model), 429s fall through. */
+export const AI_CHAIN_ORDER = ["cerebras", "groq", "google", "mistral", "cloudflare", "openrouter"] as const;
 
 // ── Verified Entry Shape ──
 export interface VerifiedEntry {
@@ -159,7 +166,25 @@ export async function callAIWithFallback(
   });
 
   const google = createGoogleGenerativeAI({
-    apiKey: process.env.GOOGLE_AI_API_KEY,
+    apiKey: process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY,
+  });
+
+  const cerebras = createOpenAI({
+    baseURL: "https://api.cerebras.ai/v1",
+    apiKey: process.env.CEREBRAS_API_KEY,
+    name: "cerebras",
+  });
+
+  const mistral = createOpenAI({
+    baseURL: "https://api.mistral.ai/v1",
+    apiKey: process.env.MISTRAL_API_KEY,
+    name: "mistral",
+  });
+
+  const cloudflare = createOpenAI({
+    baseURL: `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/v1`,
+    apiKey: process.env.CLOUDFLARE_AI_TOKEN,
+    name: "cloudflare",
   });
 
   const openrouter = createOpenAI({
@@ -173,10 +198,15 @@ export async function callAIWithFallback(
   });
 
 
-  // 2. Provider Chain (Groq -> Google -> OpenRouter). GitHub Models removed 2026-12-18: service discontinued, key deleted.
+  // 2. Provider Chain: Cerebras -> Groq -> Gemini -> Mistral -> Cloudflare -> OpenRouter.
+  // All free tiers, quotas stack. GitHub Models removed 2026-12-18: discontinued.
   const providers = [
+    { name: "cerebras", model: cerebras("gpt-oss-120b"), apiKey: process.env.CEREBRAS_API_KEY },
     { name: "groq", model: groq("openai/gpt-oss-120b"), apiKey: process.env.GROQ_API_KEY },
-    { name: "google", model: google("gemini-3.5-flash-lite"), apiKey: process.env.GOOGLE_AI_API_KEY },
+    { name: "google", model: google("gemini-3.5-flash-lite"), apiKey: process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY },
+    { name: "mistral", model: mistral("mistral-small-latest"), apiKey: process.env.MISTRAL_API_KEY },
+    { name: "cloudflare", model: cloudflare("@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
+      apiKey: process.env.CLOUDFLARE_AI_TOKEN && process.env.CLOUDFLARE_ACCOUNT_ID ? process.env.CLOUDFLARE_AI_TOKEN : undefined },
     // stealth/ox-alpha was retired by OpenRouter; use the same Llama 3.3 70B as the direct chain above.
     { name: "openrouter", model: openrouter("meta-llama/llama-3.3-70b-instruct"), apiKey: process.env.OPENROUTER_API_KEY }
   ];
