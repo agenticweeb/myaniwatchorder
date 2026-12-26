@@ -51,14 +51,14 @@ export async function GET(request: NextRequest) {
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-          <div style={{ fontSize: 54, fontWeight: 900 }}>
+          <div style={{ display: "flex", fontSize: 54, fontWeight: 900 }}>
             {`Best Anime of ${year} - ${VIEW_LABELS[view]}`}
           </div>
-          <div style={{ fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", marginTop: 36, gap: 14 }}>
           {entries.length === 0 ? (
-            <div style={{ fontSize: 36, color: "#a8a3b8" }}>
+            <div style={{ display: "flex", fontSize: 36, color: "#a8a3b8" }}>
               {cardText(chart.risersNotice ?? "Collecting data - chart unlocks soon.")}
             </div>
           ) : (
@@ -67,11 +67,11 @@ export async function GET(request: NextRequest) {
                 key={entry.anilistId}
                 style={{ display: "flex", alignItems: "baseline", gap: 28, fontSize: 38 }}
               >
-                <div style={{ width: 64, color: "#f5a623", fontWeight: 900 }}>{entry.rank}</div>
-                <div style={{ flex: 1, fontWeight: 700 }}>
+                <div style={{ display: "flex", width: 64, color: "#f5a623", fontWeight: 900 }}>{entry.rank}</div>
+                <div style={{ display: "flex", flex: 1, fontWeight: 700 }}>
                   {cardText(entry.title).length > 52 ? `${cardText(entry.title).slice(0, 52)}...` : cardText(entry.title)}
                 </div>
-                <div style={{ color: "#a8a3b8", fontSize: 32 }}>
+                <div style={{ display: "flex", color: "#a8a3b8", fontSize: 32 }}>
                   {entry.scoreDelta != null
                     ? `${entry.scoreDelta > 0 ? "+" : ""}${entry.scoreDelta} pts`
                     : entry.score != null
@@ -91,8 +91,8 @@ export async function GET(request: NextRequest) {
             color: "#a8a3b8",
           }}
         >
-          <div>{`aniwatchorder.cc/charts/${year}`}</div>
-          <div>{`AniList data${chart.snapshotDate ? ` · ${chart.snapshotDate}` : ""}`}</div>
+          <div style={{ display: "flex" }}>{`aniwatchorder.cc/charts/${year}`}</div>
+          <div style={{ display: "flex" }}>{`AniList data${chart.snapshotDate ? ` - ${chart.snapshotDate}` : ""}`}</div>
         </div>
       </div>
     ),
