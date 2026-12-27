@@ -73,6 +73,10 @@ export function loadFranchises(root = process.cwd()) {
   } catch { return []; }
 }
 const norm = (t) => t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+// Bare common-word aliases false-match ordinary headlines ("a fate worse
+// than death", Cyberpunk 2077 game news). They only count with franchise
+// punctuation/capitalization in the raw title; full names always count.
+const COMMON_WORD_ALIASES = new Set(["fate", "cyberpunk"]);
 export function matchFranchise(title, franchises) {
   const hay = ` ${norm(title)} `;
   let best = null;
@@ -80,7 +84,12 @@ export function matchFranchise(title, franchises) {
     const aliases = new Set([f.name, f.name.split(/[:/]/)[0], f.name.replace(/\bSeries\b/i, ""), f.slug.replace(/-/g, " ")]);
     for (const a of aliases) {
       const n = norm(a);
-      if (n.length >= 4 && hay.includes(` ${n} `) && (!best || n.length > best.len)) best = { slug: f.slug, len: n.length };
+      if (n.length < 4 || !hay.includes(` ${n} `)) continue;
+      if (COMMON_WORD_ALIASES.has(n)) {
+        const cap = n[0].toUpperCase() + n.slice(1);
+        if (!new RegExp(`\\b${cap}\\s*[/:]|\\b${cap} [A-Z]`).test(title)) continue;
+      }
+      if (!best || n.length > best.len) best = { slug: f.slug, len: n.length };
     }
   }
   return best?.slug ?? null;

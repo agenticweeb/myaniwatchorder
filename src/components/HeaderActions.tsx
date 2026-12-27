@@ -179,6 +179,12 @@ export function HeaderActions() {
           Play
         </Link>
         <Link
+          href="/passport"
+          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+        >
+          Passport
+        </Link>
+        <Link
           href="/discover"
           className="flex items-center gap-1.5 text-xs font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-3 py-1.5 rounded-full border border-chrono-primary/20"
         >
@@ -309,6 +315,27 @@ export function HeaderActions() {
             className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
           >
             Play — guess the filler
+          </Link>
+          <Link
+            href="/passport"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
+          >
+            Passport — your stamps
+          </Link>
+          <Link
+            href="/court"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
+          >
+            Order Court
+          </Link>
+          <Link
+            href="/panic"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
+          >
+            Sequel Panic Room
           </Link>
           <Link
             href="/about"

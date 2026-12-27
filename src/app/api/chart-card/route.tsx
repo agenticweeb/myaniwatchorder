@@ -9,6 +9,12 @@ import {
   parseChartYear,
   VIEW_LABELS,
 } from "@/lib/charts/year-chart";
+import { clampCardInt, clampCardHours } from "@/lib/passport";
+import { parsePanicLevel, panicLevelLabel } from "@/lib/panic";
+import { truncateWords } from "@/lib/card-text";
+import { allTrials, verdictLabel } from "@/lib/court";
+import { getFranchiseBySlug } from "@/lib/seo/franchises";
+import { debateForSlug } from "@/lib/seo/order-debates";
 
 export const runtime = "nodejs";
 
@@ -32,6 +38,79 @@ export async function GET(request: NextRequest) {
   const cardH = pin ? 1500 : 900;
 
   const genericView = searchParams.get("view");
+  // Batch9 share cards: passport (clamped local numbers), court verdict
+  // stamp (validated slug+camp), panic (validated slug+level), guide OG.
+  if (genericView === "passport" || genericView === "court" || genericView === "panic" || genericView === "guide") {
+    let heading = ""; let sub = ""; let lines: { name: string; metric: string }[] = [];
+    let cover: string | null = null;
+    if (genericView === "passport") {
+      const stamps = clampCardInt(searchParams.get("stamps"), 500);
+      const completed = clampCardInt(searchParams.get("completed"), 500);
+      const hours = clampCardHours(searchParams.get("hours"));
+      const rare = clampCardInt(searchParams.get("rare"), 6);
+      heading = "Anime Passport"; sub = "aniwatchorder.cc/passport";
+      lines = stamps === 0 && hours === 0
+        ? [{ name: "Blank passport", metric: "earn your first stamp" }, { name: "Stamps from your tracked progress", metric: "local data" }, { name: "Rare stamps for marathons", metric: "no fake rank" }]
+        : [{ name: "Franchise stamps", metric: String(stamps) }, { name: "Completed", metric: String(completed) }, { name: "Hours traveled", metric: `${hours}h` }, { name: "Rare stamps", metric: `${rare}/6` }];
+    } else if (genericView === "court") {
+      const slug = searchParams.get("slug") ?? ""; const camp = searchParams.get("camp") ?? "";
+      const trial = allTrials().find((t) => t.slug === slug);
+      const label = trial ? verdictLabel(trial, camp) : null;
+      if (!trial || !label) return Response.json({ error: "Unknown court slug/camp." }, { status: 400 });
+      heading = `Order Court: ${trial.franchise}`; sub = "aniwatchorder.cc/court";
+      lines = [{ name: "Verdict stamped", metric: "" }, { name: truncateWords(cardText(label), 60), metric: "" }, { name: truncateWords(cardText(trial.question), 60), metric: "" }];
+      cover = getFranchiseBySlug(slug)?.coverImage ?? null;
+    } else if (genericView === "panic") {
+      const slug = searchParams.get("slug");
+      const level = parsePanicLevel(searchParams.get("level") ?? "unrated-no-date");
+      if (!level) return Response.json({ error: "Unknown panic level." }, { status: 400 });
+      const franchise = slug ? getFranchiseBySlug(slug) : undefined;
+      if (slug && !franchise) return Response.json({ error: "Unknown panic slug." }, { status: 400 });
+      heading = franchise ? `Sequel Panic: ${franchise.name}` : "Sequel Panic Room"; sub = "aniwatchorder.cc/panic";
+      lines = [{ name: "Panic level", metric: (panicLevelLabel(level) ?? "unrated - episode total unknown").toUpperCase() }, { name: "Casual / Grind / No Sleep tiers", metric: "catch-up math" }, { name: "TBA stays TBA", metric: "no fake countdown" }];
+      cover = franchise?.coverImage ?? null;
+    } else {
+      const slug = searchParams.get("slug") ?? "";
+      const franchise = getFranchiseBySlug(slug);
+      if (!franchise) return Response.json({ error: "Unknown guide slug." }, { status: 400 });
+      heading = truncateWords(cardText(franchise.h1), 54); sub = `aniwatchorder.cc/watch-order/${slug}`;
+      const debate = debateForSlug(slug);
+      const entries = clampCardInt(searchParams.get("entries"), 10000);
+      const guideHours = clampCardInt(searchParams.get("hours"), 100000);
+      lines = [{ name: truncateWords(cardText(franchise.description), 64), metric: "" },
+        ...(entries > 0 ? [{ name: "Watch-order route", metric: guideHours > 0 ? `${entries} entries - ${guideHours}h` : `${entries} entries` }] : []),
+        ...(debate ? [{ name: `Debate: ${truncateWords(cardText(debate.question), 56)}`, metric: "" }] : []),
+        { name: "Spoiler-safe route + filler ranges", metric: "" }];
+      cover = franchise.coverImage ?? null;
+    }
+    return new ImageResponse(
+      (<div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0e0e10", color: "#f4efe6", padding: pin ? "64px 56px" : "56px 72px", fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+          <div style={{ display: "flex", fontSize: pin ? 50 : 54, fontWeight: 900 }}>{cardText(heading)}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+        </div>
+        <div style={{ display: "flex", marginTop: 44, gap: 48 }}>
+          <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: pin ? 34 : 22 }}>
+            {lines.map((line, i) => (
+              <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 24, fontSize: 36 }}>
+                <div style={{ display: "flex", flex: 1, fontWeight: 700 }}>{cardText(line.name)}</div>
+                {line.metric ? <div style={{ display: "flex", color: "#f5a623", fontWeight: 900 }}>{line.metric}</div> : null}
+              </div>
+            ))}
+          </div>
+          {!pin && cover ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={cover} alt="" width={252} height={357} style={{ display: "flex", borderRadius: 20, objectFit: "cover" }} />
+          ) : null}
+        </div>
+        <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a8a3b8" }}>
+          <div style={{ display: "flex" }}>{sub}</div>
+          <div style={{ display: "flex" }}>Watch orders, no filler</div>
+        </div>
+      </div>),
+      { width: cardW, height: cardH, headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" } }
+    );
+  }
   if (genericView === "characters" || genericView === "studios" || genericView === "time-cost" || genericView === "play") {
     let heading = "Anime Charts";
     let sub = "aniwatchorder.cc/charts";
@@ -139,7 +218,7 @@ export async function GET(request: NextRequest) {
   const view = parseChartView(searchParams.get("view") ?? "top-rated");
   if (year == null || view == null) {
     return Response.json(
-      { error: "Invalid year or view. Use year=YYYY&view=top-rated|most-popular|non-sequel|risers|most-favourited|trending|hidden-gems|filler-shame|characters|studios|time-cost|play" },
+      { error: "Invalid year or view. Use year=YYYY&view=top-rated|most-popular|non-sequel|risers|most-favourited|trending|hidden-gems|filler-shame|characters|studios|time-cost|play|passport|court|panic|guide" },
       { status: 400 }
     );
   }
