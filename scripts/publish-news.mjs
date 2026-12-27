@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Publish newest unposted news item to Bluesky/Discord/Telegram/X-pack.
+/** Publish top-importance unposted news item to Bluesky/Discord/Telegram/X-pack.
  *  Idempotency: data/published.json {posted:{[id]:{channels:[],at}}}.
  *  Usage: node scripts/publish-news.mjs [--dry-run] [--channels bluesky,discord,telegram,xpack]
  *  Env: BLUESKY_HANDLE, BLUESKY_APP_PASSWORD, DISCORD_POST_WEBHOOK,
@@ -24,7 +24,28 @@ export const QUESTIONS = {
   record: "Deserved or overrated? 👇",
   other: "Thoughts? 👇",
 };
-export const isSensitive = (item) => /\b(dies|died|death|passed away|obituary)\b/i.test(item.title);
+export const isSensitive = (item) =>
+  /\b(dies|died|death|passes away|passed away|obituary|funeral|hospitali[sz]ed|arrested|suicide)\b/i
+    .test(`${item.title ?? ""} ${item.summary ?? ""}`);
+
+// Mirror src/lib/news.ts importanceScore — keep weights in sync.
+const CATEGORY_WEIGHT = { announcement: 50, renewal: 48, trailer: 40, record: 38, delay: 30, other: 10 };
+const SOURCE_WEIGHT = { "Anime News Network": 10, "Crunchyroll News": 8, "Anime Corner": 6, "MyAnimeList": 4 };
+const LOW_SIGNAL_RE = /\b(illustration|collab\w*|licens\w*|music video|opening song|ending song|theme song|visual celebrates|festive visuals?|roundup|rankings?\s*[–—-]|vote for|stage highlights|to stream on|streams? on (hulu|netflix|disney|crunchyroll)|streaming (on|from))\b/i;
+export function importanceScore(item, now = new Date()) {
+  const published = new Date(item.publishedAt).getTime();
+  const ageHours = Number.isFinite(published) ? Math.max(0, (now.getTime() - published) / 3600000) : 0;
+  const recency = 20 * Math.exp(-ageHours / 72);
+  const franchiseBoost = item.franchiseSlug && (item.category === "renewal" || item.category === "announcement") ? 18 : 0;
+  const lowSignal = LOW_SIGNAL_RE.test(`${item.title ?? ""} ${item.summary ?? ""}`) ? 35 : 0;
+  return (CATEGORY_WEIGHT[item.category] ?? 10)
+    + franchiseBoost
+    + (item.image ? 8 : 0)
+    + (SOURCE_WEIGHT[item.source] ?? 0)
+    + recency
+    - lowSignal
+    - (isSensitive(item) ? 80 : 0);
+}
 export const hookFor = (item) => isSensitive(item) ? "🕊️ REST IN PEACE" : (HOOKS[item.category] ?? HOOKS.other);
 export const questionFor = (item) => isSensitive(item) ? "Thank you for the stories. 🕊️" : (QUESTIONS[item.category] ?? QUESTIONS.other);
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -53,8 +74,11 @@ export function formatXPack(item) {
     `X PACK — post 2/2 (self-reply link):\n\nSource (${item.source}): ${item.url}\nMore anime news + watch orders: https://aniwatchorder.cc/news${item.image ? `\nAttach image: ${item.image}` : ""}`,
   ];
 }
-export function pickUnposted(items, published) {
-  return items.find((i) => !published.posted?.[i.id]) ?? null;
+export function pickUnposted(items, published, now = new Date()) {
+  return items
+    .filter((i) => !published.posted?.[i.id])
+    .sort((a, b) => importanceScore(b, now) - importanceScore(a, now)
+      || String(b.publishedAt ?? "").localeCompare(String(a.publishedAt ?? "")))[0] ?? null;
 }
 
 async function postBluesky(item) {
@@ -144,9 +168,10 @@ async function main() {
   const published = existsSync(pubPath) ? JSON.parse(readFileSync(pubPath, "utf8")) : { posted: {} };
   const item = pickUnposted(news.items ?? [], published);
   if (!item) { console.log("No unposted news items."); return; }
-  console.log(`Pick: [${item.category}] ${item.title} (${item.source})`);
+  const score = importanceScore(item);
+  console.log(`Pick: [${item.category}] ${item.title} (${item.source}) score=${score.toFixed(1)}`);
   if (dry) {
-    console.log(JSON.stringify({ channels, image: item.image ?? null, franchiseSlug: item.franchiseSlug ?? null,
+    console.log(JSON.stringify({ channels, score: Number(score.toFixed(1)), image: item.image ?? null, franchiseSlug: item.franchiseSlug ?? null,
       bluesky: formatBluesky(item), discord: formatDiscord(item),
       telegram: item.image ? { route: "/send-photo", caption: formatTelegram(item) } : { route: "/notify", text: formatTelegram(item) },
       xpack: formatXPack(item) }, null, 1));

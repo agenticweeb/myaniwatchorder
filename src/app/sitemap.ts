@@ -4,6 +4,8 @@ import { FILLER_LISTS } from '@/lib/seo/filler-lists';
 import { getCurrentSeasonSlug, getPreviousSeasonSlug } from '@/lib/anilist/get-season-anime';
 import { listChartYears } from '@/lib/charts/year-chart';
 import { getCharacters, getStudios } from '@/lib/charts/people-charts';
+import { getNews } from '@/lib/news';
+import { franchisesWithNews } from '@/lib/franchise-news';
 
 export const revalidate = 3600;
 
@@ -30,6 +32,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/news` },
     { url: `${baseUrl}/discover` },
     { url: `${baseUrl}/play` },
+    { url: `${baseUrl}/passport` },
+    { url: `${baseUrl}/court` },
+    { url: `${baseUrl}/panic` },
   ];
 
   const franchisePages: MetadataRoute.Sitemap = SEO_FRANCHISES.map((franchise) => ({
@@ -60,5 +65,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(characters.items.length > 0 ? [{ url: `${baseUrl}/charts/characters` }] : []),
     ...(studios.items.length > 0 ? [{ url: `${baseUrl}/charts/studios` }] : []),
   ];
-  return [...staticPages, ...peoplePages, ...chartPages, ...franchisePages, ...fillerPages, ...seasonPages];
+  // Franchise news: page exists for any matched slug, but sitemap only
+  // lists >=2 stories or a renewal/announcement (thin-page gate).
+  // lastmod = latest matched story's publishedAt, a real data date.
+  const franchiseNewsPages: MetadataRoute.Sitemap = franchisesWithNews(getNews().items)
+    .filter((f) => f.sitemapEligible && SEO_FRANCHISES.some((x) => x.slug === f.slug))
+    .map((f) => ({ url: `${baseUrl}/news/${f.slug}`, lastModified: f.latest }));
+  return [...staticPages, ...peoplePages, ...chartPages, ...franchisePages, ...fillerPages, ...seasonPages, ...franchiseNewsPages];
 }

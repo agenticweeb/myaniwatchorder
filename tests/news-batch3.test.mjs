@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseRss, dedupeNews, categorize, stripHtml } from "../scripts/fetch-news.mjs";
-import { formatBluesky, formatTelegram, formatXPack, pickUnposted, isSensitive } from "../scripts/publish-news.mjs";
+import { formatBluesky, formatTelegram, formatXPack, pickUnposted, isSensitive, importanceScore } from "../scripts/publish-news.mjs";
 import { groupByDay } from "../src/lib/news.ts";
 import { readFileSync } from "node:fs";
 const aiSource = readFileSync(new URL("../src/lib/ai-providers.ts", import.meta.url), "utf8");
@@ -50,6 +50,25 @@ test("idempotency pick skips posted", () => {
   const items = [{ id: "a" }, { id: "b" }];
   assert.equal(pickUnposted(items, { posted: { a: {} } }).id, "b");
   assert.equal(pickUnposted(items, { posted: { a: {}, b: {} } }), null);
+});
+
+test("pick = top importance unposted, not newest", () => {
+  const now = new Date("2026-12-27T12:00:00Z");
+  const base = { summary: "s", url: "https://example.com", image: null, franchiseSlug: null };
+  const newestFiller = { ...base, id: "new", title: "Show Shares Festive Illustration", category: "other",
+    source: "MyAnimeList", publishedAt: "2026-12-27T11:59:00Z" };
+  const bigRenewal = { ...base, id: "big", title: "Frieren Season 3 Announced", category: "renewal",
+    source: "Anime News Network", franchiseSlug: "frieren", image: "https://example.com/i.jpg",
+    publishedAt: "2026-12-26T12:00:00Z" };
+  const sensitive = { ...base, id: "rip", title: "Creator Dies at 80", category: "announcement",
+    source: "Anime News Network", franchiseSlug: "frieren", image: "https://example.com/i.jpg",
+    publishedAt: "2026-12-27T11:58:00Z" };
+  assert.ok(importanceScore(bigRenewal, now) > importanceScore(newestFiller, now));
+  assert.ok(importanceScore(sensitive, now) < importanceScore(bigRenewal, now), "sensitive sinks below big story");
+  assert.equal(Math.round(importanceScore({ ...sensitive, title: "Creator Honored" }, now)
+    - importanceScore(sensitive, now)), 80, "sensitive penalty = 80");
+  assert.equal(pickUnposted([newestFiller, sensitive, bigRenewal], { posted: {} }, now).id, "big");
+  assert.equal(pickUnposted([newestFiller, bigRenewal], { posted: { big: {} } }, now).id, "new");
 });
 
 test("news grouping by day desc", () => {

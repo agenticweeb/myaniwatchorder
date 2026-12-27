@@ -20,6 +20,7 @@ import { getNews, premiereDateFromNews } from "@/lib/news";
 import { getBatchMediaImages } from "@/lib/anilist-client";
 import { OrderDebateDiff } from "@/components/OrderDebateDiff";
 import { debateForSlug } from "@/lib/seo/order-debates";
+import { GuideEnrichmentSection } from "@/components/GuideEnrichmentSection";
 import { decideColdFailure } from "@/lib/cold-failure";
 import {
   isBuildPhase,
@@ -81,8 +82,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   );
   const statsParams = entriesCount > 0 ? `&entries=${entriesCount}&hours=${hoursCount}` : "";
 
-  const ogCoverParam = franchise.coverImage ? `&cover=${encodeURIComponent(franchise.coverImage)}` : "";
-  const ogImageUrl = `${siteUrl}/api/og?franchise=${encodeURIComponent(franchise.name)}${statsParams}&tier=Essential${ogCoverParam}`;
+  const ogImageUrl = `${siteUrl}/api/chart-card?view=guide&slug=${franchise.slug}${statsParams}`;
 
   return {
     title: franchise.h1,
@@ -93,13 +93,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: franchise.description,
       url: canonicalUrl,
       type: "article",
-      images: [{ url: ogImageUrl }],
+      images: [{ url: ogImageUrl, width: 1600, height: 900, alt: `${franchise.name} watch order card` }],
     },
     twitter: {
       card: "summary_large_image",
       title: franchise.h1,
       description: franchise.description,
-      images: [{ url: ogImageUrl }],
+      images: [{ url: ogImageUrl, width: 1600, height: 900, alt: `${franchise.name} watch order card` }],
     },
   };
 }
@@ -197,7 +197,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
           </div>
           <section aria-label="Direct answer" className="mx-auto max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 text-left">
             <p className="text-sm leading-6 text-chrono-text-muted">
-              {editorialGuide ? editorialGuide.intro : franchise.description}
+              {editorialGuide ? editorialGuide.intro : `Start with the ${franchise.name} entry order in the full guide below when it loads: entries are tagged Essential, Recommended, Optional, or Skip, with filler ranges marked so you can refuse them.`}
             </p>
             <p className="mt-3 text-xs font-semibold text-white">
               Auto-generated guide — built from AniList relation data, not yet human-reviewed.
@@ -209,6 +209,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
               Watch-order guides &amp; filler lists only — no video streams.
             </p>
           </section>
+          <GuideEnrichmentSection slug={slug} hasCalculator={false} showDescription={false} />
         </div>
       </main>
     );
@@ -500,6 +501,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
         })()}
 
         {editorialGuide && <EditorialGuideSection guide={editorialGuide} />}
+        <GuideEnrichmentSection slug={slug} />
 
         <p className="mx-auto mt-10 max-w-3xl text-center text-xs leading-6 text-chrono-text-dim">
           Learn how this guide is assembled from source data and validated routes in our{" "}

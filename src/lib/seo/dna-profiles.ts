@@ -1,4 +1,4 @@
-import { FranchiseDNA } from '@/lib/dna';
+import type { FranchiseDNA } from '../dna.ts';
 
 // Pre-computed DNA profiles for our static SEO franchises.
 // This allows the recommendation engine to calculate Cosine Similarity instantly.

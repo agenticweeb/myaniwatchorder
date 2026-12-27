@@ -69,6 +69,11 @@ export const metadata: Metadata = {
   description:
     "Spoiler-safe anime watch orders and filler lists, checked against AniList data. Watch-order guides & filler lists only — no video streams.",
   applicationName: "MyAniWatchOrder",
+  alternates: {
+    types: {
+      "application/rss+xml": [{ url: "/feed.xml", title: "MyAniWatchOrder — Anime News + Charts" }],
+    },
+  },
   authors: [{ name: "agenticweeb", url: "https://x.com/WatchOrderHQ" }],
   keywords: [
     "anime watch order",
@@ -134,6 +139,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark antialiased`}>
       <body className="bg-background text-foreground min-h-dvh relative overflow-x-hidden font-sans selection:bg-chrono-primary/30 selection:text-white">
+        {/* Feed autodiscovery: explicit link because page-level
+            alternates.canonical overrides layout alternates.types in
+            Next metadata merging, so metadata alone never renders. */}
+        <link rel="alternate" type="application/rss+xml" title="MyAniWatchOrder — Anime News + Charts" href="/feed.xml" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
