@@ -6,6 +6,8 @@ import { dailyLaneOrder, weekdayLane } from "@/lib/discover-rotation";
 import { dateKey, seededShuffle } from "@/lib/roulette";
 import { DiscoverLane, MoodRoulette, type DiscoverEntry } from "@/components/DiscoverInteractive";
 import { ShareBar } from "@/components/ShareBar";
+import { VibeHero } from "@/components/VibeHero";
+import { deriveLibraryShelves } from "@/lib/discover-hub";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 
 export const revalidate = 300;
@@ -70,25 +72,36 @@ export default async function DiscoverPage() {
   // Daily-seeded lane rotation: same order for everyone today,
   // a different front door tomorrow. Mood anchors stay stable.
   const moodLanes = dailyLaneOrder(MOODS, now)
-    .map((m) => ({ ...m, entries: claim(byGenre(m.genres)) }))
+    .map((m) => ({ ...m, entries: claim(seededShuffle(byGenre(m.genres).slice(0, 36), `mood:${m.label}:${dateKey(now)}`)) }))
     .filter((m) => m.entries.length > 0);
   // Mood Roulette pool: strong snapshot titles, daily-seeded deal so
   // the SSR hero is today's pull, rerolls go client-side.
+  const archiveCharts = await Promise.all([2012, 2015, 2019, 2022].map((y) => getYearChart(y).catch(() => null)));
+  const classics = archiveCharts.flatMap((c) => c?.entries ?? []);
+  const libraryShelves = deriveLibraryShelves(all, classics, now, 12, seen)
+    .map((shelf) => ({ ...shelf, entries: shelf.entries.map(toEntry) }))
+    .filter((shelf) => shelf.entries.length > 0);
   const roulettePool = seededShuffle(
     all.filter((e) => (e.score ?? 0) >= 70).sort((a, b) => b.popularity - a.popularity).slice(0, 80).map(toEntry),
     `mood-roulette:${dateKey(now)}`
   );
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Discover · lanes reshuffle daily</p>
-      <h1 className="mt-1 text-4xl font-black text-white">Your next obsession, by mood</h1>
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Discover · one door, every lane reshuffles daily</p>
+      <h1 className="mt-1 text-4xl font-black text-white">Your next obsession starts here</h1>
       <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-        No endless scroll, no fake scores. Pick a mood, steal a pick, save it
-        to your watchlist. Lane order rotates every day and every lane shuffles —
-        this page refuses to go stale. Want live filters and vibe search?{" "}
-        <Link href="/?tab=discover" className="font-bold text-amber-300 hover:text-amber-200">Open the interactive shelves →</Link>
+        Vibe search, mood lanes, library shelves, zero-homework starts and a
+        roulette for the indecisive — one page, no duplicate doors, nothing static.
       </p>
-      <MoodRoulette pool={roulettePool} />
+      <VibeHero />
+      <nav aria-label="Discover sections" className="sticky top-16 z-30 mt-6 flex flex-wrap gap-2 rounded-2xl border border-white/10 bg-black/80 p-2 backdrop-blur">
+        {[["🎰 Roulette", "#roulette"], ["🎭 Mood lanes", "#mood"], ["🧊 Start cold", "#start-cold"], ["📚 The shelves", "#library"]].map(([label, href]) => (
+          <a key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">{label}</a>
+        ))}
+        <Link href="/play" className="inline-flex min-h-[44px] items-center rounded-full border border-red-400/50 px-4 text-sm font-black text-red-300 hover:bg-red-400/10">🎰 Play filler games</Link>
+      </nav>
+      <div id="roulette" className="scroll-mt-32"><MoodRoulette pool={roulettePool} /></div>
+      <div id="mood" className="scroll-mt-32">
       <nav aria-label="Mood lanes" className="mt-6 flex flex-wrap gap-2">
         {moodLanes.map((m) => (
           <a key={m.label} href={`#${m.label.toLowerCase().replace(/[^a-z]+/g, "-")}`}
@@ -96,8 +109,6 @@ export default async function DiscoverPage() {
             {m.emoji} {m.label}
           </a>
         ))}
-        <Link href="/start-cold" className="inline-flex min-h-[44px] items-center rounded-full bg-amber-400 px-4 text-sm font-black text-black hover:bg-amber-300">🧊 Zero homework</Link>
-        <Link href="/play" className="inline-flex min-h-[44px] items-center rounded-full border border-red-400/50 px-4 text-sm font-black text-red-300 hover:bg-red-400/10">🎰 Play filler games</Link>
       </nav>
       <DiscoverLane heading={`${weekday.emoji} ${weekday.label}`}
         blurb={`${weekday.blurb} A different mood leads every weekday.`}
@@ -105,15 +116,23 @@ export default async function DiscoverPage() {
       <DiscoverLane heading={`${season.label} ${season.seasonYear}: everyone will argue about these`}
         blurb="Most-wanted this season, ranked by AniList list adds." href={`/season/${season.slug}`}
         entries={seasonEntries} />
-      <DiscoverLane heading="Start cold tonight" blurb="Episode 1 is the beginning. No prequel debt." href="/start-cold"
-        entries={startColdEntries} />
+      <div id="start-cold" className="scroll-mt-32"><DiscoverLane heading="Start cold tonight" blurb="Episode 1 is the beginning. No prequel debt." href="/start-cold"
+        entries={startColdEntries} /></div>
       <DiscoverLane heading="Hidden gems" blurb="Loved by few, ignored by the crowd — for now." href={`/charts/${primaryChartYear()}`}
         entries={gemEntries} />
       {moodLanes.map((m) => (
-        <div key={m.label} id={m.label.toLowerCase().replace(/[^a-z]+/g, "-")} className="scroll-mt-24">
+        <div key={m.label} id={m.label.toLowerCase().replace(/[^a-z]+/g, "-")} className="scroll-mt-32">
           <DiscoverLane heading={`${m.emoji} ${m.label}`} blurb={m.blurb} entries={m.entries} />
         </div>
       ))}
+      </div>
+      <section id="library" className="scroll-mt-32">
+        <h2 className="mt-14 text-2xl font-black text-white">📚 The shelves</h2>
+        <p className="mt-1 text-sm text-zinc-400">The old Discovery Library, living here now — trending, gateway, movie night and archive classics, re-dealt daily. Deep filters live on the homepage <Link href="/?tab=discover" className="font-bold text-amber-300 hover:text-amber-200">Library Shelves tab</Link>.</p>
+        {libraryShelves.map((shelf) => (
+          <DiscoverLane key={shelf.id} heading={shelf.heading} blurb={shelf.blurb} entries={shelf.entries} />
+        ))}
+      </section>
       <div className="mt-14"><ShareBar title="Discover anime by mood — MyAniWatchOrder" url="https://aniwatchorder.cc/discover" /></div>
     </main>
   );
