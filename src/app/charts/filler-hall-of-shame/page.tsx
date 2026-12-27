@@ -11,6 +11,8 @@ import {
 } from "@/lib/charts/filler-shame";
 import { ShareBar } from "@/components/ShareBar";
 import { PollOfWeek } from "@/components/PollOfWeek";
+import { FillerRoulette } from "@/components/FillerRoulette";
+import { dailyCursedArc, roulettePool } from "@/lib/roulette";
 
 export const revalidate = 3600;
 
@@ -273,6 +275,7 @@ export default function FillerHallOfShamePage() {
         </div>
       </section>
 
+      <div className="mt-12"><FillerRoulette pool={roulettePool()} daily={dailyCursedArc()} /></div>
       <div className="mt-12"><PollOfWeek /></div>
       <div className="mt-12"><ShareBar title="Filler Hall of Shame — Conan is 47.7% filler. Who wastes your life most?" url="https://aniwatchorder.cc/charts/filler-hall-of-shame" pinImage="https://aniwatchorder.cc/api/chart-card?view=filler-shame&size=pin" /></div>
       <nav aria-label="More charts" className="mt-12 flex flex-wrap gap-2">

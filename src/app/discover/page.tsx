@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getYearChart, type ChartEntry } from "@/lib/charts/year-chart";
 import { chartYears, currentSeasonInfo, primaryChartYear } from "@/lib/dynamic-date";
+import { dailyLaneOrder, weekdayLane } from "@/lib/discover-rotation";
+import { dateKey, seededShuffle } from "@/lib/roulette";
+import { DiscoverLane, MoodRoulette, type DiscoverEntry } from "@/components/DiscoverInteractive";
 import { ShareBar } from "@/components/ShareBar";
-import { WatchlistButton } from "@/components/WatchlistButton";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 const title = "Discover Anime — Mood Lanes, Season Picks, Zero-Homework Starts";
 const description = "Find your next anime by mood and genre: trending this season, hidden gems, movie night, start-cold picks with zero prequel debt. Covers, scores, watchlist in one tap.";
 export const metadata: Metadata = { title, description, alternates: { canonical: "/discover" },
@@ -21,50 +23,24 @@ const MOODS: { label: string; emoji: string; genres: string[]; blurb: string }[]
   { label: "Weird worlds", emoji: "🌀", genres: ["Sci-Fi", "Fantasy", "Supernatural"], blurb: "Strange rules, bigger payoffs." },
 ];
 
-function Lane({ heading, blurb, entries, href }: { heading: string; blurb: string; entries: ChartEntry[]; href?: string }) {
-  if (entries.length === 0) return null;
-  return (
-    <section className="mt-12">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><h2 className="text-2xl font-black text-white">{heading}</h2>
-        <p className="mt-1 text-sm text-zinc-400">{blurb}</p></div>
-        {href ? <Link href={href} className="text-sm font-bold text-amber-400 hover:text-amber-300">More →</Link> : null}
-      </div>
-      <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {entries.slice(0, 6).map((e) => {
-          const guide = SEO_FRANCHISES.find((f) => f.anilistId === e.anilistId || f.slug === e.slug);
-          const href = guide ? `/watch-order/${guide.slug}` : `https://anilist.co/anime/${e.anilistId}`;
-          const external = !guide;
-          return (
-          <li key={e.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-            <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block">
-              {e.coverImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={e.coverImage} alt={`${e.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-              ) : <div aria-hidden className="flex aspect-[3/4] items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{e.title.slice(0,1)}</div>}
-            </a>
-            <div className="p-3">
-              <p className="text-xs font-black text-amber-400">{e.score ?? "—"}% · {e.genres.slice(0,2).join(" / ")}</p>
-              <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                 className="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug text-white hover:text-amber-300">{e.title}</a>
-              <p className="mt-0.5 text-[11px] font-bold text-zinc-500">{guide ? "Watch order →" : "AniList ↗"}</p>
-              <div className="mt-2"><WatchlistButton slug={guide?.slug ?? e.slug} anilistId={e.anilistId} title={e.title} coverImage={e.coverImage ?? undefined} /></div>
-            </div>
-          </li>
-          );
-        })}
-      </ol>
-    </section>
-  );
+function toEntry(e: ChartEntry): DiscoverEntry {
+  const guide = SEO_FRANCHISES.find((f) => f.anilistId === e.anilistId || f.slug === e.slug);
+  return {
+    anilistId: e.anilistId, slug: e.slug, title: e.title,
+    coverImage: e.coverImage || null, score: e.score,
+    genres: e.genres, guideSlug: guide?.slug ?? null,
+  };
 }
 
-/** Discover: the sales pitch with a real URL. Mood/genre/season lanes
- *  from the daily snapshot (rolls over by itself), plus the interactive
- *  vibe shelves on the homepage tab for live filtering. */
+/** Discover, anti-static edition: lane order rotates daily by UTC
+ *  date seed (SSR, crawlable), a weekday mood lane leads, Mood
+ *  Roulette deals one pick, and every lane shuffles client-side
+ *  with escalating roasts. Watchlisted titles get badged and sink
+ *  in shuffles instead of being re-sold to you. */
 export default async function DiscoverPage() {
+  const now = new Date();
   const years = chartYears();
   const charts = await Promise.all(years.map((y) => getYearChart(y).catch(() => null)));
-  // Full snapshot pool (every tracked title), not just view top-20s.
   const pool = new Map<number, ChartEntry>();
   for (const c of charts) if (c) for (const e of c.entries) if (!pool.has(e.anilistId)) pool.set(e.anilistId, e);
   const all = [...pool.values()];
@@ -73,32 +49,46 @@ export default async function DiscoverPage() {
   const byGenre = (genres: string[]) => all.filter((e) => e.genres.some((g) => genres.includes(g)))
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || b.popularity - a.popularity);
   // Lanes claim entries in order: no title repeats across lanes.
+  // Claim 12 per lane so the client shuffle has fresh cards to deal.
   const seen = new Set<number>();
-  const claim = (entries: ChartEntry[], limit = 6) => {
+  const claim = (entries: ChartEntry[], limit = 12) => {
     const picked: ChartEntry[] = [];
     for (const e of entries) {
       if (picked.length >= limit) break;
       if (seen.has(e.anilistId)) continue;
       seen.add(e.anilistId); picked.push(e);
     }
-    return picked;
+    return picked.map(toEntry);
   };
+  const weekday = weekdayLane(now);
+  const weekdayEntries = claim(byGenre(weekday.genres));
   const seasonEntries = claim(all
     .filter((e) => e.season === season.season && e.seasonYear === season.seasonYear)
     .sort((a, b) => b.popularity - a.popularity));
   const startColdEntries = claim(primary?.views.nonSequel ?? []);
   const gemEntries = claim(primary?.views.hiddenGems ?? []);
-  const moodLanes = MOODS.map((m) => ({ ...m, entries: claim(byGenre(m.genres)) }))
+  // Daily-seeded lane rotation: same order for everyone today,
+  // a different front door tomorrow. Mood anchors stay stable.
+  const moodLanes = dailyLaneOrder(MOODS, now)
+    .map((m) => ({ ...m, entries: claim(byGenre(m.genres)) }))
     .filter((m) => m.entries.length > 0);
+  // Mood Roulette pool: strong snapshot titles, daily-seeded deal so
+  // the SSR hero is today's pull, rerolls go client-side.
+  const roulettePool = seededShuffle(
+    all.filter((e) => (e.score ?? 0) >= 70).sort((a, b) => b.popularity - a.popularity).slice(0, 80).map(toEntry),
+    `mood-roulette:${dateKey(now)}`
+  );
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Discover</p>
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Discover · lanes reshuffle daily</p>
       <h1 className="mt-1 text-4xl font-black text-white">Your next obsession, by mood</h1>
       <p className="mt-2 max-w-2xl text-sm text-zinc-400">
         No endless scroll, no fake scores. Pick a mood, steal a pick, save it
-        to your watchlist. Want live filters and vibe search?{" "}
+        to your watchlist. Lane order rotates every day and every lane shuffles —
+        this page refuses to go stale. Want live filters and vibe search?{" "}
         <Link href="/?tab=discover" className="font-bold text-amber-300 hover:text-amber-200">Open the interactive shelves →</Link>
       </p>
+      <MoodRoulette pool={roulettePool} />
       <nav aria-label="Mood lanes" className="mt-6 flex flex-wrap gap-2">
         {moodLanes.map((m) => (
           <a key={m.label} href={`#${m.label.toLowerCase().replace(/[^a-z]+/g, "-")}`}
@@ -107,17 +97,21 @@ export default async function DiscoverPage() {
           </a>
         ))}
         <Link href="/start-cold" className="inline-flex min-h-[44px] items-center rounded-full bg-amber-400 px-4 text-sm font-black text-black hover:bg-amber-300">🧊 Zero homework</Link>
+        <Link href="/play" className="inline-flex min-h-[44px] items-center rounded-full border border-red-400/50 px-4 text-sm font-black text-red-300 hover:bg-red-400/10">🎰 Play filler games</Link>
       </nav>
-      <Lane heading={`${season.label} ${season.seasonYear}: everyone will argue about these`}
+      <DiscoverLane heading={`${weekday.emoji} ${weekday.label}`}
+        blurb={`${weekday.blurb} A different mood leads every weekday.`}
+        entries={weekdayEntries} />
+      <DiscoverLane heading={`${season.label} ${season.seasonYear}: everyone will argue about these`}
         blurb="Most-wanted this season, ranked by AniList list adds." href={`/season/${season.slug}`}
         entries={seasonEntries} />
-      <Lane heading="Start cold tonight" blurb="Episode 1 is the beginning. No prequel debt." href="/start-cold"
+      <DiscoverLane heading="Start cold tonight" blurb="Episode 1 is the beginning. No prequel debt." href="/start-cold"
         entries={startColdEntries} />
-      <Lane heading="Hidden gems" blurb="Loved by few, ignored by the crowd — for now." href={`/charts/${primaryChartYear()}`}
+      <DiscoverLane heading="Hidden gems" blurb="Loved by few, ignored by the crowd — for now." href={`/charts/${primaryChartYear()}`}
         entries={gemEntries} />
       {moodLanes.map((m) => (
         <div key={m.label} id={m.label.toLowerCase().replace(/[^a-z]+/g, "-")} className="scroll-mt-24">
-          <Lane heading={`${m.emoji} ${m.label}`} blurb={m.blurb} entries={m.entries} />
+          <DiscoverLane heading={`${m.emoji} ${m.label}`} blurb={m.blurb} entries={m.entries} />
         </div>
       ))}
       <div className="mt-14"><ShareBar title="Discover anime by mood — MyAniWatchOrder" url="https://aniwatchorder.cc/discover" /></div>

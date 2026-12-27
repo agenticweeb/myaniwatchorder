@@ -173,6 +173,12 @@ export function HeaderActions() {
           Watchlist
         </Link>
         <Link
+          href="/play"
+          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+        >
+          Play
+        </Link>
+        <Link
           href="/discover"
           className="flex items-center gap-1.5 text-xs font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-3 py-1.5 rounded-full border border-chrono-primary/20"
         >
@@ -296,6 +302,13 @@ export function HeaderActions() {
             className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
           >
             Watchlist
+          </Link>
+          <Link
+            href="/play"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
+          >
+            Play — guess the filler
           </Link>
           <Link
             href="/about"

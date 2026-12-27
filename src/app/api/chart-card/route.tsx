@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
   const cardH = pin ? 1500 : 900;
 
   const genericView = searchParams.get("view");
-  if (genericView === "characters" || genericView === "studios" || genericView === "time-cost") {
+  if (genericView === "characters" || genericView === "studios" || genericView === "time-cost" || genericView === "play") {
     let heading = "Anime Charts";
     let sub = "aniwatchorder.cc/charts";
     let lines: { name: string; metric: string }[] = [];
@@ -46,6 +46,14 @@ export async function GET(request: NextRequest) {
       heading = "Studio Wars";
       sub = "aniwatchorder.cc/charts/studios";
       lines = chart.items.slice(0, 10).map((e) => ({ name: e.name, metric: `${e.favourites.toLocaleString()} favs` }));
+    } else if (genericView === "play") {
+      heading = "Guess the Filler %";
+      sub = "aniwatchorder.cc/play";
+      lines = [
+        { name: "Daily game - 5 guesses", metric: "higher / lower" },
+        { name: "Filler Roulette", metric: "endure or skip" },
+        { name: "Streak on your device", metric: "no fake tally" },
+      ];
     } else {
       heading = "What Will It Cost Your Life?";
       sub = "aniwatchorder.cc/charts/time-cost";
@@ -131,7 +139,7 @@ export async function GET(request: NextRequest) {
   const view = parseChartView(searchParams.get("view") ?? "top-rated");
   if (year == null || view == null) {
     return Response.json(
-      { error: "Invalid year or view. Use year=YYYY&view=top-rated|most-popular|non-sequel|risers|most-favourited|trending|hidden-gems|filler-shame|characters|studios|time-cost" },
+      { error: "Invalid year or view. Use year=YYYY&view=top-rated|most-popular|non-sequel|risers|most-favourited|trending|hidden-gems|filler-shame|characters|studios|time-cost|play" },
       { status: 400 }
     );
   }

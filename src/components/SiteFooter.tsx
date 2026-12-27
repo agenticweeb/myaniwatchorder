@@ -21,6 +21,7 @@ export function SiteFooter() {
     { href: "/discover", label: "Discover anime by mood" },
     { href: "/charts/filler-hall-of-shame", label: "Filler Hall of Shame" },
     { href: "/news", label: "Anime news" },
+    { href: "/play", label: "Play: guess the filler" },
     ...seasons,
     { href: "/about", label: "About" },
     { href: "/methodology", label: "Methodology" },
