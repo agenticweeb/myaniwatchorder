@@ -1,0 +1,27 @@
+name: Snapshot year archive 2010-2025
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Refetch years that already exist"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Archive backfill 2010-2025
+        run: node scripts/snapshot-archive.mjs ${{ inputs.force && '--force' || '' }}
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/archive/
+          git diff --cached --quiet || git commit -m "data: year archive 2010-2025"
+          git push
