@@ -1,135 +1,179 @@
 <div align="center">
 
-# ⏳ MyAniWatchOrder
+# MyAniWatchOrder
 
-### Anime Journeys, Optimized.
+### Zero first or UBW first? We settle it.
 
-**Any franchise. Any size. Zero spoilers.**
+**Watch orders, filler lists, anime news, and charts — made by a fan who got tired of guessing.**
 
-[![Live Site](https://img.shields.io/badge/LIVE-aniwatchorder.cc-6366f1?style=for-the-badge&logo=vercel)](https://aniwatchorder.cc)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Live Site](https://img.shields.io/badge/LIVE-aniwatchorder.cc-f5a623?style=for-the-badge)](https://aniwatchorder.cc)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red?style=for-the-badge)](LICENSE)
+[![X](https://img.shields.io/badge/X-@WatchOrderHQ-black?style=for-the-badge&logo=x)](https://x.com/WatchOrderHQ)
+[![Bluesky](https://img.shields.io/badge/Bluesky-@watchorderhq-blue?style=for-the-badge&logo=bluesky)](https://bsky.app/profile/watchorderhq.bsky.social)
+[![Telegram](https://img.shields.io/badge/Telegram-@WatchOrderHQ-26A5E4?style=for-the-badge&logo=telegram)](https://t.me/WatchOrderHQ)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord)](https://discord.gg/xXQYPUNum)
 
-An AI-powered watch order generator that maps **AniList's verified relation graph** into spoiler-safe, tiered timelines — with real finish-date math for your actual watching pace.
-
-[Features](#-features) · [Architecture](#-how-it-works) · [Quick Start](#-quick-start) · [Tech Stack](#-tech-stack) · [Community](#-community)
+**[aniwatchorder.cc](https://aniwatchorder.cc)** · Watch-order guides & filler lists only — no video streams.
 
 </div>
 
 ---
 
-## 🎯 The Problem
+## The problem every fan knows
 
-> *"I want to watch Fate, but there are 40+ entries across 5 timelines and every guide online disagrees."*
+> *"I want to watch Fate. There are seasons, routes, movies, OVAs, and every thread online disagrees."*
 
-Every anime fan knows this moment. MyAniWatchOrder ends it — for **any** franchise, from this season's hits to 40-year-old multi-timeline universes, from mega-franchises to obscure OVAs nobody's written a guide for.
+> *"One Piece has over a thousand episodes. Which ones can I actually skip?"*
 
-## ✨ Features
+> *"A sequel drops next month. Can I catch up in time, or am I cooked?"*
 
-| Feature | What it does |
+MyAniWatchOrder answers those questions with numbers, verdicts, and receipts — not vibes, not spoilers, not a spreadsheet dumped on your head.
+
+## What you get
+
+### 🗺️ Watch orders that take a side
+
+- **37 franchise guides** — Fate, Monogatari, Steins;Gate, Gundam UC, Evangelion, Attack on Titan, JoJo, One Piece, and more.
+- **Order Debate Diff** — where fans fight about order (Zero-first vs UBW-first), both camps get shown side by side: what each route protects, what each route spoils, and our verdict. Fight us.
+- **Catch-Up Bridge** — sequel announced? See exactly what stands between you and ready.
+- Per-entry covers, episode counts, runtimes, and finish-date math at your pace. Export your plan to your calendar.
+
+### 🗑️ Filler lists with no mercy
+
+- **13 filler lists** with exact episode ranges: skip, watch, or "this filler actually slaps."
+- **Filler Hall of Shame** — Detective Conan sits at **47.7% filler** (584 of 1,225 episodes, verified). Bleach, Naruto, and Shippuden are not far behind. One Piece? 94 total filler, 83 skippable — and G-8 stays, because G-8 earned it.
+- Arc-level shame blocks, a worth-watching filler tier, and hours-saved math for every franchise.
+
+### 📰 News, biggest first
+
+- Anime news from **Anime News Network, Crunchyroll, Anime Corner, and MyAnimeList**, deduplicated across sources — one story, one card, "+N more reports" when everyone covers it.
+- Ranked by what fans actually care about: season announcements and renewals up top, illustration posts and licensing filler buried where they belong. Prefer pure chronological? One toggle.
+- Every card carries its source badge, a fan take, and a watch-order link when the franchise has a guide. News should tell you what to watch next, not just what happened.
+
+### 📊 Charts worth arguing about
+
+- **Year charts** — top rated, most popular, non-sequel, most favourited, trending, hidden gems. Covers, score bars, podium for the top three.
+- **Archive 2010–2025** — best-of charts for sixteen years of anime. Settle "2015 vs 2023" with data.
+- **Character popularity** and **Studio Wars** — fan favourites and studio track records, snapshotted from AniList.
+- **Time-cost rankings** — the shortest honest path to "caught up," filler-skipped, with weekend-binge verdicts.
+- **Biggest Risers** — daily snapshots track what's climbing. AniList has no history API, so we built our own memory.
+
+### 🎲 Discover something tonight
+
+- **Mood lanes** — cry properly, hype, brain on, cozy, weird worlds. Pick a feeling, get covers, not a lecture.
+- **Start Cold** — non-sequel picks you can start tonight with zero homework, filterable by genre.
+- **Vibe search** — describe the show you want in plain words; get matched against real AniList tags, with reasons you can read.
+
+### ⏱️ Catch-up calculator
+
+The question nobody else computes: **can you finish before the sequel drops?**
+
+Episodes left, filler you can skip, hours required, hours per day until premiere — and a verdict: easy, grind, brutal, or impossible. Plan like a fan with a deadline, because you are one.
+
+### 📌 Your list, synced
+
+Watchlist with statuses, remaining episodes and hours per show, guest mode with no account, and sync when you sign in. Progress tracking that survives your phone, your laptop, and your bad decisions.
+
+## Honesty rules
+
+This site runs on trust, so the rules are printed where everyone can see them:
+
+- **Verified vs fan-mapped, labelled.** Conan and One Piece filler counts are verified against source data. Curated maps say "fan-mapped, not source-checked" until they are. Zero-filler claims we haven't verified are flagged, never crowned.
+- **No fabricated numbers.** No fake stats, no invented testimonials, no padded rankings. If a tier has exactly one arc in it, the tier shows one arc.
+- **Snapshot dates stamped.** Charts say when the data was captured. Trending means "trending at last snapshot," and it says so.
+- **Sources credited.** News links back to its source. Cover art and scores come via [AniList](https://anilist.co) — go give them love, they power half of anime fandom's tooling.
+- **Spoiler-safe by default.** Order guides protect reveals. Spoiler notes stay hidden until you ask.
+
+## How it runs itself
+
+No paid APIs. No manual posting grind. The whole engine runs on free tiers and scheduled jobs:
+
+| Job | Cadence | What it does |
+|---|---|---|
+| News fetch + publish | 3× daily | Pulls RSS, dedupes, ranks, posts to Bluesky / Discord / Telegram, prepares the X post pack |
+| AniList snapshot | Daily | Captures current + next year charts and airing times; feeds Risers and countdowns |
+| Character / studio snapshot | Monthly | Refreshes popularity and Studio Wars data |
+| Archive snapshot | Once | Best-of 2010–2025, static forever after |
+
+Channels: [X @WatchOrderHQ](https://x.com/WatchOrderHQ) · [Bluesky](https://bsky.app/profile/watchorderhq.bsky.social) · [Telegram](https://t.me/WatchOrderHQ) · [Discord](https://discord.gg/xXQYPUNum). Media-first posts, fan voice, debate question at the end. That's the house style.
+
+AI assistance, where used, runs through a free-tier failover chain (Cerebras → Groq → Gemini → Mistral → Cloudflare → OpenRouter) with circuit breakers — and it never invents shows, episodes, or numbers. Data comes from AniList and source feeds; wording is the only thing a model touches.
+
+## Tech stack
+
+| Layer | Choice |
 |---|---|
-| 🧠 **Zero-Hallucination Engine** | Every entry in every order is grounded in a verified AniList ID. The AI orders and tiers — it can never invent a show. |
-| 🗺️ **4-Tier Smart Skip** | Essential / Recommended / Optional / Skip, each with a plain-English reason. Filler arcs are marked; canon finales never are. |
-| 🏛️ **Curated Ground Truth** | Hand-verified orders for the notoriously confusing — Fate, Re:Zero, JoJo, One Piece, Naruto, Bleach — with canon-movie placement and filler boundaries. |
-| 📦 **Arc Maps** | 1000-episode long-runners (One Piece, Naruto, Dragon Ball, Gintama…) expand into saga-by-saga blocks with per-arc progress. |
-| ⏱️ **Real Finish Dates** | Exact minutes, not rounded fluff — at Casual, Regular, Dedicated, or Binge pace. Or your own weekly schedule, exported to your calendar (.ics). |
-| 🔍 **Discovery Library** | Curated shelves (Trending, Underrated Gems, Gateway, Hidden Classics), infinite filterable grid, and fatigue mutes — hide the genres you're tired of. |
-| 🧬 **Personalized** | "Because you generated…" and "Off Your Usual Path" shelves — built from your history, no account required. |
-| 📊 **Progress Tracking** | Episode-level progress in your browser, synced to your account if you make one. Finish dates update as you watch. |
-| 🛡️ **Outage-Resilient** | Graceful degradation when AniList is down — truthful errors and curated fallbacks, never fake data. |
+| Framework | Next.js 16 (App Router) · React 19 · TypeScript |
+| Styling | Tailwind CSS v4 |
+| Data | AniList GraphQL · RSS (ANN / Crunchyroll / Anime Corner / MAL) · committed JSON snapshots |
+| State / cache | Zustand · TanStack Query · Upstash Redis |
+| Auth / sync | Supabase (optional — the site works fully as a guest) |
+| Automation | GitHub Actions crons ($0) |
+| Hosting | Vercel |
 
-## 🔀 How It Works
+Security is not an afterthought: strict CSP, security headers, rate limits, and signature-verified Discord interactions ship in production.
 
-```mermaid
-flowchart TD
-    A["👤 User searches any anime"] --> B["🔍 AniList GraphQL<br/>BFS relation traversal"]
-    B --> C{"🏛️ Curated<br/>ground truth?"}
-    C -- "Fate, Naruto, Bleach…" --> D["Serving hand-verified order<br/>(with live enrichment)"]
-    C -- "Everything else" --> E["🤖 AI curation<br/>Groq → Gemini fallback"]
-    E --> F["🛡️ ID-strict validation<br/>Hallucinated entries dropped"]
-    D --> G["🏷️ Tier assignment<br/>Essential / Recommended / Optional / Skip"]
-    F --> G
-    G --> H["🔢 Episode math &<br/>finish-date calculation"]
-    H --> I["📱 Interactive timeline<br/>arc grouping · progress · sharing"]
-    B -.->|"AniList down"| J["🛟 Curated outage fallback<br/>(never cached, auto-upgrades on recovery)"]
-```
-
-**The guarantee:** the AI only ever *orders and tiers* entries that AniList's relation graph already verified. It cannot recommend a show that doesn't exist, and it cannot miscount episodes — counts come from the database, not the model.
-
-## 🚀 Quick Start
+## Quick start
 
 ```bash
 git clone https://github.com/agenticweeb/myaniwatchorder.git
 cd myaniwatchorder
 npm install
-```
-
-Create `.env.local`:
-
-```env
-# AI providers (at least one)
-GROQ_API_KEY=
-GOOGLE_AI_API_KEY=
-
-# Caching
-UPSTASH_REDIS_REST_URL=
-UPSTASH_REDIS_REST_TOKEN=
-
-# Site
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-```
-
-```bash
 npm run dev
 # → http://localhost:3000
 ```
 
-<details>
-<summary><b>🔑 Optional environment variables (auth, bots, feedback)</b></summary>
+Most pages render from committed snapshot data, so the site works locally with no keys. Optional environment variables unlock AI wording, Redis caching, Supabase sync, and the Discord bot:
 
 ```env
-# Supabase auth (email + Google + Discord OAuth)
+# AI wording (any one provider; failover handles the rest)
+CEREBRAS_API_KEY=
+GROQ_API_KEY=
+GOOGLE_AI_API_KEY=
+
+# Cache
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+
+# Auth + sync (optional)
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-SUPABASE_SERVICE_ROLE_KEY=        # server-only — account deletion
 
-# Discord bot
-DISCORD_BOT_TOKEN=
-DISCORD_APPLICATION_ID=
-DISCORD_PUBLIC_KEY=
-DISCORD_FEEDBACK_WEBHOOK=
-
-# Cron
-CRON_SECRET=
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-</details>
+Verify your checkout:
 
-## 🛠️ Tech Stack
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
-| Layer | Technology |
-|---|---|
-| Framework | **Next.js 16** (App Router, Turbopack) · React 19 · TypeScript |
-| AI | Vercel AI SDK → Groq → Google Gemini (failover chain) |
-| Data | AniList GraphQL API (relation graphs) · Jikan v4 (search) |
-| State | Zustand · TanStack Query · nuqs |
-| Cache | Upstash Redis (edge, per-namespace TTLs) |
-| Styling | Tailwind CSS v4 · Framer Motion · Lucide |
-| Auth | Supabase (optional accounts — the site works fully without one) |
-| Hosting | Vercel |
+## Contributing
 
-## 🌍 Community
+Fan corrections are the best contributions this project can get:
 
-[![Discord](https://img.shields.io/badge/Discord-Join_the_community-5865F2?style=for-the-badge&logo=discord)](https://discord.gg/xXQYPUNum)
-[![Telegram](https://img.shields.io/badge/Telegram-Updates_channel-26A5E4?style=for-the-badge&logo=telegram)](https://t.me/myanimewatchorder)
-[![X](https://img.shields.io/badge/X-@agenticweeb-black?style=for-the-badge&logo=x)](https://x.com/agenticweeb)
+- **Filler data wrong?** Open an issue with the franchise, episode range, and your source. Verified corrections get the label upgraded.
+- **Watch order debate?** Bring receipts — what each route spoils or protects. Strong arguments change verdicts.
+- **New franchise guide?** Check existing guides for the format: entries, tiers, debate diff where fans actually fight.
+- Keep copy in fan voice. If it sounds like a SaaS landing page, rewrite it.
 
-## 📄 License
+## License
 
-MIT — see [LICENSE](LICENSE).
+**MITNC-1.1** (MIT + No Capture) — see [LICENSE](LICENSE).
+
+Use it, fork it, build on it, ship it. Keep the attribution, keep the license notice, and don't capture the project into a closed, proprietary service that strips the freedom it was shared with. Source-available, not OSI Open Source — the distinction is deliberate and explained in the license itself.
+
+---
 
 <div align="center">
-<sub>Built by <a href="https://x.com/agenticweeb">@agenticweeb</a> · Watch anime right. 🍥</sub>
-</div>
-```
 
-## Ship everything
+**Built by a fan, for fans who refuse to watch filler by accident.**
+
+[aniwatchorder.cc](https://aniwatchorder.cc) · [@WatchOrderHQ](https://x.com/WatchOrderHQ)
+
+<sub>G-8 stays. Bount goes. Fight us.</sub>
+
+</div>
