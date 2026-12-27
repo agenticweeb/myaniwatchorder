@@ -67,7 +67,7 @@ export const CATEGORY_STYLES: Record<NewsCategory, string> = {
   trailer: "border-violet-400/50 bg-violet-400/10 text-violet-300",
   renewal: "border-emerald-400/50 bg-emerald-400/10 text-emerald-300",
   delay: "border-sky-400/50 bg-sky-400/10 text-sky-300",
-  record: "border-amber-400/60 bg-amber-400/15 text-amber-300",
+  record: "border-zinc-300/50 bg-zinc-300/10 text-zinc-200",
   other: "border-zinc-400/40 bg-zinc-400/10 text-zinc-300",
 };
 export function dayLabel(day: string, now = new Date()): string {

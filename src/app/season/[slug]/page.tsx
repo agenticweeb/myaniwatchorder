@@ -71,7 +71,7 @@ export default async function SeasonPage({ params }: Props) {
 
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
+      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />

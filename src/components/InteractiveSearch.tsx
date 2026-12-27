@@ -1176,7 +1176,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
       {finalData && (
         <div ref={resultsRef} className="max-w-5xl mx-auto space-y-5 animate-slide-up scroll-mt-20">
           {/* Sticky Contextual Toolbar */}
-          <div className="sticky top-16 z-40 -mx-4 px-4 py-3 mb-2 bg-chrono-bg/90 backdrop-blur-xl border-b border-chrono-border/20">
+          <div className="relative z-40 sm:sticky sm:top-16 -mx-4 mb-2 px-4 py-2 bg-chrono-bg/90 backdrop-blur-xl border-b border-chrono-border/20">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <button
                 type="button"
@@ -1286,7 +1286,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
       )}
 
       {/* Floating feedback system */}
-      <div className="fixed bottom-4 right-4 z-[100]">
+      <div className="fixed bottom-4 right-4 z-[100] hidden sm:block">
         {feedbackOpen ? (
           <div className="glass-card w-[min(100vw-2rem,22rem)] p-4 shadow-2xl animate-slide-up border border-chrono-border/50 bg-zinc-950/95">
             <div className="flex items-center justify-between mb-3">

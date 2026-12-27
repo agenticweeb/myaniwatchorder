@@ -8,15 +8,15 @@ export function ChronoCompanion() {
 
   return (
     <motion.div
-      className="fixed top-1/2 right-4 -translate-y-1/2 z-[60] cursor-grab active:cursor-grabbing touch-none"
+      className="fixed top-1/2 right-2 z-[60] hidden -translate-y-1/2 sm:block cursor-grab active:cursor-grabbing touch-none"
       drag
       dragMomentum={false}
       // Keeps it roughly on the right side of the screen so it doesn't cover content
       dragConstraints={{ top: -200, bottom: 200, left: -100, right: 0 }} 
     >
       <motion.svg
-        width="48"
-        height="48"
+        width="32"
+        height="32"
         viewBox="0 0 48 48"
         fill="none"
         animate={isFetching > 0 ? "fetching" : "idle"}

@@ -650,9 +650,9 @@ export default function FlowchartV2({
 
             <div className="flex-1 min-w-0 space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                   {data.franchise}
-                </h1>
+                </h2>
                 <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-chrono-primary/20 text-violet-200 border border-violet-500/30 uppercase tracking-wider">
                   {data.classification.replace(/_/g, " ")}
                 </span>

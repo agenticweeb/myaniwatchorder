@@ -1,13 +1,12 @@
 'use client';
 
-import { primaryChartYear } from "@/lib/dynamic-date";
-
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { AuthModal } from './AuthModal';
 import { Compass, LogOut, Menu, X, User, UserPlus, Share2 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { primaryChartYear } from '@/lib/dynamic-date';
 
 // ── Social icon components (shared by desktop dropdown + mobile menu) ──
 
@@ -141,56 +140,7 @@ export function HeaderActions() {
   return (
     <>
       {/* Desktop Layout */}
-      <div className="hidden md:flex items-center gap-4">
-        <Link
-          href="/watch-order"
-          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
-        >
-          Watch Orders
-        </Link>
-        <Link
-          href="/filler-list"
-          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
-        >
-          Filler Lists
-        </Link>
-        <Link
-          href={`/charts/${primaryChartYear()}`}
-          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
-        >
-          Charts
-        </Link>
-        <Link
-          href="/news"
-          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
-        >
-          News
-        </Link>
-        <Link
-          href="/watchlist"
-          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
-        >
-          Watchlist
-        </Link>
-        <Link
-          href="/play"
-          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
-        >
-          Play
-        </Link>
-        <Link
-          href="/passport"
-          className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
-        >
-          Passport
-        </Link>
-        <Link
-          href="/discover"
-          className="flex items-center gap-1.5 text-xs font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-3 py-1.5 rounded-full border border-chrono-primary/20"
-        >
-          <Compass className="w-3.5 h-3.5" />
-          Discover
-        </Link>
+      <div className="hidden lg:flex items-center gap-4">
         {/* Socials dropdown */}
         <div className="relative" ref={socialsRef}>
           <button
@@ -198,7 +148,7 @@ export function HeaderActions() {
             onClick={() => setSocialsOpen((v) => !v)}
             aria-haspopup="menu"
             aria-expanded={socialsOpen}
-            className="flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+            className="flex min-h-[44px] items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
           >
             <Share2 className="w-4 h-4" />
             <span className="hidden sm:inline">Socials</span>
@@ -216,7 +166,7 @@ export function HeaderActions() {
                   rel="noopener noreferrer"
                   onClick={() => setSocialsOpen(false)}
                   role="menuitem"
-                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors group"
+                  className="flex min-h-[44px] items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors group"
                 >
                   <span className="text-[#a8a3b8] group-hover:text-white transition-colors shrink-0">{s.icon}</span>
                   <span className="min-w-0">
@@ -231,7 +181,7 @@ export function HeaderActions() {
 
         <Link
           href="/about"
-          className="flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+          className="flex min-h-[44px] items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
         >
           About
         </Link>
@@ -239,14 +189,14 @@ export function HeaderActions() {
           <>
             <Link
               href="/account"
-              className="flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
+              className="flex min-h-[44px] items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
             >
               <User className="w-4 h-4" />
               <span className="hidden sm:inline">Account</span>
             </Link>
             <button
               onClick={handleSignOut}
-              className="flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors cursor-pointer"
+              className="flex min-h-[44px] items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
               <span className="hidden sm:inline">Logout</span>
@@ -255,7 +205,7 @@ export function HeaderActions() {
         ) : (
           <button
             onClick={() => setIsAuthOpen(true)}
-            className="flex items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border border-white/15 px-3.5 py-1.5 rounded-full hover:bg-white/[0.12] transition-all cursor-pointer"
+            className="flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border border-white/15 px-3.5 py-1.5 rounded-full hover:bg-white/[0.12] transition-all cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5 text-chrono-primary" />
             <span className="hidden sm:inline">Sign In</span>
@@ -264,11 +214,11 @@ export function HeaderActions() {
       </div>
 
       {/* Mobile Layout — ChronoCompanion removed (was covering the hamburger) */}
-      <div className="md:hidden flex items-center gap-2">
+      <div className="lg:hidden flex items-center gap-2">
         {user ? (
           <Link
             href="/account"
-            className="p-2 rounded-full bg-chrono-surface/50 text-[#a8a3b8] hover:text-white transition-colors"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-chrono-surface/50 text-[#a8a3b8] hover:text-white transition-colors"
             aria-label="Account"
           >
             <User className="w-4 h-4" />
@@ -276,7 +226,7 @@ export function HeaderActions() {
         ) : (
           <button
             onClick={() => setIsAuthOpen(true)}
-            className="flex items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border border-white/15 px-3 py-1.5 rounded-full hover:bg-white/[0.12] transition-all cursor-pointer"
+            className="flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border border-white/15 px-3 py-1.5 rounded-full hover:bg-white/[0.12] transition-all cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5 text-chrono-primary" />
             <span>Sign In</span>
@@ -284,7 +234,7 @@ export function HeaderActions() {
         )}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-2 rounded-full bg-chrono-surface/50 text-[#a8a3b8] hover:text-white transition-colors"
+          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-chrono-surface/50 text-[#a8a3b8] hover:text-white transition-colors"
           aria-label="Menu"
         >
           {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -293,15 +243,21 @@ export function HeaderActions() {
 
       {/* Mobile Dropdown Menu — solid background + high z-index so page tabs never bleed through */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full right-2 mt-2 w-56 bg-zinc-950 border border-chrono-border/50 rounded-2xl shadow-2xl p-2 space-y-1 z-[110]">
+        <div className="lg:hidden absolute top-full right-2 mt-2 w-56 bg-zinc-950 border border-chrono-border/50 rounded-2xl shadow-2xl p-2 space-y-1 z-[110]">
           <Link
             href="/discover"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-chrono-primary hover:bg-chrono-primary/10 transition-colors"
+            className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-chrono-primary hover:bg-chrono-primary/10 transition-colors"
           >
             <Compass className="w-4 h-4" />
             Discover
           </Link>
+          {[["News", "/news"], ["Charts", `/charts/${primaryChartYear()}`], ["Guides", "/watch-order"]].map(([label, href]) => (
+            <Link key={label} href={href} onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors">
+              {label}
+            </Link>
+          ))}
           <Link
             href="/watchlist"
             onClick={() => setMobileMenuOpen(false)}
@@ -340,7 +296,7 @@ export function HeaderActions() {
           <Link
             href="/about"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
+            className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
           >
             About
           </Link>
@@ -348,7 +304,7 @@ export function HeaderActions() {
             <Link
               href="/account"
               onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
+              className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
             >
               <User className="w-4 h-4" />
               Account
@@ -365,7 +321,7 @@ export function HeaderActions() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover hover:text-white transition-colors"
+                className="flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover hover:text-white transition-colors"
               >
                 {s.icon}
                 {s.name}
@@ -378,7 +334,7 @@ export function HeaderActions() {
               <div className="pt-2 mt-1 border-t border-chrono-border/20" />
               <button
                 onClick={handleSignOut}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
+                className="w-full flex min-h-[44px] items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-[#a8a3b8] hover:bg-chrono-surface-hover transition-colors"
               >
                 <LogOut className="w-4 h-4" />
                 Logout
