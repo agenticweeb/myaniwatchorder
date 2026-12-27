@@ -81,7 +81,7 @@ export function DashboardDiscoverSection({
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     {rec.score ? (
-                      <span className="absolute bottom-2 left-2 rounded-full bg-black/75 px-2 py-0.5 text-xs font-bold text-amber-300">
+                      <span className="absolute bottom-2 left-2 rounded-full bg-black/75 px-2 py-0.5 text-xs font-bold text-zinc-100">
                         ★ {rec.score.toFixed(1)}
                       </span>
                     ) : null}

@@ -14,6 +14,7 @@ export interface DiscoverEntry {
   score: number | null;
   genres: string[];
   guideSlug: string | null;
+  note?: string;
 }
 
 function useWatchlistKeys(): Set<string> {
@@ -51,7 +52,7 @@ function Card({ entry, onList }: { entry: DiscoverEntry; onList: boolean }) {
         <p className="text-xs font-black text-zinc-300">{entry.score ?? "—"}% · {entry.genres.slice(0, 2).join(" / ")}</p>
         <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug text-white hover:text-white">{entry.title}</a>
-        <p className="mt-0.5 text-xs font-bold text-zinc-500">{entry.guideSlug ? "Watch order →" : "AniList ↗"}</p>
+        <p className="mt-0.5 text-xs font-bold text-zinc-500">{entry.note ?? (entry.guideSlug ? "Watch order →" : "AniList ↗")}</p>
         <div className="mt-2">
           <WatchlistButton slug={entry.guideSlug ?? entry.slug} anilistId={entry.anilistId} title={entry.title} coverImage={entry.coverImage ?? undefined} />
         </div>
@@ -65,8 +66,9 @@ function Card({ entry, onList }: { entry: DiscoverEntry; onList: boolean }) {
  * (crawlable); the shuffle button re-deals client-side, sinking
  * watchlisted titles to the back, with escalating roast copy.
  */
-export function DiscoverLane({ heading, blurb, href, entries, variant = "large" }: {
+export function DiscoverLane({ heading, blurb, href, entries, variant = "large", accent }: {
   heading: string; blurb: string; href?: string; entries: DiscoverEntry[];
+  accent?: { chip: string; heading: string; border: string };
   /** large = hero lanes (6 cards); compact = mood/shelf rows (4 cards) */
   variant?: "large" | "compact";
 }) {
@@ -85,7 +87,7 @@ export function DiscoverLane({ heading, blurb, href, entries, variant = "large" 
     <section className={variant === "compact" ? "mt-9" : "mt-14"}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className={variant === "compact" ? "text-xl font-black text-white" : "section-title"}>{heading}</h2>
+          <h2 className={`${variant === "compact" ? "text-xl font-black" : "section-title"} ${accent?.heading ?? "text-white"}`}>{heading}</h2>
           <p className="mt-1 text-sm text-zinc-400">{blurb}</p>
           <p aria-live="polite" className="mt-1 text-xs font-bold text-zinc-400">{shuffleRoast(shuffles)}</p>
         </div>
@@ -124,7 +126,7 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
 
   if (!pick) {
     return (
-      <section aria-label="Mood Roulette" className="mt-10 overflow-hidden rounded-3xl border border-amber-400/40 bg-amber-400/[0.06] p-6 shadow-2xl shadow-black/40 sm:p-8">
+      <section aria-label="Mood Roulette" className="mt-10 overflow-hidden rounded-3xl border border-rose-400/40 bg-white/[0.03] p-6 shadow-2xl shadow-black/40 sm:p-8">
         <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">🎲 Mood Roulette</p>
         <h2 className="mt-2 text-3xl font-black leading-tight text-white sm:text-4xl">One pull. One show. No scrolling.</h2>
         <p className="mt-1 text-sm text-zinc-300">The machine is loaded with tonight&apos;s pool. Your pick is in there — pull to reveal it.</p>
@@ -139,7 +141,7 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
   const onList = watchlistKeys.has(pick.guideSlug ?? pick.slug) || watchlistKeys.has(String(pick.anilistId));
   const href = pick.guideSlug ? `/watch-order/${pick.guideSlug}` : `https://anilist.co/anime/${pick.anilistId}`;
   return (
-    <section aria-label="Mood Roulette" className="mt-10 overflow-hidden rounded-3xl border border-amber-400/40 bg-amber-400/[0.06] shadow-2xl shadow-black/40">
+    <section aria-label="Mood Roulette" className="mt-10 overflow-hidden rounded-3xl border border-rose-400/40 bg-white/[0.03] shadow-2xl shadow-black/40">
       <div className="grid sm:grid-cols-[240px_1fr]">
         {pick.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -174,7 +176,7 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
 
 /** Mood lanes as tabs: one lane visible, rest one tap away.
  *  Kills the 5-lane scroll wall; SSR renders first lane. */
-export function MoodTabs({ lanes }: { lanes: { label: string; emoji: string; blurb: string; entries: DiscoverEntry[] }[] }) {
+export function MoodTabs({ lanes }: { lanes: { label: string; emoji: string; blurb: string; entries: DiscoverEntry[]; accent?: { chip: string; heading: string; border: string } }[] }) {
   const [active, setActive] = useState(0);
   if (lanes.length === 0) return null;
   const lane = lanes[Math.min(active, lanes.length - 1)];
@@ -185,12 +187,12 @@ export function MoodTabs({ lanes }: { lanes: { label: string; emoji: string; blu
       <div role="tablist" aria-label="Moods" className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {lanes.map((m, i) => (
           <button key={m.label} role="tab" aria-selected={i === active} type="button" onClick={() => setActive(i)}
-            className={`min-h-[44px] shrink-0 rounded-full border px-4 text-sm font-bold ${i === active ? "border-amber-400 bg-amber-400 text-black" : "border-white/15 text-zinc-200 hover:border-white/40"}`}>
+            className={`min-h-[44px] shrink-0 rounded-full border px-4 text-sm font-bold ${i === active ? (m.accent?.chip ?? "border-white bg-white text-black") : "border-white/15 text-zinc-200 hover:border-white/40"}`}>
             {m.emoji} {m.label}
           </button>
         ))}
       </div>
-      <DiscoverLane key={lane.label} heading={`${lane.emoji} ${lane.label}`} blurb={lane.blurb} entries={lane.entries} />
+      <DiscoverLane key={lane.label} heading={`${lane.emoji} ${lane.label}`} blurb={lane.blurb} entries={lane.entries} accent={lane.accent} />
     </section>
   );
 }

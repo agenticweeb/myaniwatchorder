@@ -135,7 +135,7 @@ const tierConfig: Record<
     color: "text-amber-400",
     bg: "bg-amber-500/10",
     border: "border-amber-500/25",
-    badge: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    badge: "bg-amber-500/15 text-zinc-100 border-amber-500/30",
     shadow: "shadow-[0_0_15px_rgba(251,191,36,0.12)]",
   },
   skip: {
@@ -677,7 +677,7 @@ export default function FlowchartV2({
                     {data.graphStats?.totalNodesDiscovered || 0} seasons, movies & OVAs checked on AniList
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-amber-300">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-zinc-100">
                     <Info className="w-3.5 h-3.5" />
                     Built from AniList ({data.graphStats?.totalNodesDiscovered || 0} entries)
                   </span>
@@ -688,7 +688,7 @@ export default function FlowchartV2({
                   "text-xs max-w-3xl leading-relaxed mb-1",
                   data.aiProvider !== "deterministic-fallback" && data.confidence >= 70
                     ? "text-emerald-400/80"
-                    : "text-amber-300/80"
+                    : "text-zinc-100/80"
                 )}
               >
                 {data.aiProvider !== "deterministic-fallback" && data.confidence >= 70
@@ -705,7 +705,7 @@ export default function FlowchartV2({
                 <div className="flex gap-2 text-sm bg-amber-500/10 border border-amber-500/25 rounded-xl p-3 max-w-3xl">
                   <Info className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
                   <span className="text-amber-100/85">
-                    <span className="font-semibold text-amber-300">
+                    <span className="font-semibold text-zinc-100">
                       Why it confuses people:{" "}
                     </span>
                     {data.whyConfusing}
@@ -880,7 +880,7 @@ export default function FlowchartV2({
             <button onClick={() => toggleTier("recommended")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("recommended") ? "bg-sky-500/20 border-sky-500/50 text-sky-300" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
               Recommended
             </button>
-            <button onClick={() => toggleTier("optional")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("optional") ? "bg-amber-500/20 border-amber-500/50 text-amber-300" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
+            <button onClick={() => toggleTier("optional")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("optional") ? "bg-amber-500/20 border-amber-500/50 text-zinc-100" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
               Optional
             </button>
             <button onClick={() => toggleTier("skip")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("skip") ? "bg-zinc-700/40 border-zinc-600 text-zinc-400" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
@@ -1730,7 +1730,7 @@ function EntryNode({
                                     ? "bg-emerald-500/20 text-emerald-300"
                                     : String(r.type).includes("filler")
                                       ? "bg-red-500/20 text-red-300"
-                                      : "bg-amber-500/20 text-amber-300"
+                                      : "bg-amber-500/20 text-zinc-100"
                                 )}
                               >
                                 {String(r.type).replace(/_/g, " ")}

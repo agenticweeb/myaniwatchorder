@@ -88,7 +88,7 @@ export function GuessFillerGame({ challenge, day }: { challenge: PublicGuessChal
   }
 
   return (
-    <section aria-label="Guess the filler game" className="rounded-2xl border border-amber-400/40 bg-amber-400/[0.06] p-5">
+    <section aria-label="Guess the filler game" className="rounded-2xl border border-white/15 bg-white/[0.03] p-5">
       <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">🗑️ Daily game · {day} (UTC)</p>
       <h2 className="mt-2 text-2xl font-black leading-snug text-white">{challenge.prompt}</h2>
       <p className="mt-1 text-sm text-zinc-300">{challenge.hint} {MAX_GUESSES} guesses. Higher/lower after each miss.
@@ -97,7 +97,7 @@ export function GuessFillerGame({ challenge, day }: { challenge: PublicGuessChal
         {results.map((r, i) => (
           <li key={i} className="flex items-center justify-between rounded-xl border border-white/15 bg-black/30 px-4 py-2.5 text-sm font-bold text-white">
             <span>{r.emoji} Guess {i + 1}: {r.value}{challenge.unit}</span>
-            <span className={r.feedback === "win" ? "text-emerald-300" : "text-amber-300"}>
+            <span className={r.feedback === "win" ? "text-emerald-300" : "text-zinc-100"}>
               {r.feedback === "win" ? "NAILED IT 🎉" : r.feedback === "higher" ? "Higher ↑ (more filler than that)" : "Lower ↓ (less filler than that)"}
             </span>
           </li>
@@ -131,7 +131,7 @@ export function GuessFillerGame({ challenge, day }: { challenge: PublicGuessChal
               {copied ? "Copied ✓" : "Copy emoji grid"}
             </button>
             <Link href="/charts/filler-hall-of-shame"
-              className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 text-sm font-black text-white hover:border-amber-400/70">
+              className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 text-sm font-black text-white hover:border-white/15">
               See the full ranking →
             </Link>
           </div>
@@ -139,7 +139,7 @@ export function GuessFillerGame({ challenge, day }: { challenge: PublicGuessChal
         </div>
       )}
       <p className="mt-4 text-xs leading-5 text-zinc-400">
-        Streak on this device: <strong className="text-amber-300">{game.streak.streak} day{game.streak.streak === 1 ? "" : "s"}</strong>
+        Streak on this device: <strong className="text-zinc-100">{game.streak.streak} day{game.streak.streak === 1 ? "" : "s"}</strong>
         {" "}(best {game.streak.best}). Device-only — no global leaderboard, no fake counts. New challenge at UTC midnight.
       </p>
     </section>

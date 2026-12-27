@@ -75,7 +75,7 @@ export default async function StartColdPage({
           href="/start-cold"
           aria-current={!active ? "page" : undefined}
           className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold ${
-            !active ? "border-amber-400/60 text-amber-300" : "border-white/15 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300"
+            !active ? "border-white/15 text-zinc-100" : "border-white/15 text-zinc-200 hover:border-white/15 hover:text-zinc-100"
           }`}
         >
           All genres
@@ -86,7 +86,7 @@ export default async function StartColdPage({
             href={`/start-cold?genre=${encodeURIComponent(g)}`}
             aria-current={active === g ? "page" : undefined}
             className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold ${
-              active === g ? "border-amber-400/60 text-amber-300" : "border-white/15 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300"
+              active === g ? "border-white/15 text-zinc-100" : "border-white/15 text-zinc-200 hover:border-white/15 hover:text-zinc-100"
             }`}
           >
             {g}
@@ -103,7 +103,7 @@ export default async function StartColdPage({
                 <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy"
                      className="aspect-[3/4] w-full object-cover" />
               ) : (
-                <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">
+                <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">
                   {idx + 1}
                 </div>
               )}
@@ -119,7 +119,7 @@ export default async function StartColdPage({
           ))}
         </ol>
       ) : (
-        <p className="mt-8 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+        <p className="mt-8 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
           No start-cold picks in this genre in the current snapshot. Try
           another genre — we would rather show an empty shelf than pad it with
           sequels.
@@ -128,11 +128,11 @@ export default async function StartColdPage({
 
       <p className="mt-8 text-sm text-zinc-400">
         Already deep in a franchise? Check what catching up costs you:{" "}
-        <Link href="/charts/time-cost" className="font-bold text-amber-300 hover:text-amber-200">
+        <Link href="/charts/time-cost" className="font-bold text-zinc-100 hover:text-zinc-200">
           Time-Cost rankings →
         </Link>{" "}
         · Full year charts:{" "}
-        <Link href={`/charts/${primaryChartYear()}`} className="font-bold text-amber-300 hover:text-amber-200">
+        <Link href={`/charts/${primaryChartYear()}`} className="font-bold text-zinc-100 hover:text-zinc-200">
           Best Anime of {primaryChartYear()} →
         </Link>
       </p>

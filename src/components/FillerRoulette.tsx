@@ -111,7 +111,7 @@ export function FillerRoulette({ pool, daily }: { pool: RouletteArc[]; daily: Ro
           {spinning ? "Spinning…" : "🎰 Spin the curse"}
         </button>
         <button type="button" onClick={() => decide("endure")} disabled={spinning || Boolean(choice)}
-          className="min-h-[44px] rounded-full border border-white/25 px-5 text-sm font-black text-white hover:border-amber-400/70 disabled:opacity-50">
+          className="min-h-[44px] rounded-full border border-white/25 px-5 text-sm font-black text-white hover:border-white/15 disabled:opacity-50">
           😤 Endure it
         </button>
         <button type="button" onClick={() => decide("skip")} disabled={spinning || Boolean(choice)}
@@ -120,7 +120,7 @@ export function FillerRoulette({ pool, daily }: { pool: RouletteArc[]; daily: Ro
         </button>
         {choice ? (
           <button type="button" onClick={copyShare}
-            className="min-h-[44px] rounded-full border border-amber-400/50 px-5 text-sm font-black text-amber-300 hover:bg-amber-400/10">
+            className="min-h-[44px] rounded-full border border-white/15 px-5 text-sm font-black text-zinc-100 hover:bg-white/[0.04]">
             {copied ? "Copied ✓" : "Copy share text"}
           </button>
         ) : null}
@@ -146,15 +146,15 @@ export function FillerRoulette({ pool, daily }: { pool: RouletteArc[]; daily: Ro
       <p className="mt-3 text-xs leading-5 text-zinc-400">
         Hours saved on this device: <strong className="text-emerald-300">{saved.toFixed(1)}h</strong> (device-only
         counter, no global tally — we do not fake one).{" "}
-        <a href="/api/chart-card?view=filler-shame" target="_blank" rel="noopener noreferrer" className="font-bold text-amber-300 hover:text-amber-200">
+        <a href="/api/chart-card?view=filler-shame" target="_blank" rel="noopener noreferrer" className="font-bold text-zinc-100 hover:text-zinc-200">
           Filler shame chart card ↗
         </a>{" · "}
         {current.fillerListSlug ? (
-          <Link href={`/filler-list/${current.fillerListSlug}`} className="font-bold text-amber-300 hover:text-amber-200">
+          <Link href={`/filler-list/${current.fillerListSlug}`} className="font-bold text-zinc-100 hover:text-zinc-200">
             Exact episodes to skip →
           </Link>
         ) : (
-          <Link href="/charts/filler-hall-of-shame" className="font-bold text-amber-300 hover:text-amber-200">
+          <Link href="/charts/filler-hall-of-shame" className="font-bold text-zinc-100 hover:text-zinc-200">
             Full Hall of Shame →
           </Link>
         )}

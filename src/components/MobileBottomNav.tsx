@@ -20,7 +20,7 @@ export function MobileBottomNav() {
           const active = pathname === href || pathname.startsWith((match ?? href) + "/");
           return (
             <Link key={label} href={href} aria-current={active ? "page" : undefined}
-              className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-xs font-bold ${active ? "text-amber-300" : "text-zinc-300"}`}>
+              className={`flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-xs font-bold ${active ? "text-zinc-100" : "text-zinc-300"}`}>
               <Icon className="h-5 w-5" aria-hidden />
               {label}
             </Link>

@@ -62,9 +62,9 @@ export default async function FranchiseNewsPage({ params }: { params: Promise<{ 
             <div className="p-5">
               <span className={`inline-block rounded-full border px-2 py-0.5 text-xs font-black uppercase tracking-wide ${CATEGORY_STYLES[item.category]}`}>{CATEGORY_LABELS[item.category]}</span>
               <span className="ml-2 text-xs font-bold text-zinc-400">{item.source} · {relativeTime(item.publishedAt)} · {item.publishedAt.slice(0, 10)}</span>
-              <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-2 block text-lg font-black leading-snug text-white hover:text-amber-200">{item.title}</a>
+              <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-2 block text-lg font-black leading-snug text-white hover:text-zinc-200">{item.title}</a>
               {item.summary && <p className="mt-1 text-sm leading-6 text-zinc-400">{item.summary}</p>}
-              <p className="mt-2 text-sm font-semibold text-amber-200">{fanTake(item)}</p>
+              <p className="mt-2 text-sm font-semibold text-zinc-200">{fanTake(item)}</p>
             </div>
           </article>
         ))}
@@ -74,7 +74,7 @@ export default async function FranchiseNewsPage({ params }: { params: Promise<{ 
           <h2 className="font-black text-white">More franchise news</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {others.map((f) => (
-              <Link key={f.slug} href={`/news/${f.slug}`} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60">
+              <Link key={f.slug} href={`/news/${f.slug}`} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">
                 {getFranchiseBySlug(f.slug)?.name} ({f.count})
               </Link>
             ))}

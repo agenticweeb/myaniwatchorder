@@ -187,7 +187,7 @@ export default async function Page() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
                   ) : (
-                    <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{entry.rank}</div>
+                    <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">{entry.rank}</div>
                   )}
                 </Link>
                 <div className="p-3">
@@ -204,7 +204,7 @@ export default async function Page() {
                   <h3 className="text-xl font-black text-white">Start cold tonight — zero homework</h3>
                   <p className="mt-1 text-sm text-zinc-400">No prequel, no 200-episode debt. Episode 1 is the beginning.</p>
                 </div>
-                <Link href="/start-cold" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-amber-400/50 px-5 py-3 text-sm font-black text-amber-300 transition hover:bg-amber-400/10">See all start-cold picks →</Link>
+                <Link href="/start-cold" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-white/15 px-5 py-3 text-sm font-black text-zinc-100 transition hover:bg-white/[0.04]">See all start-cold picks →</Link>
               </div>
               <ol className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-6">
                 {startCold.map((entry) => (
@@ -214,7 +214,7 @@ export default async function Page() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
                       ) : (
-                        <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-2xl font-black text-amber-400/70">{entry.rank}</div>
+                        <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-2xl font-black text-zinc-500">{entry.rank}</div>
                       )}
                     </Link>
                     <div className="p-2.5">
@@ -239,7 +239,7 @@ export default async function Page() {
                   { label: "X @WatchOrderHQ", href: "https://x.com/WatchOrderHQ" },
                 ].map((c) => (
                   <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer"
-                     className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
+                     className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
                     {c.label}
                   </a>
                 ))}
@@ -266,7 +266,7 @@ export default async function Page() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={item.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover" />
                       ) : (
-                        <div aria-hidden className="flex aspect-[16/9] w-full items-center justify-center bg-[#141318] text-sm font-black uppercase tracking-widest text-amber-400/80">
+                        <div aria-hidden className="flex aspect-[16/9] w-full items-center justify-center bg-[#141318] text-sm font-black uppercase tracking-widest text-zinc-400">
                           {CATEGORY_LABELS[item.category] ?? "Anime News"}
                         </div>
                       )}
@@ -276,7 +276,7 @@ export default async function Page() {
                         {CATEGORY_LABELS[item.category] ?? "News"} · {relativeTime(item.publishedAt)}
                       </p>
                       <a href={item.url} target="_blank" rel="noopener noreferrer"
-                         className="mt-1 block font-bold leading-snug text-white hover:text-amber-300">{item.title}</a>
+                         className="mt-1 block font-bold leading-snug text-white hover:text-zinc-100">{item.title}</a>
                       <p className="mt-2 text-sm font-bold text-zinc-200">{fanTake(item)}</p>
                       <p className="mt-1 text-xs text-zinc-500">via {item.source}</p>
                     </div>
@@ -299,7 +299,7 @@ export default async function Page() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
                       ) : (
-                        <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{entry.rank}</div>
+                        <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">{entry.rank}</div>
                       )}
                     </Link>
                     <div className="p-3">
@@ -327,7 +327,7 @@ export default async function Page() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[16/10] w-full object-cover" />
                   ) : (
-                    <div aria-hidden className="flex aspect-[16/10] w-full items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{entry.title.slice(0, 1)}</div>
+                    <div aria-hidden className="flex aspect-[16/10] w-full items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">{entry.title.slice(0, 1)}</div>
                   )}
                   <div className="p-3">
                     <p className="text-xs font-black text-zinc-300">Ep {entry.episode} · in {entry.countdown}</p>
@@ -354,7 +354,7 @@ export default async function Page() {
 
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-4" aria-label="Daily filler games">
         <FillerRoulette pool={roulettePool()} daily={dailyCursedArc()} />
-        <Link href="/play" className="mt-4 block rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-amber-400/70 transition-colors">
+        <Link href="/play" className="mt-4 block rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-white/15 transition-colors">
           <span className="text-lg font-black text-white">🗑️ Guess the Filler % — today&apos;s game</span>
           <span className="mt-1 block text-sm text-zinc-300">Five guesses, higher/lower, real arc-map numbers. Conan is 47.7% — can you call today&apos;s board? Streak stays on your device.</span>
         </Link>
@@ -362,7 +362,7 @@ export default async function Page() {
 
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Link href="/charts/time-cost" className="block rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-amber-400/60 transition-colors">
+          <Link href="/charts/time-cost" className="block rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-white/15 transition-colors">
             <span className="text-lg font-black text-white">⏱️ What will it cost your life?</span>
             <span className="mt-1 block text-sm text-zinc-300">Catch-up hours per franchise, filler already cut.</span>
           </Link>

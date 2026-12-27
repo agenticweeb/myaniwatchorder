@@ -790,7 +790,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
               : "hidden"
           )}
         >
-          <div className="rounded-2xl border-2 border-amber-400/60 bg-amber-400/10 p-5 sm:p-6">
+          <div className="rounded-2xl border-2 border-white/15 bg-white/[0.04] p-5 sm:p-6">
             <p className="text-xl font-black text-white sm:text-2xl">✨ Tell us the vibe. We find the show.</p>
             <p className="mt-1 text-sm text-zinc-300">Vibe Search lives on Discover now — one door, same grounded engine.</p>
             <a href="/discover" className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-xl bg-amber-400 px-6 py-4 text-base font-black text-black shadow-lg shadow-amber-400/25 transition hover:bg-amber-300 sm:text-lg">

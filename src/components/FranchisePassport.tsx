@@ -128,6 +128,6 @@ function JourneyCard({ franchise, index = 0, compact = false }: { franchise: Fra
 }
 
 function StatCard({ icon, value, label, tone }: { icon: React.ReactNode; value: string | number; label: string; tone: "sky" | "emerald" | "violet" | "amber" }) {
-  const colors = { sky: "text-sky-400 border-sky-500/20", emerald: "text-emerald-400 border-emerald-500/20", violet: "text-violet-400 border-violet-500/20", amber: "text-amber-400 border-amber-500/20" };
+  const colors = { sky: "text-sky-400 border-sky-500/20", emerald: "text-emerald-400 border-emerald-500/20", violet: "text-violet-400 border-violet-500/20", amber: "text-amber-400 border-white/15" };
   return <div className={cn("glass-card rounded-2xl border bg-gradient-to-br from-white/[0.04] to-transparent p-4", colors[tone])}><div className="mb-2 h-4 w-4">{icon}</div><div className="text-2xl font-black text-white">{value}</div><div className="mt-1 text-xs font-bold uppercase tracking-wider text-chrono-text-dim">{label}</div></div>;
 }

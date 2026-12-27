@@ -38,7 +38,7 @@ export function VibeHero() {
   }
 
   return (
-    <section aria-labelledby="vibe-hero-title" className="mt-6 rounded-3xl border border-amber-400/30 bg-amber-400/[0.04] p-5 sm:p-8">
+    <section aria-labelledby="vibe-hero-title" className="mt-6 rounded-3xl border border-violet-400/40 bg-white/[0.03] p-5 sm:p-8">
       <h2 id="vibe-hero-title" className="text-3xl font-black text-white sm:text-4xl">Tell us the vibe. We find the show.</h2>
       <p className="mt-1 text-sm text-zinc-400">Mood, reference anime, hard nos — plain words. Every match is a real AniList title with the reason it fits. No invented shows, ever.</p>
       <form className="mt-4 flex flex-col gap-2 sm:flex-row" onSubmit={(e) => { e.preventDefault(); void run(value); }}>
@@ -52,13 +52,13 @@ export function VibeHero() {
       <div className="mt-3 flex flex-wrap gap-2">
         {VIBE_CHIPS.map((c) => (
           <button key={c.label} type="button" onClick={() => void run(c.prompt)}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
+            className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
             {c.label}
           </button>
         ))}
       </div>
       {error ? <p role="alert" className="mt-3 text-sm font-bold text-red-300">{error}</p> : null}
-      {note ? <p className="mt-4 text-xs font-black uppercase tracking-widest text-amber-300">{note}</p> : null}
+      {note ? <p className="mt-4 text-xs font-black uppercase tracking-widest text-zinc-100">{note}</p> : null}
       {note && matches.length === 0 && !loading ? <p className="mt-3 text-sm font-bold text-zinc-300">Nothing fit every rule. Loosen one hard-no and we show real matches, not near-miss padding.</p> : null}
       {matches.length > 0 ? (
         <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -68,13 +68,13 @@ export function VibeHero() {
                 {m.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={m.imageUrl} alt={`${m.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-                ) : <div aria-hidden className="flex aspect-[3/4] items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{m.title.slice(0, 1)}</div>}
+                ) : <div aria-hidden className="flex aspect-[3/4] items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">{m.title.slice(0, 1)}</div>}
               </a>
               <div className="p-3">
                 <p className="text-xs font-black text-zinc-300">{m.score ? `${Math.round(m.score * 10)}%` : "—"} · {(m.genres ?? []).slice(0, 2).join(" / ")}</p>
                 {(() => { const g = SEO_FRANCHISES.find((f) => f.anilistId === m.anilistId); return g
-                  ? <a href={`/watch-order/${g.slug}`} className="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug text-white hover:text-amber-300">{m.title} · watch order →</a>
-                  : <a href={`https://anilist.co/anime/${m.anilistId}`} target="_blank" rel="noopener noreferrer" className="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug text-white hover:text-amber-300">{m.title} ↗</a>; })()}
+                  ? <a href={`/watch-order/${g.slug}`} className="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug text-white hover:text-zinc-100">{m.title} · watch order →</a>
+                  : <a href={`https://anilist.co/anime/${m.anilistId}`} target="_blank" rel="noopener noreferrer" className="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug text-white hover:text-zinc-100">{m.title} ↗</a>; })()}
                 {m.vibeReasons?.length ? <p className="mt-1 text-xs leading-snug text-zinc-400">Why you: {m.vibeReasons.slice(0, 2).join(" · ")}</p> : null}
                 <div className="mt-2"><WatchlistButton slug={String(m.anilistId)} anilistId={m.anilistId} title={m.title} coverImage={m.imageUrl} /></div>
               </div>

@@ -150,12 +150,12 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
         </nav>
       </div>
       {invalidCat ? (
-        <p className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+        <p className="mt-6 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
           No “{cat}” lane right now — showing every story instead. Empty lanes never render.
         </p>
       ) : null}
       {items.length === 0 ? (
-        <p className="mt-8 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+        <p className="mt-8 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
           No stories in this lane yet. Check back within the hour — the wire never sleeps long.
         </p>
       ) : (

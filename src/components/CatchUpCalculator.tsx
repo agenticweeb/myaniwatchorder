@@ -43,7 +43,7 @@ export function CatchUpCalculator({
   return (
     <section
       aria-label={`Catch-up calculator for ${franchiseName}`}
-      className="mt-10 rounded-2xl border border-amber-400/25 bg-amber-400/[0.06] p-5"
+      className="mt-10 rounded-2xl border border-white/15 bg-white/[0.03] p-5"
     >
       <h2 className="text-xl font-black text-white">
         ⏳ Can you catch up before the sequel drops?
@@ -93,7 +93,7 @@ export function CatchUpCalculator({
         ) : null}
       </div>
 
-      <p className="mt-4 text-base font-bold text-amber-200" role="status">
+      <p className="mt-4 text-base font-bold text-zinc-200" role="status">
         {result.verdictText}
       </p>
       <p className="mt-1 text-xs text-zinc-500">

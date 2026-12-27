@@ -30,14 +30,14 @@ export function PassportClient({ fillerRows }: { fillerRows: FillerRowLite[] }) 
         <p className="text-sm text-zinc-400">
           {passport.fillerRefusableEps} filler episodes sat inside franchises you completed — up to{" "}
           {passport.fillerRefusableHours}h you were entitled to refuse. We do not claim you skipped them;{" "}
-          <Link className="font-bold text-amber-300" href="/charts/filler-hall-of-shame">the shame table</Link> has receipts.
+          <Link className="font-bold text-zinc-100" href="/charts/filler-hall-of-shame">the shame table</Link> has receipts.
         </p>
       )}
       <section aria-label="Rare stamps">
         <h2 className="text-xl font-black text-white">Rare stamps</h2>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {passport.rare.map((r) => (
-            <div key={r.id} className={`rounded-2xl border p-4 ${r.earned ? "border-amber-400/60 bg-amber-400/10" : "border-white/10 bg-white/[0.02] opacity-60"}`}>
+            <div key={r.id} className={`rounded-2xl border p-4 ${r.earned ? "border-white/15 bg-white/[0.04]" : "border-white/10 bg-white/[0.02] opacity-60"}`}>
               <div className="font-black text-white">{r.earned ? "★ " : "☆ "}{r.label}</div>
               <div className="mt-1 text-xs text-zinc-400">{r.detail}{r.earned ? " — earned" : " — locked"}</div>
             </div>
@@ -61,10 +61,10 @@ export function PassportClient({ fillerRows }: { fillerRows: FillerRowLite[] }) 
                   <img src={s.coverImage} alt="" className="h-24 w-16 rounded-lg object-cover" />
                 ) : <div className="flex h-24 w-16 items-center justify-center rounded-lg bg-zinc-900 text-2xl" aria-hidden>✦</div>}
                 <div className="min-w-0">
-                  <span className="rounded-full border border-amber-400/40 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-amber-300">{KIND_LABEL[s.kind]}</span>
+                  <span className="rounded-full border border-white/15 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-zinc-100">{KIND_LABEL[s.kind]}</span>
                   <h3 className="mt-2 truncate font-black text-white">{s.title}</h3>
                   <p className="text-xs text-zinc-400">{s.total > 0 ? `${s.watched}/${s.total} episodes${s.pct !== null ? ` · ${s.pct}%` : ""}` : "On your watchlist"}</p>
-                  {s.slug && <Link href={`/watch-order/${s.slug}`} className="mt-1 inline-block text-xs font-bold text-amber-300">Open guide →</Link>}
+                  {s.slug && <Link href={`/watch-order/${s.slug}`} className="mt-1 inline-block text-xs font-bold text-zinc-100">Open guide →</Link>}
                 </div>
               </article>
             ))}

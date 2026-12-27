@@ -202,7 +202,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
             <p className="mt-3 text-xs font-semibold text-white">
               Auto-generated guide — built from AniList relation data, not yet human-reviewed.
             </p>
-            <div role="alert" className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-5 text-amber-200">
+            <div role="alert" className="mt-3 rounded-xl border border-white/15 bg-white/[0.04] p-3 text-xs leading-5 text-zinc-200">
               <strong>Heads up:</strong> the full timeline is temporarily unavailable while live data recovers. It regenerates automatically — check back shortly.
             </div>
             <p className="mt-3 text-xs text-chrono-text-dim">
@@ -398,7 +398,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
               {result.warnings?.length > 0 && (
                 <div
                   role="alert"
-                  className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-5 text-amber-200"
+                  className="mt-3 rounded-xl border border-white/15 bg-white/[0.04] p-3 text-xs leading-5 text-zinc-200"
                 >
                   <strong>Heads up:</strong> {result.warnings.join(" ")}
                 </div>

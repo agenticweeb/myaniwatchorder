@@ -40,7 +40,7 @@ export function CourtClient({ trials }: { trials: Trial[] }) {
             {t.prosecution[0] && <p className="mt-3 rounded-xl border border-red-400/30 bg-red-400/5 p-3 text-sm text-red-200"><strong>Charge:</strong> {t.prosecution[0].charge}</p>}
             <div className="mt-5 grid gap-3 md:grid-cols-2">
               {camps.map((c) => (
-                <section key={c.campId} className={`rounded-2xl border p-4 ${verdict === c.campId ? "border-amber-400/70 bg-amber-400/10" : "border-white/10"}`}>
+                <section key={c.campId} className={`rounded-2xl border p-4 ${verdict === c.campId ? "border-white/15 bg-white/[0.04]" : "border-white/10"}`}>
                   <p className="text-xs font-black uppercase tracking-widest text-zinc-400">{c.side}</p>
                   <h3 className="mt-1 font-black text-white">{c.name}</h3>
                   <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-zinc-300">{c.order.map((o) => <li key={o}>{o}</li>)}</ol>
@@ -57,7 +57,7 @@ export function CourtClient({ trials }: { trials: Trial[] }) {
             <div className="mt-2 grid gap-3 sm:grid-cols-3">
               {t.evidence.map((e) => (
                 <div key={e.point} className="rounded-xl border border-white/10 p-3">
-                  <p className="text-sm font-bold text-amber-200">{e.point}</p>
+                  <p className="text-sm font-bold text-zinc-200">{e.point}</p>
                   <p className="mt-1 text-sm leading-6 text-zinc-400">{e.detail}</p>
                 </div>
               ))}
