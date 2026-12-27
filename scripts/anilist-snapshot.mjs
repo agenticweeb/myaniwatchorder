@@ -20,6 +20,7 @@ const query = `
         title { english romaji }
         format status season seasonYear genres
         coverImage { large color }
+        nextAiringEpisode { airingAt episode }
         relations { edges { relationType node { id format seasonYear } } }
       }
     }

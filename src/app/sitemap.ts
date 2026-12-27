@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { SEO_FRANCHISES } from '@/lib/seo/franchises';
 import { FILLER_LISTS } from '@/lib/seo/filler-lists';
 import { getCurrentSeasonSlug, getPreviousSeasonSlug } from '@/lib/anilist/get-season-anime';
+import { listChartYears } from '@/lib/charts/year-chart';
+import { getCharacters, getStudios } from '@/lib/charts/people-charts';
 
 export const revalidate = 3600;
 
@@ -22,9 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/methodology` },
     { url: `${baseUrl}/privacy` },
     { url: `${baseUrl}/terms` },
-    { url: `${baseUrl}/charts/2026` },
-    { url: `${baseUrl}/charts/2027` },
     { url: `${baseUrl}/charts/filler-hall-of-shame` },
+    { url: `${baseUrl}/charts/time-cost` },
+    { url: `${baseUrl}/start-cold` },
     { url: `${baseUrl}/news` },
   ];
 
@@ -45,5 +47,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${baseUrl}/season/${slug}`,
   }));
 
-  return [...staticPages, ...franchisePages, ...fillerPages, ...seasonPages];
+  // Chart years only where data exists on disk (archive backfill adds
+  // 2010-2025 once scripts/snapshot-archive.mjs has run in Actions).
+  const chartPages: MetadataRoute.Sitemap = (await listChartYears()).map((year) => ({
+    url: `${baseUrl}/charts/${year}`,
+  }));
+
+  const [characters, studios] = await Promise.all([getCharacters(), getStudios()]);
+  const peoplePages: MetadataRoute.Sitemap = [
+    ...(characters.items.length > 0 ? [{ url: `${baseUrl}/charts/characters` }] : []),
+    ...(studios.items.length > 0 ? [{ url: `${baseUrl}/charts/studios` }] : []),
+  ];
+  return [...staticPages, ...peoplePages, ...chartPages, ...franchisePages, ...fillerPages, ...seasonPages];
 }

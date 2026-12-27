@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { WatchlistButton } from "@/components/WatchlistButton";
+import { ShareBar } from "@/components/ShareBar";
 import {
-  CATEGORY_LABELS, CATEGORY_STYLES, dayLabel, getNews, groupByDay,
-  relativeTime, type NewsCategory, type NewsItem,
+  CATEGORY_LABELS, CATEGORY_STYLES, dayLabel, fanTake, getNews, groupByDay,
+  pickHero, relativeTime, type NewsCategory, type NewsItem,
 } from "@/lib/news";
 
 export const revalidate = 3600;
@@ -43,7 +44,7 @@ function Thumb({ item, className }: { item: NewsItem; className: string }) {
   return (
     <div aria-hidden className={`${className} flex items-center justify-center bg-[#141318] px-3 text-center`}>
       <span className="text-sm font-black uppercase tracking-widest text-amber-400/80">
-        {CATEGORY_LABELS[item.category] ?? "Anime News"}
+        Anime News
       </span>
     </div>
   );
@@ -56,8 +57,8 @@ function CardFooter({ item }: { item: NewsItem }) {
       {item.franchiseSlug ? (
         <>
           <Link href={`/watch-order/${item.franchiseSlug}`}
-            className="inline-flex min-h-[36px] items-center rounded-full border border-amber-400/40 px-3 text-xs font-bold text-amber-300 hover:bg-amber-400/10">
-            Watch order →
+            className="inline-flex min-h-[44px] items-center rounded-full bg-amber-400 px-4 text-sm font-black text-black hover:bg-amber-300">
+            Catch up: watch order →
           </Link>
           <WatchlistButton slug={item.franchiseSlug} title={item.title} coverImage={item.image ?? undefined} />
         </>
@@ -71,7 +72,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   const active = FILTERS.some((f) => f.cat === cat) ? (cat as NewsCategory) : null;
   const { generatedAt, items: all } = getNews();
   const items = active ? all.filter((i) => i.category === active) : all;
-  const [hero, ...rest] = items;
+  const { hero, rest } = pickHero(items);
   const groups = groupByDay(rest);
 
   return (
@@ -79,9 +80,8 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
       <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">The wire</p>
       <h1 className="mt-1 text-4xl font-black text-white">Anime News</h1>
       <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-        Announcements, trailers, renewals and delays as they break — credited
-        to their source, refreshed hourly. News tells you what to queue next;
-        the guides tell you in what order.
+        New seasons, trailers, delays and records — as they break, credited
+        to their source. Every story answers one question: what do you queue next?
         {generatedAt ? ` Updated ${relativeTime(generatedAt)}.` : ""}
       </p>
       <nav aria-label="Filter news by category" className="mt-6 flex flex-wrap gap-2">
@@ -112,6 +112,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
                   {hero.title}
                 </a>
                 {hero.summary ? <p className="mt-2 text-zinc-400">{hero.summary}</p> : null}
+                <p className="mt-3 font-bold text-amber-300">{fanTake(hero)}</p>
                 <CardFooter item={hero} />
               </div>
             </article>
@@ -135,6 +136,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
                         {item.title}
                       </a>
                       {item.summary ? <p className="mt-1 line-clamp-3 text-sm text-zinc-400">{item.summary}</p> : null}
+                      <p className="mt-2 text-sm font-bold text-amber-300">{fanTake(item)}</p>
                       <div className="mt-auto"><CardFooter item={item} /></div>
                     </div>
                   </article>
@@ -144,7 +146,8 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
           ))}
         </>
       )}
-      <p className="mt-12 text-xs text-zinc-600">
+      <div className="mt-12"><ShareBar title="Anime news, fresh off the wire — MyAniWatchOrder" url="https://aniwatchorder.cc/news" /></div>
+      <p className="mt-8 text-xs text-zinc-600">
         Headlines and images belong to their sources (Anime News Network,
         Crunchyroll News, MyAnimeList, Anime Corner). We link, credit, and
         never repost full articles.

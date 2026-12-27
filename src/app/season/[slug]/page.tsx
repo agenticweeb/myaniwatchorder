@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const seasonName = parsed.season.charAt(0).toUpperCase() + parsed.season.slice(1);
 
   return {
-    title: `${seasonName} ${parsed.seasonYear} Anime Watch Orders — MyAniWatchOrder`,
+    title: `${seasonName} ${parsed.seasonYear} Anime Watch Orders`,
     description: `${seasonName} ${parsed.seasonYear} anime with scores and airing status, each linked to its spoiler-safe watch order. Guides only — no video streams.`,
     alternates: {
       canonical: `https://aniwatchorder.cc/season/${slug}`,

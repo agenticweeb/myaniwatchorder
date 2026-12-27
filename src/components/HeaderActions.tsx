@@ -51,7 +51,7 @@ const SOCIALS = [
   { name: "Discord", handle: "Join the community", href: "https://discord.gg/xXQYPUNum", icon: <DiscordIcon /> },
   { name: "GitHub", handle: "agenticweeb", href: "https://github.com/agenticweeb/myaniwatchorder", icon: <GitHubIcon /> },
   { name: "X / Twitter", handle: "@WatchOrderHQ", href: "https://x.com/WatchOrderHQ", icon: <XIcon /> },
-  { name: "Telegram", handle: "Updates & announcements", href: "https://t.me/myanimewatchorder", icon: <TelegramIcon /> },
+  { name: "Telegram", handle: "@WatchOrderHQ", href: "https://t.me/WatchOrderHQ", icon: <TelegramIcon /> },
 ];
 
 export function HeaderActions() {

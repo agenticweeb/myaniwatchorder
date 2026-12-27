@@ -668,18 +668,18 @@ export default function FlowchartV2({
                   {data.classification.replace(/_/g, " ")}
                 </span>
                 <span className="inline-flex items-center gap-2 rounded-full border border-chrono-border/60 bg-chrono-primary/10 px-3 py-1.5 text-chrono-primary">
-                  Confidence {Math.round(data.confidence)}%
+                  Route check {Math.round(data.confidence)}%
                 </span>
                 {/* Verified Trust Signal */}
                 {data.aiProvider !== "deterministic-fallback" && data.confidence >= 70 ? (
                   <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-400">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    Verified: {data.graphStats?.totalNodesDiscovered || 0} AniList Relations
+                    {data.graphStats?.totalNodesDiscovered || 0} seasons, movies & OVAs checked on AniList
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-amber-300">
                     <Info className="w-3.5 h-3.5" />
-                    Graph Fallback ({data.graphStats?.totalNodesDiscovered || 0} AniList Nodes)
+                    Built from AniList ({data.graphStats?.totalNodesDiscovered || 0} entries)
                   </span>
                 )}
               </div>
@@ -693,7 +693,7 @@ export default function FlowchartV2({
               >
                 {data.aiProvider !== "deterministic-fallback" && data.confidence >= 70
                   ? "Verified against AniList relations & episode filler logs."
-                  : "Assembled via deterministic AniList relation graph (check episode notes for filler details)."}
+                  : "Built from AniList data — check episode notes for filler calls."}
               </p>
               {data.classificationReason && (
                 <p className="text-xs text-chrono-text-muted max-w-3xl leading-relaxed">

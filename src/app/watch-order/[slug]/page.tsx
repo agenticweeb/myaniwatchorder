@@ -12,7 +12,12 @@ import { EditorialGuideSection } from "@/components/EditorialGuideSection";
 import { FILLER_LISTS } from "@/lib/seo/filler-lists";
 import { CompactOrderTable } from "@/components/CompactOrderTable";
 import { CatchUpBridge } from "@/components/CatchUpBridge";
+import { CatchUpCalculator } from "@/components/CatchUpCalculator";
 import { WatchlistButton } from "@/components/WatchlistButton";
+import { ShareBar } from "@/components/ShareBar";
+import { getPremiereDateForAnilistId } from "@/lib/charts/year-chart";
+import { getNews, premiereDateFromNews } from "@/lib/news";
+import { getBatchMediaImages } from "@/lib/anilist-client";
 import { OrderDebateDiff } from "@/components/OrderDebateDiff";
 import { debateForSlug } from "@/lib/seo/order-debates";
 import { decideColdFailure } from "@/lib/cold-failure";
@@ -176,6 +181,8 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
   const canonicalUrl = `${siteUrl}/watch-order/${franchise.slug}`;
+  const premiere = (await getPremiereDateForAnilistId(franchise.anilistId).catch(() => null))
+    ?? premiereDateFromNews(getNews().items, franchise.slug);
 
   if (!result) {
     // Build-phase shell (see caching note above). Real content only:
@@ -285,6 +292,13 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
     },
   };
   const matchingFillerGuide = FILLER_LISTS.find((f) => f.watchOrderSlug === slug || f.slug === slug);
+  // Per-entry covers: curated entries carry empty imageUrl, so batch-fetch
+  // AniList covers by id (Redis-cached, fail-soft to no thumb).
+  const entryIds = (result.paths[0]?.groups ?? [])
+    .flatMap((g) => g.entries)
+    .map((e) => e.anilistId)
+    .filter((id): id is number => typeof id === "number");
+  const entryCovers = await getBatchMediaImages(entryIds).catch(() => ({} as Record<number, string>));
   return (
     <main className="min-h-dvh relative flex flex-col">
       <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
@@ -325,8 +339,13 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
           <p className="text-chrono-text-muted max-w-2xl mx-auto">
             {franchise.description} Entry order, skip tiers, and episode counts below.
           </p>
-          <div className="mt-5 flex justify-center">
+          {franchise.coverImage ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={franchise.coverImage} alt={`${franchise.name} cover`} className="mx-auto mt-6 aspect-[3/4] w-40 rounded-2xl object-cover ring-1 ring-white/15" />
+          ) : null}
+          <div className="mt-5 flex flex-col items-center gap-4">
             <WatchlistButton slug={franchise.slug} anilistId={franchise.anilistId} title={franchise.name} coverImage={franchise.coverImage} />
+            <ShareBar title={`${franchise.name} watch order — settled, spoiler-safe`} url={`https://aniwatchorder.cc/watch-order/${franchise.slug}`} />
           </div>
         </div>
 
@@ -357,7 +376,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
                   : "Auto-generated guide — built from AniList relation data, not yet human-reviewed."}
               </p>
               <p className="mt-1 text-xs text-chrono-text-dim">
-                Sources: AniList relation graph{isCurated ? ", curated route notes" : ""}.{" "}
+                Checked against AniList{isCurated ? " + fan route notes" : ""}.{" "}
                 <Link href="/methodology" className="font-bold text-chrono-primary hover:underline">
                   How this guide is built
                 </Link>
@@ -393,6 +412,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
               .map((entry) => ({
                 id: entry.id,
                 title: entry.title,
+                coverImage: entry.imageUrl || entry.coverImage?.large || entry.coverImage?.medium || (entry.anilistId ? entryCovers[entry.anilistId] : undefined),
                 format: entry.format,
                 episodeCount: entry.episodeCount,
                 episodeRange: entry.episodeRange,
@@ -436,6 +456,26 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
                     }
                   : undefined,
               }))}
+          />
+        )}
+
+
+        {/* Catch-Up Deadline: can you finish before the sequel drops? */}
+        {result.paths[0]?.groups?.length > 0 && result.totalEpisodes > 0 && (
+          <CatchUpCalculator
+            franchiseName={franchise.name}
+            totalEpisodes={result.totalEpisodes}
+            fillerEpisodes={result.paths[0].groups
+              .flatMap((g) => g.entries)
+              .reduce(
+                (sum, entry) =>
+                  sum +
+                  (entry.innerOrder?.fillerEpisodes ??
+                    (entry.isFiller ? (entry.episodeCount ?? 0) : 0)),
+                0,
+              )}
+            initialPremiereDate={premiere?.date ?? ""}
+            premiereSourceLabel={premiere?.label ?? null}
           />
         )}
 
