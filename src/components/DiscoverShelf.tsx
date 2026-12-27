@@ -142,6 +142,11 @@ export function DiscoverShelf({ recipe, onSelect }: DiscoverShelfProps) {
           {isFetchingNextPage && <ShelfCardSkeleton />}
         </div>
       </div>
+      {recipe.id === "trending" && (
+        <a href="/discover#library" className="mt-3 flex min-h-[52px] w-full items-center justify-center rounded-xl bg-amber-400 px-5 py-3.5 text-sm font-black text-black transition hover:bg-amber-300 sm:text-base">
+          See everything trending + all shelves on Discover →
+        </a>
+      )}
     </section>
   );
 }

@@ -790,10 +790,23 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
               : "hidden"
           )}
         >
-          <a href="/discover" className="block rounded-2xl border border-amber-400/30 bg-amber-400/[0.05] p-5 hover:border-amber-400/60">
-            <p className="text-base font-extrabold text-white">✨ Tell us the vibe. We find the show.</p>
-            <p className="mt-1 text-xs text-chrono-text-dim">Vibe Search lives on Discover now — one door, same grounded engine. Tap to open it →</p>
-          </a>
+          <div className="rounded-2xl border-2 border-amber-400/60 bg-amber-400/10 p-5 sm:p-6">
+            <p className="text-xl font-black text-white sm:text-2xl">✨ Tell us the vibe. We find the show.</p>
+            <p className="mt-1 text-sm text-zinc-300">Vibe Search lives on Discover now — one door, same grounded engine.</p>
+            <a href="/discover" className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-xl bg-amber-400 px-6 py-4 text-base font-black text-black shadow-lg shadow-amber-400/25 transition hover:bg-amber-300 sm:text-lg">
+              Open Vibe Search on Discover →
+            </a>
+          </div>
+
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-2xl font-black text-white">📚 Library Shelves</h2>
+              <p className="mt-1 text-sm text-zinc-400">Trending, gems, gateway picks and classics — re-dealt daily on Discover.</p>
+            </div>
+            <a href="/discover#library" className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">
+              See all shelves on Discover →
+            </a>
+          </div>
 
           {/* Zone 1 — Curated shelves (identical for every visitor; ignore the filter bar) */}
           <DiscoverShelves onSelect={handleSelectDiscoverCard} />
