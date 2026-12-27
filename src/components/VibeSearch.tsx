@@ -44,7 +44,7 @@ export function VibeSearch({ onApply, interpretation }: VibeSearchProps) {
           </form>
           {hint && <p role="alert" className="mt-2.5 text-xs text-amber-300">{hint}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
-            {EXAMPLES.map((example) => <button type="button" key={example} onClick={() => submit(example)} className="inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/30 px-3.5 py-2 text-[11px] leading-snug text-chrono-text-muted hover:border-chrono-primary/50 hover:text-white">Try “{example}”</button>)}
+            {EXAMPLES.map((example) => <button type="button" key={example} onClick={() => submit(example)} className="inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/30 px-3.5 py-2 text-xs leading-snug text-chrono-text-muted hover:border-chrono-primary/50 hover:text-white">Try “{example}”</button>)}
           </div>
           {interpretation && <p className="mt-4 rounded-xl border border-chrono-primary/20 bg-chrono-primary/10 px-3.5 py-2.5 text-xs font-semibold leading-relaxed text-violet-100">Matched: {interpretation}</p>}
         </div>

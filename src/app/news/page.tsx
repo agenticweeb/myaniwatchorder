@@ -25,10 +25,10 @@ export const metadata: Metadata = {
 function Chip({ item }: { item: NewsItem }) {
   return (
     <span className="flex flex-wrap items-center gap-2">
-      <span className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-black uppercase tracking-wide ${CATEGORY_STYLES[item.category] ?? CATEGORY_STYLES.other}`}>
+      <span className={`inline-block rounded-full border px-2 py-0.5 text-xs font-black uppercase tracking-wide ${CATEGORY_STYLES[item.category] ?? CATEGORY_STYLES.other}`}>
         {CATEGORY_LABELS[item.category] ?? "News"}
       </span>
-      <span className="rounded bg-white/10 px-1.5 text-zinc-200 py-0.5 text-[10px] font-black uppercase tracking-wide ">
+      <span className="rounded bg-white/10 px-1.5 text-zinc-200 py-0.5 text-xs font-black uppercase tracking-wide ">
         {SOURCE_BADGES[item.source] ?? item.source}
       </span>
       <span className="text-xs font-bold text-zinc-400">{item.source} · {relativeTime(item.publishedAt)}</span>
@@ -71,7 +71,7 @@ function CardFooter({ item }: { item: NewsItem }) {
 
 function NewsCard({ item }: { item: NewsItem }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/30">
+    <article className="card-surface flex flex-col">
                     <a href={item.url} target="_blank" rel="noopener noreferrer" className="block">
                       <Thumb item={item} className="aspect-[16/9] w-full" />
                     </a>
@@ -112,9 +112,9 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   };
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6">
       <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">The wire</p>
-      <h1 className="mt-1 text-4xl font-black text-white">Anime News</h1>
+      <h1 className="page-title mt-2 font-black tracking-tight text-[#f4efe6] sm:">Anime News</h1>
       <p className="mt-2 max-w-2xl text-sm text-zinc-400">
         New seasons, trailers, delays and records — as they break, credited
         to their source. Every story answers one question: what do you queue next?
@@ -161,11 +161,11 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
       ) : (
         <>
           {hero ? (
-            <article className="mt-8 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
-              <a href={hero.url} target="_blank" rel="noopener noreferrer" className="block">
-                <Thumb item={hero} className="aspect-[16/8] w-full" />
+            <article className="card-surface mt-8 grid overflow-hidden rounded-3xl lg:grid-cols-2">
+              <a href={hero.url} target="_blank" rel="noopener noreferrer" className="block max-h-64 overflow-hidden sm:max-h-80 lg:max-h-[420px]">
+                <Thumb item={hero} className="h-full max-h-64 w-full sm:max-h-80 lg:max-h-[420px]" />
               </a>
-              <div className="p-5 sm:p-7">
+              <div className="flex flex-col justify-center p-5 sm:p-7">
                 <Chip item={hero} />
                 <a href={hero.url} target="_blank" rel="noopener noreferrer"
                    className="mt-3 block text-2xl font-black leading-tight text-white hover:text-white sm:text-3xl">
@@ -182,7 +182,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
               <h2 className="flex items-center gap-3 text-xl font-black text-white">
                 Biggest stories first<span className="h-px flex-1 bg-white/10" aria-hidden />
               </h2>
-              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {ranked.map((item) => <NewsCard key={item.id} item={item} />)}
               </div>
             </section>
@@ -192,7 +192,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
               <h2 className="flex items-center gap-3 text-xl font-black text-white">
                 {dayLabel(day)}<span className="h-px flex-1 bg-white/10" aria-hidden />
               </h2>
-              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {dayItems.map((item) => (
                   <NewsCard key={item.id} item={item} />
                 ))}

@@ -59,7 +59,7 @@ export default function ResetPasswordPage() {
             <KeyRound className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-xl font-extrabold text-white">Set a new password</h1>
+            <h1 className="page-title text-xl font-extrabold text-white">Set a new password</h1>
             <p className="text-xs text-chrono-text-dim">Choose a strong password for your account.</p>
           </div>
         </div>

@@ -58,7 +58,7 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
       />
-      <h1 className="text-3xl font-extrabold mb-6 text-gradient">
+      <h1 className="page-title font-extrabold mb-6 text-gradient">
         About MyAniWatchOrder
       </h1>
       

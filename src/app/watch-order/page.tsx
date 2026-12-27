@@ -62,7 +62,7 @@ export default function WatchOrderDirectoryPage() {
           <p className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.2em] text-chrono-primary">
             <Compass className="w-3.5 h-3.5" /> Franchise Directory
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h1 className="page-title sm: font-extrabold tracking-tight text-white">
             Anime Watch Order Guides
           </h1>
           <p className="text-sm sm:text-base text-chrono-text-muted max-w-2xl leading-relaxed">
@@ -95,7 +95,7 @@ export default function WatchOrderDirectoryPage() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="text-[11px] font-black uppercase tracking-wider text-chrono-primary">
+                      <span className="text-xs font-black uppercase tracking-wider text-chrono-primary">
                         {item.tag}
                       </span>
                       <h3 className="text-sm font-bold text-white group-hover:text-chrono-primary transition-colors truncate">

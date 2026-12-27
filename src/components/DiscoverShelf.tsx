@@ -73,7 +73,7 @@ export function DiscoverShelf({ recipe, onSelect }: DiscoverShelfProps) {
         >
           {recipe.title}
         </h2>
-        <p className="mt-0.5 text-[11px] text-chrono-text-dim">{recipe.subtitle}</p>
+        <p className="mt-0.5 text-xs text-chrono-text-dim">{recipe.subtitle}</p>
       </div>
       {/* Arrow controls — desktop hover only; mobile swipes natively */}
       <div className="hidden shrink-0 gap-1.5 opacity-0 transition-opacity group-hover/shelf:opacity-100 sm:flex">

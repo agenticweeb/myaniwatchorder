@@ -8,7 +8,7 @@ export default function NotFound() {
         <p className="text-xs font-black uppercase tracking-[0.25em] text-chrono-primary">
           404 · Not Found
         </p>
-        <h1 className="text-2xl font-extrabold text-white">
+        <h1 className="page-title font-extrabold text-white">
           This timeline doesn&apos;t exist
         </h1>
         <p className="text-sm text-chrono-text-muted leading-relaxed">

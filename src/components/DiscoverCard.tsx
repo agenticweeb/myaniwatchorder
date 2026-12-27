@@ -78,18 +78,18 @@ export function DiscoverCard({ card, onSelect }: DiscoverCardProps) {
         {/* Top-left badge stack */}
         <div className="absolute top-2 left-2 z-10 flex flex-col items-start gap-1">
           {card.isEditorsPick && (
-            <span className="rounded-full bg-chrono-accent/90 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white shadow-lg">
+            <span className="rounded-full bg-chrono-accent/90 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg">
               Pick
             </span>
           )}
           {progress?.watched && (
-            <span className="flex items-center gap-0.5 rounded-full bg-chrono-success/90 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white shadow-lg">
+            <span className="flex items-center gap-0.5 rounded-full bg-chrono-success/90 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg">
               <Check className="h-2.5 w-2.5" />
               Watched
             </span>
           )}
           {progress && !progress.watched && (
-            <span className="rounded-full bg-chrono-primary/90 px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-white shadow-lg">
+            <span className="rounded-full bg-chrono-primary/90 px-2 py-0.5 text-xs font-extrabold tracking-wider text-white shadow-lg">
               Ep {progress.episodesWatched}/{progress.maxEpisodes}
             </span>
           )}
@@ -105,14 +105,14 @@ export function DiscoverCard({ card, onSelect }: DiscoverCardProps) {
 
         {/* Score badge — always visible, all breakpoints */}
         {card.score ? (
-          <span className="absolute bottom-2 left-2 z-10 flex items-center gap-0.5 rounded-full bg-chrono-primary/80 px-2 py-0.5 text-[10px] font-bold text-white shadow-lg">
+          <span className="absolute bottom-2 left-2 z-10 flex items-center gap-0.5 rounded-full bg-chrono-primary/80 px-2 py-0.5 text-xs font-bold text-white shadow-lg">
             <Star className="h-2.5 w-2.5 fill-current" />
             {card.score.toFixed(1)}
           </span>
         ) : null}
 
         {routePreview && (
-          <span className="absolute bottom-2 right-2 z-10 rounded-full bg-black/75 px-2 py-0.5 text-[9px] font-bold tracking-wider text-white/90 shadow-lg">
+          <span className="absolute bottom-2 right-2 z-10 rounded-full bg-black/75 px-2 py-0.5 text-xs font-bold tracking-wider text-white/90 shadow-lg">
             {routePreview.replace(" route complexity", "")}
           </span>
         )}
@@ -132,11 +132,11 @@ export function DiscoverCard({ card, onSelect }: DiscoverCardProps) {
             The mobile equivalent is the always-visible title bar below. */}
         <div className="absolute inset-x-0 bottom-0 hidden translate-y-2 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-2.5 pt-8 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:block">
           <p className="line-clamp-2 text-xs font-bold leading-tight text-white">{card.title}</p>
-          <p className="mt-1 text-[10px] font-medium text-white/70">
+          <p className="mt-1 text-xs font-medium text-white/70">
             {card.type || "?"} · {eps}
             {year ? ` · ${year}` : ""}
           </p>
-          <span className="mt-1.5 inline-flex items-center gap-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">
+          <span className="mt-1.5 inline-flex items-center gap-0.5 text-xs font-extrabold uppercase tracking-wider text-white">
             Get Watch Order
             <ChevronRight className="h-3 w-3" />
           </span>
@@ -145,10 +145,10 @@ export function DiscoverCard({ card, onSelect }: DiscoverCardProps) {
 
       {/* ALWAYS-VISIBLE TITLE BAR — readable when images are disabled or on touch devices */}
       <div className="mt-1.5 px-0.5">
-        <p className="truncate text-[11px] sm:text-xs font-bold leading-tight text-chrono-text">
+        <p className="truncate text-xs sm:text-xs font-bold leading-tight text-chrono-text">
           {card.title}
         </p>
-        <p className="text-[9px] sm:text-[10px] text-chrono-text-dim">
+        <p className="text-xs sm:text-xs text-chrono-text-dim">
           {card.type || "?"} · {eps}
         </p>
       </div>

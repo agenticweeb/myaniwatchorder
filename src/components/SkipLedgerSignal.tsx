@@ -27,9 +27,9 @@ export function SkipLedgerSignal({ mediaIds }: { mediaIds: number[] }) {
       <div className="flex items-start gap-3">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-chrono-primary/15 text-chrono-primary"><BarChart3 className="h-4 w-4" /></div>
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.16em] text-chrono-primary">Skip Ledger signal</p>
+          <p className="text-xs font-black uppercase tracking-[0.16em] text-chrono-primary">Skip Ledger signal</p>
           <p className="mt-1 text-xs leading-relaxed text-chrono-text-muted">Based on repeated route decisions, not a single opinion. {skipCount > 0 ? `${pct}% of entries with a reliable signal currently lean Skip.` : "No reliable skip consensus has formed yet."}</p>
-          <p className="mt-1 text-[10px] text-chrono-text-dim">Only entries with at least 20 independent signals are included.</p>
+          <p className="mt-1 text-xs text-chrono-text-dim">Only entries with at least 20 independent signals are included.</p>
         </div>
       </div>
     </div>

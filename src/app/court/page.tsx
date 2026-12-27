@@ -23,7 +23,7 @@ export default function CourtPage() {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Order Court</p>
-      <h1 className="mt-1 text-4xl font-black text-white">The watch order is on trial.</h1>
+      <h1 className="page-title mt-1 font-black text-white">The watch order is on trial.</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
         Evidence comes from the same debate data behind each guide — spoiler-safe, no plot points named.
         Your verdict is stamped on this device only. There is no global tally and we will not invent one.

@@ -71,7 +71,7 @@ export function FranchisePulse({ mediaId, currentTier }: Props) {
   if (isLoading || totalVotes === 0) {
     return (
       <div className="mt-3 pt-3 border-t border-white/5">
-        <div className="flex items-center gap-2 text-[10px] text-chrono-text-dim font-bold uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs text-chrono-text-dim font-bold uppercase tracking-wider">
           <Users className="w-3 h-3" /> Community Consensus
         </div>
         <div className="mt-2 flex gap-1.5">
@@ -80,7 +80,7 @@ export function FranchisePulse({ mediaId, currentTier }: Props) {
               key={t.id} 
               onClick={() => handleVote(t.id)} 
               className={cn(
-                "flex-1 text-[9px] font-bold uppercase tracking-wider py-1 rounded-md border transition-all cursor-pointer",
+                "flex-1 text-xs font-bold uppercase tracking-wider py-1 rounded-md border transition-all cursor-pointer",
                 currentTier === t.id ? "border-white/30 bg-white/5 text-white" : "border-transparent text-zinc-500 hover:bg-white/5"
               )}
             >
@@ -98,10 +98,10 @@ export function FranchisePulse({ mediaId, currentTier }: Props) {
   return (
     <div className="mt-3 pt-3 border-t border-white/5">
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-[10px] text-chrono-text-dim font-bold uppercase tracking-wider flex items-center gap-1.5">
+        <span className="text-xs text-chrono-text-dim font-bold uppercase tracking-wider flex items-center gap-1.5">
           <Users className="w-3 h-3" /> Community Consensus
         </span>
-        <span className="text-[10px] text-chrono-text-dim">{totalVotes} votes</span>
+        <span className="text-xs text-chrono-text-dim">{totalVotes} votes</span>
       </div>
       
       {/* Progress Bar */}
@@ -120,7 +120,7 @@ export function FranchisePulse({ mediaId, currentTier }: Props) {
       </div>
 
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] text-zinc-400 truncate">
+        <span className="text-xs text-zinc-400 truncate">
           <span className="font-bold text-white capitalize">{topTier}</span> ({topTierPercentage}%)
         </span>
         
@@ -132,7 +132,7 @@ export function FranchisePulse({ mediaId, currentTier }: Props) {
                 key={t.id}
                 onClick={() => handleVote(t.id)}
                 className={cn(
-                  "text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md border transition-all cursor-pointer",
+                  "text-xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md border transition-all cursor-pointer",
                   currentTier === t.id 
                     ? "border-white/30 bg-white/5 text-white" 
                     : "border-transparent text-zinc-500 hover:bg-white/5 hover:text-zinc-300"
@@ -143,7 +143,7 @@ export function FranchisePulse({ mediaId, currentTier }: Props) {
             ))}
           </div>
         ) : (
-          <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1 shrink-0">
+          <span className="text-xs text-emerald-400 font-bold flex items-center gap-1 shrink-0">
             <ThumbsUp className="w-2.5 h-2.5 fill-emerald-400" /> Voted!
           </span>
         )}

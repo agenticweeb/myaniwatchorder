@@ -72,10 +72,10 @@ export function BeyondHorizon({ currentDNA, currentSlug, currentName }: BeyondHo
                 {twin.name}
               </h3>
               <div className="flex items-center justify-between">
-                <span className="text-[10px] text-chrono-text-dim uppercase tracking-wider">
+                <span className="text-xs text-chrono-text-dim uppercase tracking-wider">
                   Topology Match
                 </span>
-                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
                   {Math.round(twin.similarity * 100)}% Similar
                 </span>
               </div>

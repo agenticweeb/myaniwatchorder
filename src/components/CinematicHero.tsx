@@ -48,7 +48,7 @@ export function CinematicHero({ guideCount, fillerCount }: { guideCount?: number
           className="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b0b13]/80 p-6 sm:p-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
         >
           <div className="space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-mono text-chrono-text-muted">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-mono text-chrono-text-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-chrono-primary" aria-hidden="true" />
               <span>CURATED WATCH ORDERS &amp; FILLER MAPS</span>
             </div>
@@ -102,7 +102,7 @@ export function CinematicHero({ guideCount, fillerCount }: { guideCount?: number
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-chrono-text-dim tabular-data">
+                  <span className="font-mono text-xs uppercase tracking-wider text-chrono-text-dim tabular-data">
                     {code} · {label}
                   </span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-chrono-text-dim opacity-0 group-hover:opacity-100 group-hover:text-chrono-primary transition-all" />

@@ -167,7 +167,7 @@ export function ProgressSync() {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-4 z-[120] max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-xl border border-amber-400/40 bg-zinc-950 px-4 py-3 text-xs font-semibold text-amber-200 shadow-2xl"
+      className="fixed bottom-24 left-4 md:bottom-4 z-[120] max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-xl border border-amber-400/40 bg-zinc-950 px-4 py-3 text-sm font-semibold text-amber-200 shadow-2xl"
     >
       {syncError}
     </div>

@@ -22,7 +22,7 @@ export function PassportClient({ fillerRows }: { fillerRows: FillerRowLite[] }) 
         ].map(([v, l]) => (
           <div key={String(l)} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
             <div className="text-2xl font-black text-white">{v}</div>
-            <div className="mt-1 text-[11px] font-bold uppercase tracking-wider text-zinc-400">{l}</div>
+            <div className="mt-1 text-xs font-bold uppercase tracking-wider text-zinc-400">{l}</div>
           </div>
         ))}
       </section>
@@ -61,7 +61,7 @@ export function PassportClient({ fillerRows }: { fillerRows: FillerRowLite[] }) 
                   <img src={s.coverImage} alt="" className="h-24 w-16 rounded-lg object-cover" />
                 ) : <div className="flex h-24 w-16 items-center justify-center rounded-lg bg-zinc-900 text-2xl" aria-hidden>✦</div>}
                 <div className="min-w-0">
-                  <span className="rounded-full border border-amber-400/40 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-300">{KIND_LABEL[s.kind]}</span>
+                  <span className="rounded-full border border-amber-400/40 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-amber-300">{KIND_LABEL[s.kind]}</span>
                   <h3 className="mt-2 truncate font-black text-white">{s.title}</h3>
                   <p className="text-xs text-zinc-400">{s.total > 0 ? `${s.watched}/${s.total} episodes${s.pct !== null ? ` · ${s.pct}%` : ""}` : "On your watchlist"}</p>
                   {s.slug && <Link href={`/watch-order/${s.slug}`} className="mt-1 inline-block text-xs font-bold text-amber-300">Open guide →</Link>}

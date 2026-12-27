@@ -4,7 +4,7 @@ import { listChartYears } from "@/lib/charts/year-chart";
 import { chartYears } from "@/lib/dynamic-date";
 
 const tabClass = (active: boolean) =>
-  `inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold ${
+  `inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm font-bold ${
     active
       ? "border-amber-400/60 text-amber-300"
       : "border-white/15 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300"
@@ -28,7 +28,7 @@ export async function ChartTabs({ current }: { current: string }) {
   ];
   const currentIsArchive = archiveYears.some((y) => current === `/charts/${y}`);
   return (
-    <nav aria-label="Charts" className="flex flex-wrap items-center gap-2">
+    <nav aria-label="Charts" className="flex flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {tabs.map(([href, label]) => (
         <Link key={href} href={href} aria-current={href === current ? "page" : undefined}
           className={tabClass(href === current)}>
@@ -36,11 +36,11 @@ export async function ChartTabs({ current }: { current: string }) {
         </Link>
       ))}
       {archiveYears.length > 0 ? (
-        <details className="relative" open={currentIsArchive || undefined}>
+        <details className="relative shrink-0" open={currentIsArchive || undefined}>
           <summary className={`${tabClass(currentIsArchive)} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
             Archive {archiveYears[0]}–{archiveYears[archiveYears.length - 1]} ▾
           </summary>
-          <span className="mt-2 flex flex-wrap gap-2">
+          <span className="mt-2 flex flex-nowrap gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {archiveYears.map((y) => (
               <Link key={y} href={`/charts/${y}`}
                 aria-current={current === `/charts/${y}` ? "page" : undefined}

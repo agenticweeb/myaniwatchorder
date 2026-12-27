@@ -26,7 +26,7 @@ export default async function CharactersPage() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <ChartTabs current={"/charts/characters"} />
 
-      <h1 className="mt-8 text-4xl font-black text-white">Most Loved Characters</h1>
+      <h1 className="page-title mt-8 font-black text-white">Most Loved Characters</h1>
       <p className="mt-3 text-zinc-300">
         Not strongest. Not best written. Most claimed. AniList favourites,
         raw count — the popularity war every fandom actually fights.

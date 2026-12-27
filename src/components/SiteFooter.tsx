@@ -34,7 +34,7 @@ export function SiteFooter() {
   ];
   return (
     <footer className="relative z-10 border-t border-chrono-border/20 mt-16">
-      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 space-y-4">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 space-y-4">
         <nav aria-label="Site" className="flex flex-wrap gap-x-2 gap-y-1">
           {links.map((link) => (
             <Link

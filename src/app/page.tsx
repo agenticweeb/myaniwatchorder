@@ -5,7 +5,6 @@ import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 import { FILLER_LISTS } from "@/lib/seo/filler-lists";
 import { InteractiveSearch } from "@/components/InteractiveSearch";
 import { fetchCurrentlyAiring } from "@/app/actions";
-import { TopBanner } from "@/components/TopBanner";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { getBatchMediaImages } from "@/lib/anilist-client";
@@ -110,14 +109,17 @@ export default async function Page() {
     return suggestion; // Fallback to monogram if still missing
   });
 
+  const heroCovers = [...chartTop5, ...seasonPicks, ...startCold, ...airingRail]
+    .filter((e, i, arr) => e.coverImage && arr.findIndex((x) => x.anilistId === e.anilistId) === i)
+    .slice(0, 6);
+
   return (
     <main className="min-h-dvh relative flex flex-col">
       {/* Dismissible Brand Marquee Banner */}
-      <TopBanner guideCount={SEO_FRANCHISES.length} fillerCount={FILLER_LISTS.length} />
 
 
       {/* Primary Experience Container */}
-      <section className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
+      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12 sm:space-y-16">
         {/*
           Server-rendered front door (Batch 1): H1, clarity line, verifiable
           counts, and real guide links in the initial HTML, outside the
@@ -125,33 +127,38 @@ export default async function Page() {
           independently revertible — this block is purely additive.
           Kept compact so search stays in the first 360x640 viewport.
         */}
-        <div className="mx-auto w-full max-w-3xl">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Zero first or UBW first? We settle it.
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-chrono-text-muted">
-            Every tangled franchise, untangled: what to watch, in what order,
-            what to skip. {SEO_FRANCHISES.length} guides · {FILLER_LISTS.length} filler lists.
-            Watch-order guides &amp; filler lists only — no video streams.
-          </p>
-          <nav aria-label="Popular watch order guides" className="mt-4 flex flex-wrap gap-2.5">
-            {[
-              { label: "Fate watch order", href: "/watch-order/fate-series" },
-              { label: "Monogatari watch order", href: "/watch-order/monogatari-series" },
-              { label: "Naruto filler list", href: "/filler-list/naruto" },
-              { label: "One Piece filler list", href: "/filler-list/one-piece" },
-              { label: "Bleach filler list", href: "/filler-list/bleach" },
-              { label: "All guides", href: "/watch-order" },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-chrono-border/60 bg-white/5 px-4 text-sm font-semibold text-white hover:border-chrono-primary/50 transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+            <p className="eyebrow">Watch orders · filler lists · zero streams</p>
+            <h1 className="page-title mt-4 font-black leading-[0.98] tracking-tight text-[#f4efe6] sm:">
+              Zero first or UBW first? <span className="text-[#f5a623]">We settle it.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-chrono-text-muted sm:text-lg">
+              Every tangled franchise, untangled: what to watch, in what order,
+              what to skip. {SEO_FRANCHISES.length} guides · {FILLER_LISTS.length} filler lists —
+              settled with numbers, not vibes.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/watch-order/fate-series" className="btn-amber">Settle Fate first →</Link>
+              <Link href="/discover" className="btn-outline">Find tonight&apos;s show</Link>
+            </div>
+            <p className="mt-4 text-sm text-chrono-text-dim">
+              Popular: <Link href="/watch-order/monogatari-series" className="font-bold text-white underline underline-offset-4">Monogatari</Link>
+              {" · "}<Link href="/filler-list/naruto" className="font-bold text-white underline underline-offset-4">Naruto filler</Link>
+              {" · "}<Link href="/filler-list/one-piece" className="font-bold text-white underline underline-offset-4">One Piece filler</Link>
+            </p>
+          </div>
+          {heroCovers.length > 0 ? (
+            <ol aria-label="Trending covers" className="grid grid-cols-3 gap-3 sm:gap-4">
+              {heroCovers.map((entry, i) => (
+                <li key={entry.anilistId} className={`card-surface overflow-hidden ${i % 3 === 1 ? "translate-y-4" : ""}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={entry.coverImage ?? ""} alt={`${entry.title} cover`} loading={i < 3 ? "eager" : "lazy"} className="aspect-[3/4] w-full object-cover" />
+                  <p className="line-clamp-2 h-[2.5rem] overflow-hidden px-2.5 py-1.5 text-xs font-bold leading-snug text-white">{entry.title}</p>
+                </li>
+              ))}
+            </ol>
+          ) : null}
         </div>
         <ErrorBoundary>
           <Suspense fallback={<div className="h-48 w-full rounded-2xl skeleton" />}>
@@ -161,7 +168,7 @@ export default async function Page() {
       </section>
 
       {seasonPicks.length > 0 && (
-        <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-16 pt-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">
@@ -170,11 +177,11 @@ export default async function Page() {
               <h2 className="mt-1 text-2xl font-black text-white">{seasonInfo.label} {seasonInfo.seasonYear}: the season everyone will argue about</h2>
               <p className="mt-1 text-sm text-zinc-400">Most-wanted premieres, ranked by AniList list adds. Queue your catch-ups before episode 1 drops.</p>
             </div>
-            <Link href={`/season/${seasonInfo.slug}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">Full season →</Link>
+            <Link href={`/season/${seasonInfo.slug}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:border-[#f5a623] hover:text-[#f5a623]">Full season →</Link>
           </div>
           <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {seasonPicks.map((entry) => (
-              <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+              <li key={entry.anilistId} className="card-surface">
                 <Link href={`/season/${seasonInfo.slug}`} className="block">
                   {entry.coverImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -184,7 +191,7 @@ export default async function Page() {
                   )}
                 </Link>
                 <div className="p-3">
-                  <p className="text-xs font-black text-amber-400">#{entry.rank} most wanted</p>
+                  <p className="text-xs font-black text-zinc-300">#{entry.rank} most wanted</p>
                   <p className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-white">{entry.title}</p>
                 </div>
               </li>
@@ -201,7 +208,7 @@ export default async function Page() {
               </div>
               <ol className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-6">
                 {startCold.map((entry) => (
-                  <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                  <li key={entry.anilistId} className="card-surface">
                     <Link href="/start-cold" className="block">
                       {entry.coverImage ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -211,8 +218,8 @@ export default async function Page() {
                       )}
                     </Link>
                     <div className="p-2.5">
-                      <p className="text-[11px] font-black text-amber-400">{entry.score ?? "—"}%</p>
-                      <p className="line-clamp-2 text-xs font-bold leading-snug text-white">{entry.title}</p>
+                      <p className="text-xs font-black text-zinc-300">{entry.score ?? "—"}%</p>
+                      <p className="line-clamp-2 text-sm font-bold leading-snug text-white">{entry.title}</p>
                     </div>
                   </li>
                 ))}
@@ -244,16 +251,16 @@ export default async function Page() {
 
 
       {(newsItems.length > 0 || chartTop5.length > 0) && (
-        <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12 space-y-10">
+        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-14 border-t border-white/10">
           {newsItems.length > 0 && (
             <div>
               <div className="flex items-end justify-between gap-4">
-                <h2 className="text-2xl font-black text-white">🔥 Anime news, fresh off the wire</h2>
-                <Link href="/news" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">All news →</Link>
+                <h2 className="text-2xl font-black text-white">Anime news, fresh off the wire</h2>
+                <Link href="/news" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:border-[#f5a623] hover:text-[#f5a623]">All news →</Link>
               </div>
               <div className="mt-5 grid gap-5 sm:grid-cols-3">
                 {newsItems.map((item) => (
-                  <article key={item.id} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] hover:border-amber-400/40 transition-colors">
+                  <article key={item.id} className="card-surface">
                     <Link href="/news" className="block">
                       {item.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -265,12 +272,12 @@ export default async function Page() {
                       )}
                     </Link>
                     <div className="p-4">
-                      <p className="text-[11px] font-black uppercase tracking-wide text-amber-400">
+                      <p className="text-xs font-black uppercase tracking-wide text-zinc-300">
                         {CATEGORY_LABELS[item.category] ?? "News"} · {relativeTime(item.publishedAt)}
                       </p>
                       <a href={item.url} target="_blank" rel="noopener noreferrer"
                          className="mt-1 block font-bold leading-snug text-white hover:text-amber-300">{item.title}</a>
-                      <p className="mt-2 text-sm font-bold text-amber-300">{fanTake(item)}</p>
+                      <p className="mt-2 text-sm font-bold text-zinc-200">{fanTake(item)}</p>
                       <p className="mt-1 text-xs text-zinc-500">via {item.source}</p>
                     </div>
                   </article>
@@ -281,12 +288,12 @@ export default async function Page() {
           {chartTop5.length > 0 && (
             <div>
               <div className="flex items-end justify-between gap-4">
-                <h2 className="text-2xl font-black text-white">📊 Best Anime of {chartYear} — Top 5</h2>
-                <Link href={`/charts/${chartYear}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">Full chart →</Link>
+                <h2 className="text-2xl font-black text-white">Best Anime of {chartYear} — Top 5</h2>
+                <Link href={`/charts/${chartYear}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:border-[#f5a623] hover:text-[#f5a623]">Full chart →</Link>
               </div>
               <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-5">
                 {chartTop5.map((entry) => (
-                  <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                  <li key={entry.anilistId} className="card-surface">
                     <Link href={`/charts/${chartYear}`} className="block">
                       {entry.coverImage ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -296,7 +303,7 @@ export default async function Page() {
                       )}
                     </Link>
                     <div className="p-3">
-                      <p className="text-xs font-black text-amber-400">#{entry.rank} · {entry.score ?? "—"}%</p>
+                      <p className="text-xs font-black text-zinc-300">#{entry.rank} · {entry.score ?? "—"}%</p>
                       <p className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-white">{entry.title}</p>
                     </div>
                   </li>
@@ -308,14 +315,14 @@ export default async function Page() {
       )}
 
 
-      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12" aria-label="Airing soon">
-        <h2 className="text-2xl font-black text-white">📺 Dropping next</h2>
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-14 border-t border-white/10" aria-label="Airing soon">
+        <h2 className="text-2xl font-black text-white">Dropping next</h2>
         <p className="mt-1 text-sm text-zinc-400">Next episodes on the clock, from our daily AniList snapshot. Miss one and the group chat spoils it.</p>
         {airingRail.length > 0 ? (
           <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {airingRail.map((entry) => {
               return (
-                <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                <li key={entry.anilistId} className="card-surface">
                   {entry.coverImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[16/10] w-full object-cover" />
@@ -323,7 +330,7 @@ export default async function Page() {
                     <div aria-hidden className="flex aspect-[16/10] w-full items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{entry.title.slice(0, 1)}</div>
                   )}
                   <div className="p-3">
-                    <p className="text-xs font-black text-amber-400">Ep {entry.episode} · in {entry.countdown}</p>
+                    <p className="text-xs font-black text-zinc-300">Ep {entry.episode} · in {entry.countdown}</p>
                     <p className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-white">{entry.title}</p>
                   </div>
                 </li>
@@ -331,34 +338,30 @@ export default async function Page() {
             })}
           </ol>
         ) : (
-          <p className="mt-5 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+          <p className="mt-5 rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200">
             Collecting airing times — the next daily snapshot carries episode
             countdowns, and this rail fills itself. No fake timers meanwhile.
           </p>
         )}
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 pb-4">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-4">
         <Link href="/charts/filler-hall-of-shame" className="block rounded-2xl border border-red-400/40 bg-red-400/10 px-5 py-4 hover:border-red-400/70 transition-colors">
           <span className="text-lg font-black text-white">🏆 Filler Hall of Shame</span>
           <span className="mt-1 block text-sm text-zinc-300">{(() => { const top = buildFillerShameTable().ranked[0]; return top ? `${top.franchiseName} is ${top.fillerPct}% filler.` : "Filler, ranked."; })()} Which anime wastes the most of your life? Ranked, with hours saved.</span>
         </Link>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 pb-4" aria-label="Daily filler games">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-4" aria-label="Daily filler games">
         <FillerRoulette pool={roulettePool()} daily={dailyCursedArc()} />
-        <Link href="/play" className="mt-4 block rounded-2xl border border-amber-400/40 bg-amber-400/10 px-5 py-4 hover:border-amber-400/70 transition-colors">
+        <Link href="/play" className="mt-4 block rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-amber-400/70 transition-colors">
           <span className="text-lg font-black text-white">🗑️ Guess the Filler % — today&apos;s game</span>
           <span className="mt-1 block text-sm text-zinc-300">Five guesses, higher/lower, real arc-map numbers. Conan is 47.7% — can you call today&apos;s board? Streak stays on your device.</span>
         </Link>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 pb-4">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Link href="/start-cold" className="block rounded-2xl border border-amber-400/40 bg-amber-400/10 px-5 py-4 hover:border-amber-400/70 transition-colors">
-            <span className="text-lg font-black text-white">🧊 Start cold tonight</span>
-            <span className="mt-1 block text-sm text-zinc-300">Zero homework picks by genre. Episode 1 is the beginning.</span>
-          </Link>
           <Link href="/charts/time-cost" className="block rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-amber-400/60 transition-colors">
             <span className="text-lg font-black text-white">⏱️ What will it cost your life?</span>
             <span className="mt-1 block text-sm text-zinc-300">Catch-up hours per franchise, filler already cut.</span>
@@ -371,95 +374,6 @@ export default async function Page() {
       <HowItWorks />
 
       {/* Fully Informative Footer System */}
-      <footer className="border-t border-chrono-border/20 bg-chrono-surface/20 py-10 backdrop-blur-md mt-auto">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="space-y-3">
-            <span className="font-extrabold text-sm tracking-tight text-white block">
-              Browse Guides
-            </span>
-            <p className="text-xs text-[#a8a3b8] leading-relaxed max-w-xs">
-              Fate routes, Monogatari orders, One Piece filler — settled with numbers, not vibes. No account needed to track progress.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-xs font-bold text-[#a8a3b8] uppercase tracking-wider mb-3">
-              Guides &amp; Tools
-            </h2>
-            <ul className="space-y-2 text-xs text-[#a8a3b8]">
-              <li>
-                <Link
-                  href={`/season/${getCurrentSeasonSlug()}`}
-                  className="hover:text-chrono-primary transition-colors font-semibold text-white"
-                >
-                  This Season&apos;s Anime — Watch Orders
-                </Link>
-              </li>
-              <li>
-                <Link href="/watch-order" className="hover:text-chrono-primary transition-colors">
-                  All {SEO_FRANCHISES.length} Anime Watch Orders
-                </Link>
-              </li>
-              <li>
-                <Link href="/filler-list" className="hover:text-chrono-primary transition-colors">
-                  {FILLER_LISTS.length} Anime Filler Lists
-                </Link>
-              </li>
-              <li>
-                <Link href="/methodology" className="hover:text-chrono-primary transition-colors">
-                  How our watch orders are built
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/agenticweeb/myaniwatchorder"
-                  className="hover:text-chrono-primary transition-colors"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub Repository
-                </a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-xs font-bold text-[#a8a3b8] uppercase tracking-wider mb-3">
-              Popular Franchises
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {[
-                { label: "Fate Series", href: "/watch-order/fate-series" },
-                { label: "Monogatari", href: "/watch-order/monogatari-series" },
-                { label: "Naruto Filler", href: "/filler-list/naruto" },
-                { label: "One Piece Filler", href: "/filler-list/one-piece" },
-                { label: "Bleach Filler", href: "/filler-list/bleach" },
-                { label: "Gundam UC", href: "/watch-order/gundam-uc" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="inline-flex min-h-[44px] items-center text-xs bg-white/5 px-3.5 rounded-full border border-chrono-border/60 text-[#a8a3b8] hover:text-white hover:border-chrono-primary/40 transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-chrono-border/10 text-center space-y-2 select-none">
-          <div className="flex items-center justify-center gap-4 text-[11px] font-semibold">
-            <Link href="/privacy" className="text-[#a8a3b8] hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <span className="text-chrono-border" aria-hidden="true">·</span>
-            <Link href="/terms" className="text-[#a8a3b8] hover:text-white transition-colors">
-              Terms of Service
-            </Link>
-          </div>
-          <p className="text-[10px] text-chrono-text-dim">
-            © {new Date().getFullYear()} MyAniWatchOrder • Watch-order guides &amp; filler lists only — no video streams.
-          </p>
-        </div>
-      </footer>
     </main>
   );
 }

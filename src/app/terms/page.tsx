@@ -51,10 +51,10 @@ export default function TermsPage() {
       </div>
 
       <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 py-12 sm:py-16">
-        <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-chrono-primary">
+        <span className="text-xs font-bold uppercase tracking-[0.25em] text-chrono-primary">
           Legal
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-2">
+        <h1 className="page-title sm: font-extrabold tracking-tight text-white mt-2">
           Terms of Service
         </h1>
         <p className="text-xs text-chrono-text-dim mt-2">
@@ -65,7 +65,7 @@ export default function TermsPage() {
           {SECTIONS.map((section, i) => (
             <section key={section.title} className="glass-card rounded-2xl border border-chrono-border/20 p-6">
               <h2 className="text-base font-bold text-white flex items-center gap-3">
-                <span className="text-[11px] font-mono text-chrono-primary/70">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-xs font-mono text-chrono-primary/70">{String(i + 1).padStart(2, "0")}</span>
                 {section.title}
               </h2>
               <p className="text-sm text-chrono-text-muted leading-relaxed mt-3">

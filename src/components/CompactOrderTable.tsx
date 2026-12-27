@@ -66,7 +66,7 @@ export function CompactOrderTable({
       </div>
       <div className="overflow-x-auto rounded-2xl border border-chrono-border/30 bg-chrono-surface/30">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-[10px] uppercase tracking-wider text-chrono-text-dim">
+          <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-xs uppercase tracking-wider text-chrono-text-dim">
             <tr>
               <th className="px-3 py-2.5">#</th>
               <th className="px-3 py-2.5">Title</th>
@@ -109,7 +109,7 @@ export function CompactOrderTable({
                     <>
                       {entry.note}
                       {entry.arcRanges ? (
-                        <span className="block mt-1 text-[11px] text-chrono-text-muted">
+                        <span className="block mt-1 text-xs text-chrono-text-muted">
                           Arcs: {entry.arcRanges}
                         </span>
                       ) : null}

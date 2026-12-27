@@ -12,7 +12,7 @@ export function TopBanner({ guideCount, fillerCount }: { guideCount: number; fil
   if (dismissed) return null;
 
   return (
-    <div className="w-full bg-[#090910] border-b border-white/[0.07] py-1.5 px-4 flex items-center justify-between gap-3 text-[11px] relative z-[100]">
+    <div className="w-full bg-[#090910] border-b border-white/[0.07] py-1.5 px-4 flex items-center justify-between gap-3 text-xs relative z-[100]">
       <div className="max-w-7xl mx-auto w-full flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
@@ -22,7 +22,7 @@ export function TopBanner({ guideCount, fillerCount }: { guideCount: number; fil
           </p>
           <Link
             href="/filler-list"
-            className="hidden md:inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-mono text-chrono-primary hover:bg-white/[0.08] transition-colors shrink-0"
+            className="hidden md:inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-mono text-chrono-primary hover:bg-white/[0.08] transition-colors shrink-0"
           >
             Filler Lists →
           </Link>

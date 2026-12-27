@@ -35,7 +35,7 @@ export function DashboardDiscoverSection({
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-chrono-primary">
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-chrono-primary">
                 <Sparkles className="h-3.5 w-3.5" /> Personalized for you
               </p>
               <h2 className="mt-1 text-xl font-black text-white">
@@ -43,11 +43,11 @@ export function DashboardDiscoverSection({
               </h2>
               {topGenres.length > 0 && (
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] text-chrono-text-dim">Your top genres:</span>
+                  <span className="text-xs text-chrono-text-dim">Your top genres:</span>
                   {topGenres.map((genre) => (
                     <span
                       key={genre}
-                      className="rounded-full border border-chrono-primary/30 bg-chrono-primary/10 px-2.5 py-0.5 text-[10px] font-bold text-chrono-primary"
+                      className="rounded-full border border-chrono-primary/30 bg-chrono-primary/10 px-2.5 py-0.5 text-xs font-bold text-chrono-primary"
                     >
                       {genre}
                     </span>
@@ -81,7 +81,7 @@ export function DashboardDiscoverSection({
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     {rec.score ? (
-                      <span className="absolute bottom-2 left-2 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                      <span className="absolute bottom-2 left-2 rounded-full bg-black/75 px-2 py-0.5 text-xs font-bold text-amber-300">
                         ★ {rec.score.toFixed(1)}
                       </span>
                     ) : null}
@@ -90,7 +90,7 @@ export function DashboardDiscoverSection({
                     <p className="text-xs font-bold text-white group-hover:text-chrono-primary truncate">
                       {rec.title}
                     </p>
-                    <p className="text-[10px] text-chrono-text-dim mt-0.5">
+                    <p className="text-xs text-chrono-text-dim mt-0.5">
                       {rec.type || "TV"} · {rec.episodes ? `${rec.episodes} eps` : "Ongoing"}
                     </p>
                   </div>
@@ -106,7 +106,7 @@ export function DashboardDiscoverSection({
         <section className="space-y-4">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-rose-400">
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-rose-400">
                 <Flame className="h-3.5 w-3.5" /> Live seasonal tracker
               </p>
               <h2 className="mt-1 text-xl font-black text-white">Airing this week</h2>
@@ -147,7 +147,7 @@ export function DashboardDiscoverSection({
                     <p className="truncate text-sm font-bold text-white group-hover:text-chrono-primary">
                       {show.title}
                     </p>
-                    <p className="mt-1 flex items-center gap-2 text-[11px] text-chrono-text-dim">
+                    <p className="mt-1 flex items-center gap-2 text-xs text-chrono-text-dim">
                       <span className="inline-flex items-center gap-1 text-rose-300 font-semibold">
                         <Tv className="h-3 w-3" /> {countdown}
                       </span>

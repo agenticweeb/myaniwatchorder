@@ -146,7 +146,7 @@ export function PreferencePanel({
           <Route className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-chrono-primary">Build your route</p>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-chrono-primary">Build your route</p>
           <h2 className="mt-1 text-lg font-extrabold tracking-tight text-white">How do you want to watch?</h2>
           <p className="mt-1 text-xs leading-relaxed text-chrono-text-dim">
             Tune the route, skips, and pace. The anime entries themselves stay grounded in the franchise data.
@@ -157,14 +157,14 @@ export function PreferencePanel({
       <div className="rounded-2xl border border-chrono-primary/25 bg-chrono-primary/[0.07] p-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.18em] text-chrono-primary">Your route at a glance</p>
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-chrono-primary">Your route at a glance</p>
             <p className="mt-1 text-xs text-chrono-text-dim">You can change any of these before generating.</p>
           </div>
-          <span className="hidden rounded-full bg-white/5 px-2.5 py-1 text-[10px] font-bold text-chrono-text-dim sm:inline-flex">Live preview</span>
+          <span className="hidden rounded-full bg-white/5 px-2.5 py-1 text-xs font-bold text-chrono-text-dim sm:inline-flex">Live preview</span>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           {[activePath, activeSkip, activePace].map((label) => (
-            <span key={label} className="rounded-full border border-chrono-border/35 bg-black/15 px-2.5 py-1.5 text-[11px] font-bold text-white">
+            <span key={label} className="rounded-full border border-chrono-border/35 bg-black/15 px-2.5 py-1.5 text-xs font-bold text-white">
               {label}
             </span>
           ))}
@@ -177,7 +177,7 @@ export function PreferencePanel({
           <label className="flex items-center gap-2 text-sm font-medium text-chrono-text-muted">
             <Clock className="w-4 h-4 text-chrono-primary" />
             Watch pace
-            <span className="text-[10px] font-normal text-chrono-text-dim ml-1">
+            <span className="text-xs font-normal text-chrono-text-dim ml-1">
               · choose time or episodes
             </span>
           </label>
@@ -220,7 +220,7 @@ export function PreferencePanel({
                   {opt.value === "binge" ? <Zap className="w-3.5 h-3.5" /> : <Clock className="w-3.5 h-3.5 opacity-70" />}
                   {opt.label}
                 </span>
-                <span className={cn("text-[11px]", preferences.timeBudget === opt.value ? "text-white/70" : "text-chrono-text-dim")}>
+                <span className={cn("text-xs", preferences.timeBudget === opt.value ? "text-white/70" : "text-chrono-text-dim")}>
                   {opt.desc}
                 </span>
               </button>
@@ -245,7 +245,7 @@ export function PreferencePanel({
                   <Hash className="w-3.5 h-3.5" />
                   {eps}
                 </span>
-                <span className="text-[10px] text-chrono-text-dim font-medium mt-0.5">
+                <span className="text-xs text-chrono-text-dim font-medium mt-0.5">
                   {eps === 1 ? "ep / day" : "eps / day"}
                 </span>
               </button>
@@ -260,7 +260,7 @@ export function PreferencePanel({
           <label className="flex items-center gap-2 text-sm font-medium text-chrono-text-muted">
             <CalendarDays className="w-4 h-4 text-chrono-primary" />
             Custom weekly schedule
-            <span className="text-[10px] font-normal text-chrono-text-dim ml-1">
+            <span className="text-xs font-normal text-chrono-text-dim ml-1">
               · overrides watch pace when enabled
             </span>
           </label>
@@ -289,7 +289,7 @@ export function PreferencePanel({
 
         {preferences.customSchedule?.enabled && (
           <div className="mt-4 p-4 rounded-xl border border-chrono-border/30 bg-chrono-surface/30 space-y-3.5 animate-slide-up">
-            <p className="text-[11px] text-chrono-text-dim leading-relaxed">
+            <p className="text-xs text-chrono-text-dim leading-relaxed">
               Configure exactly which days of the week you can watch anime, and during what specific hours. MyAniWatchOrder will dynamically calculate your completion timeline.
             </p>
 
@@ -326,7 +326,7 @@ export function PreferencePanel({
 
                     {daySched.enabled && (
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="text-chrono-text-dim text-[11px]">Watch from</span>
+                        <span className="text-chrono-text-dim text-xs">Watch from</span>
                         <input
                           type="time"
                           value={daySched.startTime}
@@ -342,7 +342,7 @@ export function PreferencePanel({
                           }}
                           className="bg-chrono-surface border border-chrono-border/50 text-chrono-text rounded px-2 py-1 focus:ring-1 focus:ring-chrono-primary font-medium"
                         />
-                        <span className="text-chrono-text-dim text-[11px]">to</span>
+                        <span className="text-chrono-text-dim text-xs">to</span>
                         <input
                           type="time"
                           value={daySched.endTime}
@@ -390,7 +390,7 @@ export function PreferencePanel({
               )}
             >
               <div className="font-medium text-sm">{opt.label}</div>
-              <div className="text-[11px] mt-1 leading-snug opacity-80">
+              <div className="text-xs mt-1 leading-snug opacity-80">
                 {opt.description}
               </div>
             </button>
@@ -420,7 +420,7 @@ export function PreferencePanel({
               )}
             >
               <div className="font-medium text-sm">{opt.label}</div>
-              <div className="text-[11px] mt-1 leading-snug opacity-80">
+              <div className="text-xs mt-1 leading-snug opacity-80">
                 {opt.description}
               </div>
             </button>

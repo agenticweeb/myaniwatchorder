@@ -126,7 +126,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
                 </div>
               )}
               <div>
-                <span className="text-[10px] font-black tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-2.5 py-1 rounded-md">
+                <span className="text-xs font-black tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-2.5 py-1 rounded-md">
                   Time-Saved Receipt
                 </span>
                 <h2 className="text-3xl font-extrabold text-white mt-2 tracking-tight">
@@ -144,9 +144,9 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
 
             {/* Prominent Corner Watermark */}
             <div className="text-right flex flex-col items-end">
-              <span className="text-[10px] font-bold tracking-wider text-zinc-500 uppercase">Curated by</span>
+              <span className="text-xs font-bold tracking-wider text-zinc-500 uppercase">Curated by</span>
               <span className="text-sm font-black text-indigo-400 uppercase tracking-widest mt-0.5">@WatchOrderHQ</span>
-              <span className="text-[10px] text-zinc-500 tracking-wider font-semibold mt-0.5">aniwatchorder.cc</span>
+              <span className="text-xs text-zinc-500 tracking-wider font-semibold mt-0.5">aniwatchorder.cc</span>
             </div>
           </div>
 
@@ -207,7 +207,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className={cn(
-                        "text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider",
+                        "text-xs font-bold px-1.5 py-0.5 rounded uppercase tracking-wider",
                         e.tier === "essential" && "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
                         e.tier === "recommended" && "bg-blue-500/10 text-blue-400 border border-blue-500/20",
                         e.tier === "optional" && "bg-amber-500/10 text-amber-400 border border-amber-500/20",
@@ -215,7 +215,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
                       )}>
                         {e.tier || "essential"}
                       </span>
-                      <span className="text-[9px] text-zinc-400 bg-zinc-800/60 px-1.5 py-0.5 rounded font-bold uppercase border border-zinc-700/40">
+                      <span className="text-xs text-zinc-400 bg-zinc-800/60 px-1.5 py-0.5 rounded font-bold uppercase border border-zinc-700/40">
                         {e.type || e.format || "TV"}
                       </span>
                     </div>
@@ -224,7 +224,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
                       {e.title}
                     </h4>
 
-                    <p className="text-[11px] text-zinc-400 mt-0.5">
+                    <p className="text-xs text-zinc-400 mt-0.5">
                       {isMovie ? "Movie" : `${e.episodeCount || 12} episodes`} · {e.durationMinutes || 24}m per ep {e.year ? `· ${e.year}` : ""}
                     </p>
                   </div>
@@ -237,7 +237,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
                 <p className="text-xs font-semibold text-zinc-400">
                   + {remainingCount} more entries in this custom watch path
                 </p>
-                <p className="text-[10px] text-zinc-500 mt-0.5">
+                <p className="text-xs text-zinc-500 mt-0.5">
                   Explore full dynamic flowchart, skipping rules & notes at <span className="text-indigo-400 font-bold">aniwatchorder.cc</span>
                 </p>
               </div>
@@ -254,8 +254,8 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
             </div>
 
             <div className="text-right max-w-[420px]">
-              <span className="text-[10px] text-zinc-500 block uppercase font-bold tracking-wider">This exact path + progress</span>
-              <span className="text-[11px] font-semibold text-indigo-300 break-all">
+              <span className="text-xs text-zinc-500 block uppercase font-bold tracking-wider">This exact path + progress</span>
+              <span className="text-xs font-semibold text-indigo-300 break-all">
                 {shareUrl || "aniwatchorder.cc"}
               </span>
             </div>

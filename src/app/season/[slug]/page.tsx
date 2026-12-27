@@ -85,7 +85,7 @@ export default async function SeasonPage({ params }: Props) {
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-chrono-primary">
             {isCurrent ? "Currently Airing" : "Archive"}
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-2">
+          <h1 className="page-title sm: font-extrabold tracking-tight text-white mt-2">
             {seasonName} {parsed.seasonYear} Anime — Watch Orders
           </h1>
           <p className="text-chrono-text-muted text-sm mt-3 max-w-2xl leading-relaxed">
@@ -128,14 +128,14 @@ export default async function SeasonPage({ params }: Props) {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                   <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between">
                     {show.score ? (
-                      <span className="flex items-center gap-1 text-[11px] font-bold text-white">
+                      <span className="flex items-center gap-1 text-xs font-bold text-white">
                         <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                         {(show.score / 10).toFixed(1)}
                       </span>
                     ) : (
                       <span />
                     )}
-                    <span className="text-[10px] font-bold text-white/70 uppercase">
+                    <span className="text-xs font-bold text-white/70 uppercase">
                       {show.format}
                     </span>
                   </div>
@@ -144,12 +144,12 @@ export default async function SeasonPage({ params }: Props) {
                   <h3 className="text-sm font-bold text-white group-hover:text-chrono-primary transition-colors line-clamp-2 leading-tight">
                     {show.title}
                   </h3>
-                  <p className="text-[11px] text-chrono-text-dim line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-chrono-text-dim line-clamp-2 leading-relaxed">
                     {show.description}
                   </p>
                   <div className="flex items-center gap-1.5 pt-1">
                     <Tv className="w-3 h-3 text-chrono-primary" />
-                    <span className="text-[11px] font-bold text-chrono-primary">
+                    <span className="text-xs font-bold text-chrono-primary">
                       Get Watch Order
                     </span>
                   </div>

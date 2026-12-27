@@ -47,7 +47,7 @@ export function CollapsibleArc({ arc, children, defaultOpen = false }: Collapsib
           </motion.div>
           <div className="min-w-0">
             <h4 className="font-bold text-white text-sm truncate">{arc.name}</h4>
-            <div className="flex items-center gap-2 text-[10px] text-chrono-text-dim mt-0.5">
+            <div className="flex items-center gap-2 text-xs text-chrono-text-dim mt-0.5">
               <span>{arc.entries.length} titles</span>
               <span>•</span>
               <span>{totalEps} eps</span>

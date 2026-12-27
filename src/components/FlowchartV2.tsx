@@ -653,7 +653,7 @@ export default function FlowchartV2({
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                   {data.franchise}
                 </h2>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-chrono-primary/20 text-violet-200 border border-violet-500/30 uppercase tracking-wider">
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-chrono-primary/20 text-violet-200 border border-violet-500/30 uppercase tracking-wider">
                   {data.classification.replace(/_/g, " ")}
                 </span>
               </div>
@@ -662,7 +662,7 @@ export default function FlowchartV2({
                 {data.summary}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2 text-[11px] text-chrono-text-dim">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-chrono-text-dim">
                 <span className="inline-flex items-center gap-2 rounded-full border border-chrono-border/60 bg-white/5 px-3 py-1.5 text-chrono-text">
                   <Sparkles className="w-3.5 h-3.5 text-chrono-primary" />
                   {data.classification.replace(/_/g, " ")}
@@ -685,7 +685,7 @@ export default function FlowchartV2({
               </div>
               <p
                 className={cn(
-                  "text-[11px] max-w-3xl leading-relaxed mb-1",
+                  "text-xs max-w-3xl leading-relaxed mb-1",
                   data.aiProvider !== "deterministic-fallback" && data.confidence >= 70
                     ? "text-emerald-400/80"
                     : "text-amber-300/80"
@@ -732,7 +732,7 @@ export default function FlowchartV2({
               <div className="flex flex-col sm:flex-row sm:items-end gap-4 pt-4 mt-2 border-t border-white/5">
                 {/* Finish Date & Pace */}
                 <div className="flex-1">
-                  <p className="text-[10px] font-bold text-chrono-text-dim uppercase tracking-wider mb-1">Estimated Finish</p>
+                  <p className="text-xs font-bold text-chrono-text-dim uppercase tracking-wider mb-1">Estimated Finish</p>
                   <div className="flex items-baseline gap-2">
                     <span className="text-xl sm:text-2xl font-extrabold text-white">
                       {formattedFinishDate}
@@ -749,7 +749,7 @@ export default function FlowchartV2({
                         key={p} 
                         onClick={() => setLiveTimeBudget(p)}
                         className={cn(
-                          "px-2.5 py-1 text-[10px] font-bold rounded-md border transition-all cursor-pointer capitalize",
+                          "px-2.5 py-1 text-xs font-bold rounded-md border transition-all cursor-pointer capitalize",
                           liveTimeBudget === p 
                             ? "bg-chrono-primary border-chrono-primary text-white" 
                             : "border-chrono-border text-chrono-text-dim hover:bg-white/5"
@@ -779,7 +779,7 @@ export default function FlowchartV2({
                     </button>
                   </div>
                   <div className="w-full sm:w-40">
-                    <div className="flex justify-between text-[11px] text-chrono-text-muted mb-1">
+                    <div className="flex justify-between text-xs text-chrono-text-muted mb-1">
                       <span>Progress</span>
                       <span>{completionRate}%</span>
                     </div>
@@ -813,7 +813,7 @@ export default function FlowchartV2({
       {/* Path picker */}
       {data.paths.length > 1 && (
         <div className="space-y-2">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-chrono-text-dim font-bold px-1">
+          <p className="text-xs uppercase tracking-[0.18em] text-chrono-text-dim font-bold px-1">
             Choose a path
           </p>
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -835,7 +835,7 @@ export default function FlowchartV2({
                     {path.isRecommended && (
                       <span
                         className={cn(
-                          "text-[9px] font-bold px-1.5 py-0.5 rounded-full",
+                          "text-xs font-bold px-1.5 py-0.5 rounded-full",
                           isActive
                             ? "bg-chrono-primary/30 text-white"
                             : "bg-violet-500/20 text-violet-300"
@@ -855,7 +855,7 @@ export default function FlowchartV2({
                   </span>
                   <span
                     className={cn(
-                      "text-[10px] mt-0.5 font-bold",
+                      "text-xs mt-0.5 font-bold",
                       isActive ? "text-chrono-primary" : "text-zinc-600"
                     )}
                   >
@@ -928,7 +928,7 @@ export default function FlowchartV2({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] text-chrono-text-dim font-mono">
+                        <span className="text-xs text-chrono-text-dim font-mono">
                           {String(gIdx + 1).padStart(2, "0")}
                         </span>
                         <h3 className="font-bold text-white text-[15px]">
@@ -945,7 +945,7 @@ export default function FlowchartV2({
                       <div className="text-xs font-bold text-white">
                         {groupVisibleEntries.length} titles
                       </div>
-                      <div className="text-[10px] text-zinc-500 font-mono">
+                      <div className="text-xs text-zinc-500 font-mono">
                         {groupVisibleTime}
                       </div>
                     </div>
@@ -1287,37 +1287,37 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                   <div className="w-12 h-12 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
                     <MessageCircle className="w-5 h-5 text-green-400" />
                   </div>
-                  <span className="text-[11px] text-chrono-text-dim font-medium">WhatsApp</span>
+                  <span className="text-xs text-chrono-text-dim font-medium">WhatsApp</span>
                 </button>
                 <button onClick={() => shareToPlatform('twitter')} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
                   <div className="w-12 h-12 rounded-full bg-sky-500/10 border border-sky-500/20 flex items-center justify-center group-hover:bg-sky-500/20 transition-colors">
                     <Twitter className="w-5 h-5 text-sky-400" />
                   </div>
-                  <span className="text-[11px] text-chrono-text-dim font-medium">X / Twitter</span>
+                  <span className="text-xs text-chrono-text-dim font-medium">X / Twitter</span>
                 </button>
                 <button onClick={() => shareToPlatform('facebook')} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
                   <div className="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
                     <Facebook className="w-5 h-5 text-blue-400" />
                   </div>
-                  <span className="text-[11px] text-chrono-text-dim font-medium">Facebook</span>
+                  <span className="text-xs text-chrono-text-dim font-medium">Facebook</span>
                 </button>
                 <button onClick={() => shareToPlatform('telegram')} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
                   <div className="w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
                     <Send className="w-5 h-5 text-cyan-400" />
                   </div>
-                  <span className="text-[11px] text-chrono-text-dim font-medium">Telegram</span>
+                  <span className="text-xs text-chrono-text-dim font-medium">Telegram</span>
                 </button>
                 <button onClick={() => shareToPlatform('email')} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
                   <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
                     <Mail className="w-5 h-5 text-amber-400" />
                   </div>
-                  <span className="text-[11px] text-chrono-text-dim font-medium">Email</span>
+                  <span className="text-xs text-chrono-text-dim font-medium">Email</span>
                 </button>
                 <button onClick={handleCopyLink} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
                   <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${linkCopied ? 'bg-emerald-500/20 border border-emerald-500/30' : 'bg-violet-500/10 border border-violet-500/20 group-hover:bg-violet-500/20'}`}>
                     {linkCopied ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5 text-violet-400" />}
                   </div>
-                  <span className="text-[11px] text-chrono-text-dim font-medium">{linkCopied ? 'Copied!' : 'Copy Link'}</span>
+                  <span className="text-xs text-chrono-text-dim font-medium">{linkCopied ? 'Copied!' : 'Copy Link'}</span>
                 </button>
               </div>
               <button
@@ -1413,7 +1413,7 @@ function StudioFlagBadge({ flag }: { flag: string }) {
           else openTooltip();
         }}
       >
-        <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded-full cursor-pointer touch-manipulation">
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded-full cursor-pointer touch-manipulation">
           <AlertTriangle className="w-3 h-3" /> Studio Change
         </span>
       </div>
@@ -1482,7 +1482,7 @@ function EntryNode({
       {/* Node Dot with pulsing active glows */}
       <div
         className={cn(
-          "absolute left-4 sm:left-6 top-6 w-4 h-4 rounded-full border-2 z-10 flex items-center justify-center text-[8px] font-bold transition-all duration-300",
+          "absolute left-4 sm:left-6 top-6 w-4 h-4 rounded-full border-2 z-10 flex items-center justify-center text-xs font-bold transition-all duration-300",
           tier.shadow,
           isWatched
             ? "bg-chrono-success border-chrono-success text-white"
@@ -1534,7 +1534,7 @@ function EntryNode({
             <div className="absolute top-1 left-1">
               <span
                 className={cn(
-                  "text-[8px] font-bold px-1.5 py-0.5 rounded border backdrop-blur-md",
+                  "text-xs font-bold px-1.5 py-0.5 rounded border backdrop-blur-md",
                   tier.badge
                 )}
               >
@@ -1545,21 +1545,21 @@ function EntryNode({
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10px] text-zinc-400 bg-zinc-800/80 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+              <span className="text-xs text-zinc-400 bg-zinc-800/80 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
                 <FormatIcon className="w-3 h-3" /> {entry.format}
               </span>
               {airing && (
-                <span className="text-[10px] font-semibold text-rose-300 bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 rounded-full animate-pulse">
+                <span className="text-xs font-semibold text-rose-300 bg-rose-500/15 border border-rose-500/30 px-2 py-0.5 rounded-full animate-pulse">
                   {entry.status === "Upcoming" ? "UPCOMING" : "AIRING"}
                 </span>
               )}
               {entry.arcName && (
-                <span className="text-[10px] text-violet-300 bg-violet-500/10 px-2 py-0.5 rounded-full">
+                <span className="text-xs text-violet-300 bg-violet-500/10 px-2 py-0.5 rounded-full">
                   {entry.arcName}
                 </span>
               )}
               {entry.episodeRange && (
-                <span className="text-[10px] font-mono text-zinc-300 bg-zinc-800 px-1.5 py-0.5 rounded">
+                <span className="text-xs font-mono text-zinc-300 bg-zinc-800 px-1.5 py-0.5 rounded">
                   Eps {entry.episodeRange}
                 </span>
               )}
@@ -1576,7 +1576,7 @@ function EntryNode({
             {/* Visceral Tier Reason Pill */}
             {entry.tier !== "essential" && (
               <div className={cn(
-                "mt-1.5 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full w-fit",
+                "mt-1.5 text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full w-fit",
                 entry.tier === "recommended" && "bg-sky-500/10 text-sky-400 border border-sky-500/20",
                 entry.tier === "optional" && "bg-amber-500/10 text-amber-400 border border-amber-500/20",
                 entry.tier === "skip" && "bg-red-500/10 text-red-400 border border-red-500/20"
@@ -1725,7 +1725,7 @@ function EntryNode({
                               </span>
                               <span
                                 className={cn(
-                                  "px-1.5 py-0.5 rounded text-[10px] font-medium shrink-0",
+                                  "px-1.5 py-0.5 rounded text-xs font-medium shrink-0",
                                   r.type === "canon" || r.type === "none"
                                     ? "bg-emerald-500/20 text-emerald-300"
                                     : String(r.type).includes("filler")
@@ -1765,7 +1765,7 @@ function EntryNode({
                           {entry.genres.map((g) => (
                             <span
                               key={g}
-                              className="text-[11px] px-2 py-0.5 bg-zinc-800 text-zinc-400 rounded-full border border-zinc-700"
+                              className="text-xs px-2 py-0.5 bg-zinc-800 text-zinc-400 rounded-full border border-zinc-700"
                             >
                               {g}
                             </span>
@@ -1782,7 +1782,7 @@ function EntryNode({
                           {entry.watchIf.map((t) => (
                             <span
                               key={t}
-                              className="text-[11px] px-2 py-0.5 bg-violet-500/10 text-violet-300 rounded-full border border-violet-500/20"
+                              className="text-xs px-2 py-0.5 bg-violet-500/10 text-violet-300 rounded-full border border-violet-500/20"
                             >
                               {t}
                             </span>
