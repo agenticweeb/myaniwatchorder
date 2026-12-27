@@ -4,6 +4,7 @@ import {
   getPreviousSeasonSlug,
 } from "@/lib/anilist/get-season-anime";
 import { seasonLinks } from "@/lib/seo/internal-links";
+import { primaryChartYear } from "@/lib/dynamic-date";
 
 /**
  * Server-rendered internal-link cluster on every page: indexes, current
@@ -16,7 +17,8 @@ export function SiteFooter() {
   const links = [
     { href: "/watch-order", label: "All watch order guides" },
     { href: "/filler-list", label: "All filler lists" },
-    { href: "/charts/2026", label: "Best anime of 2026" },
+    { href: `/charts/${primaryChartYear()}`, label: `Best anime of ${primaryChartYear()}` },
+    { href: "/discover", label: "Discover anime by mood" },
     { href: "/charts/filler-hall-of-shame", label: "Filler Hall of Shame" },
     { href: "/news", label: "Anime news" },
     ...seasons,

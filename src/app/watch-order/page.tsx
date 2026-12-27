@@ -1,3 +1,4 @@
+import { calendarYear } from "@/lib/dynamic-date";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Compass, Layers } from "lucide-react";
@@ -8,7 +9,7 @@ import { SuggestionImage } from "@/components/SuggestionImage";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 
 export const metadata: Metadata = {
-  title: "All Anime Watch Order Guides (2026)",
+  title: `All Anime Watch Order Guides (${calendarYear()})`,
   description:
     "Spoiler-safe watch order guides for Fate, Monogatari, Gundam, One Piece, Naruto, Bleach, Steins;Gate, and 30 more franchises — with filler skip tiers.",
   alternates: { canonical: `${siteUrl}/watch-order` },

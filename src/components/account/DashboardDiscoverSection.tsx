@@ -56,7 +56,7 @@ export function DashboardDiscoverSection({
               )}
             </div>
             <Link
-              href="/?tab=discover"
+              href="/discover"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-chrono-primary hover:text-white"
             >
               Open Discovery Library <ArrowRight className="h-3.5 w-3.5" />

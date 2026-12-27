@@ -5,11 +5,12 @@ const args = process.argv.slice(2);
 const dry = args.includes("--dry-run");
 const get = (k, d = "") => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 
+const year = Number(get("--year", String(new Date().getUTCFullYear())));
 const text = args.includes("--test")
-  ? "Re:ZERO Season 4 sits at 90% and Frieren only ranks 4th.\n\nBest Anime of 2026 so far, AniList scores, popularity floor applied. Full chart + watch orders: https://aniwatchorder.cc/charts/2026\n\nWhich ranking starts a fight? 👇"
+  ? `Best Anime of ${year} so far, AniList scores, popularity floor applied. Full chart + watch orders: https://aniwatchorder.cc/charts/${year}\n\nWhich ranking starts a fight? 👇`
   : get("--text");
-const imageUrl = get("--image-url", "https://aniwatchorder.cc/api/chart-card?year=2026&view=top-rated");
-const alt = get("--alt", "Best Anime of 2026 chart card from aniwatchorder.cc");
+const imageUrl = get("--image-url", `https://aniwatchorder.cc/api/chart-card?year=${year}&view=top-rated`);
+const alt = get("--alt", `Best Anime of ${year} chart card from aniwatchorder.cc`);
 if (!text) { console.error("Missing --text or --test"); process.exit(1); }
 if ([...text].length > 300) { console.error(`Text too long: ${[...text].length}/300`); process.exit(1); }
 

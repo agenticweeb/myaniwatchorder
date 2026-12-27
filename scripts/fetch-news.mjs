@@ -32,12 +32,20 @@ function tag(block, name) {
   return m ? stripHtml(m[1]) : "";
 }
 export function categorize(title, summary = "") {
+  // Mirror of classifyNews in src/lib/news.ts. Bare "Season 2" != renewal:
+  // finale previews, manga-chapter guides, streaming notices stay "other".
   const t = `${title} ${summary}`.toLowerCase();
   if (/\b(delay|delayed|postpon|hiatus|pushed back)\b/.test(t)) return "delay";
-  if (/\b(trailer|teaser|promo video|promotional video|pv\b|key visual)\b/.test(t)) return "trailer";
-  if (/\b(season \d|second season|third season|fourth season|renew|sequel|returns|new season)\b/.test(t)) return "renewal";
+  if (/\b(what chapter|where to start the manga|manga chapter|finale (scene|preview)|wraps up|concludes serialization)\b/.test(t)) return "other";
+  const seasonRef = "(?:season \\d+|\\d+(?:st|nd|rd|th) season|second season|third season|fourth season|fifth season|new season|final season|sequel|part \\d+)";
+  if (/\b(trailer|teaser|promo video|promotional video|pv\b|key visual|preview video|special video)\b/.test(t)
+      && !new RegExp(`\\b${seasonRef}\\b[^.]*\\bannounced\\b`).test(t)) return "trailer";
+  if (new RegExp(`\\b${seasonRef}\\b[^.]*\\b(announced|announces|confirmed|greenlit|ordered|coming|revealed)\\b`).test(t)
+      || new RegExp(`\\b(gets|receives|announces|reveals)\\b[^.]*\\b${seasonRef}\\b`).test(t)
+      || /\b(renewed|renewal|returns for (a )?(new|another)|sequel (announced|confirmed|greenlit))\b/.test(t)) return "renewal";
   if (/\b(record|best-selling|highest|million copies|box office|breaks)\b/.test(t)) return "record";
-  if (/\b(announc|reveals|adaptation|greenlit|premiere|debut|casts|joins cast)\b/.test(t)) return "announcement";
+  if (/\b(licens\w*|collab\w*|illustration)\b/.test(t) && !/\b(adaptation|greenlit)\b/.test(t)) return "other";
+  if (/\b(announc\w*|adaptation|greenlit|premiere|debut|casts|joins cast|gets anime|anime adaptation)\b/.test(t)) return "announcement";
   return "other";
 }
 export function extractImage(block) {

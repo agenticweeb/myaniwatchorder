@@ -15,7 +15,7 @@ export function GenerationHistorySection({ history }: { history: HistoryEntry[] 
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-chrono-primary">Your map room</p>
           <h2 className="mt-1 flex items-center gap-2 text-xl font-black text-white"><History className="h-5 w-5 text-chrono-primary" /> Recent watch orders</h2>
         </div>
-        <Link href="/?tab=discover" className="hidden items-center gap-1.5 text-xs font-bold text-chrono-text-muted hover:text-white sm:flex">Find another <Compass className="h-3.5 w-3.5" /></Link>
+        <Link href="/discover" className="hidden items-center gap-1.5 text-xs font-bold text-chrono-text-muted hover:text-white sm:flex">Find another <Compass className="h-3.5 w-3.5" /></Link>
       </div>
       {history.length === 0 ? (
         <div className="glass-card rounded-2xl border border-dashed border-chrono-border/50 p-6 text-sm text-chrono-text-muted">Your recent generated routes will appear here. Start with any franchise — the engine will handle the confusing parts.</div>

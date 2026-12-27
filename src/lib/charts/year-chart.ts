@@ -54,6 +54,8 @@ export interface ChartEntry {
   /** Hidden gems: score percentile minus popularity percentile. */
   divergence?: number;
   genres: string[];
+  season?: string | null;
+  seasonYear?: number | null;
 }
 
 export interface Snapshot {
@@ -78,6 +80,8 @@ export interface YearChart {
     hiddenGems: ChartEntry[];
   };
   risersNotice: string | null;
+  /** Full snapshot pool (not just view top-20s) for Discover lanes. */
+  entries: ChartEntry[];
 }
 
 export function parseChartYear(raw: string | null | undefined): number | null {
@@ -120,6 +124,8 @@ function toEntry(item: SnapshotItem, rank: number, extra?: Partial<ChartEntry>):
     format: item.format ?? "TV",
     coverImage: item.coverImage?.large ?? "",
     genres: item.genres ?? [],
+    season: item.season ?? null,
+    seasonYear: item.seasonYear ?? null,
     ...extra,
   };
 }
@@ -326,6 +332,7 @@ export function buildYearChart(
       hiddenGems: rankHiddenGems(items),
     },
     risersNotice: risers.notice,
+    entries: rankMostPopular(items, items.length),
   };
 }
 

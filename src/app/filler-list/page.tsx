@@ -1,3 +1,4 @@
+import { calendarYear } from "@/lib/dynamic-date";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Layers } from "lucide-react";
@@ -6,7 +7,7 @@ import { FILLER_LISTS } from "@/lib/seo/filler-lists";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 
 export const metadata: Metadata = {
-  title: "Anime Filler Lists & Canon Episode Guides (2026)",
+  title: `Anime Filler Lists & Canon Episode Guides (${calendarYear()})`,
   description:
     "Episode-by-episode filler lists for One Piece, Naruto, Naruto Shippuden, Bleach, Dragon Ball, Gintama, Fairy Tail, and Detective Conan — checked against AnimeFillerList.",
   alternates: { canonical: `${siteUrl}/filler-list` },

@@ -133,7 +133,7 @@ export default async function AccountPage() {
             <ArrowLeft className="w-4 h-4" /> Back to finder
           </Link>
           <div className="flex items-center gap-2">
-            <Link href="/?tab=discover" className="inline-flex items-center gap-2 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-xs font-bold text-chrono-primary hover:bg-chrono-primary/20 transition-colors">
+            <Link href="/discover" className="inline-flex items-center gap-2 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-xs font-bold text-chrono-primary hover:bg-chrono-primary/20 transition-colors">
               <Compass className="w-3.5 h-3.5" /> Discover anime
             </Link>
             <AccountSignOutButton />

@@ -68,12 +68,12 @@ test("barPercent is leader-relative and safe", () => {
   assert.equal(barPercent(0, 100), 0);
 });
 
-test("seed JSON is honest collecting state, zero fabricated rows", () => {
+test("people JSON is honest: collecting seed OR real snapshot rows", () => {
   for (const file of ["data/characters.json", "data/studios.json"]) {
     const parsed = JSON.parse(readFileSync(file, "utf8"));
-    assert.equal(parsed.generatedAt, null, file);
-    assert.equal(parsed.count, 0, file);
-    assert.deepEqual(parsed.items, [], file);
+    assert.equal(parsed.count, parsed.items.length, file);
+    if (parsed.count === 0) assert.equal(parsed.generatedAt, null, file);
+    else assert.ok(parsed.generatedAt && parsed.source === "anilist", file);
   }
 });
 
