@@ -9,7 +9,7 @@ export function EditorialGuideSection({ guide }: { guide: EditorialGuide }) {
       aria-labelledby="editorial-guide-title"
     >
       <div className="rounded-3xl border border-chrono-primary/20 bg-chrono-primary/[0.06] p-6 sm:p-8">
-        <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-chrono-primary">
+        <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-chrono-primary">
           <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
           {guide.eyebrow}
         </div>

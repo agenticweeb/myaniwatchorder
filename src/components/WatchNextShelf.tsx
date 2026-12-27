@@ -62,7 +62,7 @@ export function WatchNextShelf({ sourceAnilistId, sourceTitle, onSelect }: Props
           <h2 className="bg-gradient-to-r from-violet-400 to-fuchsia-500 bg-clip-text text-base font-extrabold tracking-tight text-transparent sm:text-lg">
             Because you generated {sourceTitle}
           </h2>
-          <p className="mt-0.5 text-[11px] text-chrono-text-dim">
+          <p className="mt-0.5 text-xs text-chrono-text-dim">
             AniList&apos;s crowd-sourced &quot;people who liked this also liked&quot;
           </p>
         </div>

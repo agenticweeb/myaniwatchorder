@@ -85,7 +85,7 @@ export function OffYourUsualPathShelf({ onSelect }: Props) {
           <h2 className="bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-base font-extrabold tracking-tight text-transparent sm:text-lg">
             Off Your Usual Path
           </h2>
-          <p className="mt-0.5 text-[11px] text-chrono-text-dim">
+          <p className="mt-0.5 text-xs text-chrono-text-dim">
             You&apos;ve explored {explored.join(", ")} — try {unexplored.join(", ")}
           </p>
         </div>

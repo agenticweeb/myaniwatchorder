@@ -56,8 +56,8 @@ function ChartSection({
   metric?: "favourites" | "trending" | "divergence";
 }) {
   return (
-    <section id={id} className="mt-12 scroll-mt-20 sm:scroll-mt-[124px]">
-      <h2 className="text-2xl font-black text-white">{title}</h2>
+    <section id={id} className="mt-14 scroll-mt-20 sm:scroll-mt-[124px]">
+      <h2 className="section-title">{title}</h2>
       <p className="mt-1 text-sm text-zinc-400">{blurb}</p>
       {notice ? (
         <p className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
@@ -73,7 +73,7 @@ function ChartSection({
         {entries.map((entry) => (
           <li
             key={`${id}-${entry.anilistId}`}
-            className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl px-3 py-3 transition hover:bg-white/[0.03]"
           >
             <span className="w-8 text-lg font-black text-zinc-300">{entry.rank}</span>
             {entry.coverImage ? (
@@ -86,7 +86,7 @@ function ChartSection({
               </span>
             )}
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-bold text-white">{entry.title}</span>
+              <span className="line-clamp-2 text-sm font-bold leading-snug text-white sm:text-base">{entry.title}</span>
               <span className="block text-xs text-zinc-400">
                 {entry.format} · score {entry.score ?? "—"} ·{" "}
                 {entry.popularity.toLocaleString()} on AniList lists
@@ -132,9 +132,9 @@ export default async function YearChartPage({
   const isArchive = year < new Date().getUTCFullYear();
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6">
       <ChartTabs current={`/charts/${year}`} />
-      <h1 className="mt-8 text-4xl font-black text-white">Best Anime of {year}</h1>
+      <h1 className="page-title mt-8 font-black tracking-tight text-[#f4efe6] sm:">Best Anime of {year}</h1>
       <p className="mt-3 text-zinc-300">
         The {year} fights, settled with numbers: highest rated, most wanted,
         start-cold standouts, hidden gems. Top rated needs at least{" "}
@@ -157,9 +157,8 @@ export default async function YearChartPage({
           this page — no fake numbers in the meantime.
         </p>
       ) : null}
-      <div className="mt-6"><ShareBar title={`Best Anime of ${year} — ranked, argued, settled`} url={`https://aniwatchorder.cc/charts/${year}`} pinImage={`https://aniwatchorder.cc/api/chart-card?year=${year}&view=top-rated&size=pin`} /></div>
       <nav aria-label="Chart views"
-        className="relative z-40 sm:sticky sm:top-16 -mx-4 mt-8 flex h-[52px] flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap border-y border-white/10 bg-black/90 px-4 backdrop-blur sm:-mx-6 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        className="relative z-40 sm:sticky sm:top-[72px] mt-8 flex h-[52px] flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap rounded-2xl border border-white/10 bg-black/90 px-4 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {[[ "#top-rated", "Top Rated"], ["#most-popular", "Most Popular"], ["#non-sequel", "Non-Sequel"], ["#most-favourited", "Most Favourited"], ...(isArchive ? [] : [["#trending", "Trending"]]), ["#hidden-gems", "Hidden Gems"], ...(isArchive ? [] : [["#risers", "Risers"]])].map(([href, label]) => (
           <a key={href} href={href}
              className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">
@@ -173,8 +172,8 @@ export default async function YearChartPage({
             <div key={entry.anilistId} className="text-center">
               {entry.coverImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={entry.coverImage} alt={`${entry.title} cover`}
-                     className={`mx-auto w-full rounded-2xl object-cover ${i === 1 ? "aspect-[3/4.4] ring-2 ring-amber-400" : "aspect-[3/4]"}`} />
+                <img loading="lazy" decoding="async" src={entry.coverImage} alt={`${entry.title} cover`}
+                     className={`mx-auto block w-full rounded-2xl bg-[#141318] object-cover ${i === 1 ? "aspect-[3/4.4] ring-2 ring-amber-400" : "aspect-[3/4]"}`} />
               ) : null}
               <p className="mt-3 text-2xl">{["🥈", "🥇", "🥉"][i]}</p>
               <p className="mt-1 line-clamp-2 text-sm font-black text-white sm:text-base">{entry.title}</p>

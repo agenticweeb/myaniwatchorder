@@ -34,7 +34,7 @@ export default function WatchlistPage() {
   return (
     <main className="min-h-dvh">
       <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
-        <h1 className="text-3xl font-extrabold text-white sm:text-4xl">Your Watchlist</h1>
+        <h1 className="page-title font-extrabold text-white sm:">Your Watchlist</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-chrono-text-muted">
           Saved on this device. Sign in and it syncs to your account across
           devices. Watch-order guides &amp; filler lists only — no video streams.

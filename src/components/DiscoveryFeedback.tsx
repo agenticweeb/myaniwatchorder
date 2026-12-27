@@ -19,13 +19,13 @@ export function DiscoveryFeedback({ onChoose }: DiscoveryFeedbackProps) {
         <div className="flex items-start gap-3">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-chrono-primary/15 text-chrono-primary"><MessageSquare className="h-4 w-4" /></div>
           <div>
-            <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-chrono-primary"><Sparkles className="h-3 w-3" /> Shape what comes next</p>
+            <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.16em] text-chrono-primary"><Sparkles className="h-3 w-3" /> Shape what comes next</p>
             <h2 id="discovery-feedback-title" className="mt-1 text-sm font-bold text-white">What would make discovery more useful?</h2>
-            <p className="mt-1 text-[11px] text-chrono-text-dim">These are ideas, not promises. Tell us which one would actually help you.</p>
+            <p className="mt-1 text-xs text-chrono-text-dim">These are ideas, not promises. Tell us which one would actually help you.</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-2 sm:justify-end">
-          {OPTIONS.map((option) => <button key={option.label} type="button" onClick={() => onChoose(option.value)} className="rounded-full border border-chrono-border/40 bg-black/10 px-3 py-1.5 text-[11px] font-bold text-chrono-text-muted transition-colors hover:border-chrono-primary/50 hover:text-white">{option.label}</button>)}
+          {OPTIONS.map((option) => <button key={option.label} type="button" onClick={() => onChoose(option.value)} className="rounded-full border border-chrono-border/40 bg-black/10 px-3 py-1.5 text-xs font-bold text-chrono-text-muted transition-colors hover:border-chrono-primary/50 hover:text-white">{option.label}</button>)}
         </div>
       </div>
     </section>

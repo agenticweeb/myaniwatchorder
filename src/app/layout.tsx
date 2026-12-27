@@ -6,6 +6,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { ProgressSync } from "@/components/ProgressSync";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -139,7 +140,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark antialiased`}>
-      <body className="bg-background text-foreground min-h-dvh relative overflow-x-hidden font-sans selection:bg-chrono-primary/30 selection:text-white">
+      <body className="bg-background text-foreground min-h-dvh relative pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 overflow-x-hidden font-sans selection:bg-chrono-primary/30 selection:text-white">
         {/* Feed autodiscovery: explicit link because page-level
             alternates.canonical overrides layout alternates.types in
             Next metadata merging, so metadata alone never renders. */}
@@ -149,8 +150,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <div className="fixed inset-0 kinetic-grid pointer-events-none z-0" aria-hidden="true" />
-        <div className="fixed top-[-15%] left-[-10%] w-[55vw] h-[55vw] max-w-[640px] rounded-full bg-chrono-primary/10 blur-[120px] pointer-events-none z-0" aria-hidden="true" />
-        <div className="fixed bottom-[-15%] right-[-10%] w-[50vw] h-[50vw] max-w-[560px] rounded-full bg-chrono-accent/5 blur-[110px] pointer-events-none z-0" aria-hidden="true" />
+        <div className="hidden sm:block fixed top-[-15%] left-[-10%] w-[55vw] h-[55vw] max-w-[640px] rounded-full bg-chrono-primary/10 blur-[120px] pointer-events-none z-0" aria-hidden="true" />
+        <div className="hidden sm:block fixed bottom-[-15%] right-[-10%] w-[50vw] h-[50vw] max-w-[560px] rounded-full bg-chrono-accent/5 blur-[110px] pointer-events-none z-0" aria-hidden="true" />
         
         <div className="relative z-10">
           <NuqsAdapter>
@@ -159,6 +160,7 @@ export default function RootLayout({
               <SiteHeader />
               {children}
               <SiteFooter />
+              <MobileBottomNav />
             </Providers>
           </NuqsAdapter>
         </div>

@@ -26,7 +26,7 @@ export default async function StudiosPage() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <ChartTabs current={"/charts/studios"} />
 
-      <h1 className="mt-8 text-4xl font-black text-white">Studio Wars</h1>
+      <h1 className="page-title mt-8 font-black text-white">Studio Wars</h1>
       <p className="mt-3 text-zinc-300">
         Every fandom has a studio it would die for and one it blames for
         everything. Ranked by AniList favourites, with the avg of top-scored titles

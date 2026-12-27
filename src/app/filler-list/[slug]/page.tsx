@@ -117,7 +117,7 @@ export default async function FillerListPage({
           <p className="text-xs font-black uppercase tracking-[0.22em] text-chrono-primary">
             Arc &amp; filler breakdown · Updated {arcMap.updatedAt}
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h1 className="page-title sm: font-extrabold tracking-tight text-white">
             {skippableEpisodes > 0
               ? `${arcMap.franchiseName} Filler List & Canon Guide`
               : `${arcMap.franchiseName} Arc & Episode Guide`}
@@ -147,7 +147,7 @@ export default async function FillerListPage({
               <div className="text-xl font-black text-white">
                 {hasOngoingRange ? `${totalEpisodes}+` : totalEpisodes}
               </div>
-              <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
+              <div className="text-xs uppercase tracking-wider text-chrono-text-dim mt-1">
                 Mapped Episodes
               </div>
             </div>
@@ -157,7 +157,7 @@ export default async function FillerListPage({
                   <div className="text-xl font-black text-emerald-400">
                     {totalEpisodes - skippableEpisodes}
                   </div>
-                  <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
+                  <div className="text-xs uppercase tracking-wider text-chrono-text-dim mt-1">
                     Core / Recommended
                   </div>
                 </div>
@@ -165,7 +165,7 @@ export default async function FillerListPage({
                   <div className="text-xl font-black text-rose-400">
                     {skippableEpisodes} ({fillerPct}%)
                   </div>
-                  <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
+                  <div className="text-xs uppercase tracking-wider text-chrono-text-dim mt-1">
                     Skippable Filler
                   </div>
                 </div>
@@ -176,7 +176,7 @@ export default async function FillerListPage({
                   <div className="text-xl font-black text-emerald-400">
                     {sortedArcs.length}
                   </div>
-                  <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
+                  <div className="text-xs uppercase tracking-wider text-chrono-text-dim mt-1">
                     Story Arcs
                   </div>
                 </div>
@@ -184,7 +184,7 @@ export default async function FillerListPage({
                   <div className="text-sm sm:text-base font-black text-chrono-primary pt-1">
                     Arc Landmarks
                   </div>
-                  <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim mt-1">
+                  <div className="text-xs uppercase tracking-wider text-chrono-text-dim mt-1">
                     Saga-Level Map
                   </div>
                 </div>
@@ -217,7 +217,7 @@ export default async function FillerListPage({
           </p>
           <div className="overflow-x-auto rounded-2xl border border-chrono-border/30 bg-chrono-surface/35">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-[10px] uppercase tracking-wider text-chrono-text-dim">
+              <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-xs uppercase tracking-wider text-chrono-text-dim">
                 <tr>
                   <th className="px-4 py-3">#</th>
                   <th className="px-4 py-3">Arc</th>
@@ -245,15 +245,15 @@ export default async function FillerListPage({
                       <td className="px-4 py-3 font-mono text-chrono-text-muted min-w-[115px]">{rangeLabel}</td>
                       <td className="px-4 py-3">
                         {status === "skippable" ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 text-[10px] font-bold uppercase text-rose-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 text-xs font-bold uppercase text-rose-300">
                             <SkipForward className="w-3 h-3" /> Filler / Skip
                           </span>
                         ) : status === "recommended" ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/15 border border-sky-500/30 px-2.5 py-0.5 text-[10px] font-bold uppercase text-sky-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/15 border border-sky-500/30 px-2.5 py-0.5 text-xs font-bold uppercase text-sky-300">
                             Recommended
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-bold uppercase text-emerald-300">
                             <CheckCircle2 className="w-3 h-3" /> Canon
                           </span>
                         )}

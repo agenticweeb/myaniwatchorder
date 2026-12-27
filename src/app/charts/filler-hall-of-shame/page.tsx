@@ -45,11 +45,11 @@ function rowHref(row: FillerShameRow): string {
 
 function VerifiedLabel({ row }: { row: FillerShameRow }) {
   return row.verified ? (
-    <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
+    <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-xs font-bold text-emerald-300">
       verified through ep {row.verifiedThrough?.toLocaleString()}
     </span>
   ) : (
-    <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-bold text-zinc-400">
+    <span className="rounded-full border border-white/15 px-2 py-0.5 text-xs font-bold text-zinc-400">
       fan-mapped, not source-checked
     </span>
   );
@@ -81,7 +81,7 @@ export default function FillerHallOfShamePage() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <ChartTabs current={"/charts/filler-hall-of-shame"} />
 
-      <h1 className="mt-8 text-4xl font-black text-white">Filler Hall of Shame</h1>
+      <h1 className="page-title mt-8 font-black text-white">Filler Hall of Shame</h1>
       <p className="mt-3 text-zinc-300">
         Some shows pad. Some shows commit crimes. We ran the filler math on
         every curated arc map we ship: skip the filler across all{" "}
@@ -191,7 +191,7 @@ export default function FillerHallOfShamePage() {
               </span>
               <span className="text-right">
                 <span className="block text-xl font-black text-red-400">{arc.eps} eps</span>
-                <span className="block text-[11px] text-zinc-500">{arc.hours}h of your life</span>
+                <span className="block text-xs text-zinc-500">{arc.hours}h of your life</span>
               </span>
             </li>
           ))}

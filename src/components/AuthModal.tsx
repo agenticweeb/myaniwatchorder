@@ -254,7 +254,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
           {/* Divider */}
           <div className="my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-white/10" />
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
               or
             </span>
             <div className="h-px flex-1 bg-white/10" />
@@ -270,7 +270,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
               <button
                 type="button"
                 onClick={() => { setStatus("idle"); setSuccessMsg(null); setMode("login"); }}
-                className="mt-2 text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                className="mt-2 text-xs font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
               >
                 Back to Login
               </button>
@@ -279,7 +279,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
             /* Email/Password Form */
             <form onSubmit={handleSubmit} className="space-y-3" noValidate>
               <div className="space-y-1.5">
-                <label htmlFor={emailFieldId} className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
+                <label htmlFor={emailFieldId} className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
                   Email
                 </label>
                 <input
@@ -300,14 +300,14 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
               {mode !== "forgot" && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label htmlFor={passwordFieldId} className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">
+                    <label htmlFor={passwordFieldId} className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
                       Password
                     </label>
                     {mode === "login" && (
                       <button
                         type="button"
                         onClick={() => { setMode("forgot"); setErrorMsg(null); setStatus("idle"); }}
-                        className="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                        className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
                       >
                         Forgot password?
                       </button>
@@ -350,7 +350,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
                     onChange={(e) => setAgreedToTerms(e.target.checked)}
                     className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-indigo-500"
                   />
-                  <span className="text-[11px] text-zinc-400 leading-relaxed">
+                  <span className="text-xs text-zinc-400 leading-relaxed">
                     I agree to the{" "}
                     <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold">
                       Terms of Service

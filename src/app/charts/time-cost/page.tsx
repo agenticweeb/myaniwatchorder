@@ -38,7 +38,7 @@ export default function TimeCostPage() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <ChartTabs current={"/charts/time-cost"} />
 
-      <h1 className="mt-8 text-4xl font-black text-white">⏱️ What will it cost your life?</h1>
+      <h1 className="page-title mt-8 font-black text-white">⏱️ What will it cost your life?</h1>
       <p className="mt-3 text-zinc-300">
         Episode counts lie. Hours do not. This is the shortest honest path to
         &ldquo;caught up&rdquo; for every franchise we map — skippable filler
@@ -76,15 +76,15 @@ export default function TimeCostPage() {
                 >
                   {row.franchiseName}
                 </Link>
-                <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[11px] font-bold text-amber-300">
+                <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-xs font-bold text-amber-300">
                   {row.verdict}
                 </span>
                 {row.verified ? (
-                  <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
+                  <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-xs font-bold text-emerald-300">
                     verified through ep {row.verifiedThrough?.toLocaleString()}
                   </span>
                 ) : (
-                  <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-bold text-zinc-400">
+                  <span className="rounded-full border border-white/15 px-2 py-0.5 text-xs font-bold text-zinc-400">
                     fan-mapped estimate
                   </span>
                 )}
@@ -102,7 +102,7 @@ export default function TimeCostPage() {
             </span>
             <span className="text-right">
               <span className="block text-2xl font-black text-amber-400">{row.shortestHours.toLocaleString()}h</span>
-              <span className="block text-[11px] text-zinc-500">shortest path</span>
+              <span className="block text-xs text-zinc-500">shortest path</span>
             </span>
           </li>
         ))}
@@ -133,7 +133,7 @@ export default function TimeCostPage() {
                 </span>
                 <span className="text-right">
                   <span className="block text-2xl font-black text-zinc-300">{row.fullHours.toLocaleString()}h</span>
-                  <span className="block text-[11px] text-zinc-500">full mapped run</span>
+                  <span className="block text-xs text-zinc-500">full mapped run</span>
                 </span>
               </li>
             ))}

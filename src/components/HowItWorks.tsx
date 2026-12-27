@@ -10,7 +10,7 @@ export function HowItWorks() {
     <section id="how-it-works" className="w-full max-w-5xl mx-auto px-4 sm:px-6 pb-16">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-chrono-primary">
+          <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-chrono-primary">
             How fans use it
           </span>
           <h2 className="mt-1.5 text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-3xl">
@@ -51,7 +51,7 @@ export function HowItWorks() {
               <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-sky-400">
                 <Route className="h-4 w-4" />
               </div>
-              <span className="font-mono text-[11px] text-chrono-text-dim tabular-data">STEP 02</span>
+              <span className="font-mono text-xs text-chrono-text-dim tabular-data">STEP 02</span>
             </div>
             <div>
               <h3 className="text-sm font-bold text-white">Skip filler, keep the reveals</h3>
@@ -66,7 +66,7 @@ export function HowItWorks() {
               <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-emerald-400">
                 <CheckCircle2 className="h-4 w-4" />
               </div>
-              <span className="font-mono text-[11px] text-chrono-text-dim tabular-data">STEP 03</span>
+              <span className="font-mono text-xs text-chrono-text-dim tabular-data">STEP 03</span>
             </div>
             <div>
               <h3 className="text-sm font-bold text-white">Know your finish date</h3>

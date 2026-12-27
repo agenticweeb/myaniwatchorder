@@ -171,7 +171,7 @@ export function HeaderActions() {
                   <span className="text-[#a8a3b8] group-hover:text-white transition-colors shrink-0">{s.icon}</span>
                   <span className="min-w-0">
                     <span className="block text-xs font-bold text-white">{s.name}</span>
-                    <span className="block text-[10px] text-chrono-text-dim truncate">{s.handle}</span>
+                    <span className="block text-xs text-chrono-text-dim truncate">{s.handle}</span>
                   </span>
                 </a>
               ))}
@@ -214,7 +214,7 @@ export function HeaderActions() {
       </div>
 
       {/* Mobile Layout — ChronoCompanion removed (was covering the hamburger) */}
-      <div className="lg:hidden flex items-center gap-2">
+      <div className="md:hidden flex items-center gap-2">
         {user ? (
           <Link
             href="/account"
@@ -243,7 +243,7 @@ export function HeaderActions() {
 
       {/* Mobile Dropdown Menu — solid background + high z-index so page tabs never bleed through */}
       {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-full right-2 mt-2 w-56 bg-zinc-950 border border-chrono-border/50 rounded-2xl shadow-2xl p-2 space-y-1 z-[110]">
+        <div className="md:hidden absolute top-full right-2 mt-2 w-56 bg-zinc-950 border border-chrono-border/50 rounded-2xl shadow-2xl p-2 space-y-1 z-[110]">
           <Link
             href="/discover"
             onClick={() => setMobileMenuOpen(false)}
@@ -313,7 +313,7 @@ export function HeaderActions() {
 
           {/* Socials — flat, one tap each */}
           <div className="pt-2 mt-1 border-t border-chrono-border/20">
-            <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-chrono-text-dim">Socials</p>
+            <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wider text-chrono-text-dim">Socials</p>
             {SOCIALS.map((s) => (
               <a
                 key={s.name}
@@ -347,7 +347,7 @@ export function HeaderActions() {
       {notice && (
         <div
           role="alert"
-          className={`fixed top-16 right-4 z-[120] max-w-sm rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl flex items-center justify-between gap-3 ${
+          className={`fixed top-20 right-4 z-[120] max-w-sm rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl flex items-center justify-between gap-3 ${
             notice.tone === "error"
               ? "border-rose-500/40 bg-zinc-950 text-rose-300"
               : "border-emerald-500/40 bg-zinc-950 text-emerald-300"

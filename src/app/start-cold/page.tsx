@@ -57,7 +57,7 @@ export default async function StartColdPage({
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
       <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Zero homework</p>
-      <h1 className="mt-2 text-4xl font-black text-white">🧊 Start cold tonight</h1>
+      <h1 className="page-title mt-2 font-black text-white">🧊 Start cold tonight</h1>
       <p className="mt-3 max-w-2xl text-zinc-300">
         No prequel. No &ldquo;watch these 14 seasons first.&rdquo; Episode 1 is
         the beginning, and the score says it is worth your evening. Pick a
@@ -112,7 +112,7 @@ export default async function StartColdPage({
                   {entry.score != null ? `${entry.score}%` : "unscored"} · {entry.format}
                 </p>
                 <p className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-white">{entry.title}</p>
-                <p className="mt-1 text-[11px] text-zinc-500">{entry.genres.join(" · ")}</p>
+                <p className="mt-1 text-xs text-zinc-500">{entry.genres.join(" · ")}</p>
                 <div className="mt-3"><WatchlistButton slug={entry.slug} anilistId={entry.anilistId} title={entry.title} coverImage={entry.coverImage || undefined} /></div>
               </div>
             </li>

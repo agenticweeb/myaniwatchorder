@@ -97,7 +97,7 @@ export function TimeBudgetCard({
     >
       <header className="p-5 sm:p-6 border-b border-chrono-border/30 flex items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.2em] text-chrono-primary/80 font-semibold mb-1">
+          <p className="text-xs uppercase tracking-[0.2em] text-chrono-primary/80 font-semibold mb-1">
             Time experience
           </p>
           <h3 className="text-lg font-bold text-chrono-text">
@@ -211,7 +211,7 @@ export function TimeBudgetCard({
         </p>
       </div>
 
-      <footer className="px-5 sm:px-6 py-3 border-t border-chrono-border/30 bg-black/20 flex justify-between text-[11px] text-chrono-text-dim">
+      <footer className="px-5 sm:px-6 py-3 border-t border-chrono-border/30 bg-black/20 flex justify-between text-xs text-chrono-text-dim">
         <span>{SITE}</span>
         <span>
           Full path {totalHM}
@@ -226,7 +226,7 @@ function Featured({ pace }: { pace: PaceEstimate }) {
   const isCustom = pace.label === "Custom";
   return (
     <div className="rounded-2xl border border-chrono-primary/35 bg-chrono-primary/[0.09] p-5 sm:p-6">
-      <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-chrono-primary/90 font-semibold">
+      <div className="flex items-center justify-between text-xs uppercase tracking-wider text-chrono-primary/90 font-semibold">
         <span className="inline-flex items-center gap-1.5">
           {isCustom ? <CalendarRange className="h-3.5 w-3.5 text-chrono-primary" /> : <Clock className="h-3.5 w-3.5" />}
           {isCustom ? "Your Weekly Schedule" : `${pace.label} pace`}
@@ -257,13 +257,13 @@ function Featured({ pace }: { pace: PaceEstimate }) {
 function Ref({ pace }: { pace: PaceEstimate }) {
   return (
     <div className="rounded-xl border border-chrono-border/50 bg-chrono-surface/80 p-3">
-      <div className="text-[10px] uppercase tracking-wider text-chrono-text-dim">
+      <div className="text-xs uppercase tracking-wider text-chrono-text-dim">
         {pace.label}
       </div>
       <div className="mt-0.5 text-sm font-semibold text-chrono-text">
         {pace.durationShort}
       </div>
-      <div className="text-[10px] text-chrono-text-dim mt-0.5">
+      <div className="text-xs text-chrono-text-dim mt-0.5">
         {pace.finishDate}
       </div>
     </div>

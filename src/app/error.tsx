@@ -24,12 +24,12 @@ export default function GlobalError({
         <div className="mx-auto w-12 h-12 rounded-2xl bg-rose-500/15 flex items-center justify-center">
           <AlertTriangle className="w-6 h-6 text-rose-400" aria-hidden="true" />
         </div>
-        <h1 className="text-lg font-bold text-white">Something went wrong</h1>
+        <h1 className="page-title text-lg font-bold text-white">Something went wrong</h1>
         <p className="text-sm text-chrono-text-muted leading-relaxed">
           {error.message || "An unexpected error interrupted MyAniWatchOrder."}
         </p>
         {error.digest ? (
-          <p className="text-[10px] text-chrono-text-dim font-mono">
+          <p className="text-xs text-chrono-text-dim font-mono">
             digest {error.digest}
           </p>
         ) : null}

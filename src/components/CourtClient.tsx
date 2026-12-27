@@ -34,14 +34,14 @@ export function CourtClient({ trials }: { trials: Trial[] }) {
         ];
         return (
           <article key={t.slug} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-400">Case: {t.franchise}</p>
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-400">Case: {t.franchise}</p>
             <h2 className="mt-1 text-2xl font-black text-white">{t.question}</h2>
             <p className="mt-2 text-sm leading-6 text-zinc-400">{t.summary}</p>
             {t.prosecution[0] && <p className="mt-3 rounded-xl border border-red-400/30 bg-red-400/5 p-3 text-sm text-red-200"><strong>Charge:</strong> {t.prosecution[0].charge}</p>}
             <div className="mt-5 grid gap-3 md:grid-cols-2">
               {camps.map((c) => (
                 <section key={c.campId} className={`rounded-2xl border p-4 ${verdict === c.campId ? "border-amber-400/70 bg-amber-400/10" : "border-white/10"}`}>
-                  <p className="text-[10px] font-black uppercase tracking-widest text-zinc-400">{c.side}</p>
+                  <p className="text-xs font-black uppercase tracking-widest text-zinc-400">{c.side}</p>
                   <h3 className="mt-1 font-black text-white">{c.name}</h3>
                   <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-zinc-300">{c.order.map((o) => <li key={o}>{o}</li>)}</ol>
                   <p className="mt-3 text-sm text-zinc-400"><strong className="text-zinc-200">Preserves:</strong> {c.preserves}</p>

@@ -190,10 +190,10 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
     // status. No counts, no schema totals, no fake timeline.
     return (
       <main className="min-h-dvh relative flex flex-col">
-        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">{franchise.h1}</h1>
-            <p className="text-chrono-text-muted max-w-2xl mx-auto">{franchise.description}</p>
+        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
+          <div className="mb-12 text-center lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start lg:gap-10 lg:text-left">
+            <h1 className="page-title sm: font-black tracking-tight text-[#f4efe6] mb-4">{franchise.h1}</h1>
+            <p className="body-copy max-w-2xl mx-auto sm:text-base lg:mx-0">{franchise.description}</p>
           </div>
           <section aria-label="Direct answer" className="mx-auto max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 text-left">
             <p className="text-sm leading-6 text-chrono-text-muted">
@@ -338,21 +338,28 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
           dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }}
         />
 
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
+        <div className="mb-8 grid min-w-0 items-start gap-6 text-center lg:grid-cols-[1fr_260px] lg:text-left">
+          <div className="min-w-0">
+          <h1 className="page-title sm: font-black tracking-tight text-[#f4efe6] mb-4">
             {franchise.h1}
           </h1>
-          <p className="text-chrono-text-muted max-w-2xl mx-auto">
+          <p className="body-copy max-w-2xl mx-auto sm:text-base lg:mx-0">
             {franchise.description} Entry order, skip tiers, and episode counts below.
           </p>
-          {franchise.coverImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={franchise.coverImage} alt={`${franchise.name} cover`} className="mx-auto mt-6 aspect-[3/4] w-40 rounded-2xl object-cover ring-1 ring-white/15" />
-          ) : null}
-          <div className="mt-5 flex flex-col items-center gap-4">
+          <dl className="mx-auto mt-5 grid max-w-xl lg:mx-0 grid-cols-3 gap-3 text-center">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-4 shadow-lg shadow-black/30"><dt className="text-xs font-black uppercase tracking-widest text-zinc-400">Entries</dt><dd className="mt-1 text-2xl font-black text-white">{result.totalEntries}</dd></div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-4 shadow-lg shadow-black/30"><dt className="text-xs font-black uppercase tracking-widest text-zinc-400">Episodes</dt><dd className="mt-1 text-2xl font-black text-white">{result.totalEpisodes}</dd></div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-4 shadow-lg shadow-black/30"><dt className="text-xs font-black uppercase tracking-widest text-zinc-400">Runtime</dt><dd className="mt-1 text-2xl font-black text-[#f5a623]">{result.totalDuration}</dd></div>
+          </dl>
+          <div className="mt-5 flex w-full min-w-0 flex-col items-center gap-4 lg:items-start">
             <WatchlistButton slug={franchise.slug} anilistId={franchise.anilistId} title={franchise.name} coverImage={franchise.coverImage} />
             <ShareBar title={`${franchise.name} watch order — settled, spoiler-safe`} url={`https://aniwatchorder.cc/watch-order/${franchise.slug}`} />
           </div>
+          </div>
+          {franchise.coverImage ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={franchise.coverImage} alt={`${franchise.name} cover`} className="mx-auto aspect-[3/4] w-40 lg:w-full rounded-3xl object-cover shadow-2xl shadow-black/60 ring-1 ring-white/20 sm:w-64" />
+          ) : null}
         </div>
 
         {(() => {

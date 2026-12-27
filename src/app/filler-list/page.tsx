@@ -56,7 +56,7 @@ export default function FillerListDirectoryPage() {
           <p className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.2em] text-chrono-primary">
             <Layers className="w-3.5 h-3.5" /> Episode-Level Guides
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          <h1 className="page-title sm: font-extrabold tracking-tight text-white">
             Anime Filler Lists &amp; Arc Guides
           </h1>
           <p className="text-sm sm:text-base text-chrono-text-muted max-w-2xl leading-relaxed">
@@ -83,7 +83,7 @@ export default function FillerListDirectoryPage() {
                 className="glass-card p-5 border border-chrono-border/30 hover:border-chrono-primary/50 transition-all group flex flex-col justify-between gap-4"
               >
                 <div>
-                  <span className="text-[11px] font-black uppercase tracking-wider text-chrono-primary">
+                  <span className="text-xs font-black uppercase tracking-wider text-chrono-primary">
                     {scatteredFiller > 0
                       ? `${totalArcs} eras · ${scatteredFiller} filler episodes flagged`
                       : skippableArcs > 0

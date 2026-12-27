@@ -157,7 +157,7 @@ export default async function AccountPage() {
           <ConnectedAccountsSection />
           <SettingsSection initialSettings={profile?.settings ?? null} />
         </div>
-        <p className="flex items-center justify-center gap-2 text-[11px] text-chrono-text-dim">
+        <p className="flex items-center justify-center gap-2 text-xs text-chrono-text-dim">
           <Clock className="w-3.5 h-3.5" /> Your journey is saved locally first, then synced in the background when you are signed in.
         </p>
       </div>

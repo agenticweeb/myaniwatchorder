@@ -42,7 +42,7 @@ export default async function FranchiseNewsPage({ params }: { params: Promise<{ 
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Franchise news</p>
-      <h1 className="mt-1 text-4xl font-black text-white">{franchise.name} news</h1>
+      <h1 className="page-title mt-1 font-black text-white">{franchise.name} news</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
         {items.length} matched stor{items.length === 1 ? "y" : "ies"} from the hourly wire. Headlines link to the
         source; the catch-up route is ours.
@@ -54,13 +54,13 @@ export default async function FranchiseNewsPage({ params }: { params: Promise<{ 
       </div>
       <div className="mt-8 space-y-4">
         {items.map((item) => (
-          <article key={item.id} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] sm:flex">
+          <article key={item.id} className="card-surface sm:flex">
             {item.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={item.image} alt="" loading="lazy" className="aspect-[16/9] w-full object-cover sm:aspect-auto sm:w-64" />
             ) : null}
             <div className="p-5">
-              <span className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-black uppercase tracking-wide ${CATEGORY_STYLES[item.category]}`}>{CATEGORY_LABELS[item.category]}</span>
+              <span className={`inline-block rounded-full border px-2 py-0.5 text-xs font-black uppercase tracking-wide ${CATEGORY_STYLES[item.category]}`}>{CATEGORY_LABELS[item.category]}</span>
               <span className="ml-2 text-xs font-bold text-zinc-400">{item.source} · {relativeTime(item.publishedAt)} · {item.publishedAt.slice(0, 10)}</span>
               <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-2 block text-lg font-black leading-snug text-white hover:text-amber-200">{item.title}</a>
               {item.summary && <p className="mt-1 text-sm leading-6 text-zinc-400">{item.summary}</p>}

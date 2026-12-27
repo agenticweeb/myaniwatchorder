@@ -67,7 +67,7 @@ export function AiringCarousel({ anime, onSelect }: Props) {
                 <CountdownBadge airingAt={item.nextAiringEpisode.airingAt} episode={item.nextAiringEpisode.episode} />
               )}
 
-              <div className="absolute top-2 left-2 rounded-md bg-black/70 px-1.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm z-10">
+              <div className="absolute top-2 left-2 rounded-md bg-black/70 px-1.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm z-10">
                 <span className="flex items-center gap-1">
                   <Tv size={10} />
                   {item.episodes ?? '?'} eps

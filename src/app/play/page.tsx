@@ -28,7 +28,7 @@ export default function PlayPage() {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Play</p>
-      <h1 className="mt-1 text-4xl font-black text-white">Guess the filler. Spin the curse.</h1>
+      <h1 className="page-title mt-1 font-black text-white">Guess the filler. Spin the curse.</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
         Two daily games built on our real arc maps — the same numbers behind the{" "}
         <Link href="/charts/filler-hall-of-shame" className="font-bold text-amber-300 hover:text-amber-200">

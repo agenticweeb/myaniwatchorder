@@ -54,14 +54,14 @@ export function ConnectedAccountsSection() {
               className="flex items-center justify-between gap-3 rounded-xl border border-chrono-border/20 bg-white/[0.02] px-4 py-3"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-8 h-8 rounded-lg bg-chrono-primary/15 flex items-center justify-center text-[11px] font-black text-chrono-primary shrink-0">
+                <span className="w-8 h-8 rounded-lg bg-chrono-primary/15 flex items-center justify-center text-xs font-black text-chrono-primary shrink-0">
                   {providerLabel[identity.provider]?.charAt(0).toUpperCase() ?? "?"}
                 </span>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-white">
                     {providerLabel[identity.provider] ?? identity.provider}
                   </p>
-                  <p className="text-[11px] text-chrono-text-dim truncate">
+                  <p className="text-xs text-chrono-text-dim truncate">
                     {identity.identity_data?.email ?? identity.identity_data?.name ?? ""}
                   </p>
                 </div>
@@ -71,7 +71,7 @@ export function ConnectedAccountsSection() {
                   type="button"
                   onClick={() => handleDisconnect(identity)}
                   disabled={busy === identity.identity_id}
-                  className="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-400 hover:text-rose-300 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-400 hover:text-rose-300 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
                 >
                   <Link2Off className="w-3.5 h-3.5" />
                   {busy === identity.identity_id ? "Removing…" : "Disconnect"}
@@ -81,7 +81,7 @@ export function ConnectedAccountsSection() {
           ))}
         </ul>
       )}
-      <p className="text-[10px] text-chrono-text-dim mt-3">
+      <p className="text-xs text-chrono-text-dim mt-3">
         The last remaining sign-in method cannot be disconnected.
       </p>
     </section>
