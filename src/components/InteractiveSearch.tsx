@@ -48,8 +48,6 @@ import { DiscoverShelves } from "@/components/DiscoverShelves";
 import { CinematicHero } from "@/components/CinematicHero";
 import { HomepageDiscovery } from "@/components/HomepageDiscovery";
 import { DiscoveryFeedback } from "@/components/DiscoveryFeedback";
-import { VibeSearch } from "@/components/VibeSearch";
-import { DiscoverCard } from "@/components/DiscoverCard";
 import type { DiscoverCardData } from "@/lib/discover/shelf-recipes";
 
 
@@ -233,11 +231,6 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
   const [selectedYear, setSelectedYear] = useState<string>("All Time");
   const [selectedLang, setSelectedYearLang] = useState<string>("All");
   const [showFilters, setShowFilters] = useState(true);
-  const [vibeInterpretation, setVibeInterpretation] = useState("");
-  const [vibeMatches, setVibeMatches] = useState<(DiscoverCardData & { vibeReasons?: string[] })[]>([]);
-  const [vibeLoading, setVibeLoading] = useState(false);
-  const [vibeError, setVibeError] = useState("");
-
   // Phase 2 — slop mutes (single source of truth; tag/genre split derived below)
   const [slopFilters, setSlopFilters] = useState<string[]>([]);
 
@@ -327,38 +320,6 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
     );
   };
 
-  const runGroundedVibeSearch = async (prompt: string) => {
-    setVibeLoading(true);
-    setVibeError("");
-    setVibeMatches([]);
-    setVibeInterpretation("");
-    try {
-      const response = await fetch(`/api/vibe-search?q=${encodeURIComponent(prompt)}`);
-      const payload = await response.json();
-      if (!response.ok || !payload.success) throw new Error(payload.error || "Vibe Search could not find matches that fit.");
-      setVibeMatches(payload.data || []);
-      const filters: string[] = payload.interpretation?.appliedFilters || [];
-      const relaxed: string[] = payload.interpretation?.relaxed || [];
-      const count = payload.interpretation?.resultCount || 0;
-      setVibeInterpretation(
-        count > 0
-          ? `${filters.length ? filters.join(" · ") : "Your vibe"} (${count} matches that fit${relaxed.length ? `; loosened: ${relaxed.join(", ")}` : ""})`
-          : ""
-      );
-    } catch (error) {
-      setVibeMatches([]);
-      setVibeError(error instanceof Error ? error.message : "Vibe Search is temporarily unavailable.");
-    } finally {
-      setVibeLoading(false);
-    }
-  };
-
-  const handleVibeSearch = (prompt: string) => {
-    if (activeTab !== "discover") handleTabSwitch("discover");
-    void runGroundedVibeSearch(prompt);
-  };
-
-  // Infinite-scroll sentinel — fetches BEFORE the user reaches the bottom
   const discoverSentinelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = discoverSentinelRef.current;
@@ -688,7 +649,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
             )}
           >
             <Compass className="w-4 h-4" />
-            Discover Library
+            Library Shelves
           </button>
         </div>
       )}
@@ -829,23 +790,10 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
               : "hidden"
           )}
         >
-          <VibeSearch onApply={handleVibeSearch} interpretation={vibeInterpretation} />
-
-          {(vibeLoading || vibeError || vibeMatches.length > 0) && (
-            <section className="rounded-2xl border border-chrono-primary/20 bg-chrono-primary/5 p-4 sm:p-5" aria-labelledby="vibe-results">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-chrono-primary">Matches that fit</p>
-                  <h3 id="vibe-results" className="mt-1 text-base font-black text-white">Results that actually follow your request</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-chrono-text-dim">Picked for your vibe, not just whatever is popular this week.</p>
-                </div>
-                {vibeLoading && <Loader2 className="mt-1 h-4 w-4 animate-spin text-chrono-primary" />}
-              </div>
-              {vibeError && <p className="mt-3 rounded-xl border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">{vibeError}</p>}
-              {!vibeLoading && !vibeError && vibeMatches.length === 0 && <p className="mt-3 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">Nothing fit every rule. Loosen one and we will show real matches, not near-miss padding.</p>}
-              {vibeMatches.length > 0 && <div className="mt-4 flex gap-3 overflow-x-auto pb-2">{vibeMatches.map((card) => <div key={card.anilistId} className="w-[140px] shrink-0 sm:w-[160px]"><DiscoverCard card={card} onSelect={handleSelectDiscoverCard} /><div className="mt-2 space-y-1">{card.vibeReasons?.slice(0, 3).map((reason) => <p key={reason} className="text-[11px] leading-snug text-chrono-text-dim">✓ {reason}</p>)}</div></div>)}</div>}
-            </section>
-          )}
+          <a href="/discover" className="block rounded-2xl border border-amber-400/30 bg-amber-400/[0.05] p-5 hover:border-amber-400/60">
+            <p className="text-base font-extrabold text-white">✨ Tell us the vibe. We find the show.</p>
+            <p className="mt-1 text-xs text-chrono-text-dim">Vibe Search lives on Discover now — one door, same grounded engine. Tap to open it →</p>
+          </a>
 
           {/* Zone 1 — Curated shelves (identical for every visitor; ignore the filter bar) */}
           <DiscoverShelves onSelect={handleSelectDiscoverCard} />
