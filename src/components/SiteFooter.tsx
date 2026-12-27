@@ -39,6 +39,19 @@ export function SiteFooter() {
             </Link>
           ))}
         </nav>
+        <nav aria-label="Community" className="flex flex-wrap gap-x-2 gap-y-1">
+          {[
+            { href: "https://discord.gg/xXQYPUNum", label: "Discord" },
+            { href: "https://bsky.app/profile/watchorderhq.bsky.social", label: "Bluesky @watchorderhq.bsky.social" },
+            { href: "https://t.me/WatchOrderHQ", label: "Telegram @WatchOrderHQ" },
+            { href: "https://x.com/WatchOrderHQ", label: "X @WatchOrderHQ" },
+          ].map((link) => (
+            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
+               className="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-semibold text-chrono-text-muted hover:text-white transition-colors">
+              {link.label}
+            </a>
+          ))}
+        </nav>
         <p className="text-xs text-chrono-text-dim">
           MyAniWatchOrder — watch-order guides &amp; filler lists only, no
           video streams. Episode data from AniList; filler ranges checked

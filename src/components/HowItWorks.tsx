@@ -11,10 +11,10 @@ export function HowItWorks() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-chrono-primary">
-            Workflow
+            How fans use it
           </span>
           <h2 className="mt-1.5 text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-3xl">
-            From tangled franchise to clear next episode.
+            Tangled franchise in. Next episode out.
           </h2>
         </div>
         <a
@@ -22,7 +22,7 @@ export function HowItWorks() {
           className="btn-primary inline-flex min-h-[44px] items-center gap-2 px-5 py-2.5 text-xs shrink-0 self-start sm:self-auto"
         >
           <Search className="h-3.5 w-3.5" />
-          <span>Start a route</span>
+          <span>Pick a franchise</span>
         </a>
       </div>
 
@@ -37,10 +37,10 @@ export function HowItWorks() {
           </div>
           <div>
             <h3 className="text-lg font-bold tracking-tight text-white">
-              Map the verified relation graph
+              We untangle the timeline
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-chrono-text-muted">
-              Search any series — seasonal hit or 40-year-old universe. We traverse live AniList prequel, sequel, movie, OVA, and spin-off edges before assembling a single step, so unverified or hallucinated titles can never appear.
+              Fate has three routes. Monogatari has two orders. Gundam has 40 years. Search yours — every season, movie, OVA and spin-off lands in one spoiler-safe order, checked against AniList.
             </p>
           </div>
         </article>
@@ -54,9 +54,9 @@ export function HowItWorks() {
               <span className="font-mono text-[11px] text-chrono-text-dim tabular-data">STEP 02</span>
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">Filter filler &amp; preserve reveals</h3>
+              <h3 className="text-sm font-bold text-white">Skip filler, keep the reveals</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-chrono-text-dim">
-                Every entry is tagged Essential, Recommended, Optional, or Skip with spoiler-safe explanations.
+                Essential, Recommended, Optional, Skip — every entry tagged, no spoiler landmines. G-8 stays. Bount goes.
               </p>
             </div>
           </article>
@@ -69,9 +69,9 @@ export function HowItWorks() {
               <span className="font-mono text-[11px] text-chrono-text-dim tabular-data">STEP 03</span>
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">Track progress &amp; export schedule</h3>
+              <h3 className="text-sm font-bold text-white">Know your finish date</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-chrono-text-dim">
-                Check off episodes locally or sync across devices with an optional free account and `.ics` calendar export.
+                Check off episodes, see hours left, and know if you finish before the new season drops.
               </p>
             </div>
           </article>

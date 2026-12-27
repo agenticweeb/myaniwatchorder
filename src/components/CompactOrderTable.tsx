@@ -7,6 +7,7 @@ import { tierLabel } from "@/lib/share/reddit-markdown";
 export interface CompactOrderEntry {
   id: string;
   title: string;
+  coverImage?: string;
   format?: string;
   episodeCount?: number;
   episodeRange?: string;
@@ -83,7 +84,13 @@ export function CompactOrderTable({
                   {hideTitles ? (
                     <span className="text-chrono-text-dim">Hidden title</span>
                   ) : (
-                    entry.title
+                    <span className="flex items-center gap-3">
+                      {entry.coverImage ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="h-14 w-10 shrink-0 rounded-md object-cover" />
+                      ) : null}
+                      <span>{entry.title}</span>
+                    </span>
                   )}
                 </td>
                 <td className="px-3 py-2 text-chrono-text-muted">{entry.format}</td>

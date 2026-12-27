@@ -5,11 +5,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Loader2 } from 'lucide-react';
 
 const STEPS = [
-  { id: 'resolve', label: 'Resolving title & checking curated database', estMs: 1100 },
-  { id: 'graph', label: 'Traversing the AniList relation graph', estMs: 2600 },
-  { id: 'classify', label: 'AI classifying essential / skippable tiers', estMs: 4800 },
-  { id: 'enrich', label: 'Enriching entries — covers, scores, synopses', estMs: 2400 },
-  { id: 'budget', label: 'Calculating your personalized finish date', estMs: 1100 },
+  { id: 'resolve', label: 'Finding your franchise and its guides', estMs: 1100 },
+  { id: 'graph', label: 'Untangling seasons, movies and OVAs', estMs: 2600 },
+  { id: 'classify', label: 'Sorting essential episodes from skippable filler', estMs: 4800 },
+  { id: 'enrich', label: 'Adding covers, scores and episode counts', estMs: 2400 },
+  { id: 'budget', label: 'Working out your finish date', estMs: 1100 },
 ] as const;
 
 type StepStatus = 'pending' | 'active' | 'done';
@@ -72,7 +72,7 @@ export function PipelineLoader({ isComplete, onFinished }: PipelineLoaderProps) 
             <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
           </div>
           <span className="ml-2 text-xs text-chrono-text-dim tracking-wide">
-            generating-watch-order.log
+            building-your-watch-order
           </span>
           <span className="ml-auto text-xs text-chrono-text-dim tabular-nums">
             {(elapsedMs / 1000).toFixed(1)}s
@@ -128,7 +128,7 @@ export function PipelineLoader({ isComplete, onFinished }: PipelineLoaderProps) 
               animate={{ opacity: 1, height: 'auto' }}
               className="mt-4 text-xs text-chrono-text-dim"
             >
-              Still working — AniList or the AI provider may be under load. Hang tight.
+              Still digging — this franchise has a lot of entries. Hang tight.
             </motion.p>
           )}
         </AnimatePresence>

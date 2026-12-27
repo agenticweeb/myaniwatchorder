@@ -122,7 +122,7 @@ test("homepage initial HTML has H1, clarity line, and guide links", () => {
   const path = ".next/server/app/index.html";
   assert.ok(existsSync(path), `${path} missing — run npm run build before npm test`);
   const html = readFileSync(path, "utf8");
-  assert.match(html, /<h1[^>]*>Anime watch orders, without the guesswork<\/h1>/);
+  assert.match(html, /<h1[^>]*>Zero first or UBW first\? We settle it\.<\/h1>/);
   assert.match(html, /no video streams/);
   assert.match(html, /href="\/watch-order\/fate-series"/);
   assert.match(html, /href="\/filler-list\/naruto"/);

@@ -63,7 +63,7 @@ const structuredData = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "MyAniWatchOrder — Anime Watch Order Engine",
+    default: "MyAniWatchOrder — Watch Orders & Filler Lists, No Guesswork",
     template: "%s · MyAniWatchOrder",
   },
   description:
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@WatchOrderHQ",
-    title: "MyAniWatchOrder — Anime Watch Order Engine",
+    title: "MyAniWatchOrder — Watch Orders & Filler Lists, No Guesswork",
     description:
       "Spoiler-safe watch orders and filler lists. Guides only — no video streams.",
     images: [

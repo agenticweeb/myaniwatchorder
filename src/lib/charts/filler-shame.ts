@@ -147,3 +147,135 @@ export function buildFillerShameTable(
     zeroFillerUnverified: rows.filter((r) => r.fillerEps === 0),
   };
 }
+
+/** URL slug for share cards: filler-list slug when present. */
+export function fillerShameSlug(row: FillerShameRow): string {
+  return (
+    row.fillerListSlug ??
+    row.franchiseName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+  );
+}
+
+export interface ArcShameRow {
+  franchiseName: string;
+  arcName: string;
+  eps: number;
+  /** Share of the franchise's mapped episode span, 1 decimal. */
+  pctOfSeries: number;
+  hours: number;
+  verified: boolean;
+  fillerListSlug: string | null;
+}
+
+function cleanArcName(name: string): string {
+  return name.replace(/\s*\((?:filler|Filler)[^)]*\)\s*$/i, "").trim();
+}
+
+/**
+ * Longest mapped skippable filler blocks across all arc maps.
+ * Honesty note: some maps lump several filler arcs into one mapped
+ * block (e.g. Shippuden's war-era blocks), so rows are "mapped
+ * blocks", not guaranteed single story arcs. Conan's filler is
+ * scattered single episodes (fillerRanges), so it has no block row.
+ */
+export function buildArcShame(
+  registry: FranchiseArcMap[] = FILLER_SHAME_REGISTRY,
+  limit = 10
+): ArcShameRow[] {
+  const rows: ArcShameRow[] = [];
+  for (const map of registry) {
+    const shame = computeFillerShame(map);
+    const cap = map.fillerVerifiedThrough ?? Number.POSITIVE_INFINITY;
+    for (const arc of map.arcs) {
+      if (arc.importance !== "skippable") continue;
+      const eps = unionCount(arc.ranges, cap);
+      if (eps <= 0) continue;
+      rows.push({
+        franchiseName: map.franchiseName,
+        arcName: cleanArcName(arc.name),
+        eps,
+        pctOfSeries:
+          shame.totalEps > 0 ? Math.round((eps / shame.totalEps) * 1000) / 10 : 0,
+        hours: Math.floor(((eps * 24) / 60) * 10) / 10,
+        verified: shame.verified,
+        fillerListSlug: shame.fillerListSlug,
+      });
+    }
+  }
+  return rows.sort((a, b) => b.eps - a.eps).slice(0, limit);
+}
+
+export interface WorthWatchingRow {
+  franchiseName: string;
+  arcName: string;
+  eps: number;
+  hours: number;
+  verified: boolean;
+  fillerListSlug: string | null;
+}
+
+/**
+ * Filler our own maps mark "recommended" — watch it anyway.
+ * Today that is exactly one arc (One Piece G-8). We list what the
+ * maps say, never pad the tier with invented picks.
+ */
+export function buildWorthWatchingFiller(
+  registry: FranchiseArcMap[] = FILLER_SHAME_REGISTRY
+): WorthWatchingRow[] {
+  const rows: WorthWatchingRow[] = [];
+  for (const map of registry) {
+    const shame = computeFillerShame(map);
+    const cap = map.fillerVerifiedThrough ?? Number.POSITIVE_INFINITY;
+    for (const arc of map.arcs) {
+      if (arc.importance !== "recommended") continue;
+      const eps = unionCount(arc.ranges, cap);
+      if (eps <= 0) continue;
+      rows.push({
+        franchiseName: map.franchiseName,
+        arcName: cleanArcName(arc.name),
+        eps,
+        hours: Math.floor(((eps * 24) / 60) * 10) / 10,
+        verified: shame.verified,
+        fillerListSlug: shame.fillerListSlug,
+      });
+    }
+  }
+  return rows.sort((a, b) => b.eps - a.eps);
+}
+
+export interface TimeCostRow extends FillerShameRow {
+  /** Episodes left after skipping skippable filler. */
+  shortestEps: number;
+  /** Shortest-path runtime at 24 min/ep, 1 decimal. */
+  shortestHours: number;
+  /** Full mapped runtime including filler, 1 decimal. */
+  fullHours: number;
+  verdict: string;
+}
+
+export function bingeVerdict(shortestHours: number): string {
+  if (shortestHours <= 20) return "Weekend binge";
+  if (shortestHours <= 50) return "One-month project";
+  if (shortestHours <= 100) return "A season of your life";
+  return "Lifestyle choice";
+}
+
+/** Time-cost ranking: shortest filler-skipped path first. */
+export function buildTimeCost(
+  registry: FranchiseArcMap[] = FILLER_SHAME_REGISTRY
+): TimeCostRow[] {
+  return registry
+    .map(computeFillerShame)
+    .map((row) => {
+      const shortestEps = row.totalEps - row.fillerEps;
+      const shortestHours = Math.round(((shortestEps * 24) / 60) * 10) / 10;
+      return {
+        ...row,
+        shortestEps,
+        shortestHours,
+        fullHours: Math.round(((row.totalEps * 24) / 60) * 10) / 10,
+        verdict: bingeVerdict(shortestHours),
+      };
+    })
+    .sort((a, b) => a.shortestHours - b.shortestHours);
+}

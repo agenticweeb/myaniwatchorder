@@ -32,6 +32,7 @@ export interface SnapshotItem {
   seasonYear?: number | null;
   genres?: string[];
   coverImage?: { large?: string; color?: string };
+  nextAiringEpisode?: { airingAt: number; episode: number } | null;
   relations?: {
     edges?: { relationType: string; node?: { id: number; format?: string; seasonYear?: number } }[];
   };
@@ -52,6 +53,7 @@ export interface ChartEntry {
   popularityDelta?: number;
   /** Hidden gems: score percentile minus popularity percentile. */
   divergence?: number;
+  genres: string[];
 }
 
 export interface Snapshot {
@@ -117,6 +119,7 @@ function toEntry(item: SnapshotItem, rank: number, extra?: Partial<ChartEntry>):
     trending: item.trending ?? 0,
     format: item.format ?? "TV",
     coverImage: item.coverImage?.large ?? "",
+    genres: item.genres ?? [],
     ...extra,
   };
 }
@@ -336,6 +339,7 @@ const LIVE_QUERY = `
         title { english romaji }
         format status season seasonYear genres
         coverImage { large color }
+        nextAiringEpisode { airingAt episode }
         relations { edges { relationType node { id format seasonYear } } }
       }
     }
@@ -381,11 +385,101 @@ async function fetchLive(year: number): Promise<SnapshotItem[]> {
   return items;
 }
 
-/** Server-only. Snapshot first, live fallback, honest empty state last. */
+/** Archive backfill file (scripts/snapshot-archive.mjs, 2010-2025). */
+async function readArchive(year: number): Promise<Snapshot[]> {
+  try {
+    const { readFile } = await import("node:fs/promises");
+    const path = await import("node:path");
+    const parsed = JSON.parse(
+      await readFile(path.join(process.cwd(), "data", "archive", `${year}.json`), "utf8"),
+    );
+    if (Array.isArray(parsed.items) && parsed.items.length > 0) {
+      return [{ date: parsed.date ?? `${year}-01-01`, year, items: parsed.items }];
+    }
+  } catch {
+    // No archive file yet: honest unavailable, never a 500.
+  }
+  return [];
+}
+
+/**
+ * Years with real chart data on disk (daily snapshots + archive files),
+ * plus the current/next year which always render (live fallback). Drives
+ * generateStaticParams and the sitemap so empty archive years never ship
+ * as indexed blank pages.
+ */
+export async function listChartYears(): Promise<number[]> {
+  const years = new Set<number>();
+  const now = new Date();
+  years.add(now.getUTCFullYear());
+  years.add(now.getUTCFullYear() + 1);
+  try {
+    const { readdir } = await import("node:fs/promises");
+    const path = await import("node:path");
+    for (const entry of await readdir(path.join(process.cwd(), "data", "anilist-snapshots"))) {
+      if (/^\d{4}$/.test(entry)) years.add(Number(entry));
+    }
+    for (const entry of await readdir(path.join(process.cwd(), "data", "archive"))) {
+      const match = /^(\d{4})\.json$/.exec(entry);
+      if (match) years.add(Number(match[1]));
+    }
+  } catch {
+    // Missing data dirs: current/next year still render honestly.
+  }
+  return [...years].sort((a, b) => a - b);
+}
+
+export interface AiringEntry {
+  anilistId: number;
+  title: string;
+  coverImage: string;
+  episode: number;
+  airingAt: number; // unix seconds
+  /** Human countdown at fetch time, e.g. "2d 4h" / "5h 12m". */
+  countdown: string;
+}
+
+/**
+ * Homepage airing rail: soonest next episodes from the latest daily
+ * snapshots (current + next year). Empty until a snapshot carrying
+ * nextAiringEpisode lands — the UI shows a collecting state, no fakes.
+ */
+export async function getAiringRail(limit = 8): Promise<AiringEntry[]> {
+  const nowSec = Math.floor(Date.now() / 1000);
+  const currentYear = new Date().getUTCFullYear();
+  const seen = new Set<number>();
+  const entries: AiringEntry[] = [];
+  for (const year of [currentYear, currentYear + 1]) {
+    const snapshots = await readSnapshots(year);
+    const latest = snapshots[snapshots.length - 1];
+    for (const item of latest?.items ?? []) {
+      const next = item.nextAiringEpisode;
+      if (!next || next.airingAt <= nowSec || seen.has(item.id)) continue;
+      seen.add(item.id);
+      const diffSec = Math.max(0, next.airingAt - nowSec);
+      const days = Math.floor(diffSec / 86400);
+      const hours = Math.floor((diffSec % 86400) / 3600);
+      entries.push({
+        anilistId: item.id,
+        title: titleOf(item),
+        coverImage: item.coverImage?.large ?? "",
+        episode: next.episode,
+        airingAt: next.airingAt,
+        countdown:
+          days > 0 ? `${days}d ${hours}h` : `${hours}h ${Math.floor((diffSec % 3600) / 60)}m`,
+      });
+    }
+  }
+  return entries.sort((a, b) => a.airingAt - b.airingAt).slice(0, limit);
+}
+
+/** Server-only. Snapshot first, archive, live fallback, honest empty last. */
 export async function getYearChart(year: number): Promise<YearChart> {
   const todayIso = new Date().toISOString().slice(0, 10);
   const snapshots = await readSnapshots(year);
   if (snapshots.length > 0) return buildYearChart(year, snapshots, "snapshot", todayIso);
+  const archive = await readArchive(year);
+  if (archive.length > 0) return buildYearChart(year, archive, "snapshot", todayIso);
   try {
     const items = await fetchLive(year);
     if (items.length > 0) {
@@ -429,4 +523,35 @@ export function entriesForView(chart: YearChart, view: ChartView): ChartEntry[] 
     case "hidden-gems":
       return chart.views.hiddenGems;
   }
+}
+
+/** Next-episode/premiere date for a franchise root from daily snapshots:
+ *  the root itself airing, or a sequel entry whose PREQUEL edge points at
+ *  the root. Null when snapshots carry no such date — never invented. */
+export async function getPremiereDateForAnilistId(
+  rootAnilistId: number | undefined,
+): Promise<{ date: string; label: string } | null> {
+  if (!rootAnilistId) return null;
+  const nowSec = Math.floor(Date.now() / 1000);
+  const currentYear = new Date().getUTCFullYear();
+  let best: { airingAt: number; title: string } | null = null;
+  for (const year of [currentYear, currentYear + 1]) {
+    const snapshots = await readSnapshots(year);
+    const latest = snapshots[snapshots.length - 1];
+    for (const item of latest?.items ?? []) {
+      const next = item.nextAiringEpisode;
+      if (!next || next.airingAt <= nowSec) continue;
+      const isRoot = item.id === rootAnilistId;
+      const isSequel = (item.relations?.edges ?? []).some(
+        (e) => e.relationType === "PREQUEL" && e.node?.id === rootAnilistId,
+      );
+      if (!isRoot && !isSequel) continue;
+      if (!best || next.airingAt < best.airingAt) best = { airingAt: next.airingAt, title: titleOf(item) };
+    }
+  }
+  if (!best) return null;
+  return {
+    date: new Date(best.airingAt * 1000).toISOString().slice(0, 10),
+    label: `Next episode of ${best.title} from our AniList snapshot`,
+  };
 }

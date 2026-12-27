@@ -75,11 +75,11 @@ const GENRES = [
 ];
 
 const GENERATION_STAGES = [
-  { step: "01/05", label: "Querying AniList & Jikan Graph nodes..." },
-  { step: "02/05", label: "Resolving recursive light-novel crossover leaks..." },
-  { step: "03/05", label: "Classifying anime shapes & branching routes..." },
-  { step: "04/05", label: "Synthesizing optimal path & smart-skip timelines..." },
-  { step: "05/05", label: "Validating structural hashes against grounded DB IDs..." },
+  { step: "01/05", label: "Finding every season, movie and OVA..." },
+  { step: "02/05", label: "Sorting spin-offs from the main story..." },
+  { step: "03/05", label: "Marking what is essential and what is filler..." },
+  { step: "04/05", label: "Building your watch order and skip list..." },
+  { step: "05/05", label: "Double-checking nothing important got cut..." },
 ];
 
 const LANGUAGES = [
@@ -335,14 +335,14 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
     try {
       const response = await fetch(`/api/vibe-search?q=${encodeURIComponent(prompt)}`);
       const payload = await response.json();
-      if (!response.ok || !payload.success) throw new Error(payload.error || "Vibe Search could not find grounded matches.");
+      if (!response.ok || !payload.success) throw new Error(payload.error || "Vibe Search could not find matches that fit.");
       setVibeMatches(payload.data || []);
       const filters: string[] = payload.interpretation?.appliedFilters || [];
       const relaxed: string[] = payload.interpretation?.relaxed || [];
       const count = payload.interpretation?.resultCount || 0;
       setVibeInterpretation(
         count > 0
-          ? `${filters.length ? filters.join(" · ") : "AniList metadata"} (${count} grounded matches${relaxed.length ? `; relaxed: ${relaxed.join(", ")}` : ""})`
+          ? `${filters.length ? filters.join(" · ") : "Your vibe"} (${count} matches that fit${relaxed.length ? `; loosened: ${relaxed.join(", ")}` : ""})`
           : ""
       );
     } catch (error) {
@@ -832,17 +832,17 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
           <VibeSearch onApply={handleVibeSearch} interpretation={vibeInterpretation} />
 
           {(vibeLoading || vibeError || vibeMatches.length > 0) && (
-            <section className="rounded-2xl border border-chrono-primary/20 bg-chrono-primary/5 p-4 sm:p-5" aria-labelledby="grounded-vibe-results">
+            <section className="rounded-2xl border border-chrono-primary/20 bg-chrono-primary/5 p-4 sm:p-5" aria-labelledby="vibe-results">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-chrono-primary">Grounded matches</p>
-                  <h3 id="grounded-vibe-results" className="mt-1 text-base font-black text-white">Results that actually follow your request</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-chrono-text-dim">Matched from AniList metadata and recommendations, not a popularity guess.</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-chrono-primary">Matches that fit</p>
+                  <h3 id="vibe-results" className="mt-1 text-base font-black text-white">Results that actually follow your request</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-chrono-text-dim">Picked for your vibe, not just whatever is popular this week.</p>
                 </div>
                 {vibeLoading && <Loader2 className="mt-1 h-4 w-4 animate-spin text-chrono-primary" />}
               </div>
               {vibeError && <p className="mt-3 rounded-xl border border-rose-500/20 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">{vibeError}</p>}
-              {!vibeLoading && !vibeError && vibeMatches.length === 0 && <p className="mt-3 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">No candidates met every constraint. Try relaxing one requirement instead of showing misleading near-matches.</p>}
+              {!vibeLoading && !vibeError && vibeMatches.length === 0 && <p className="mt-3 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">Nothing fit every rule. Loosen one and we will show real matches, not near-miss padding.</p>}
               {vibeMatches.length > 0 && <div className="mt-4 flex gap-3 overflow-x-auto pb-2">{vibeMatches.map((card) => <div key={card.anilistId} className="w-[140px] shrink-0 sm:w-[160px]"><DiscoverCard card={card} onSelect={handleSelectDiscoverCard} /><div className="mt-2 space-y-1">{card.vibeReasons?.slice(0, 3).map((reason) => <p key={reason} className="text-[11px] leading-snug text-chrono-text-dim">✓ {reason}</p>)}</div></div>)}</div>}
             </section>
           )}
@@ -1170,7 +1170,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
               <div className="min-w-0">
                 <span className="text-[10px] font-bold text-chrono-accent uppercase tracking-widest block">Building your route for</span>
                 <h3 className="font-bold text-white text-base truncate">{selected.title}</h3>
-                <p className="text-[11px] text-chrono-text-dim mt-0.5 font-medium">Choose your pace, path, and skip strategy below.</p>
+                <p className="text-[11px] text-chrono-text-dim mt-0.5 font-medium">Pick your pace and what to skip. We will do the episode math.</p>
               </div>
             </div>
             <button type="button" onClick={handleReset} className="btn-secondary py-2 px-3 text-xs shrink-0 flex items-center gap-1.5 cursor-pointer">

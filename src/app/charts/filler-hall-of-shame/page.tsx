@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { ChartTabs } from "@/components/ChartTabs";
 import Link from "next/link";
 import {
+  buildArcShame,
   buildFillerShameTable,
+  buildWorthWatchingFiller,
+  fillerShameSlug,
   type FillerShameRow,
 } from "@/lib/charts/filler-shame";
+import { ShareBar } from "@/components/ShareBar";
+import { PollOfWeek } from "@/components/PollOfWeek";
 
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
 const title = "Filler Hall of Shame — Which Anime Wastes the Most of Your Life?";
 const description =
@@ -41,7 +47,7 @@ function VerifiedLabel({ row }: { row: FillerShameRow }) {
     </span>
   ) : (
     <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-bold text-zinc-400">
-      curated map
+      fan-mapped, not source-checked
     </span>
   );
 }
@@ -63,31 +69,14 @@ function FillerBar({ pct }: { pct: number }) {
 
 export default function FillerHallOfShamePage() {
   const { ranked, zeroFillerUnverified } = buildFillerShameTable();
+  const arcShame = buildArcShame();
+  const worthWatching = buildWorthWatchingFiller();
   const podium = ranked.slice(0, 3);
   const totalHours = Math.floor(ranked.reduce((sum, r) => sum + r.hoursSaved, 0) * 10) / 10;
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-      <nav aria-label="Charts" className="flex flex-wrap gap-2">
-        {[
-          ["/charts/2026", "2026"],
-          ["/charts/2027", "2027"],
-          ["/charts/filler-hall-of-shame", "Filler Hall of Shame"],
-        ].map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={href === "/charts/filler-hall-of-shame" ? "page" : undefined}
-            className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold ${
-              href === "/charts/filler-hall-of-shame"
-                ? "border-red-400/60 text-red-300"
-                : "border-white/15 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300"
-            }`}
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
+      <ChartTabs current={"/charts/filler-hall-of-shame"} />
 
       <h1 className="mt-8 text-4xl font-black text-white">Filler Hall of Shame</h1>
       <p className="mt-3 text-zinc-300">
@@ -160,6 +149,9 @@ export default function FillerHallOfShamePage() {
                   {" · "}skipping saves {row.hoursSaved.toLocaleString()} hours
                 </span>
                 <FillerBar pct={row.fillerPct} />
+                <a href={`/api/chart-card?view=filler-shame&slug=${fillerShameSlug(row)}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs font-bold text-zinc-500 hover:text-amber-300">
+                  Share card ↗
+                </a>
               </span>
               <span className="text-2xl font-black text-red-400">{row.fillerPct}%</span>
             </li>
@@ -173,6 +165,59 @@ export default function FillerHallOfShamePage() {
         fandom tells newcomers to keep. So the table counts 83 skippable and
         lists G-8 separately instead of inflating the shame number.
       </p>
+
+      <section aria-label="Longest filler blocks" className="mt-12">
+        <h2 className="text-2xl font-black text-white">🧱 The longest filler blocks</h2>
+        <p className="mt-1 text-sm text-zinc-400">
+          Percentages shame a franchise. Blocks shame your calendar. These are
+          the longest mapped skippable filler blocks in our arc maps — some
+          maps lump several filler arcs into one block, and Conan&apos;s filler
+          is scattered single episodes, so it has no block here. Its crown is
+          safe anyway.
+        </p>
+        <ol className="mt-4 divide-y divide-white/[0.06]">
+          {arcShame.map((arc, idx) => (
+            <li key={`${arc.franchiseName}-${arc.arcName}`} className="flex flex-wrap items-start gap-x-4 gap-y-1 py-3">
+              <span className="w-8 text-lg font-black text-red-400">{idx + 1}</span>
+              <span className="min-w-0 flex-1">
+                <span className="font-bold text-white">{arc.arcName}</span>
+                <span className="mt-0.5 block text-xs text-zinc-400">
+                  {arc.franchiseName} · {arc.pctOfSeries}% of the mapped series ·{" "}
+                  {arc.verified ? "source-verified map" : "fan-mapped estimate"}
+                </span>
+              </span>
+              <span className="text-right">
+                <span className="block text-xl font-black text-red-400">{arc.eps} eps</span>
+                <span className="block text-[11px] text-zinc-500">{arc.hours}h of your life</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-label="Filler worth watching" className="mt-12">
+        <h2 className="text-2xl font-black text-white">💎 Filler actually worth watching</h2>
+        <p className="mt-1 text-sm text-zinc-400">
+          The exception tier. Our maps mark exactly{" "}
+          {worthWatching.length === 1 ? "one filler arc" : `${worthWatching.length} filler arcs`}{" "}
+          as &ldquo;watch it anyway&rdquo; — we will not pad this list to look
+          generous. Earn your way in or stay skipped.
+        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          {worthWatching.map((arc) => (
+            <li key={`${arc.franchiseName}-${arc.arcName}`} className="rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.06] p-4">
+              <p className="font-black text-white">{arc.arcName}</p>
+              <p className="mt-1 text-sm text-zinc-300">
+                {arc.franchiseName} · {arc.eps} eps · {arc.hours}h well spent
+              </p>
+              <p className="mt-1 text-xs text-zinc-400">
+                Filler by birth, canon by reputation. Newcomers get told to
+                keep it, veterans rewatch it. That almost never happens.
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {zeroFillerUnverified.length > 0 ? (
         <section aria-label="Zero filler, unverified" className="mt-12">
@@ -201,7 +246,7 @@ export default function FillerHallOfShamePage() {
         </section>
       ) : null}
 
-      <section aria-label="Methodology" className="mt-12">
+      <section aria-label="How we count" className="mt-12">
         <h2 className="text-2xl font-black text-white">How we count</h2>
         <div className="mt-3 space-y-3 text-sm leading-6 text-zinc-300">
           <p>
@@ -215,7 +260,7 @@ export default function FillerHallOfShamePage() {
             &quot;Verified through ep N&quot; means that map&apos;s filler was
             checked episode-by-episode against AnimeFillerList; episodes past
             N are still airing and excluded from both sides of the fraction.
-            &quot;Curated map&quot; rows come from our arc guides and have not
+            &quot;Fan-mapped&quot; rows come from our arc guides and have not
             had that source check yet, so treat their percentages as strong
             estimates, not gospel.
           </p>
@@ -227,6 +272,8 @@ export default function FillerHallOfShamePage() {
         </div>
       </section>
 
+      <div className="mt-12"><PollOfWeek /></div>
+      <div className="mt-12"><ShareBar title="Filler Hall of Shame — Conan is 47.7% filler. Who wastes your life most?" url="https://aniwatchorder.cc/charts/filler-hall-of-shame" pinImage="https://aniwatchorder.cc/api/chart-card?view=filler-shame&size=pin" /></div>
       <nav aria-label="More charts" className="mt-12 flex flex-wrap gap-2">
         <Link href="/charts/2026" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
           Best Anime of 2026

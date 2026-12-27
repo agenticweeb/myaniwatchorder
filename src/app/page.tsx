@@ -14,8 +14,9 @@ import { SEO_TIERS } from "@/lib/seo/tiers";
 import { HowItWorks } from "@/components/HowItWorks";
 import { HeaderActions } from "@/components/HeaderActions";
 import { getCurrentSeasonSlug } from "@/lib/anilist/get-season-anime";
-import { getNews, relativeTime, CATEGORY_LABELS } from "@/lib/news";
-import { getYearChart } from "@/lib/charts/year-chart";
+import { getNews, relativeTime, CATEGORY_LABELS, fanTake, pickHomepageNews } from "@/lib/news";
+import { getAiringRail, getYearChart } from "@/lib/charts/year-chart";
+import { PollOfWeek } from "@/components/PollOfWeek";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 
@@ -79,8 +80,16 @@ export default async function Page() {
     .map(s => s.anilistId as number);
 
   // 2. Fetch currently airing + batch images in parallel so cold/ISR renders never stall sequentially
-  const newsItems = getNews().items.slice(0, 3);
-  const chartTop5 = (await getYearChart(2026).catch(() => null))?.views.topRated.slice(0, 5) ?? [];
+  const newsFeed = getNews();
+  const newsItems = pickHomepageNews(newsFeed.items, 3);
+  const chart2026 = await getYearChart(2026).catch(() => null);
+  const chartTop5 = chart2026?.views.topRated.slice(0, 5) ?? [];
+  const startCold = chart2026?.views.nonSequel.slice(0, 6) ?? [];
+  const winter2027 = (await getYearChart(2027).catch(() => null))?.views.mostPopular.slice(0, 8) ?? [];
+  const airingRail = await getAiringRail(8).catch(() => []);
+  const seasonStart = new Date("2027-01-01T00:00:00Z");
+  const referenceNow = new Date().getTime(); // real current date, never the news feed timestamp
+  const daysToSeason = Math.ceil((seasonStart.getTime() - referenceNow) / 86400000);
   const [airingRes, imagesRes] = await Promise.allSettled([
     fetchCurrentlyAiring(),
     getBatchMediaImages(idsToFetch),
@@ -116,7 +125,7 @@ export default async function Page() {
                 MyAniWatchOrder
               </span>
               <span className="text-[10px] text-[#a8a3b8] uppercase tracking-widest font-semibold">
-                Grounded Watch Orders
+                Watch Orders, No Filler
               </span>
             </div>
           </div>
@@ -139,12 +148,12 @@ export default async function Page() {
         */}
         <div className="mx-auto w-full max-w-3xl">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Anime watch orders, without the guesswork
+            Zero first or UBW first? We settle it.
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-chrono-text-muted">
-            Watch-order guides &amp; filler lists only — no video streams.{" "}
-            {SEO_FRANCHISES.length} franchise guides · {FILLER_LISTS.length} filler lists,
-            spoiler-safe and checked against AniList data.
+            Every tangled franchise, untangled: what to watch, in what order,
+            what to skip. {SEO_FRANCHISES.length} guides · {FILLER_LISTS.length} filler lists.
+            Watch-order guides &amp; filler lists only — no video streams.
           </p>
           <nav aria-label="Popular watch order guides" className="mt-4 flex flex-wrap gap-2.5">
             {[
@@ -171,6 +180,84 @@ export default async function Page() {
           </Suspense>
         </ErrorBoundary>
       </section>
+
+      {winter2027.length > 0 && (
+        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
+                {daysToSeason > 0 ? `Winter 2027 starts in ${daysToSeason} day${daysToSeason === 1 ? "" : "s"}` : "Winter 2027 is live"}
+              </p>
+              <h2 className="mt-1 text-2xl font-black text-white">❄️ Winter 2027: the season everyone will argue about</h2>
+              <p className="mt-1 text-sm text-zinc-400">Most-wanted premieres, ranked by AniList list adds. Queue your catch-ups before episode 1 drops.</p>
+            </div>
+            <Link href="/season/winter-2027" className="shrink-0 text-sm font-bold text-amber-400 hover:text-amber-300">Full season →</Link>
+          </div>
+          <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {winter2027.map((entry) => (
+              <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                <Link href="/season/winter-2027" className="block">
+                  {entry.coverImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                  ) : (
+                    <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{entry.rank}</div>
+                  )}
+                </Link>
+                <div className="p-3">
+                  <p className="text-xs font-black text-amber-400">#{entry.rank} most wanted</p>
+                  <p className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-white">{entry.title}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          {startCold.length > 0 && (
+            <div className="mt-10">
+              <h3 className="text-xl font-black text-white">Start cold tonight — zero homework</h3>
+              <p className="mt-1 text-sm text-zinc-400">No prequel, no 200-episode debt. Episode 1 is the beginning.</p>
+              <ol className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-6">
+                {startCold.map((entry) => (
+                  <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                    <Link href="/start-cold" className="block">
+                      {entry.coverImage ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                      ) : (
+                        <div aria-hidden className="flex aspect-[3/4] w-full items-center justify-center bg-[#141318] text-2xl font-black text-amber-400/70">{entry.rank}</div>
+                      )}
+                    </Link>
+                    <div className="p-2.5">
+                      <p className="text-[11px] font-black text-amber-400">{entry.score ?? "—"}%</p>
+                      <p className="line-clamp-2 text-xs font-bold leading-snug text-white">{entry.title}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <PollOfWeek />
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Fight us in public</p>
+              <p className="mt-2 text-xl font-black text-white">Charts, news and filler roasts, daily.</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {[
+                  { label: "Discord", href: "https://discord.gg/xXQYPUNum" },
+                  { label: "Bluesky", href: "https://bsky.app/profile/watchorderhq.bsky.social" },
+                  { label: "Telegram", href: "https://t.me/WatchOrderHQ" },
+                  { label: "X @WatchOrderHQ", href: "https://x.com/WatchOrderHQ" },
+                ].map((c) => (
+                  <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer"
+                     className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
+                    {c.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
 
       {(newsItems.length > 0 || chartTop5.length > 0) && (
         <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-12 space-y-10">
@@ -199,6 +286,7 @@ export default async function Page() {
                       </p>
                       <a href={item.url} target="_blank" rel="noopener noreferrer"
                          className="mt-1 block font-bold leading-snug text-white hover:text-amber-300">{item.title}</a>
+                      <p className="mt-2 text-sm font-bold text-amber-300">{fanTake(item)}</p>
                       <p className="mt-1 text-xs text-zinc-500">via {item.source}</p>
                     </div>
                   </article>
@@ -235,11 +323,56 @@ export default async function Page() {
         </section>
       )}
 
+
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-12" aria-label="Airing soon">
+        <h2 className="text-2xl font-black text-white">📺 Dropping next</h2>
+        <p className="mt-1 text-sm text-zinc-400">Next episodes on the clock, from our daily AniList snapshot. Miss one and the group chat spoils it.</p>
+        {airingRail.length > 0 ? (
+          <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {airingRail.map((entry) => {
+              return (
+                <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+                  {entry.coverImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                  ) : (
+                    <div aria-hidden className="flex aspect-[16/10] w-full items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{entry.title.slice(0, 1)}</div>
+                  )}
+                  <div className="p-3">
+                    <p className="text-xs font-black text-amber-400">Ep {entry.episode} · in {entry.countdown}</p>
+                    <p className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-white">{entry.title}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <p className="mt-5 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+            Collecting airing times — the next daily snapshot carries episode
+            countdowns, and this rail fills itself. No fake timers meanwhile.
+          </p>
+        )}
+      </section>
+
       <section className="mx-auto w-full max-w-5xl px-4 sm:px-6 pb-4">
         <Link href="/charts/filler-hall-of-shame" className="block rounded-2xl border border-red-400/40 bg-red-400/10 px-5 py-4 hover:border-red-400/70 transition-colors">
           <span className="text-lg font-black text-white">🏆 Filler Hall of Shame</span>
           <span className="mt-1 block text-sm text-zinc-300">Detective Conan is 47.7% filler. Which anime wastes the most of your life? Ranked, with hours saved.</span>
         </Link>
+      </section>
+
+      <section className="mx-auto w-full max-w-5xl px-4 sm:px-6 pb-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Link href="/start-cold" className="block rounded-2xl border border-amber-400/40 bg-amber-400/10 px-5 py-4 hover:border-amber-400/70 transition-colors">
+            <span className="text-lg font-black text-white">🧊 Start cold tonight</span>
+            <span className="mt-1 block text-sm text-zinc-300">Zero homework picks by genre. Episode 1 is the beginning.</span>
+          </Link>
+          <Link href="/charts/time-cost" className="block rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-amber-400/60 transition-colors">
+            <span className="text-lg font-black text-white">⏱️ What will it cost your life?</span>
+            <span className="mt-1 block text-sm text-zinc-300">Catch-up hours per franchise, filler already cut.</span>
+          </Link>
+        </div>
+        {winter2027.length === 0 && (<div className="mt-4"><PollOfWeek /></div>)}
       </section>
 
       {/* How It Works — onboarding for new users (Runway #2) */}
@@ -253,7 +386,7 @@ export default async function Page() {
               Browse Guides
             </span>
             <p className="text-xs text-[#a8a3b8] leading-relaxed max-w-xs">
-              Spoiler-safe watch orders and episode-level filler maps built directly from live AniList relation graphs — no account required to track progress.
+              Fate routes, Monogatari orders, One Piece filler — settled with numbers, not vibes. No account needed to track progress.
             </p>
           </div>
           <div>

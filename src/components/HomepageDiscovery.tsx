@@ -29,7 +29,7 @@ export function HomepageDiscovery({ items, onSelect, onOpenLibrary }: HomepageDi
         <div>
           <p className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.18em] text-chrono-primary"><Compass className="h-3.5 w-3.5" /> Start with a route problem</p>
           <h2 id="homepage-discovery-title" className="mt-1 text-lg font-extrabold text-white sm:text-xl">Not sure what to search?</h2>
-          <p className="mt-1 text-xs text-chrono-text-dim">Pick a confusing universe and see how the engine untangles it.</p>
+          <p className="mt-1 text-xs text-chrono-text-dim">Pick a confusing universe. We untangle it, you press play.</p>
         </div>
         <button type="button" onClick={onOpenLibrary} className="hidden shrink-0 items-center gap-1 text-xs font-bold text-chrono-primary hover:text-white sm:inline-flex">Browse everything <ArrowRight className="h-3.5 w-3.5" /></button>
       </div>

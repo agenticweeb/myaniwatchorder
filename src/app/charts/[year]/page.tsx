@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { ChartTabs } from "@/components/ChartTabs";
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { WatchlistButton } from "@/components/WatchlistButton";
+import { ShareBar } from "@/components/ShareBar";
+import { PollOfWeek } from "@/components/PollOfWeek";
 import {
   getYearChart,
+  listChartYears,
   parseChartYear,
   POPULARITY_FLOOR,
   type ChartEntry,
@@ -12,8 +15,11 @@ import {
 export const revalidate = 3600;
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return [{ year: "2026" }, { year: "2027" }];
+export async function generateStaticParams() {
+  // Current/next year always; archive years only once their data file
+  // lands (scripts/snapshot-archive.mjs), so no blank indexed pages.
+  const years = await listChartYears();
+  return years.map((year) => ({ year: String(year) }));
 }
 
 export async function generateMetadata({
@@ -123,35 +129,17 @@ export default async function YearChartPage({
   const year = parseChartYear(rawYear);
   if (year == null) notFound();
   const chart = await getYearChart(year);
+  const isArchive = year < new Date().getUTCFullYear();
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-      <nav aria-label="Charts" className="flex flex-wrap gap-2">
-        {[
-          ["/charts/2026", "2026"],
-          ["/charts/2027", "2027"],
-          ["/charts/filler-hall-of-shame", "Filler Hall of Shame"],
-        ].map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={href === `/charts/${year}` ? "page" : undefined}
-            className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold ${
-              href === `/charts/${year}`
-                ? "border-amber-400/60 text-amber-300"
-                : "border-white/15 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300"
-            }`}
-          >
-            {label}
-          </Link>
-        ))}
-      </nav>
+      <ChartTabs current={`/charts/${year}`} />
       <h1 className="mt-8 text-4xl font-black text-white">Best Anime of {year}</h1>
       <p className="mt-3 text-zinc-300">
-        Seven charts, one data source. Top rated and non-sequel standouts require
-        at least {POPULARITY_FLOOR.toLocaleString()} AniList list adds, so tiny
-        samples never top the chart. Non-sequel means no prequel entry exists —
-        start cold, zero homework. Specials and recaps stay out.
+        The {year} fights, settled with numbers: highest rated, most wanted,
+        start-cold standouts, hidden gems. Top rated needs at least{" "}
+        {POPULARITY_FLOOR.toLocaleString()} AniList list adds — no 12-vote
+        masterpieces. Disagree? That is the point.{isArchive ? " Archive year: trending and risers are hidden — momentum from back then is gone, and favourites below are current values." : ""}
       </p>
       <p className="mt-2 text-xs text-zinc-500">
         Source: AniList data
@@ -169,9 +157,10 @@ export default async function YearChartPage({
           this page — no fake numbers in the meantime.
         </p>
       ) : null}
+      <div className="mt-6"><ShareBar title={`Best Anime of ${year} — ranked, argued, settled`} url={`https://aniwatchorder.cc/charts/${year}`} pinImage={`https://aniwatchorder.cc/api/chart-card?year=${year}&view=top-rated&size=pin`} /></div>
       <nav aria-label="Chart views"
         className="sticky top-0 z-40 -mx-4 mt-8 flex gap-2 overflow-x-auto border-y border-white/10 bg-black/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
-        {[["#top-rated", "Top Rated"], ["#most-popular", "Most Popular"], ["#non-sequel", "Non-Sequel"], ["#most-favourited", "Most Favourited"], ["#trending", "Trending"], ["#hidden-gems", "Hidden Gems"], ["#risers", "Risers"]].map(([href, label]) => (
+        {[[ "#top-rated", "Top Rated"], ["#most-popular", "Most Popular"], ["#non-sequel", "Non-Sequel"], ["#most-favourited", "Most Favourited"], ...(isArchive ? [] : [["#trending", "Trending"]]), ["#hidden-gems", "Hidden Gems"], ...(isArchive ? [] : [["#risers", "Risers"]])].map(([href, label]) => (
           <a key={href} href={href}
              className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
             {label}
@@ -200,7 +189,7 @@ export default async function YearChartPage({
       <ChartSection
         id="top-rated"
         title="Top Rated"
-        blurb="Highest AniList average score, popularity floor applied."
+        blurb="Highest scores on AniList. If your favourite is missing, the crowd has spoken."
         entries={chart.views.topRated}
       />
       <ChartSection
@@ -218,10 +207,11 @@ export default async function YearChartPage({
       <ChartSection
         id="most-favourited"
         title="Most Favourited"
-        blurb="Not just watched — claimed. AniList favourites, raw count."
+        blurb={isArchive ? "Not just watched — claimed. AniList favourites at current values (fans kept claiming these after the year ended), raw count." : "Not just watched — claimed. AniList favourites, raw count."}
         entries={chart.views.mostFavourited}
         metric="favourites"
       />
+      {!isArchive && (
       <ChartSection
         id="trending"
         title="Trending Now"
@@ -229,6 +219,7 @@ export default async function YearChartPage({
         entries={chart.views.trending}
         metric="trending"
       />
+      )}
       <ChartSection
         id="hidden-gems"
         title="Hidden Gems"
@@ -236,13 +227,19 @@ export default async function YearChartPage({
         entries={chart.views.hiddenGems}
         metric="divergence"
       />
+      <div className="mt-12">
+        <div className="mt-12"><PollOfWeek /></div>
+        <ShareBar title={`Best Anime of ${year} — ranked, argued, settled`} url={`https://aniwatchorder.cc/charts/${year}`} pinImage={`https://aniwatchorder.cc/api/chart-card?year=${year}&view=top-rated&size=pin`} />
+      </div>
+      {!isArchive && (
       <ChartSection
         id="risers"
         title="Biggest Risers (7d)"
-        blurb="Score delta vs 7 days ago, from our daily snapshots."
+        blurb="Climbing or collapsing? Score movement over the last 7 days, from our daily snapshots."
         entries={chart.views.risers}
         notice={chart.risersNotice}
       />
+      )}
     </main>
   );
 }
