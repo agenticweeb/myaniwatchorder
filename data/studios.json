@@ -1,1 +1,457 @@
-{"count":0,"generatedAt":null,"items":[],"source":"collecting"}
+{
+ "generatedAt": "2026-12-27T05:29:30.895Z",
+ "source": "anilist",
+ "count": 50,
+ "items": [
+  {
+   "id": 2,
+   "name": "Kyoto Animation",
+   "favourites": 23722,
+   "avgScore": 82.3,
+   "sampledTitles": 25,
+   "topTitle": "Clannad: After Story",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx4181-zUKE7BZC62OF.png"
+  },
+  {
+   "id": 11,
+   "name": "MADHOUSE",
+   "favourites": 20194,
+   "avgScore": 84.2,
+   "sampledTitles": 25,
+   "topTitle": "Frieren: Beyond Journey’s End",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx154587-qQTzQnEJJ3oB.jpg"
+  },
+  {
+   "id": 569,
+   "name": "MAPPA",
+   "favourites": 18834,
+   "avgScore": 83.7,
+   "sampledTitles": 25,
+   "topTitle": "Chainsaw Man – The Movie: Reze Arc",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx171627-ZN9D7P46yHnw.png"
+  },
+  {
+   "id": 43,
+   "name": "ufotable",
+   "favourites": 15152,
+   "avgScore": 80,
+   "sampledTitles": 25,
+   "topTitle": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178788-zm3gtpB9TpRt.jpg"
+  },
+  {
+   "id": 4,
+   "name": "bones",
+   "favourites": 14547,
+   "avgScore": 81.8,
+   "sampledTitles": 25,
+   "topTitle": "Fullmetal Alchemist: Brotherhood",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx5114-nSWCgQlmOMtj.jpg"
+  },
+  {
+   "id": 21,
+   "name": "Studio Ghibli",
+   "favourites": 13532,
+   "avgScore": 76.6,
+   "sampledTitles": 25,
+   "topTitle": "Spirited Away",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx199-sWefXJvXkDOb.jpg"
+  },
+  {
+   "id": 858,
+   "name": "WIT STUDIO",
+   "favourites": 12936,
+   "avgScore": 81.2,
+   "sampledTitles": 25,
+   "topTitle": "Attack on Titan Season 3 Part 2",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx104578-k61nx3LPjvgd.jpg"
+  },
+  {
+   "id": 561,
+   "name": "A-1 Pictures",
+   "favourites": 12370,
+   "avgScore": 82.3,
+   "sampledTitles": 25,
+   "topTitle": "Kaguya-sama: Love is War -Ultra Romantic-",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx125367-1yuq9NFcQuLI.png"
+  },
+  {
+   "id": 44,
+   "name": "Shaft",
+   "favourites": 12192,
+   "avgScore": 82.8,
+   "sampledTitles": 25,
+   "topTitle": "Owarimonogatari Second Season",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21745-VrhhJjZNdBXV.png"
+  },
+  {
+   "id": 803,
+   "name": "TRIGGER",
+   "favourites": 9689,
+   "avgScore": 74.5,
+   "sampledTitles": 25,
+   "topTitle": "Cyberpunk: Edgerunners",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx120377-ayZPoxiWt4Li.jpg"
+  },
+  {
+   "id": 6222,
+   "name": "CloverWorks",
+   "favourites": 9271,
+   "avgScore": 82,
+   "sampledTitles": 25,
+   "topTitle": "BOCCHI THE ROCK!",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx130003-HTDmeL4RGeJ4.png"
+  },
+  {
+   "id": 10,
+   "name": "Production I.G",
+   "favourites": 6433,
+   "avgScore": 82.5,
+   "sampledTitles": 25,
+   "topTitle": "HAIKYU!! 3rd Season",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21698-RL71mr1YU5Io.png"
+  },
+  {
+   "id": 287,
+   "name": "david production",
+   "favourites": 4665,
+   "avgScore": 77.8,
+   "sampledTitles": 25,
+   "topTitle": "STEEL BALL RUN JoJo's Bizarre Adventure 1st STAGE",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190327-riJNCFL7w9y4.jpg"
+  },
+  {
+   "id": 314,
+   "name": "WHITE FOX",
+   "favourites": 4647,
+   "avgScore": 78.4,
+   "sampledTitles": 25,
+   "topTitle": "Re:ZERO -Starting Life in Another World- Season 4",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189046-yaHWtS5FII46.jpg"
+  },
+  {
+   "id": 7,
+   "name": "J.C.STAFF",
+   "favourites": 4103,
+   "avgScore": 80.4,
+   "sampledTitles": 25,
+   "topTitle": "The Disastrous Life of Saiki K. Season 2",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx98034-1eQ4F7SKxVas.jpg"
+  },
+  {
+   "id": 18,
+   "name": "Toei Animation",
+   "favourites": 4091,
+   "avgScore": 80.8,
+   "sampledTitles": 25,
+   "topTitle": "ONE PIECE FAN LETTER",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182469-JQ808NBPxmgn.jpg"
+  },
+  {
+   "id": 6,
+   "name": "GAINAX",
+   "favourites": 3995,
+   "avgScore": 74.4,
+   "sampledTitles": 25,
+   "topTitle": "Neon Genesis Evangelion: The End of Evangelion",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx32-5JYsv0wc122I.jpg"
+  },
+  {
+   "id": 14,
+   "name": "Sunrise",
+   "favourites": 3962,
+   "avgScore": 82,
+   "sampledTitles": 25,
+   "topTitle": "Gintama Season 2 Part 2",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx15417-Uc2uNdWEixwi.jpg"
+  },
+  {
+   "id": 6145,
+   "name": "Science SARU",
+   "favourites": 3548,
+   "avgScore": 72.9,
+   "sampledTitles": 23,
+   "topTitle": "Jaadugar: A Witch in Mongolia",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx190569-KnCQLI3Z8hPX.jpg"
+  },
+  {
+   "id": 1,
+   "name": "Studio Pierrot",
+   "favourites": 3537,
+   "avgScore": 81.5,
+   "sampledTitles": 25,
+   "topTitle": "BLEACH: Thousand-Year Blood War",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116674-p3zK4PUX2Aag.jpg"
+  },
+  {
+   "id": 132,
+   "name": "P.A.WORKS",
+   "favourites": 2847,
+   "avgScore": 76.6,
+   "sampledTitles": 25,
+   "topTitle": "Maquia: When the Promised Flower Blooms",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx99457-OD0xtM8NlHNQ.png"
+  },
+  {
+   "id": 95,
+   "name": "Doga Kobo",
+   "favourites": 2827,
+   "avgScore": 76.9,
+   "sampledTitles": 25,
+   "topTitle": "OSHI NO KO Season 3",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182587-fsU8LOjmd7oj.jpg"
+  },
+  {
+   "id": 291,
+   "name": "CoMix Wave",
+   "favourites": 2514,
+   "avgScore": 68.1,
+   "sampledTitles": 25,
+   "topTitle": "Your Name.",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21519-SUo3ZQuCbYhJ.png"
+  },
+  {
+   "id": 6309,
+   "name": "Studio Bind",
+   "favourites": 2429,
+   "avgScore": 75.4,
+   "sampledTitles": 11,
+   "topTitle": "Mushoku Tensei: Jobless Reincarnation Season 3",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx178789-hNXjKFzUq7mk.jpg"
+  },
+  {
+   "id": 17,
+   "name": "Aniplex",
+   "favourites": 2363,
+   "avgScore": 59,
+   "sampledTitles": 1,
+   "topTitle": "The Irregular at Magic High School: Get to Know Magic Studies",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/20679.jpg"
+  },
+  {
+   "id": 73,
+   "name": "TMS Entertainment",
+   "favourites": 1558,
+   "avgScore": 82,
+   "sampledTitles": 25,
+   "topTitle": "Fruits Basket The Final Season",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx124194-TJlqMMR7BGn9.jpg"
+  },
+  {
+   "id": 300,
+   "name": "SILVER LINK.",
+   "favourites": 1503,
+   "avgScore": 75.4,
+   "sampledTitles": 25,
+   "topTitle": "Non Non Biyori Nonstop",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx109403-g6QqMkqV1ayu.jpg"
+  },
+  {
+   "id": 456,
+   "name": "Lerche",
+   "favourites": 1329,
+   "avgScore": 78,
+   "sampledTitles": 25,
+   "topTitle": "given The Movie: To the Sea",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx175199-WxlBkrVGK8Fg.jpg"
+  },
+  {
+   "id": 6077,
+   "name": "Orange",
+   "favourites": 1266,
+   "avgScore": 67.5,
+   "sampledTitles": 24,
+   "topTitle": "Land of the Lustrous",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx98707-25nUKb4XUFgY.png"
+  },
+  {
+   "id": 37,
+   "name": "Studio DEEN",
+   "favourites": 1141,
+   "avgScore": 78.6,
+   "sampledTitles": 25,
+   "topTitle": "Descending Stories: Showa Genroku Rakugo Shinju",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx21733-SUV6bCTsU51u.png"
+  },
+  {
+   "id": 102,
+   "name": "Funimation",
+   "favourites": 1099,
+   "avgScore": null,
+   "sampledTitles": 0,
+   "topTitle": "",
+   "topCover": ""
+  },
+  {
+   "id": 4418,
+   "name": "8-bit",
+   "favourites": 1043,
+   "avgScore": 76.3,
+   "sampledTitles": 25,
+   "topTitle": "That Time I Got Reincarnated as a Slime Season 4",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx182205-q2AeO1owuQbO.jpg"
+  },
+  {
+   "id": 290,
+   "name": "Kinema Citrus",
+   "favourites": 1036,
+   "avgScore": 76.9,
+   "sampledTitles": 25,
+   "topTitle": "Revue Starlight: The Movie",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113024-OdzOh0OKFPTN.png"
+  },
+  {
+   "id": 28,
+   "name": "OLM",
+   "favourites": 1016,
+   "avgScore": 78.2,
+   "sampledTitles": 25,
+   "topTitle": "The Apothecary Diaries Season 2",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx176301-TIGmldLffQGX.jpg"
+  },
+  {
+   "id": 6698,
+   "name": "KADOKAWA",
+   "favourites": 998,
+   "avgScore": null,
+   "sampledTitles": 0,
+   "topTitle": "",
+   "topCover": ""
+  },
+  {
+   "id": 112,
+   "name": "Brain's Base",
+   "favourites": 877,
+   "avgScore": 79,
+   "sampledTitles": 25,
+   "topTitle": "Natsume's Book of Friends Season 4",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11665-nfbt94cwKySE.png"
+  },
+  {
+   "id": 91,
+   "name": "feel.",
+   "favourites": 744,
+   "avgScore": 73.1,
+   "sampledTitles": 25,
+   "topTitle": "My Teen Romantic Comedy SNAFU Climax!",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108489-yGmYCE6dhFta.png"
+  },
+  {
+   "id": 45,
+   "name": "Pink Pineapple",
+   "favourites": 676,
+   "avgScore": 54.2,
+   "sampledTitles": 6,
+   "topTitle": "PRETTY×CATION THE ANIMATION",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/21634-VH8gedvF488p.jpg"
+  },
+  {
+   "id": 6182,
+   "name": "CygamesPictures",
+   "favourites": 652,
+   "avgScore": 74.8,
+   "sampledTitles": 17,
+   "topTitle": "Umamusume: Pretty Derby - Beginning of a New Era",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx172420-4LjhmwpNMHti.jpg"
+  },
+  {
+   "id": 6128,
+   "name": "Bunny Walker",
+   "favourites": 649,
+   "avgScore": 65.5,
+   "sampledTitles": 8,
+   "topTitle": "Saimin Seishidou",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx104451-voSuczUrX6kk.jpg"
+  },
+  {
+   "id": 839,
+   "name": "LIDENFILMS",
+   "favourites": 631,
+   "avgScore": 75.7,
+   "sampledTitles": 25,
+   "topTitle": "Call of the Night Season 2",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx175914-VsbL90WzuqoM.jpg"
+  },
+  {
+   "id": 911,
+   "name": "Passione",
+   "favourites": 604,
+   "avgScore": 71.1,
+   "sampledTitles": 25,
+   "topTitle": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx145728-YUKXjN2E81Pq.jpg"
+  },
+  {
+   "id": 13,
+   "name": "Studio 4°C",
+   "favourites": 596,
+   "avgScore": 69.8,
+   "sampledTitles": 25,
+   "topTitle": "Berserk: The Golden Age Arc III - The Advent",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b12115-pslMEaGV6gpf.jpg"
+  },
+  {
+   "id": 47,
+   "name": "Studio Khara",
+   "favourites": 527,
+   "avgScore": 68.6,
+   "sampledTitles": 17,
+   "topTitle": "Evangelion: 3.0+1.0 Thrice Upon a Time",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx3786-Tpt9iM72dxTv.jpg"
+  },
+  {
+   "id": 245,
+   "name": "Toho",
+   "favourites": 500,
+   "avgScore": null,
+   "sampledTitles": 0,
+   "topTitle": "",
+   "topCover": ""
+  },
+  {
+   "id": 6421,
+   "name": "Crunchyroll",
+   "favourites": 466,
+   "avgScore": null,
+   "sampledTitles": 0,
+   "topTitle": "",
+   "topCover": ""
+  },
+  {
+   "id": 405,
+   "name": "T-REX",
+   "favourites": 456,
+   "avgScore": 72.1,
+   "sampledTitles": 25,
+   "topTitle": "Imaizumi's house seems to be a gathering place for gals",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx132203-s7yzfJv6d48L.jpg"
+  },
+  {
+   "id": 7348,
+   "name": "BUG FILMS",
+   "favourites": 431,
+   "avgScore": 80.5,
+   "sampledTitles": 2,
+   "topTitle": "Witch Hat Atelier",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx147105-rwOX8qyUy8gV.jpg"
+  },
+  {
+   "id": 3,
+   "name": "GONZO",
+   "favourites": 421,
+   "avgScore": 72.4,
+   "sampledTitles": 25,
+   "topTitle": "Welcome to the N-H-K",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx1210-2XotjcgqdcaX.jpg"
+  },
+  {
+   "id": 32,
+   "name": "Manglobe",
+   "favourites": 420,
+   "avgScore": 70.3,
+   "sampledTitles": 23,
+   "topTitle": "Samurai Champloo",
+   "topCover": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx205-7tHVFu6dPBm9.png"
+  }
+ ]
+}
