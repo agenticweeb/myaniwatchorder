@@ -114,7 +114,7 @@ export default function FillerHallOfShamePage() {
               {row.fillerPct}%
             </p>
             <p className="mt-1 text-sm font-black text-white sm:text-base">
-              <Link href={rowHref(row)} className="hover:text-amber-300">
+              <Link href={rowHref(row)} className="hover:text-zinc-100">
                 {row.franchiseName}
               </Link>
             </p>
@@ -138,7 +138,7 @@ export default function FillerHallOfShamePage() {
               <span className="w-8 text-lg font-black text-red-400">{idx + 1}</span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
-                  <Link href={rowHref(row)} className="font-bold text-white hover:text-amber-300">
+                  <Link href={rowHref(row)} className="font-bold text-white hover:text-zinc-100">
                     {row.franchiseName}
                   </Link>
                   <VerifiedLabel row={row} />
@@ -152,7 +152,7 @@ export default function FillerHallOfShamePage() {
                   {" · "}skipping saves {row.hoursSaved.toLocaleString()} hours
                 </span>
                 <FillerBar pct={row.fillerPct} />
-                <a href={`/api/chart-card?view=filler-shame&slug=${fillerShameSlug(row)}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs font-bold text-zinc-500 hover:text-amber-300">
+                <a href={`/api/chart-card?view=filler-shame&slug=${fillerShameSlug(row)}`} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs font-bold text-zinc-500 hover:text-zinc-100">
                   Share card ↗
                 </a>
               </span>
@@ -162,7 +162,7 @@ export default function FillerHallOfShamePage() {
         </ol>
       </section>
 
-      <p className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+      <p className="mt-6 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
         One Piece footnote, because someone always asks: 94 of its first 1,155
         episodes are filler, but 11 of them are G-8 — the one filler arc the
         fandom tells newcomers to keep. So the table counts 83 skippable and
@@ -236,7 +236,7 @@ export default function FillerHallOfShamePage() {
           <ul className="mt-4 divide-y divide-white/[0.06]">
             {zeroFillerUnverified.map((row) => (
               <li key={row.rootAnilistId} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
-                <Link href={rowHref(row)} className="font-bold text-white hover:text-amber-300">
+                <Link href={rowHref(row)} className="font-bold text-white hover:text-zinc-100">
                   {row.franchiseName}
                 </Link>
                 <span className="text-xs text-zinc-400">
@@ -280,11 +280,11 @@ export default function FillerHallOfShamePage() {
       <div className="mt-12"><ShareBar title="Filler Hall of Shame — Conan is 47.7% filler. Who wastes your life most?" url="https://aniwatchorder.cc/charts/filler-hall-of-shame" pinImage="https://aniwatchorder.cc/api/chart-card?view=filler-shame&size=pin" /></div>
       <nav aria-label="More charts" className="mt-12 flex flex-wrap gap-2">
         {chartYears().map((y) => (
-          <Link key={y} href={`/charts/${y}`} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
+          <Link key={y} href={`/charts/${y}`} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
             Best Anime of {y}
           </Link>
         ))}
-        <Link href="/filler-list" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
+        <Link href="/filler-list" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
           All filler lists
         </Link>
       </nav>

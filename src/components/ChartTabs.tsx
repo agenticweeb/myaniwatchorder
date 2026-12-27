@@ -6,8 +6,8 @@ import { chartYears } from "@/lib/dynamic-date";
 const tabClass = (active: boolean) =>
   `inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm font-bold ${
     active
-      ? "border-amber-400/60 text-amber-300"
-      : "border-white/15 text-zinc-200 hover:border-amber-400/60 hover:text-amber-300"
+      ? "border-white/15 text-zinc-100"
+      : "border-white/15 text-zinc-200 hover:border-white/15 hover:text-zinc-100"
   }`;
 
 /** Chart nav. Archive years with real data on disk ride in an Archive

@@ -31,7 +31,7 @@ export default function CourtPage() {
       <div className="mt-8"><CourtClient trials={allTrials()} /></div>
       <nav aria-label="More" className="mt-10 flex flex-wrap gap-2">
         {[["/passport", "🛂 Anime Passport"], ["/panic", "🚨 Sequel Panic Room"], ["/play", "Play"]].map(([href, label]) => (
-          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60">{label}</Link>
+          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">{label}</Link>
         ))}
       </nav>
     </main>

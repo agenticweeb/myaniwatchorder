@@ -70,7 +70,7 @@ export default function PanicPage() {
             <article key={e.slug} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
               {panicLevelLabel(e.level) && <p className="text-xs font-black uppercase tracking-[0.2em] text-red-300">Panic level: {panicLevelLabel(e.level)}</p>}
               <h2 className="mt-1 text-2xl font-black text-white">{e.title}</h2>
-              <a href={e.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm font-bold text-amber-300 hover:text-amber-200">{e.headline}</a>
+              <a href={e.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm font-bold text-zinc-100 hover:text-zinc-200">{e.headline}</a>
               <p className="mt-1 text-xs text-zinc-500">{e.source} · {e.publishedAt.slice(0, 10)}</p>
               <p className="mt-3 text-sm text-zinc-300">
                 {e.premiereDate && e.daysLeft !== null
@@ -85,7 +85,7 @@ export default function PanicPage() {
                     {e.tiers.map((t) => (
                       <div key={t.id} className="rounded-2xl border border-white/10 p-4">
                         <p className="font-black text-white">{t.label}</p>
-                        <p className="mt-1 text-2xl font-black text-amber-300">{t.epsPerDay}<span className="text-sm text-zinc-400"> eps/day</span></p>
+                        <p className="mt-1 text-2xl font-black text-zinc-100">{t.epsPerDay}<span className="text-sm text-zinc-400"> eps/day</span></p>
                         <p className="text-sm text-zinc-400">{t.daysNeeded} days to finish. {t.note}</p>
                       </div>
                     ))}
@@ -107,7 +107,7 @@ export default function PanicPage() {
       )}
       <nav aria-label="More" className="mt-10 flex flex-wrap gap-2">
         {[["/news", "News wire"], ["/court", "⚖️ Order Court"], ["/passport", "🛂 Anime Passport"]].map(([href, label]) => (
-          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60">{label}</Link>
+          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">{label}</Link>
         ))}
       </nav>
     </main>

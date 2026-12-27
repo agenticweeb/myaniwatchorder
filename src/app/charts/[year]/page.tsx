@@ -60,7 +60,7 @@ function ChartSection({
       <h2 className="section-title">{title}</h2>
       <p className="mt-1 text-sm text-zinc-400">{blurb}</p>
       {notice ? (
-        <p className="mt-4 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+        <p className="mt-4 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
           {notice}
         </p>
       ) : null}

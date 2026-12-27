@@ -42,7 +42,7 @@ export function VibeSearch({ onApply, interpretation }: VibeSearchProps) {
             <input value={value} maxLength={200} onChange={(event) => { setValue(event.target.value); if (hint) setHint(null); }} placeholder={EXAMPLES[0]} className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-chrono-border/40 bg-black/20 px-3.5 py-3 text-sm text-white outline-none placeholder:text-chrono-text-dim focus:border-chrono-primary" aria-label="Describe the anime you want" />
             <button type="submit" className="min-h-[44px] rounded-xl bg-chrono-primary px-5 py-3 text-sm font-extrabold text-white transition-colors hover:bg-chrono-primary/90 cursor-pointer">Apply vibe</button>
           </form>
-          {hint && <p role="alert" className="mt-2.5 text-xs text-amber-300">{hint}</p>}
+          {hint && <p role="alert" className="mt-2.5 text-xs text-zinc-100">{hint}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {EXAMPLES.map((example) => <button type="button" key={example} onClick={() => submit(example)} className="inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/30 px-3.5 py-2 text-xs leading-snug text-chrono-text-muted hover:border-chrono-primary/50 hover:text-white">Try “{example}”</button>)}
           </div>

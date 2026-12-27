@@ -12,7 +12,7 @@ test("vibe chips carry real prompts", () => {
 });
 test("library shelves: named, deduped, movie shelf movies only", () => {
   const shelves = deriveLibraryShelves(pool, classics, new Date("2026-12-27T00:00:00Z"));
-  assert.deepEqual(shelves.map((s) => s.id), ["trending", "gateway", "movie-night", "classics"]);
+  assert.deepEqual(shelves.map((s) => s.id), ["trending", "gems", "gateway", "movie-night", "classics"]);
   const ids = shelves.flatMap((s) => s.entries.map((e) => e.anilistId));
   assert.equal(new Set(ids).size, ids.length);
   assert.ok(shelves.find((s) => s.id === "movie-night").entries.every((e) => e.format === "MOVIE"));

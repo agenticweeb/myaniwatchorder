@@ -306,7 +306,7 @@ export function CatchUpBridge({
         )}
       </div>
       {(copyError || icsError) && (
-        <p role="alert" className="mt-2 text-sm text-amber-200">
+        <p role="alert" className="mt-2 text-sm text-zinc-200">
           {copyError ?? icsError}
         </p>
       )}

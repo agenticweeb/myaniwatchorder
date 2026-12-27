@@ -36,7 +36,7 @@ export function PollOfWeek() {
   return (
     <section
       aria-label="Debate poll of the week"
-      className="rounded-2xl border border-amber-400/40 bg-amber-400/[0.07] p-5"
+      className="rounded-2xl border border-white/15 bg-white/[0.03] p-5"
     >
       <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
         🗳️ Debate poll · week {week}
@@ -55,12 +55,12 @@ export function PollOfWeek() {
               className={`min-h-[44px] rounded-xl border px-4 py-2.5 text-left text-sm font-bold transition-colors ${
                 chosen
                   ? "border-amber-400 text-white"
-                  : "border-white/15 text-zinc-200 hover:border-amber-400/60 hover:text-amber-200"
+                  : "border-white/15 text-zinc-200 hover:border-white/15 hover:text-zinc-200"
               }`}
             >
               <span className="relative flex items-center justify-between gap-3">
                 <span>{option}</span>
-                {chosen ? <span className="text-xs font-black text-amber-300">your pick ✓</span> : null}
+                {chosen ? <span className="text-xs font-black text-zinc-100">your pick ✓</span> : null}
               </span>
             </button>
           );
@@ -75,7 +75,7 @@ export function PollOfWeek() {
           href="https://discord.gg/xXQYPUNum"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-bold text-amber-300 hover:text-amber-200"
+          className="font-bold text-zinc-100 hover:text-zinc-200"
         >
           Discord
         </a>{" "}
@@ -84,7 +84,7 @@ export function PollOfWeek() {
           href="https://bsky.app/profile/watchorderhq.bsky.social"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-bold text-amber-300 hover:text-amber-200"
+          className="font-bold text-zinc-100 hover:text-zinc-200"
         >
           Bluesky
         </a>

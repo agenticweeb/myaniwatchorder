@@ -41,7 +41,7 @@ export default async function StudiosPage() {
       </p>
 
       {items.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-amber-400/30 bg-amber-400/10 px-4 py-3 text-sm text-amber-200">
+        <p className="mt-6 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
           Collecting the first snapshot. The monthly studio job has not
           landed yet, so there are no numbers here — we would rather show
           you an empty chart than invent a ranking. Check back after the
@@ -61,7 +61,7 @@ export default async function StudiosPage() {
                       className={`mx-auto w-full rounded-2xl object-cover ${i === 1 ? "aspect-[3/4.4] ring-2 ring-amber-400" : "aspect-[3/4]"}`}
                     />
                   ) : (
-                    <div aria-hidden className={`mx-auto flex w-full items-center justify-center rounded-2xl bg-[#141318] text-3xl font-black text-amber-400/70 ${i === 1 ? "aspect-[3/4.4]" : "aspect-[3/4]"}`}>
+                    <div aria-hidden className={`mx-auto flex w-full items-center justify-center rounded-2xl bg-[#141318] text-3xl font-black text-zinc-500 ${i === 1 ? "aspect-[3/4.4]" : "aspect-[3/4]"}`}>
                       {entry.name.slice(0, 1)}
                     </div>
                   )}
@@ -87,7 +87,7 @@ export default async function StudiosPage() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={entry.topCover} alt="" loading="lazy" className="h-20 w-14 shrink-0 rounded-lg object-cover" />
                 ) : (
-                  <span aria-hidden className="flex h-20 w-14 shrink-0 items-center justify-center rounded-lg bg-[#141318] text-lg font-black text-amber-400/70">
+                  <span aria-hidden className="flex h-20 w-14 shrink-0 items-center justify-center rounded-lg bg-[#141318] text-lg font-black text-zinc-500">
                     {entry.name.slice(0, 1)}
                   </span>
                 )}

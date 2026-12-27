@@ -31,7 +31,7 @@ export default function PlayPage() {
       <h1 className="page-title mt-1 font-black text-white">Guess the filler. Spin the curse.</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
         Two daily games built on our real arc maps — the same numbers behind the{" "}
-        <Link href="/charts/filler-hall-of-shame" className="font-bold text-amber-300 hover:text-amber-200">
+        <Link href="/charts/filler-hall-of-shame" className="font-bold text-zinc-100 hover:text-zinc-200">
           Filler Hall of Shame
         </Link>
 . Today&apos;s answer is seeded by date and judged on the server, so
@@ -60,7 +60,7 @@ export default function PlayPage() {
           { href: "/filler-list", label: "🗑️ All filler lists" },
         ].map((l) => (
           <Link key={l.href} href={l.href}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
+            className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
             {l.label}
           </Link>
         ))}

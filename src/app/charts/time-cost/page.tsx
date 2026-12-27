@@ -72,11 +72,11 @@ export default function TimeCostPage() {
               <span className="flex flex-wrap items-center gap-2">
                 <Link
                   href={row.fillerListSlug ? `/filler-list/${row.fillerListSlug}` : "/watch-order"}
-                  className="font-bold text-white hover:text-amber-300"
+                  className="font-bold text-white hover:text-zinc-100"
                 >
                   {row.franchiseName}
                 </Link>
-                <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-xs font-bold text-amber-300">
+                <span className="rounded-full border border-white/15 bg-white/[0.04] px-2 py-0.5 text-xs font-bold text-zinc-100">
                   {row.verdict}
                 </span>
                 {row.verified ? (
@@ -124,7 +124,7 @@ export default function TimeCostPage() {
                   <img src={row.coverImage} alt={`${row.franchiseName} cover`} loading="lazy" className="h-16 w-11 rounded-lg object-cover" />
                 ) : null}
                 <span className="min-w-0 flex-1">
-                  <Link href={row.fillerListSlug ? `/filler-list/${row.fillerListSlug}` : "/watch-order"} className="font-bold text-white hover:text-amber-300">
+                  <Link href={row.fillerListSlug ? `/filler-list/${row.fillerListSlug}` : "/watch-order"} className="font-bold text-white hover:text-zinc-100">
                     {row.franchiseName}
                   </Link>
                   <span className="mt-1 block text-xs text-zinc-400">
@@ -146,7 +146,7 @@ export default function TimeCostPage() {
         verified rows stop at the last source-checked episode. Want the
         episode-by-episode cut? Every name links to its filler list. Want the
         shame ranking instead?{" "}
-        <Link href="/charts/filler-hall-of-shame" className="font-bold text-amber-300 hover:text-amber-200">
+        <Link href="/charts/filler-hall-of-shame" className="font-bold text-zinc-100 hover:text-zinc-200">
           Filler Hall of Shame →
         </Link>
       </p>
