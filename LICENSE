@@ -1,21 +1,65 @@
+MITNC-1.1 License (MIT + No Capture)
+LicenseRef-MITNC-1.1
+
+Copyright (c) 2026 agenticweeb
+
+This project is source-available under the MITNC-1.1 license: the MIT
+License below, plus the No Capture clause. It is not an OSI-approved
+Open Source license, and it should not be described as one.
+
+----------------------------------------------------------------------
 MIT License
+----------------------------------------------------------------------
 
-Copyright (c) 2026 agentiweeb
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+----------------------------------------------------------------------
+No Capture Clause
+----------------------------------------------------------------------
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The permissions above do not include capturing this project. In plain
+English:
+
+1. You may use, fork, modify, host, and build on this Software, for
+   personal or commercial purposes, under the MIT terms above.
+
+2. You may not enclose this project — in whole or in substantial part —
+   inside a proprietary, closed service or product in a way that strips
+   attribution, removes this license, or denies the people who receive
+   it the same freedoms this license gives you. If you offer a
+   substantially derived version of this Software to others, whether
+   as a download or as a hosted service, the source of your derived
+   version must remain available to them under MITNC-1.1, with the
+   copyright and license notices intact.
+
+3. Building something genuinely your own that merely interoperates with,
+   links to, or takes inspiration from this Software is not capture.
+   Capture means taking the project itself private.
+
+4. No trademark rights are granted. The project name, site name,
+   handles, and branding remain the property of the copyright holder;
+   do not present a fork or service as the original project.
+
+If any part of this clause is held unenforceable, the remaining parts
+continue to apply, and the MIT terms above remain in full effect.
+
+----------------------------------------------------------------------
+Disclaimer
+----------------------------------------------------------------------
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
