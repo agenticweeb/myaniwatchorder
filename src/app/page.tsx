@@ -19,6 +19,8 @@ import { currentSeasonInfo, primaryChartYear } from "@/lib/dynamic-date";
 import { buildFillerShameTable } from "@/lib/charts/filler-shame";
 import { getAiringRail, getYearChart } from "@/lib/charts/year-chart";
 import { PollOfWeek } from "@/components/PollOfWeek";
+import { FillerRoulette } from "@/components/FillerRoulette";
+import { dailyCursedArc, roulettePool } from "@/lib/roulette";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 
@@ -362,6 +364,14 @@ export default async function Page() {
         <Link href="/charts/filler-hall-of-shame" className="block rounded-2xl border border-red-400/40 bg-red-400/10 px-5 py-4 hover:border-red-400/70 transition-colors">
           <span className="text-lg font-black text-white">🏆 Filler Hall of Shame</span>
           <span className="mt-1 block text-sm text-zinc-300">{(() => { const top = buildFillerShameTable().ranked[0]; return top ? `${top.franchiseName} is ${top.fillerPct}% filler.` : "Filler, ranked."; })()} Which anime wastes the most of your life? Ranked, with hours saved.</span>
+        </Link>
+      </section>
+
+      <section className="mx-auto w-full max-w-5xl px-4 sm:px-6 pb-4" aria-label="Daily filler games">
+        <FillerRoulette pool={roulettePool()} daily={dailyCursedArc()} />
+        <Link href="/play" className="mt-4 block rounded-2xl border border-amber-400/40 bg-amber-400/10 px-5 py-4 hover:border-amber-400/70 transition-colors">
+          <span className="text-lg font-black text-white">🗑️ Guess the Filler % — today&apos;s game</span>
+          <span className="mt-1 block text-sm text-zinc-300">Five guesses, higher/lower, real arc-map numbers. Conan is 47.7% — can you call today&apos;s board? Streak stays on your device.</span>
         </Link>
       </section>
 
