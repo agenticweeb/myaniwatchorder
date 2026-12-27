@@ -353,7 +353,7 @@ export async function POST(request: Request) {
               title: "📺 Airing Right Now",
               description: `Top ${airing.length} shows currently airing, live from AniList.\n\n🎬 **Want a watch order for any of these?** Use \`/watchorder anime:<name>\` or visit [aniwatchorder.cc](https://aniwatchorder.cc)`,
               color: 0x6366f1,
-              url: "https://aniwatchorder.cc/?tab=discover",
+              url: "https://aniwatchorder.cc/discover",
               fields,
               footer: { text: "Live data from AniList • MyAniWatchOrder • aniwatchorder.cc" },
             },

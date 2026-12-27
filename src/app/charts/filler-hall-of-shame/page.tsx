@@ -1,3 +1,4 @@
+import { chartYears } from "@/lib/dynamic-date";
 import type { Metadata } from "next";
 import { ChartTabs } from "@/components/ChartTabs";
 import Link from "next/link";
@@ -15,7 +16,7 @@ export const revalidate = 3600;
 
 const title = "Filler Hall of Shame — Which Anime Wastes the Most of Your Life?";
 const description =
-  "Filler percentage ranked across 13 curated arc maps: Detective Conan, Bleach, Naruto, Shippuden, One Piece and more. Episodes, hours saved by skipping, and which numbers are source-verified.";
+  "Filler percentage ranked across every mapped franchise: Detective Conan, Bleach, Naruto, Shippuden, One Piece and more. Episodes, hours saved by skipping, and which numbers are source-verified.";
 
 export const metadata: Metadata = {
   title,
@@ -275,12 +276,11 @@ export default function FillerHallOfShamePage() {
       <div className="mt-12"><PollOfWeek /></div>
       <div className="mt-12"><ShareBar title="Filler Hall of Shame — Conan is 47.7% filler. Who wastes your life most?" url="https://aniwatchorder.cc/charts/filler-hall-of-shame" pinImage="https://aniwatchorder.cc/api/chart-card?view=filler-shame&size=pin" /></div>
       <nav aria-label="More charts" className="mt-12 flex flex-wrap gap-2">
-        <Link href="/charts/2026" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
-          Best Anime of 2026
-        </Link>
-        <Link href="/charts/2027" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
-          Best Anime of 2027
-        </Link>
+        {chartYears().map((y) => (
+          <Link key={y} href={`/charts/${y}`} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
+            Best Anime of {y}
+          </Link>
+        ))}
         <Link href="/filler-list" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
           All filler lists
         </Link>

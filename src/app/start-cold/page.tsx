@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getYearChart, type ChartEntry } from "@/lib/charts/year-chart";
+import { chartYears, primaryChartYear } from "@/lib/dynamic-date";
 import { ShareBar } from "@/components/ShareBar";
 import { PollOfWeek } from "@/components/PollOfWeek";
 import { WatchlistButton } from "@/components/WatchlistButton";
@@ -18,19 +19,19 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    images: [{ url: "/api/chart-card?year=2026&view=non-sequel", width: 1600, height: 900, alt: "Non-sequel standouts chart card" }],
+    images: [{ url: `/api/chart-card?year=${primaryChartYear()}&view=non-sequel`, width: 1600, height: 900, alt: "Non-sequel standouts chart card" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/api/chart-card?year=2026&view=non-sequel"],
+    images: [`/api/chart-card?year=${primaryChartYear()}&view=non-sequel`],
   },
 };
 
 /**
  * Start-cold finder: non-sequel entries (no PREQUEL edge in AniList
- * relations) from the 2026 + 2027 snapshots, genre-filtered server-side
+ * relations) from the current chart-year snapshots, genre-filtered server-side
  * via ?genre=. Real snapshot data only; empty state says so.
  */
 export default async function StartColdPage({
@@ -39,9 +40,10 @@ export default async function StartColdPage({
   searchParams: Promise<{ genre?: string }>;
 }) {
   const { genre } = await searchParams;
-  const [chart2026, chart2027] = await Promise.all([getYearChart(2026), getYearChart(2027)]);
+  const years = chartYears();
+  const yearCharts = await Promise.all(years.map((y) => getYearChart(y)));
   const byId = new Map<number, ChartEntry>();
-  for (const entry of [...chart2026.views.nonSequel, ...chart2027.views.nonSequel]) {
+  for (const entry of yearCharts.flatMap((c) => c.views.nonSequel)) {
     if (!byId.has(entry.anilistId)) byId.set(entry.anilistId, entry);
   }
   const all = [...byId.values()].sort(
@@ -50,7 +52,7 @@ export default async function StartColdPage({
   const genres = [...new Set(all.flatMap((e) => e.genres))].sort();
   const active = genre && genres.includes(genre) ? genre : null;
   const picks = (active ? all.filter((e) => e.genres.includes(active)) : all).slice(0, 24);
-  const snapshotDate = chart2026.snapshotDate ?? chart2027.snapshotDate;
+  const snapshotDate = yearCharts.map((c) => c.snapshotDate).find(Boolean) ?? null;
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
@@ -130,14 +132,14 @@ export default async function StartColdPage({
           Time-Cost rankings →
         </Link>{" "}
         · Full year charts:{" "}
-        <Link href="/charts/2026" className="font-bold text-amber-300 hover:text-amber-200">
-          Best Anime of 2026 →
+        <Link href={`/charts/${primaryChartYear()}`} className="font-bold text-amber-300 hover:text-amber-200">
+          Best Anime of {primaryChartYear()} →
         </Link>
       </p>
 
       <div className="mt-10"><PollOfWeek /></div>
       <div className="mt-10">
-        <ShareBar title="Start cold tonight — anime with zero homework, no prequel debt" url="https://aniwatchorder.cc/start-cold" pinImage="https://aniwatchorder.cc/api/chart-card?year=2026&view=non-sequel&size=pin" />
+        <ShareBar title="Start cold tonight — anime with zero homework, no prequel debt" url="https://aniwatchorder.cc/start-cold" pinImage={`https://aniwatchorder.cc/api/chart-card?year=${primaryChartYear()}&view=non-sequel&size=pin`} />
       </div>
     </main>
   );

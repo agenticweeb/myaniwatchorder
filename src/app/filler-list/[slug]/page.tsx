@@ -1,3 +1,4 @@
+import { calendarYear } from "@/lib/dynamic-date";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -28,7 +29,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const entry = getFillerListBySlug(slug);
   if (!entry) return {};
-  const title = `${entry.arcMap.franchiseName} Filler List & Canon Episode Guide (2026)`;
+  const title = `${entry.arcMap.franchiseName} Filler List & Canon Episode Guide (${calendarYear()})`;
   const canonical = `${siteUrl}/filler-list/${entry.slug}`;
   const skippableEpisodes =
     entry.arcMap.arcs

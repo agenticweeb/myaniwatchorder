@@ -6,6 +6,7 @@ export interface NewsItem {
   id: string; title: string; summary: string; url: string;
   source: string; publishedAt: string; category: NewsCategory;
   image?: string | null; franchiseSlug?: string | null;
+  clusterCount?: number; clusterSources?: string[];
 }
 export interface NewsFeed { generatedAt: string | null; items: NewsItem[] }
 
@@ -14,15 +15,36 @@ export const CATEGORY_LABELS: Record<NewsCategory, string> = {
   delay: "Delay", record: "Record", other: "News",
 };
 
+
+/** Category rules mirrored in scripts/fetch-news.mjs categorize(). A bare
+ *  "Season 2" mention is NOT a renewal — finale previews, manga-chapter
+ *  guides and streaming notices stay "other". Renewal needs an announce verb. */
+export function classifyNews(title: string, summary = ""): NewsCategory {
+  const t = `${title} ${summary}`.toLowerCase();
+  if (/\b(delay|delayed|postpon|hiatus|pushed back)\b/.test(t)) return "delay";
+  if (/\b(what chapter|where to start the manga|manga chapter|finale (scene|preview)|wraps up|concludes serialization)\b/.test(t)) return "other";
+  if (/\b(trailer|teaser|promo video|promotional video|pv\b|key visual|preview video|special video)\b/.test(t)
+      && !/\b(season \d+|\d+(?:st|nd|rd|th) season|second season|third season|fourth season|new season|final season)\b[^.]*\bannounced\b/.test(t)) return "trailer";
+  const seasonRef = "(?:season \\d+|\\d+(?:st|nd|rd|th) season|second season|third season|fourth season|fifth season|new season|final season|sequel|part \\d+)";
+  if (new RegExp(`\\b${seasonRef}\\b[^.]*\\b(announced|announces|confirmed|greenlit|ordered|coming|revealed)\\b`).test(t)
+      || new RegExp(`\\b(gets|receives|announces|reveals)\\b[^.]*\\b${seasonRef}\\b`).test(t)
+      || /\b(renewed|renewal|returns for (a )?(new|another)|sequel (announced|confirmed|greenlit))\b/.test(t)) return "renewal";
+  if (/\b(record|best-selling|highest|million copies|box office|breaks)\b/.test(t)) return "record";
+  if (/\b(licens\w*|collab\w*|illustration)\b/.test(t) && !/\b(adaptation|greenlit)\b/.test(t)) return "other";
+  if (/\b(announc\w*|adaptation|greenlit|premiere|debut|casts|joins cast|gets anime|anime adaptation)\b/.test(t)) return "announcement";
+  return "other";
+}
+
 /** Server-only. data/news.json is committed hourly by GitHub Actions ($0).
  *  Missing/corrupt file renders honest empty state, never throws. */
 export function getNews(): NewsFeed {
   try {
     const raw = readFileSync(path.join(process.cwd(), "data", "news.json"), "utf8");
     const data = JSON.parse(raw) as NewsFeed;
-    const items = (data.items ?? []).filter(
-      (i) => i && typeof i.title === "string" && /^https?:\/\//.test(i.url ?? "")
-    );
+    const items = (data.items ?? [])
+      .filter((i) => i && typeof i.title === "string" && /^https?:\/\//.test(i.url ?? ""))
+      // Reclassify at read time: stored categories go stale when rules improve.
+      .map((i) => ({ ...i, category: classifyNews(i.title, i.summary ?? "") }));
     return { generatedAt: data.generatedAt ?? null, items };
   } catch {
     return { generatedAt: null, items: [] };
@@ -67,11 +89,11 @@ const SENSITIVE_RE = /\b(dies|died|death|passes away|passed away|obituary|funera
 export function isSensitiveNews(item: NewsItem): boolean {
   return SENSITIVE_RE.test(`${item.title} ${item.summary}`);
 }
-/** Hero = first non-sensitive story; obituaries never lead the page. */
-export function pickHero(items: NewsItem[]): { hero: NewsItem | null; rest: NewsItem[] } {
-  const idx = items.findIndex((i) => !isSensitiveNews(i));
-  if (idx === -1) return { hero: items[0] ?? null, rest: items.slice(1) };
-  return { hero: items[idx], rest: items.filter((_, i) => i !== idx) };
+/** Hero = most important non-sensitive story; obituaries never lead. */
+export function pickHero(items: NewsItem[], now = new Date()): { hero: NewsItem | null; rest: NewsItem[] } {
+  const sorted = rankedNews(items, now);
+  const hero = sorted.find((i) => !isSensitiveNews(i)) ?? sorted[0] ?? null;
+  return { hero, rest: sorted.filter((i) => i !== hero) };
 }
 function hashId(id: string): number {
   let h = 2166136261;
@@ -157,3 +179,82 @@ export function premiereDateFromNews(items: NewsItem[], franchiseSlug: string): 
   }
   return null;
 }
+
+// ── Importance ranking ──────────────────────────────────────────────
+// Fans care about announcements/new seasons/trailers first; wire filler
+// last. Score = category weight + franchise match + image + source
+// priority + recency decay. Sensitive stories sink, never lead.
+const CATEGORY_WEIGHT: Record<NewsCategory, number> = {
+  announcement: 50, renewal: 48, trailer: 40, record: 38, delay: 30, other: 10,
+};
+const SOURCE_WEIGHT: Record<string, number> = {
+  "Anime News Network": 10, "Crunchyroll News": 8, "Anime Corner": 6, "MyAnimeList": 4,
+};
+const LOW_SIGNAL_RE = /\b(illustration|collab\w*|licens\w*|music video|opening song|ending song|theme song|visual celebrates|festive visuals?|roundup|rankings?\s*[–—-]|vote for|stage highlights|to stream on|streams? on (hulu|netflix|disney|crunchyroll)|streaming (on|from))\b/i;
+export function importanceScore(item: NewsItem, now = new Date()): number {
+  const ageHours = Math.max(0, (now.getTime() - new Date(item.publishedAt).getTime()) / 3600000);
+  const recency = 20 * Math.exp(-ageHours / 72);
+  // Franchise boost only where fans act on it: a new season / announcement
+  // for a guide we own. A Conan teaser or Demon Slayer illustration earns none.
+  const franchiseBoost = item.franchiseSlug && (item.category === "renewal" || item.category === "announcement") ? 18 : 0;
+  const lowSignal = LOW_SIGNAL_RE.test(`${item.title} ${item.summary}`) ? 35 : 0;
+  return (CATEGORY_WEIGHT[item.category] ?? 10)
+    + franchiseBoost
+    + (item.image ? 8 : 0)
+    + (SOURCE_WEIGHT[item.source] ?? 0)
+    + recency
+    - lowSignal
+    - (isSensitiveNews(item) ? 80 : 0);
+}
+/** Cluster same-story reports: same franchise (or none) + similar title.
+ *  Representative = highest importance; clusterCount/sources ride along so
+ *  the grid shows one card per story, not five Black Clover cards. */
+function titleTokens(title: string): Set<string> {
+  // Generic season/part/number tokens never prove same story: every
+  // renewal headline contains "season 2".
+  const stop = new Set(["the","a","an","anime","new","gets","reveals","announces","announced","shares","unveils","for","with","from","and","its","in","on","to","of","season","final","part","cour","movie","film"]);
+  return new Set(title.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/)
+    .filter((w) => w.length > 1 && !/^\d+$/.test(w) && !stop.has(w)));
+}
+export function titleSimilarity(a: string, b: string): number {
+  const A = titleTokens(a), B = titleTokens(b);
+  if (!A.size || !B.size) return 0;
+  let hit = 0; for (const w of A) if (B.has(w)) hit++;
+  return hit < 2 ? 0 : hit / Math.min(A.size, B.size);
+}
+export function clusterNews(items: NewsItem[]): NewsItem[] {
+  const reps: NewsItem[] = [];
+  for (const item of items) {
+    const rep = reps.find((r) =>
+      (r.franchiseSlug ?? null) === (item.franchiseSlug ?? null) || !r.franchiseSlug || !item.franchiseSlug
+        ? titleSimilarity(r.title, item.title) >= 0.5
+        : false);
+    if (rep) {
+      rep.clusterCount = (rep.clusterCount ?? 1) + 1;
+      rep.clusterSources = [...new Set([...(rep.clusterSources ?? [rep.source]), item.source])];
+      if (!rep.image && item.image) rep.image = item.image;
+      if (!rep.franchiseSlug && item.franchiseSlug) rep.franchiseSlug = item.franchiseSlug;
+    } else reps.push({ ...item, clusterCount: 1, clusterSources: [item.source] });
+  }
+  return reps;
+}
+/** Importance-ranked, story-clustered feed for hero/grid/homepage. */
+export function rankedNews(items: NewsItem[], now = new Date()): NewsItem[] {
+  return clusterNews(sortNews(items, "importance", now));
+}
+export type NewsSort = "importance" | "date";
+export function sortNews(items: NewsItem[], sort: NewsSort, now = new Date()): NewsItem[] {
+  const byDate = (a: NewsItem, b: NewsItem) => b.publishedAt.localeCompare(a.publishedAt);
+  return [...items].sort(sort === "date" ? byDate
+    : (a, b) => importanceScore(b, now) - importanceScore(a, now) || byDate(a, b));
+}
+/** Only categories that actually have stories — empty lanes never render. */
+export function availableCategories(items: NewsItem[]): { cat: NewsCategory; count: number }[] {
+  const order: NewsCategory[] = ["announcement", "renewal", "trailer", "record", "delay", "other"];
+  return order.map((cat) => ({ cat, count: items.filter((i) => i.category === cat).length }))
+    .filter((x) => x.count > 0);
+}
+export const SOURCE_BADGES: Record<string, string> = {
+  "Anime News Network": "ANN", "Crunchyroll News": "Crunchyroll",
+  "Anime Corner": "Anime Corner", "MyAnimeList": "MAL",
+};

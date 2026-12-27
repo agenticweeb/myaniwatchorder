@@ -1,5 +1,7 @@
 'use client';
 
+import { primaryChartYear } from "@/lib/dynamic-date";
+
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
@@ -153,7 +155,7 @@ export function HeaderActions() {
           Filler Lists
         </Link>
         <Link
-          href="/charts/2026"
+          href={`/charts/${primaryChartYear()}`}
           className="text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors"
         >
           Charts
@@ -171,7 +173,7 @@ export function HeaderActions() {
           Watchlist
         </Link>
         <Link
-          href="/?tab=discover"
+          href="/discover"
           className="flex items-center gap-1.5 text-xs font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-3 py-1.5 rounded-full border border-chrono-primary/20"
         >
           <Compass className="w-3.5 h-3.5" />
@@ -281,7 +283,7 @@ export function HeaderActions() {
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-full right-2 mt-2 w-56 bg-zinc-950 border border-chrono-border/50 rounded-2xl shadow-2xl p-2 space-y-1 z-[110]">
           <Link
-            href="/?tab=discover"
+            href="/discover"
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-chrono-primary hover:bg-chrono-primary/10 transition-colors"
           >
