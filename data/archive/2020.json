@@ -1,0 +1,2706 @@
+{
+ "date": "2026-12-27",
+ "year": 2020,
+ "count": 50,
+ "source": "anilist-archive",
+ "items": [
+  {
+   "id": 113415,
+   "averageScore": 84,
+   "meanScore": 84,
+   "popularity": 1011868,
+   "favourites": 68385,
+   "trending": 25,
+   "title": {
+    "english": "JUJUTSU KAISEN",
+    "romaji": "Jujutsu Kaisen"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Drama",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113415-LHBAeoZDIsnF.jpg",
+    "color": "#e45d5d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 101517,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 131573,
+       "format": "MOVIE",
+       "seasonYear": 2021
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 145064,
+       "format": "TV",
+       "seasonYear": 2023
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 147463,
+       "format": "ONA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 110277,
+   "averageScore": 87,
+   "meanScore": 87,
+   "popularity": 665889,
+   "favourites": 28135,
+   "trending": 20,
+   "title": {
+    "english": "Attack on Titan Final Season",
+    "romaji": "Shingeki no Kyojin: The Final Season"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2021,
+   "genres": [
+    "Action",
+    "Drama",
+    "Fantasy",
+    "Mystery"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110277-sKUNXAsWMNFw.jpg",
+    "color": "#ae6b35"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 104578,
+       "format": "TV",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 53390,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 131681,
+       "format": "TV",
+       "seasonYear": 2022
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 139754,
+       "format": "SPECIAL",
+       "seasonYear": 2021
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 112151,
+   "averageScore": 84,
+   "meanScore": 84,
+   "popularity": 524965,
+   "favourites": 14400,
+   "trending": 4,
+   "title": {
+    "english": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
+    "romaji": "Kimetsu no Yaiba: Mugen Ressha-hen"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Mystery",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112151-1qlQwPB1RrJe.png",
+    "color": "#5dc9f1"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 101922,
+       "format": "TV",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 87216,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 129874,
+       "format": "TV",
+       "seasonYear": 2021
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 142329,
+       "format": "TV",
+       "seasonYear": 2022
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 112641,
+   "averageScore": 85,
+   "meanScore": 85,
+   "popularity": 447315,
+   "favourites": 17150,
+   "trending": 2,
+   "title": {
+    "english": "Kaguya-sama: Love is War?",
+    "romaji": "Kaguya-sama wa Kokurasetai?: Tensaitachi no Renai Zunousen"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Psychological",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112641-zoGC8d6FaPXU.jpg",
+    "color": "#50bbe4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 101921,
+       "format": "TV",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 86635,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 125367,
+       "format": "TV",
+       "seasonYear": 2022
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 125368,
+       "format": "OVA",
+       "seasonYear": 2021
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 108632,
+   "averageScore": 83,
+   "meanScore": 83,
+   "popularity": 396905,
+   "favourites": 12492,
+   "trending": 11,
+   "title": {
+    "english": "Re:ZERO -Starting Life in Another World- Season 2",
+    "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Psychological",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108632-lQWnmw7XaNOK.jpg",
+    "color": "#5dd6f1"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 85737,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 21355,
+       "format": "TV",
+       "seasonYear": 2016
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 119661,
+       "format": "TV",
+       "seasonYear": 2021
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 112218,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 120700,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 115230,
+   "averageScore": 74,
+   "meanScore": 74,
+   "popularity": 345148,
+   "favourites": 7689,
+   "trending": 3,
+   "title": {
+    "english": "Tower of God",
+    "romaji": "Kami no Tou: Tower of God"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Mystery"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx115230-QHOdSN7yt8ab.jpg",
+    "color": "#f19328"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 85143,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 153406,
+       "format": "TV",
+       "seasonYear": 2024
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 113813,
+   "averageScore": 65,
+   "meanScore": 65,
+   "popularity": 316478,
+   "favourites": 6047,
+   "trending": 2,
+   "title": {
+    "english": "Rent-a-Girlfriend",
+    "romaji": "Kanojo, Okarishimasu"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113813-SnljeXpU3Pw7.jpg",
+    "color": "#f1c950"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 99943,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 123901,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 124410,
+       "format": "TV",
+       "seasonYear": 2022
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 123464,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 143391,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 162800,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 114236,
+   "averageScore": 78,
+   "meanScore": 78,
+   "popularity": 310497,
+   "favourites": 5763,
+   "trending": 5,
+   "title": {
+    "english": "Fire Force Season 2",
+    "romaji": "Enen no Shouboutai: Ni no Shou"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Drama",
+    "Sci-Fi",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114236-wfQOWF0Ii3h2.png",
+    "color": "#f1c935"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 105310,
+       "format": "TV",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 86310,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 149118,
+       "format": "TV",
+       "seasonYear": 2025
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 128390,
+       "format": "ONA",
+       "seasonYear": 2021
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 116006,
+   "averageScore": 69,
+   "meanScore": 69,
+   "popularity": 307159,
+   "favourites": 5998,
+   "trending": 1,
+   "title": {
+    "english": "The God of High School",
+    "romaji": "THE GOD OF HIGH SCHOOL"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116006-Wt8JSA1ZQxlM.png",
+    "color": "#f1ae5d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 85141,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 106625,
+   "averageScore": 83,
+   "meanScore": 83,
+   "popularity": 301783,
+   "favourites": 7149,
+   "trending": 4,
+   "title": {
+    "english": "HAIKYU!! TO THE TOP",
+    "romaji": "Haikyuu!! TO THE TOP"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Sports"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx106625-UR22wB2NuNVi.png",
+    "color": "#f1a150"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 65243,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 111790,
+       "format": "OVA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 113538,
+       "format": "TV",
+       "seasonYear": 2020
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 112301,
+   "averageScore": 72,
+   "meanScore": 72,
+   "popularity": 277138,
+   "favourites": 5868,
+   "trending": 3,
+   "title": {
+    "english": "The Misfit of Demon King Academy: History’s Strongest Demon King Reincarnates and Goes to School with His Descendants",
+    "romaji": "Maou Gakuin no Futekigousha: Shijou Saikyou no Maou no Shiso, Tensei shite Shison-tachi no Gakkou e Kayou"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112301-f88Fs2es4pSr.jpg",
+    "color": "#865de4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 106599,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 106601,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 130588,
+       "format": "TV",
+       "seasonYear": 2023
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 113538,
+   "averageScore": 85,
+   "meanScore": 85,
+   "popularity": 262235,
+   "favourites": 7392,
+   "trending": 2,
+   "title": {
+    "english": "HAIKYU!! TO THE TOP Part 2",
+    "romaji": "Haikyuu!! TO THE TOP 2"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Sports"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113538-tHVE8j5mOPLu.jpg",
+    "color": "#e48635"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 106625,
+       "format": "TV",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 65243,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 153658,
+       "format": "MOVIE",
+       "seasonYear": 2024
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 116267,
+   "averageScore": 77,
+   "meanScore": 77,
+   "popularity": 255610,
+   "favourites": 8064,
+   "trending": 8,
+   "title": {
+    "english": "TONIKAWA: Over The Moon For You",
+    "romaji": "Tonikaku Kawaii"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116267-Eo1biPBTlL4i.jpg",
+    "color": "#43aee4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 101177,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 2026,
+       "format": "TV",
+       "seasonYear": 2007
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 127371,
+       "format": "OVA",
+       "seasonYear": 2021
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 108463,
+   "averageScore": 78,
+   "meanScore": 78,
+   "popularity": 244774,
+   "favourites": 10598,
+   "trending": 2,
+   "title": {
+    "english": "Toilet-bound Hanako-kun",
+    "romaji": "Jibaku Shounen Hanako-kun"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Drama",
+    "Mystery",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108463-u03vrYnyB3L9.jpg",
+    "color": "#e48628"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 98842,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 159074,
+       "format": "TV_SHORT",
+       "seasonYear": 2023
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 170892,
+       "format": "TV",
+       "seasonYear": 2025
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 110349,
+   "averageScore": 81,
+   "meanScore": 81,
+   "popularity": 237454,
+   "favourites": 9273,
+   "trending": 1,
+   "title": {
+    "english": "Great Pretender",
+    "romaji": "GREAT PRETENDER"
+   },
+   "format": "ONA",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Drama",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110349-59hhZ9CNHVdk.png",
+    "color": "#e4bb43"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 118960,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 170935,
+       "format": "ONA",
+       "seasonYear": 2024
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 108489,
+   "averageScore": 82,
+   "meanScore": 82,
+   "popularity": 232411,
+   "favourites": 9404,
+   "trending": 3,
+   "title": {
+    "english": "My Teen Romantic Comedy SNAFU Climax!",
+    "romaji": "Yahari Ore no Seishun Love Come wa Machigatteiru. Kan"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108489-yGmYCE6dhFta.png",
+    "color": "#f1c9ae"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 20698,
+       "format": "TV",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 70171,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 128643,
+       "format": "OVA",
+       "seasonYear": 2023
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 103047,
+   "averageScore": 87,
+   "meanScore": 87,
+   "popularity": 207924,
+   "favourites": 8525,
+   "trending": 2,
+   "title": {
+    "english": "Violet Evergarden: the Movie",
+    "romaji": "Violet Evergarden Movie"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx103047-odblDHHEdehK.jpg",
+    "color": "#1a86d6"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 97298,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 109190,
+       "format": "MOVIE",
+       "seasonYear": 2019
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 112124,
+   "averageScore": 74,
+   "meanScore": 74,
+   "popularity": 206221,
+   "favourites": 3413,
+   "trending": 7,
+   "title": {
+    "english": "Is It Wrong to Try to Pick Up Girls in a Dungeon? III",
+    "romaji": "Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka III"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112124-ZmoOntBuiSUU.jpg",
+    "color": "#1a4378"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 85162,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 101167,
+       "format": "TV",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 127368,
+       "format": "OVA",
+       "seasonYear": 2021
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 129196,
+       "format": "TV",
+       "seasonYear": 2022
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 120779,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 114308,
+   "averageScore": 74,
+   "meanScore": 74,
+   "popularity": 202958,
+   "favourites": 4491,
+   "trending": 2,
+   "title": {
+    "english": "Sword Art Online: Alicization - War of Underworld Part 2",
+    "romaji": "Sword Art Online: Alicization - War of Underworld Part 2"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114308-8UBiS7U9buzu.jpg",
+    "color": "#e4c943"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 51479,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 108759,
+       "format": "TV",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 156631,
+       "format": "MOVIE",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 97362,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 105228,
+   "averageScore": 79,
+   "meanScore": 79,
+   "popularity": 197673,
+   "favourites": 8354,
+   "trending": 3,
+   "title": {
+    "english": "Dorohedoro",
+    "romaji": "Dorohedoro"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Horror",
+    "Mystery"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx105228-I4xr84QS9Pvk.jpg",
+    "color": "#6b431a"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 31133,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 114622,
+       "format": "OVA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 173172,
+       "format": "ONA",
+       "seasonYear": 2026
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 114963,
+   "averageScore": 73,
+   "meanScore": 73,
+   "popularity": 197611,
+   "favourites": 4010,
+   "trending": 2,
+   "title": {
+    "english": "A Whisker Away",
+    "romaji": "Nakitai Watashi wa Neko wo Kaburu"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114963-QWMbi5ttovSK.png",
+    "color": "#bbe45d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 118686,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 113596,
+   "averageScore": 83,
+   "meanScore": 83,
+   "popularity": 194401,
+   "favourites": 8025,
+   "trending": 2,
+   "title": {
+    "english": "Josee, the Tiger and the Fish",
+    "romaji": "Josee to Tora to Sakanatachi"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Drama",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113596-LKA0bYJGjLnB.jpg",
+    "color": "#a1e4ff"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 125025,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 126898,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 111762,
+   "averageScore": 85,
+   "meanScore": 85,
+   "popularity": 191114,
+   "favourites": 6194,
+   "trending": 5,
+   "title": {
+    "english": "Fruits Basket Season 2",
+    "romaji": "Fruits Basket: 2nd Season"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Psychological",
+    "Romance",
+    "Slice of Life",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx111762-C8TNf5uRlVNQ.jpg",
+    "color": "#f1ae78"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 105334,
+       "format": "TV",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 30102,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 124194,
+       "format": "TV",
+       "seasonYear": 2021
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 106479,
+   "averageScore": 73,
+   "meanScore": 73,
+   "popularity": 189337,
+   "favourites": 4533,
+   "trending": 1,
+   "title": {
+    "english": "BOFURI: I Don't Want to Get Hurt, so I'll Max Out My Defense.",
+    "romaji": "Itai no wa Iya nano de Bougyoryoku ni Kyokufuri Shitai to Omoimasu."
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx106479-JmPk1F5ubMtm.png",
+    "color": "#1ac9d6"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 103852,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 103853,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 116867,
+       "format": "TV",
+       "seasonYear": 2023
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 105190,
+   "averageScore": 70,
+   "meanScore": 70,
+   "popularity": 178342,
+   "favourites": 2872,
+   "trending": 1,
+   "title": {
+    "english": "Darwin's Game",
+    "romaji": "Darwin's Game"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Mystery",
+    "Sci-Fi",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx105190-lSoQNlnMF6UP.jpg",
+    "color": "#e45d78"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 78881,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 116566,
+   "averageScore": 74,
+   "meanScore": 74,
+   "popularity": 169086,
+   "favourites": 3961,
+   "trending": 5,
+   "title": {
+    "english": "Akudama Drive",
+    "romaji": "Akudama Drive"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Drama",
+    "Sci-Fi",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116566-PPIVQt359vQY.jpg",
+    "color": "#d6501a"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 118854,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 100643,
+   "averageScore": 85,
+   "meanScore": 85,
+   "popularity": 168377,
+   "favourites": 5277,
+   "trending": 2,
+   "title": {
+    "english": "Made in Abyss: Dawn of the Deep Soul",
+    "romaji": "Made in Abyss: Fukaki Tamashii no Reimei"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Horror",
+    "Mystery",
+    "Psychological",
+    "Sci-Fi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx100643-fPH9OgEKKvcI.jpg",
+    "color": "#e49343"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 97986,
+       "format": "TV",
+       "seasonYear": 2017
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 86551,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 101344,
+       "format": "MOVIE",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 114744,
+       "format": "SPECIAL",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 114745,
+       "format": "TV",
+       "seasonYear": 2022
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 107201,
+   "averageScore": 68,
+   "meanScore": 68,
+   "popularity": 166785,
+   "favourites": 2116,
+   "trending": 6,
+   "title": {
+    "english": "In/Spectre",
+    "romaji": "Kyokou Suiri"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Mystery",
+    "Romance",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx107201-zQYOPotwmSXO.png",
+    "color": "#e435ae"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 113828,
+       "format": "ONA",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 122238,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 126529,
+       "format": "TV",
+       "seasonYear": 2023
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 143391,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 86199,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 114888,
+   "averageScore": 74,
+   "meanScore": 74,
+   "popularity": 166659,
+   "favourites": 3423,
+   "trending": 1,
+   "title": {
+    "english": "The Millionaire Detective - Balance: UNLIMITED",
+    "romaji": "Fugou Keiji: Balance:UNLIMITED"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Mystery",
+    "Sci-Fi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114888-lgecUF3O1AWS.png",
+    "color": "#1aae93"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": []
+   }
+  },
+  {
+   "id": 114124,
+   "averageScore": 80,
+   "meanScore": 80,
+   "popularity": 162004,
+   "favourites": 6122,
+   "trending": 3,
+   "title": {
+    "english": "Moriarty the Patriot",
+    "romaji": "Yuukoku no Moriarty"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Psychological",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114124-def92qPuIVeK.jpg",
+    "color": "#f14328"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 98544,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 124858,
+       "format": "TV",
+       "seasonYear": 2021
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 112609,
+   "averageScore": 74,
+   "meanScore": 74,
+   "popularity": 158339,
+   "favourites": 4251,
+   "trending": 3,
+   "title": {
+    "english": "Wandering Witch: The Journey of Elaina",
+    "romaji": "Majo no Tabitabi"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112609-hBCbnYlEHluz.jpg",
+    "color": "#50a1f1"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 105913,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 98741,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 129839,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 205444,
+       "format": "MOVIE",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 108241,
+   "averageScore": 66,
+   "meanScore": 66,
+   "popularity": 156869,
+   "favourites": 2271,
+   "trending": 1,
+   "title": {
+    "english": "Gleipnir",
+    "romaji": "Gleipnir"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Ecchi",
+    "Mystery",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx108241-Mc28QvkdUkfp.jpg",
+    "color": "#e4861a"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 86607,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 115113,
+   "averageScore": 67,
+   "meanScore": 67,
+   "popularity": 155870,
+   "favourites": 2554,
+   "trending": 3,
+   "title": {
+    "english": "Uzaki-chan Wants to Hang Out!",
+    "romaji": "Uzaki-chan wa Asobitai!"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Ecchi",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx115113-bJDZV7kP0XrP.png",
+    "color": "#43c9e4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 101724,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 124395,
+       "format": "TV",
+       "seasonYear": 2022
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 114043,
+   "averageScore": 71,
+   "meanScore": 71,
+   "popularity": 152920,
+   "favourites": 2080,
+   "trending": 1,
+   "title": {
+    "english": "Food Wars! The Fifth Plate",
+    "romaji": "Shokugeki no Souma: Gou no Sara"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Ecchi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114043-QkgiycojrojN.jpg",
+    "color": "#1a78ae"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 109963,
+       "format": "TV",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 75757,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 110338,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 104647,
+   "averageScore": 73,
+   "meanScore": 73,
+   "popularity": 152104,
+   "favourites": 3428,
+   "trending": 0,
+   "title": {
+    "english": "My Next Life as a Villainess: All Routes Lead to Doom!",
+    "romaji": "Otome Game no Hametsu Flag shika Nai Akuyaku Reijou ni Tensei shiteshimatta…"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Fantasy",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx104647-dMGZSavRxHcM.jpg",
+    "color": "#e4ae43"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 100559,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 100560,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 116922,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 118940,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 119960,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 120209,
+       "format": "TV",
+       "seasonYear": 2021
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 114121,
+   "averageScore": 73,
+   "meanScore": 73,
+   "popularity": 148315,
+   "favourites": 2996,
+   "trending": 3,
+   "title": {
+    "english": "The Daily Life of the Immortal King",
+    "romaji": "Xian Wang De Richang Shenghuo"
+   },
+   "format": "ONA",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx114121-vxWVgIBlBjox.png",
+    "color": "#e4785d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 126357,
+       "format": "ONA",
+       "seasonYear": 2021
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 114109,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 141151,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 101168,
+   "averageScore": 63,
+   "meanScore": 63,
+   "popularity": 146859,
+   "favourites": 2309,
+   "trending": 2,
+   "title": {
+    "english": "Plunderer",
+    "romaji": "Plunderer"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Drama",
+    "Ecchi",
+    "Fantasy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101168-LY3XA61byAVo.jpg",
+    "color": "#f1ae5d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 85939,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 110354,
+   "averageScore": 72,
+   "meanScore": 72,
+   "popularity": 132604,
+   "favourites": 3199,
+   "trending": 2,
+   "title": {
+    "english": "BNA",
+    "romaji": "BNA"
+   },
+   "format": "ONA",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110354-JJKR42frJABe.jpg",
+    "color": "#35aee4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 117738,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 119126,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 110350,
+   "averageScore": 77,
+   "meanScore": 77,
+   "popularity": 130350,
+   "favourites": 3051,
+   "trending": 1,
+   "title": {
+    "english": "ID: INVADED",
+    "romaji": "ID: INVADED"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Drama",
+    "Mystery",
+    "Psychological",
+    "Sci-Fi",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110350-uchN78wglmhN.png",
+    "color": null
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 123490,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 131923,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 111355,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 111790,
+   "averageScore": 78,
+   "meanScore": 79,
+   "popularity": 129571,
+   "favourites": 1763,
+   "trending": 0,
+   "title": {
+    "english": "HAIKYU!! LAND VS. AIR",
+    "romaji": "Haikyuu!! Riku VS Kuu"
+   },
+   "format": "OVA",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Sports"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx111790-MrEJLRJxjPja.jpg",
+    "color": "#e45d78"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 65243,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 21698,
+       "format": "TV",
+       "seasonYear": 2016
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 106625,
+       "format": "TV",
+       "seasonYear": 2020
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 107067,
+   "averageScore": 71,
+   "meanScore": 71,
+   "popularity": 126369,
+   "favourites": 1704,
+   "trending": 0,
+   "title": {
+    "english": "Science Fell in Love, So I Tried to Prove It",
+    "romaji": "Rikei ga Koi ni Ochita no de Shoumei shitemita."
+   },
+   "format": "ONA",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx107067-UOEanLoeuvYh.png",
+    "color": "#5d93e4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 87377,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 125124,
+       "format": "TV",
+       "seasonYear": 2022
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 117343,
+   "averageScore": 70,
+   "meanScore": 70,
+   "popularity": 126017,
+   "favourites": 2250,
+   "trending": 2,
+   "title": {
+    "english": "Talentless Nana",
+    "romaji": "Munou na Nana"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Drama",
+    "Horror",
+    "Mystery",
+    "Psychological",
+    "Supernatural",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx117343-NgCLZTaxallv.jpg",
+    "color": "#f1ae5d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 99536,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 123803,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 21719,
+   "averageScore": 85,
+   "meanScore": 85,
+   "popularity": 122696,
+   "favourites": 6129,
+   "trending": 1,
+   "title": {
+    "english": "Fate/stay night [Heaven’s Feel] III. spring song",
+    "romaji": "Fate/stay night [Heaven's Feel] III. spring song"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Drama",
+    "Fantasy",
+    "Psychological",
+    "Supernatural",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx21719-MSdTlkno0Z0u.jpg",
+    "color": "#e435c9"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 21718,
+       "format": "MOVIE",
+       "seasonYear": 2019
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 86182,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 109298,
+   "averageScore": 80,
+   "meanScore": 80,
+   "popularity": 118238,
+   "favourites": 4183,
+   "trending": 3,
+   "title": {
+    "english": "Keep Your Hands Off Eizouken!",
+    "romaji": "Eizouken ni wa Te wo Dasu na!"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2020,
+   "genres": [
+    "Adventure",
+    "Comedy",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx109298-suwdIUbJEPJx.png",
+    "color": "#e4a135"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 109319,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 116923,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 112300,
+   "averageScore": 71,
+   "meanScore": 72,
+   "popularity": 117882,
+   "favourites": 1613,
+   "trending": 0,
+   "title": {
+    "english": "The Irregular at Magic High School: Visitor Arc",
+    "romaji": "Mahouka Koukou no Rettousei: Raihousha-hen"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Romance",
+    "Sci-Fi",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112300-I5ucx66OvqWX.png",
+    "color": "#B850E4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 64127,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 98912,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 21684,
+       "format": "MOVIE",
+       "seasonYear": 2017
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 20458,
+       "format": "TV",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 143271,
+       "format": "TV",
+       "seasonYear": 2024
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 112667,
+   "averageScore": 66,
+   "meanScore": 66,
+   "popularity": 116643,
+   "favourites": 1905,
+   "trending": 5,
+   "title": {
+    "english": "Our Last Crusade or the Rise of a New World",
+    "romaji": "Kimi to Boku no Saigo no Senjo, Arui wa Sekai ga Hajimaru Seisen"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Fantasy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx112667-GYFeAlZ38mXK.jpg",
+    "color": "#f1ae43"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 100670,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 103644,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 139825,
+       "format": "TV",
+       "seasonYear": 2024
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 113311,
+   "averageScore": 78,
+   "meanScore": 78,
+   "popularity": 108760,
+   "favourites": 2301,
+   "trending": 3,
+   "title": {
+    "english": "Kakushigoto",
+    "romaji": "Kakushigoto"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2020,
+   "genres": [
+    "Comedy",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx113311-6bSvvCHBpjpI.jpg",
+    "color": "#43aee4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 97603,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 115925,
+       "format": "ONA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 132615,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SUMMARY",
+      "node": {
+       "id": 127227,
+       "format": "MOVIE",
+       "seasonYear": 2021
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 116673,
+   "averageScore": 70,
+   "meanScore": 70,
+   "popularity": 105582,
+   "favourites": 1267,
+   "trending": 2,
+   "title": {
+    "english": "BURN THE WITCH",
+    "romaji": "BURN THE WITCH"
+   },
+   "format": "ONA",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116673-cy4sgiliurpR.jpg",
+    "color": "#e45050"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 116827,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 269,
+       "format": "TV",
+       "seasonYear": 2004
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 169362,
+       "format": "SPECIAL",
+       "seasonYear": 2023
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 116242,
+   "averageScore": 63,
+   "meanScore": 63,
+   "popularity": 104099,
+   "favourites": 1218,
+   "trending": 1,
+   "title": {
+    "english": "I'm Standing on a Million Lives",
+    "romaji": "100-man no Inochi no Ue ni Ore wa Tatteiru"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Drama",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx116242-JY81Khmbqysn.jpg",
+    "color": "#1a6bd6"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 97371,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 127366,
+       "format": "TV",
+       "seasonYear": 2021
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 110353,
+   "averageScore": 71,
+   "meanScore": 71,
+   "popularity": 103560,
+   "favourites": 1300,
+   "trending": 1,
+   "title": {
+    "english": "DECA-DENCE",
+    "romaji": "Deca-Dence"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2020,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Sci-Fi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx110353-XGYSsii7qJeK.png",
+    "color": "#50aee4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": []
+   }
+  }
+ ]
+}

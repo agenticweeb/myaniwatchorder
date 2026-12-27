@@ -1,0 +1,3191 @@
+{
+ "date": "2026-12-27",
+ "year": 2013,
+ "count": 50,
+ "source": "anilist-archive",
+ "items": [
+  {
+   "id": 16498,
+   "averageScore": 85,
+   "meanScore": 85,
+   "popularity": 1094187,
+   "favourites": 86263,
+   "trending": 26,
+   "title": {
+    "english": "Attack on Titan",
+    "romaji": "Shingeki no Kyojin"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Drama",
+    "Fantasy",
+    "Mystery"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16498-buvcRTBx4NSm.jpg",
+    "color": "#f1a143"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 53390,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 20691,
+       "format": "MOVIE",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 20692,
+       "format": "MOVIE",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20958,
+       "format": "TV",
+       "seasonYear": 2017
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 21281,
+       "format": "TV",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 18397,
+       "format": "OVA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "SUMMARY",
+      "node": {
+       "id": 119113,
+       "format": "MOVIE",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 20811,
+       "format": "OVA",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 99634,
+       "format": "OVA",
+       "seasonYear": 2017
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 19391,
+       "format": "SPECIAL",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 143391,
+       "format": "ONA",
+       "seasonYear": 2020
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18679,
+   "averageScore": 79,
+   "meanScore": 79,
+   "popularity": 425640,
+   "favourites": 17367,
+   "trending": 2,
+   "title": {
+    "english": "Kill la Kill",
+    "romaji": "Kill la Kill"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Ecchi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18679-lbkq7iYESoFW.png",
+    "color": "#e40d0d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20572,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 88609,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 20646,
+       "format": "TV",
+       "seasonYear": 2014
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15809,
+   "averageScore": 75,
+   "meanScore": 75,
+   "popularity": 405853,
+   "favourites": 6993,
+   "trending": 1,
+   "title": {
+    "english": "The Devil is a Part-Timer!",
+    "romaji": "Hataraku Maou-sama!"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Fantasy",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx15809-ECv3HyOYJKrk.jpg",
+    "color": "#e4356b"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 66719,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 66723,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 130592,
+       "format": "TV",
+       "seasonYear": 2022
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 177437,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 14813,
+   "averageScore": 78,
+   "meanScore": 78,
+   "popularity": 396078,
+   "favourites": 14045,
+   "trending": 8,
+   "title": {
+    "english": "My Teen Romantic Comedy SNAFU",
+    "romaji": "Yahari Ore no Seishun Love Come wa Machigatteiru."
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14813-3mNvcKNEQcDs.jpg",
+    "color": "#e4780d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 70171,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 18753,
+       "format": "OVA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20698,
+       "format": "TV",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 92954,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18153,
+   "averageScore": 74,
+   "meanScore": 74,
+   "popularity": 286005,
+   "favourites": 6273,
+   "trending": 3,
+   "title": {
+    "english": "Beyond the Boundary",
+    "romaji": "Kyoukai no Kanata"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Drama",
+    "Fantasy",
+    "Slice of Life",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx18153-oDqA9zQzQPOq.png",
+    "color": "#1a86ff"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 80117,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 20531,
+       "format": "SPECIAL",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 20779,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20963,
+       "format": "MOVIE",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 20524,
+       "format": "ONA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 17813,
+       "format": "SPECIAL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SUMMARY",
+      "node": {
+       "id": 20768,
+       "format": "MOVIE",
+       "seasonYear": 2015
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 17895,
+   "averageScore": 75,
+   "meanScore": 75,
+   "popularity": 274929,
+   "favourites": 7511,
+   "trending": 9,
+   "title": {
+    "english": "Golden Time",
+    "romaji": "Golden Time"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx17895-M8yjOyMxHf5X.jpg",
+    "color": "#2886f1"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 51485,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 66873,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15583,
+   "averageScore": 68,
+   "meanScore": 68,
+   "popularity": 255356,
+   "favourites": 5052,
+   "trending": 8,
+   "title": {
+    "english": "Date A Live",
+    "romaji": "Date A Live"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Ecchi",
+    "Fantasy",
+    "Mecha",
+    "Romance",
+    "Sci-Fi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx15583-Sxd2J4RJdRhj.jpg",
+    "color": "#f1bb43"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 17641,
+       "format": "OVA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 67523,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 111852,
+       "format": "MOVIE",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 121034,
+       "format": "MOVIE",
+       "seasonYear": 2020
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16782,
+   "averageScore": 75,
+   "meanScore": 75,
+   "popularity": 254126,
+   "favourites": 5629,
+   "trending": 0,
+   "title": {
+    "english": "The Garden of Words",
+    "romaji": "Kotonoha no Niwa"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Drama",
+    "Psychological",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16782-qpFGk18UqaHn.jpg",
+    "color": "#93e450"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 81747,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 21519,
+       "format": "MOVIE",
+       "seasonYear": 2016
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 17265,
+   "averageScore": 76,
+   "meanScore": 76,
+   "popularity": 244518,
+   "favourites": 5025,
+   "trending": 6,
+   "title": {
+    "english": "Log Horizon",
+    "romaji": "Log Horizon"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx17265-RyErURYesjJt.jpg",
+    "color": "#50aee4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 76024,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20671,
+       "format": "TV",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 75893,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16592,
+   "averageScore": 69,
+   "meanScore": 69,
+   "popularity": 238998,
+   "favourites": 4454,
+   "trending": 3,
+   "title": {
+    "english": "Danganronpa: The Animation",
+    "romaji": "Danganronpa: Kibou no Gakuen to Zetsubou no Koukousei - The Animation"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Horror",
+    "Mystery",
+    "Psychological",
+    "Sci-Fi",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16592-mFn1gfMXlKtw.jpg",
+    "color": "#e4bb43"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 67917,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 89313,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 116818,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 115961,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 116880,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 87418,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 21825,
+       "format": "TV",
+       "seasonYear": 2016
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 117649,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 119489,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 119488,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 120144,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 77917,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15451,
+   "averageScore": 71,
+   "meanScore": 71,
+   "popularity": 203168,
+   "favourites": 3044,
+   "trending": 4,
+   "title": {
+    "english": "High School DxD NEW",
+    "romaji": "High School DxD NEW"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Ecchi",
+    "Fantasy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx15451-A5T54vmxUq9t.jpg",
+    "color": "#f14335"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 55409,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 11617,
+       "format": "TV",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 21103,
+       "format": "OVA",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20745,
+       "format": "TV",
+       "seasonYear": 2015
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16894,
+   "averageScore": 80,
+   "meanScore": 80,
+   "popularity": 188347,
+   "favourites": 3279,
+   "trending": 2,
+   "title": {
+    "english": "Kuroko's Basketball 2",
+    "romaji": "Kuroko no Basket 2nd SEASON"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Sports"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16894-iXt8GDs1L6dr.jpg",
+    "color": "#e4bb28"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 11771,
+       "format": "TV",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 41652,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 20603,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20725,
+       "format": "TV",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 98703,
+       "format": "SPECIAL",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "SUMMARY",
+      "node": {
+       "id": 102836,
+       "format": "MOVIE",
+       "seasonYear": 2016
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 101816,
+       "format": "SPECIAL",
+       "seasonYear": 2015
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18507,
+   "averageScore": 71,
+   "meanScore": 71,
+   "popularity": 186514,
+   "favourites": 3634,
+   "trending": 1,
+   "title": {
+    "english": "Free! -Iwatobi Swim Club-",
+    "romaji": "Free!"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Slice of Life",
+    "Sports"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx18507-RajfCYPpBfT3.png",
+    "color": "#1abbf1"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20614,
+       "format": "TV",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 19671,
+       "format": "SPECIAL",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 17819,
+       "format": "SPECIAL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 21158,
+       "format": "MOVIE",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 98495,
+       "format": "MOVIE",
+       "seasonYear": 2017
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 17074,
+   "averageScore": 88,
+   "meanScore": 88,
+   "popularity": 175518,
+   "favourites": 11174,
+   "trending": 1,
+   "title": {
+    "english": "Monogatari Series Second Season",
+    "romaji": "Monogatari Series: Second Season"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Mystery",
+    "Psychological",
+    "Romance",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx17074-xMhVAZsEDH66.png",
+    "color": "#43a1e4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 11597,
+       "format": "TV",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 53751,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 21520,
+       "format": "ONA",
+       "seasonYear": 2016
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 104434,
+       "format": "OVA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 21262,
+       "format": "TV",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 143720,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 143722,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 143724,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 143726,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18115,
+   "averageScore": 81,
+   "meanScore": 81,
+   "popularity": 172714,
+   "favourites": 4056,
+   "trending": 2,
+   "title": {
+    "english": "Magi: The Kingdom of Magic",
+    "romaji": "Magi: The kingdom of magic"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx18115-dilbAD4yGMfc.png",
+    "color": "#e4bb78"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 14513,
+       "format": "TV",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 44790,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 20609,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16742,
+   "averageScore": 67,
+   "meanScore": 67,
+   "popularity": 158497,
+   "favourites": 3061,
+   "trending": 2,
+   "title": {
+    "english": "WataMote: No Matter How I Look At It, It's You Guys' Fault I'm Not Popular!",
+    "romaji": "Watashi ga Motenai no wa Dou Kangaetemo Omaera ga Warui!"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16742-apAy622TmkVd.jpg",
+    "color": "#e4d6ae"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 58533,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20453,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 11577,
+   "averageScore": 82,
+   "meanScore": 82,
+   "popularity": 144075,
+   "favourites": 2257,
+   "trending": 1,
+   "title": {
+    "english": "Steins;Gate The Movie – Load Region of Déjà Vu",
+    "romaji": "Steins;Gate: Fuka Ryouiki no Déjà vu"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Drama",
+    "Romance",
+    "Sci-Fi",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11577-rhqsxLOAge4f.png",
+    "color": "#5daee4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 10863,
+       "format": "OVA",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "PARENT",
+      "node": {
+       "id": 9253,
+       "format": "TV",
+       "seasonYear": 2011
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 91997,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 11633,
+   "averageScore": 69,
+   "meanScore": 69,
+   "popularity": 143372,
+   "favourites": 1594,
+   "trending": 1,
+   "title": {
+    "english": "Blood Lad",
+    "romaji": "Blood Lad"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Ecchi",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx11633-vIjtabJq64Xt.jpg",
+    "color": "#d6c91a"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 51614,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 18441,
+       "format": "OVA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 100502,
+       "format": "ONA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16067,
+   "averageScore": 76,
+   "meanScore": 76,
+   "popularity": 140646,
+   "favourites": 3328,
+   "trending": 0,
+   "title": {
+    "english": "A Lull in the Sea",
+    "romaji": "Nagi no Asukara"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16067-CFX0g435pLob.png",
+    "color": "#4386f1"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 85063,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 207886,
+       "format": "SPECIAL",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 14749,
+   "averageScore": 65,
+   "meanScore": 65,
+   "popularity": 135313,
+   "favourites": 1302,
+   "trending": 1,
+   "title": {
+    "english": "Oreshura",
+    "romaji": "Ore no Kanojo to Osananajimi ga Shuraba Sugiru"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14749-aq6aPtIPPVOY.png",
+    "color": "#f1c993"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 56613,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 56612,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18397,
+   "averageScore": 77,
+   "meanScore": 77,
+   "popularity": 134904,
+   "favourites": 1448,
+   "trending": 0,
+   "title": {
+    "english": "Attack on Titan OVA",
+    "romaji": "Shingeki no Kyojin OVA"
+   },
+   "format": "OVA",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Drama",
+    "Fantasy",
+    "Mystery"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx18397-AnpwhLkSjYL1.jpg",
+    "color": "#c9e4ae"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 53390,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PARENT",
+      "node": {
+       "id": 16498,
+       "format": "TV",
+       "seasonYear": 2013
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16417,
+   "averageScore": 73,
+   "meanScore": 73,
+   "popularity": 131778,
+   "favourites": 1915,
+   "trending": 3,
+   "title": {
+    "english": "Tamako Market",
+    "romaji": "Tamako Market"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx16417-r8Njy5UnwvDE.png",
+    "color": "#e4865d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 17879,
+       "format": "SPECIAL",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20519,
+       "format": "MOVIE",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 88044,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 17819,
+       "format": "SPECIAL",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18277,
+   "averageScore": 66,
+   "meanScore": 66,
+   "popularity": 130507,
+   "favourites": 1286,
+   "trending": 2,
+   "title": {
+    "english": "Strike the Blood",
+    "romaji": "Strike the Blood"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Ecchi",
+    "Fantasy",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx18277-Vwm314Nr6vsg.jpg",
+    "color": "#50bbe4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 21098,
+       "format": "OVA",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 21815,
+       "format": "OVA",
+       "seasonYear": 2016
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 71021,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15315,
+   "averageScore": 70,
+   "meanScore": 70,
+   "popularity": 125226,
+   "favourites": 1562,
+   "trending": 0,
+   "title": {
+    "english": "Problem Children Are Coming From Another World, Aren't They?",
+    "romaji": "Mondaiji-tachi ga Isekai kara Kuru Sou desu yo?"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Fantasy",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx15315-mvKPcy8Z2QkB.jpg",
+    "color": "#78e435"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 75855,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 16444,
+       "format": "OVA",
+       "seasonYear": 2013
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 11981,
+   "averageScore": 84,
+   "meanScore": 84,
+   "popularity": 124215,
+   "favourites": 7668,
+   "trending": 1,
+   "title": {
+    "english": "Puella Magi Madoka Magica the Movie -Rebellion-",
+    "romaji": "Mahou Shoujo Madoka☆Magica: Hangyaku no Monogatari"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Mahou Shoujo",
+    "Mystery",
+    "Psychological",
+    "Thriller"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b11981-koz1IoISs3eU.jpg",
+    "color": null
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 9756,
+       "format": "TV",
+       "seasonYear": 2011
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 11979,
+       "format": "MOVIE",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 85464,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 86410,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 133007,
+       "format": "MOVIE",
+       "seasonYear": 2026
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 17549,
+   "averageScore": 78,
+   "meanScore": 78,
+   "popularity": 122903,
+   "favourites": 3404,
+   "trending": 1,
+   "title": {
+    "english": "Non Non Biyori",
+    "romaji": "Non Non Biyori"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx17549-ROdV36u4nWkU.png",
+    "color": "#50e4bb"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 47552,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20694,
+       "format": "TV",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 20497,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 98779,
+       "format": "MOVIE",
+       "seasonYear": 2018
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16662,
+   "averageScore": 80,
+   "meanScore": 80,
+   "popularity": 116497,
+   "favourites": 4244,
+   "trending": 2,
+   "title": {
+    "english": "The Wind Rises",
+    "romaji": "Kaze Tachinu"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Drama",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16662-HUI8irtoTdOJ.jpg",
+    "color": "#1aaed6"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 76318,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15051,
+   "averageScore": 72,
+   "meanScore": 72,
+   "popularity": 115433,
+   "favourites": 3007,
+   "trending": 0,
+   "title": {
+    "english": "Love Live! School Idol Project",
+    "romaji": "Love Live! School idol project"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2013,
+   "genres": [
+    "Music",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b15051-lwm0wVRWjKub.jpg",
+    "color": "#e4935d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 19111,
+       "format": "TV",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 20554,
+       "format": "OVA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 9907,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 11033,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 12637,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 14951,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 21013,
+       "format": "SPECIAL",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 105906,
+       "format": "SPECIAL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 99165,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 117574,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 9930,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 78251,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 85868,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 127833,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 128682,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 113970,
+       "format": "TV",
+       "seasonYear": 2020
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 114979,
+       "format": "TV",
+       "seasonYear": 2021
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 173509,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 194167,
+       "format": "MOVIE",
+       "seasonYear": 2026
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 207826,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 14833,
+   "averageScore": 70,
+   "meanScore": 70,
+   "popularity": 113902,
+   "favourites": 1338,
+   "trending": 0,
+   "title": {
+    "english": "Maoyu: Archenemy & Hero",
+    "romaji": "Maoyuu Maou Yuusha"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2013,
+   "genres": [
+    "Adventure",
+    "Fantasy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14833-6M3yEmu4SJkH.png",
+    "color": "#ffe443"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 58125,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 56441,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 14967,
+   "averageScore": 69,
+   "meanScore": 69,
+   "popularity": 106952,
+   "favourites": 807,
+   "trending": 0,
+   "title": {
+    "english": "Haganai NEXT",
+    "romaji": "Boku wa Tomodachi ga Sukunai NEXT"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Ecchi",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14967-ZGsclJ1xjPwr.jpg",
+    "color": "#e46b43"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 14027,
+       "format": "OVA",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 51621,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 49087,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16011,
+   "averageScore": 71,
+   "meanScore": 71,
+   "popularity": 104352,
+   "favourites": 1138,
+   "trending": 3,
+   "title": {
+    "english": "Tokyo Ravens",
+    "romaji": "Tokyo Ravens"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16011-orxVpks3jG9U.jpg",
+    "color": "#e4bb50"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 53898,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 20896,
+       "format": "SPECIAL",
+       "seasonYear": 2013
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 14349,
+   "averageScore": 76,
+   "meanScore": 76,
+   "popularity": 103048,
+   "favourites": 1501,
+   "trending": 0,
+   "title": {
+    "english": "Little Witch Academia",
+    "romaji": "Little Witch Academia"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx14349-zvSfbgjZr4LW.jpg",
+    "color": "#e4435d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 19489,
+       "format": "MOVIE",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 14347,
+       "format": "MOVIE",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 13863,
+       "format": "MOVIE",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 14353,
+       "format": "MOVIE",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 21858,
+       "format": "TV",
+       "seasonYear": 2017
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 96203,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 96202,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16049,
+   "averageScore": 79,
+   "meanScore": 79,
+   "popularity": 98262,
+   "favourites": 2134,
+   "trending": 3,
+   "title": {
+    "english": "A Certain Scientific Railgun S",
+    "romaji": "Toaru Kagaku no Railgun S"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Fantasy",
+    "Sci-Fi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx16049-FbOhOsQAuisF.jpg",
+    "color": "#5dc9e4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 6213,
+       "format": "TV",
+       "seasonYear": 2009
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 37776,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 20686,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 19697,
+       "format": "SPECIAL",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 104462,
+       "format": "TV",
+       "seasonYear": 2020
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15225,
+   "averageScore": 68,
+   "meanScore": 68,
+   "popularity": 96712,
+   "favourites": 904,
+   "trending": 0,
+   "title": {
+    "english": "Hentai Prince & the Stony Cat",
+    "romaji": "Hentai Ouji to Warawanai Neko."
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Romance",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx15225-wQg1w96ABj0p.jpg",
+    "color": null
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 55876,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 20608,
+       "format": "SPECIAL",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 55679,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 13659,
+   "averageScore": 65,
+   "meanScore": 65,
+   "popularity": 94848,
+   "favourites": 700,
+   "trending": 1,
+   "title": {
+    "english": "Oreimo 2",
+    "romaji": "Ore no Imouto ga Konna ni Kawaii Wake ga Nai."
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx13659-dKbA53HH9vwR.png",
+    "color": "#e4ae50"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 18857,
+       "format": "ONA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 43667,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 10020,
+       "format": "ONA",
+       "seasonYear": 2011
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 19845,
+       "format": "SPECIAL",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 19287,
+       "format": "MUSIC",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 19221,
+   "averageScore": 67,
+   "meanScore": 67,
+   "popularity": 92123,
+   "favourites": 824,
+   "trending": 1,
+   "title": {
+    "english": "My Mental Choices Are Completely Interfering With My School Romantic Comedy",
+    "romaji": "Ore no Nounai Sentakushi ga, Gakuen Love Comedy wo Zenryoku de Jama Shiteiru"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Ecchi",
+    "Romance",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx19221-gYYDXIVzas7u.jpg",
+    "color": "#e45d78"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 84431,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 20479,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16762,
+   "averageScore": 68,
+   "meanScore": 68,
+   "popularity": 90519,
+   "favourites": 701,
+   "trending": 3,
+   "title": {
+    "english": "The Future Diary: Redial",
+    "romaji": "Mirai Nikki: Redial"
+   },
+   "format": "OVA",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Psychological",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/16762.jpg",
+    "color": "#e4c928"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 10620,
+       "format": "TV",
+       "seasonYear": 2011
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 80205,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15037,
+   "averageScore": 59,
+   "meanScore": 59,
+   "popularity": 88403,
+   "favourites": 940,
+   "trending": 0,
+   "title": {
+    "english": "Corpse Party",
+    "romaji": "Corpse Party: Tortured Souls - Bougyakusareta Tamashii no Jukyou"
+   },
+   "format": "OVA",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Horror",
+    "Mystery",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx15037-32PupkILJcuv.jpg",
+    "color": "#e4c9ae"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 13807,
+       "format": "OVA",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 107827,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 49094,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 19369,
+   "averageScore": 69,
+   "meanScore": 69,
+   "popularity": 87818,
+   "favourites": 746,
+   "trending": 1,
+   "title": {
+    "english": "Outbreak Company",
+    "romaji": "Outbreak Company"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Fantasy"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx19369-tqo5gtkecbSZ.jpg",
+    "color": "#5daee4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 84983,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 89052,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 12477,
+   "averageScore": 77,
+   "meanScore": 77,
+   "popularity": 84445,
+   "favourites": 1331,
+   "trending": 1,
+   "title": {
+    "english": "Patema Inverted",
+    "romaji": "Sakasama no Patema"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Adventure",
+    "Romance",
+    "Sci-Fi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx12477-KtZm8BuvrPYo.jpg",
+    "color": "#3586bb"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 13429,
+       "format": "SPECIAL",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 67439,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18247,
+   "averageScore": 61,
+   "meanScore": 61,
+   "popularity": 83936,
+   "favourites": 587,
+   "trending": 0,
+   "title": {
+    "english": "Infinite Stratos 2",
+    "romaji": "IS: Infinite Stratos 2"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Comedy",
+    "Ecchi",
+    "Mecha",
+    "Romance",
+    "Sci-Fi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/18247.jpg",
+    "color": "#e4505d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 10794,
+       "format": "OVA",
+       "seasonYear": 2011
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 53881,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20571,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 20045,
+       "format": "OVA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 98860,
+       "format": "SPECIAL",
+       "seasonYear": 2016
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16934,
+   "averageScore": 74,
+   "meanScore": 74,
+   "popularity": 81797,
+   "favourites": 632,
+   "trending": 2,
+   "title": {
+    "english": "Love, Chunibyo & Other Delusions: Glimmering...Explosive Festival (Slapstick Noel)",
+    "romaji": "Chuunibyou demo Koi ga Shitai!: Kirameki no… Slapstick Noel"
+   },
+   "format": "OVA",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16934-tq1Ytb82cwwa.png",
+    "color": "#bbd6f1"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 14741,
+       "format": "TV",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 18671,
+       "format": "TV",
+       "seasonYear": 2014
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 20021,
+   "averageScore": 62,
+   "meanScore": 62,
+   "popularity": 81064,
+   "favourites": 627,
+   "trending": 0,
+   "title": {
+    "english": "Sword Art Online EXTRA EDITION",
+    "romaji": "Sword Art Online: Extra Edition"
+   },
+   "format": "SPECIAL",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Fantasy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx20021-BZA5XTwahXPj.png",
+    "color": "#50bbf1"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 11757,
+       "format": "TV",
+       "seasonYear": 2012
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20594,
+       "format": "TV",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "OTHER",
+      "node": {
+       "id": 20895,
+       "format": "SPECIAL",
+       "seasonYear": 2014
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15379,
+   "averageScore": 68,
+   "meanScore": 68,
+   "popularity": 80918,
+   "favourites": 924,
+   "trending": 1,
+   "title": {
+    "english": "The Troubled Life of Miss Kotoura",
+    "romaji": "Kotoura-san"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "WINTER",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Drama",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx15379-tSZbUJQzAvRi.png",
+    "color": "#865d28"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 73443,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 16636,
+       "format": "ONA",
+       "seasonYear": 2012
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18753,
+   "averageScore": 74,
+   "meanScore": 74,
+   "popularity": 79487,
+   "favourites": 693,
+   "trending": 0,
+   "title": {
+    "english": "My Teen Romantic Comedy SNAFU OVA",
+    "romaji": "Yahari Ore no Seishun Love Come wa Machigatteiru.: Kochira to Shite mo Karera Kanojora no Yukusue ni Sachi Ookaran Koto wo Negawazaru wo Enai."
+   },
+   "format": "OVA",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Romance",
+    "Slice of Life"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx18753-0UHzxB54fYHY.png",
+    "color": "#f1bb5d"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PARENT",
+      "node": {
+       "id": 14813,
+       "format": "TV",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 70171,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 14837,
+   "averageScore": 72,
+   "meanScore": 72,
+   "popularity": 77858,
+   "favourites": 984,
+   "trending": 0,
+   "title": {
+    "english": "Dragon Ball Z: Battle of Gods",
+    "romaji": "Dragon Ball Z: Kami to Kami"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Sci-Fi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/14837.jpg",
+    "color": "#d6931a"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "PARENT",
+      "node": {
+       "id": 813,
+       "format": "TV",
+       "seasonYear": 1989
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20778,
+       "format": "MOVIE",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 21175,
+       "format": "TV",
+       "seasonYear": 2015
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 86508,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "CHARACTER",
+      "node": {
+       "id": 98030,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 170083,
+       "format": "TV",
+       "seasonYear": 2024
+      }
+     },
+     {
+      "relationType": "SUMMARY",
+      "node": {
+       "id": 206814,
+       "format": "TV",
+       "seasonYear": 2026
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16524,
+   "averageScore": 72,
+   "meanScore": 72,
+   "popularity": 77013,
+   "favourites": 912,
+   "trending": 1,
+   "title": {
+    "english": "Gargantia on the Verdurous Planet",
+    "romaji": "Suisei no Gargantia"
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "SPRING",
+   "seasonYear": 2013,
+   "genres": [
+    "Action",
+    "Adventure",
+    "Mecha",
+    "Sci-Fi"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx16524-xox2OUR3L1at.png",
+    "color": "#e47843"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 19211,
+       "format": "OVA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 18413,
+       "format": "ONA",
+       "seasonYear": 2013
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 88656,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 80169,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 90579,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "PREQUEL",
+      "node": {
+       "id": 85027,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SPIN_OFF",
+      "node": {
+       "id": 93787,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 15039,
+   "averageScore": 76,
+   "meanScore": 76,
+   "popularity": 76443,
+   "favourites": 680,
+   "trending": 4,
+   "title": {
+    "english": "Anohana the Movie: The Flower We Saw That Day",
+    "romaji": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai. Movie"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "SUMMER",
+   "seasonYear": 2013,
+   "genres": [
+    "Drama",
+    "Romance",
+    "Slice of Life",
+    "Supernatural"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx15039-FDT7nClRVzEf.jpg",
+    "color": "#1a78e4"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 9989,
+       "format": "TV",
+       "seasonYear": 2011
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 16664,
+   "averageScore": 81,
+   "meanScore": 81,
+   "popularity": 75201,
+   "favourites": 3249,
+   "trending": 1,
+   "title": {
+    "english": "The Tale of The Princess Kaguya",
+    "romaji": "Kaguya-hime no Monogatari"
+   },
+   "format": "MOVIE",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Drama",
+    "Fantasy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/16664-Wakrc8rbBkor.jpg",
+    "color": "#f1d6bb"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 109352,
+       "format": "MOVIE",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 159162,
+       "format": "MANGA",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 185871,
+       "format": "MOVIE",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "ALTERNATIVE",
+      "node": {
+       "id": 193617,
+       "format": "MOVIE",
+       "seasonYear": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": 18677,
+   "averageScore": 64,
+   "meanScore": 64,
+   "popularity": 73976,
+   "favourites": 525,
+   "trending": 0,
+   "title": {
+    "english": "I Couldn’t Become a Hero, So I Reluctantly Decided to Get a Job.",
+    "romaji": "Yuusha ni Narenakatta Ore wa Shibushibu Shuushoku wo Ketsui Shimashita."
+   },
+   "format": "TV",
+   "status": "FINISHED",
+   "season": "FALL",
+   "seasonYear": 2013,
+   "genres": [
+    "Comedy",
+    "Ecchi",
+    "Fantasy",
+    "Romance"
+   ],
+   "coverImage": {
+    "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx18677-RslU1i7Ke7zL.jpg",
+    "color": "#bb6b35"
+   },
+   "nextAiringEpisode": null,
+   "relations": {
+    "edges": [
+     {
+      "relationType": "ADAPTATION",
+      "node": {
+       "id": 78961,
+       "format": "NOVEL",
+       "seasonYear": null
+      }
+     },
+     {
+      "relationType": "SEQUEL",
+      "node": {
+       "id": 20551,
+       "format": "OVA",
+       "seasonYear": 2014
+      }
+     },
+     {
+      "relationType": "SIDE_STORY",
+      "node": {
+       "id": 102033,
+       "format": "SPECIAL",
+       "seasonYear": 2014
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
