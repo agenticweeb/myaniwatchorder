@@ -389,3 +389,15 @@ body {
 .animate-marquee-horizontal:hover {
   animation-play-state: paused;
 }
+
+/* Keyboard focus: visible amber ring on every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #f5a623;
+  outline-offset: 2px;
+  border-radius: 4px;
+}

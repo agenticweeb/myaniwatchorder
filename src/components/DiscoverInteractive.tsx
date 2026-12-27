@@ -44,13 +44,13 @@ function Card({ entry, onList }: { entry: DiscoverEntry; onList: boolean }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
         ) : (
-          <div aria-hidden className="flex aspect-[3/4] items-center justify-center bg-[#141318] text-3xl font-black text-amber-400/70">{entry.title.slice(0, 1)}</div>
+          <div aria-hidden className="flex aspect-[3/4] items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">{entry.title.slice(0, 1)}</div>
         )}
       </a>
       <div className="p-3">
-        <p className="text-xs font-black text-amber-400">{entry.score ?? "—"}% · {entry.genres.slice(0, 2).join(" / ")}</p>
+        <p className="text-xs font-black text-zinc-300">{entry.score ?? "—"}% · {entry.genres.slice(0, 2).join(" / ")}</p>
         <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug text-white hover:text-amber-300">{entry.title}</a>
+          className="mt-0.5 line-clamp-2 block text-sm font-bold leading-snug text-white hover:text-white">{entry.title}</a>
         <p className="mt-0.5 text-[11px] font-bold text-zinc-500">{entry.guideSlug ? "Watch order →" : "AniList ↗"}</p>
         <div className="mt-2">
           <WatchlistButton slug={entry.guideSlug ?? entry.slug} anilistId={entry.anilistId} title={entry.title} coverImage={entry.coverImage ?? undefined} />
@@ -85,14 +85,14 @@ export function DiscoverLane({ heading, blurb, href, entries }: {
         <div>
           <h2 className="text-2xl font-black text-white">{heading}</h2>
           <p className="mt-1 text-sm text-zinc-400">{blurb}</p>
-          <p aria-live="polite" className="mt-1 text-xs font-bold text-amber-300/90">{shuffleRoast(shuffles)}</p>
+          <p aria-live="polite" className="mt-1 text-xs font-bold text-zinc-400">{shuffleRoast(shuffles)}</p>
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={shuffle}
-            className="min-h-[44px] rounded-full border border-amber-400/50 px-4 text-sm font-black text-amber-300 hover:bg-amber-400/10">
+            className="min-h-[44px] rounded-full border border-white/20 px-4 text-sm font-black text-zinc-200 hover:bg-white/5">
             🔀 Shuffle lane{shuffles > 0 ? ` (${shuffles})` : ""}
           </button>
-          {href ? <Link href={href} className="text-sm font-bold text-amber-400 hover:text-amber-300">More →</Link> : null}
+          {href ? <Link href={href} className="inline-flex min-h-[44px] items-center px-2 text-sm font-bold text-white underline underline-offset-4">More →</Link> : null}
         </div>
       </div>
       <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
@@ -123,7 +123,7 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
   if (!pick) {
     return (
       <section aria-label="Mood Roulette" className="mt-8 overflow-hidden rounded-2xl border border-amber-400/40 bg-amber-400/[0.06] p-5">
-        <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">🎲 Mood Roulette</p>
+        <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">🎲 Mood Roulette</p>
         <h2 className="mt-2 text-2xl font-black leading-snug text-white">One pull. One show. No scrolling.</h2>
         <p className="mt-1 text-sm text-zinc-300">The machine is loaded with tonight&apos;s pool. Your pick is in there — pull to reveal it.</p>
         <button type="button" onClick={pull}
@@ -143,10 +143,10 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={pick.coverImage} alt={`${pick.title} cover`} className="aspect-[3/4] w-full object-cover sm:aspect-auto sm:h-full" />
         ) : (
-          <div aria-hidden className="flex min-h-40 items-center justify-center bg-[#141318] text-5xl font-black text-amber-400/70">{pick.title.slice(0, 1)}</div>
+          <div aria-hidden className="flex min-h-40 items-center justify-center bg-[#141318] text-5xl font-black text-zinc-500">{pick.title.slice(0, 1)}</div>
         )}
         <div className="p-5">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">🎲 Mood Roulette</p>
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">🎲 Mood Roulette</p>
           <h2 className="mt-2 text-2xl font-black leading-snug text-white">{pick.title}</h2>
           <p className="mt-1 text-sm font-bold text-zinc-300">
             {pick.score ?? "—"}% · {pick.genres.slice(0, 3).join(" / ")}
@@ -159,7 +159,7 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
               🎲 {rerolls === 0 ? "Reroll" : `Reroll (${rerolls})`}
             </button>
             <a href={href} {...(!pick.guideSlug ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 text-sm font-black text-white hover:border-amber-400/70">
+              className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 text-sm font-black text-white hover:border-white/50">
               {pick.guideSlug ? "Watch order →" : "AniList ↗"}
             </a>
             <WatchlistButton slug={pick.guideSlug ?? pick.slug} anilistId={pick.anilistId} title={pick.title} coverImage={pick.coverImage ?? undefined} />

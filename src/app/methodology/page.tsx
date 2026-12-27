@@ -34,7 +34,7 @@ const steps = [
 export default function MethodologyPage() {
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <div className="sticky top-0 z-50 border-b border-chrono-border/20 bg-background/80 backdrop-blur-xl">
+      <div className="relative z-40 sm:sticky sm:top-16 border-b border-chrono-border/20 bg-background/80 backdrop-blur-xl">
         <div className="mx-auto w-full max-w-4xl px-4 py-3">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-chrono-text-muted transition-colors hover:text-white">
             <ArrowLeft className="h-4 w-4" /> Back to MyAniWatchOrder

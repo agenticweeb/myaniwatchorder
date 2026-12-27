@@ -28,7 +28,7 @@ function Chip({ item }: { item: NewsItem }) {
       <span className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-black uppercase tracking-wide ${CATEGORY_STYLES[item.category] ?? CATEGORY_STYLES.other}`}>
         {CATEGORY_LABELS[item.category] ?? "News"}
       </span>
-      <span className="rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-black">
+      <span className="rounded bg-white/10 px-1.5 text-zinc-200 py-0.5 text-[10px] font-black uppercase tracking-wide ">
         {SOURCE_BADGES[item.source] ?? item.source}
       </span>
       <span className="text-xs font-bold text-zinc-400">{item.source} · {relativeTime(item.publishedAt)}</span>
@@ -46,7 +46,7 @@ function Thumb({ item, className }: { item: NewsItem; className: string }) {
   }
   return (
     <div aria-hidden className={`${className} flex items-center justify-center bg-[#141318] px-3 text-center`}>
-      <span className="text-sm font-black uppercase tracking-widest text-amber-400/80">
+      <span className="text-sm font-black uppercase tracking-widest text-zinc-400">
         Anime News
       </span>
     </div>
@@ -71,18 +71,18 @@ function CardFooter({ item }: { item: NewsItem }) {
 
 function NewsCard({ item }: { item: NewsItem }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-amber-400/40">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/30">
                     <a href={item.url} target="_blank" rel="noopener noreferrer" className="block">
                       <Thumb item={item} className="aspect-[16/9] w-full" />
                     </a>
                     <div className="flex flex-1 flex-col p-4">
                       <div><Chip item={item} /></div>
                       <a href={item.url} target="_blank" rel="noopener noreferrer"
-                         className="mt-2 block text-lg font-bold leading-snug text-white hover:text-amber-300">
+                         className="mt-2 block text-lg font-bold leading-snug text-white hover:text-white">
                         {item.title}
                       </a>
                       {item.summary ? <p className="mt-1 line-clamp-3 text-sm text-zinc-400">{item.summary}</p> : null}
-                      <p className="mt-2 text-sm font-bold text-amber-300">{fanTake(item)}</p>
+                      <p className="mt-2 text-sm font-bold text-zinc-300">{fanTake(item)}</p>
                       <div className="mt-auto"><CardFooter item={item} /></div>
                     </div>
                   </article>
@@ -112,8 +112,8 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
   };
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">The wire</p>
+    <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">The wire</p>
       <h1 className="mt-1 text-4xl font-black text-white">Anime News</h1>
       <p className="mt-2 max-w-2xl text-sm text-zinc-400">
         New seasons, trailers, delays and records — as they break, credited
@@ -125,8 +125,8 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
           {([["importance", "🔥 Biggest first"], ["date", "🕐 Latest first"]] as [NewsSort, string][]).map(([so, label]) => (
             <Link key={so} href={hrefFor(active, so)} aria-current={sort === so ? "page" : undefined}
               className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-black transition-colors ${
-                sort === so ? "border-amber-400 bg-amber-400 text-black"
-                  : "border-white/15 text-zinc-300 hover:border-amber-400/50 hover:text-white"}`}>
+                sort === so ? "border-white bg-white text-black"
+                  : "border-white/15 text-zinc-300 hover:border-white/40 hover:text-white"}`}>
               {label}
             </Link>
           ))}
@@ -136,14 +136,14 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
           <Link href={hrefFor(null, sort)}
             className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold transition-colors ${
               active === null ? "border-white bg-white text-black"
-                : "border-white/15 text-zinc-300 hover:border-amber-400/50 hover:text-white"}`}>
+                : "border-white/15 text-zinc-300 hover:border-white/40 hover:text-white"}`}>
             All · {all.length}
           </Link>
           {lanes.map(({ cat: c, count }) => (
             <Link key={c} href={hrefFor(c, sort)}
               className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold transition-colors ${
                 active === c ? "border-white bg-white text-black"
-                  : "border-white/15 text-zinc-300 hover:border-amber-400/50 hover:text-white"}`}>
+                  : "border-white/15 text-zinc-300 hover:border-white/40 hover:text-white"}`}>
               {CATEGORY_LABELS[c]} · {count}
             </Link>
           ))}
@@ -168,11 +168,11 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
               <div className="p-5 sm:p-7">
                 <Chip item={hero} />
                 <a href={hero.url} target="_blank" rel="noopener noreferrer"
-                   className="mt-3 block text-2xl font-black leading-tight text-white hover:text-amber-300 sm:text-3xl">
+                   className="mt-3 block text-2xl font-black leading-tight text-white hover:text-white sm:text-3xl">
                   {hero.title}
                 </a>
                 {hero.summary ? <p className="mt-2 text-zinc-400">{hero.summary}</p> : null}
-                <p className="mt-3 font-bold text-amber-300">{fanTake(hero)}</p>
+                <p className="mt-3 font-bold text-zinc-300">{fanTake(hero)}</p>
                 <CardFooter item={hero} />
               </div>
             </article>

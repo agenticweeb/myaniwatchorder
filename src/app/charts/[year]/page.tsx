@@ -56,7 +56,7 @@ function ChartSection({
   metric?: "favourites" | "trending" | "divergence";
 }) {
   return (
-    <section id={id} className="mt-12">
+    <section id={id} className="mt-12 scroll-mt-20 sm:scroll-mt-[124px]">
       <h2 className="text-2xl font-black text-white">{title}</h2>
       <p className="mt-1 text-sm text-zinc-400">{blurb}</p>
       {notice ? (
@@ -75,13 +75,13 @@ function ChartSection({
             key={`${id}-${entry.anilistId}`}
             className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3"
           >
-            <span className="w-8 text-lg font-black text-amber-400">{entry.rank}</span>
+            <span className="w-8 text-lg font-black text-zinc-300">{entry.rank}</span>
             {entry.coverImage ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={entry.coverImage} alt="" loading="lazy"
                    className="h-20 w-14 shrink-0 rounded-lg object-cover" />
             ) : (
-              <span aria-hidden className="flex h-20 w-14 shrink-0 items-center justify-center rounded-lg bg-[#141318] text-lg font-black text-amber-400/70">
+              <span aria-hidden className="flex h-20 w-14 shrink-0 items-center justify-center rounded-lg bg-[#141318] text-lg font-black text-zinc-500">
                 {entry.title.slice(0, 1)}
               </span>
             )}
@@ -103,7 +103,7 @@ function ChartSection({
               </span>
               {entry.score != null ? (
                 <span className="mt-2 block h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/10" aria-hidden>
-                  <span className="block h-full rounded-full bg-amber-400" style={{ width: `${entry.score}%` }} />
+                  <span className="block h-full rounded-full bg-zinc-200" style={{ width: `${entry.score}%` }} />
                 </span>
               ) : null}
             </span>
@@ -132,7 +132,7 @@ export default async function YearChartPage({
   const isArchive = year < new Date().getUTCFullYear();
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
+    <main className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       <ChartTabs current={`/charts/${year}`} />
       <h1 className="mt-8 text-4xl font-black text-white">Best Anime of {year}</h1>
       <p className="mt-3 text-zinc-300">
@@ -159,10 +159,10 @@ export default async function YearChartPage({
       ) : null}
       <div className="mt-6"><ShareBar title={`Best Anime of ${year} — ranked, argued, settled`} url={`https://aniwatchorder.cc/charts/${year}`} pinImage={`https://aniwatchorder.cc/api/chart-card?year=${year}&view=top-rated&size=pin`} /></div>
       <nav aria-label="Chart views"
-        className="sticky top-0 z-40 -mx-4 mt-8 flex gap-2 overflow-x-auto border-y border-white/10 bg-black/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
+        className="relative z-40 sm:sticky sm:top-16 -mx-4 mt-8 flex h-[52px] flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap border-y border-white/10 bg-black/90 px-4 backdrop-blur sm:-mx-6 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {[[ "#top-rated", "Top Rated"], ["#most-popular", "Most Popular"], ["#non-sequel", "Non-Sequel"], ["#most-favourited", "Most Favourited"], ...(isArchive ? [] : [["#trending", "Trending"]]), ["#hidden-gems", "Hidden Gems"], ...(isArchive ? [] : [["#risers", "Risers"]])].map(([href, label]) => (
           <a key={href} href={href}
-             className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300">
+             className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">
             {label}
           </a>
         ))}
@@ -178,7 +178,7 @@ export default async function YearChartPage({
               ) : null}
               <p className="mt-3 text-2xl">{["🥈", "🥇", "🥉"][i]}</p>
               <p className="mt-1 line-clamp-2 text-sm font-black text-white sm:text-base">{entry.title}</p>
-              <p className="text-sm font-bold text-amber-400">{entry.score ?? "—"}% · {entry.popularity.toLocaleString()} lists</p>
+              <p className="text-sm font-bold text-zinc-200">{entry.score ?? "—"}% · {entry.popularity.toLocaleString()} lists</p>
               <div className="mt-2 flex justify-center">
                 <WatchlistButton slug={entry.slug} anilistId={entry.anilistId} title={entry.title} coverImage={entry.coverImage || undefined} />
               </div>

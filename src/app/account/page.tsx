@@ -127,7 +127,7 @@ export default async function AccountPage() {
 
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <header className="sticky top-0 z-50 border-b border-chrono-border/30 bg-background/80 backdrop-blur-xl">
+      <header className="relative z-40 sm:sticky sm:top-16 border-b border-chrono-border/30 bg-background/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-chrono-text-muted hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to finder

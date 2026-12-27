@@ -190,7 +190,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
     // status. No counts, no schema totals, no fake timeline.
     return (
       <main className="min-h-dvh relative flex flex-col">
-        <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
+        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
           <div className="mb-8 text-center">
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">{franchise.h1}</h1>
             <p className="text-chrono-text-muted max-w-2xl mx-auto">{franchise.description}</p>
@@ -302,16 +302,21 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
   const entryCovers = await getBatchMediaImages(entryIds).catch(() => ({} as Record<number, string>));
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <div className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
-        <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
-          <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
+      <div className="relative z-40 border-b sm:sticky sm:top-16 border-white/10 bg-black/90 backdrop-blur">
+        <div className="mx-auto flex h-[52px] w-full max-w-6xl items-center gap-2 overflow-x-auto whitespace-nowrap px-4 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <Link href="/watch-order" className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
-            Back to MyAniWatchOrder
+            Guides
           </Link>
+          <a href="#order" className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">Order</a>
+          <a href="#catch-up" className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">Catch-up</a>
+          {debateForSlug(slug) && <a href="#debate" className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">Debate</a>}
+          <a href="#faq" className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">FAQ</a>
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black to-transparent sm:hidden" />
           {matchingFillerGuide && (
             <Link
               href={`/filler-list/${matchingFillerGuide.slug}`}
-              className="inline-flex min-h-[44px] items-center text-sm font-bold text-chrono-primary hover:text-white transition-colors"
+              className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:text-white transition-colors"
             >
               Episode Filler List →
             </Link>
@@ -319,7 +324,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
+      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -395,9 +400,11 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
           );
         })()}
 
+        <div id="order" className="scroll-mt-20 sm:scroll-mt-[124px]">
         <ErrorBoundary>
           <FlowchartV2 data={result} timeBudget="regular" />
         </ErrorBoundary>
+        </div>
 
         {/* Compact SSR watch-order table + hide-titles spoiler toggle.
             Rendered to HTML on the server; every entry is crawlable. */}
@@ -463,6 +470,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
 
         {/* Catch-Up Deadline: can you finish before the sequel drops? */}
         {result.paths[0]?.groups?.length > 0 && result.totalEpisodes > 0 && (
+          <div id="catch-up" className="scroll-mt-20 sm:scroll-mt-[124px]">
           <CatchUpCalculator
             franchiseName={franchise.name}
             totalEpisodes={result.totalEpisodes}
@@ -478,6 +486,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
             initialPremiereDate={premiere?.date ?? ""}
             premiereSourceLabel={premiere?.label ?? null}
           />
+          </div>
         )}
 
         {/* Order Debate Diff for contested curated franchises.
@@ -496,7 +505,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
             })),
           };
           return (
-            <OrderDebateDiff debate={publicDebate} canonicalUrl={canonicalUrl} />
+            <div id="debate" className="scroll-mt-20 sm:scroll-mt-[124px]"><OrderDebateDiff debate={publicDebate} canonicalUrl={canonicalUrl} /></div>
           );
         })()}
 
@@ -511,7 +520,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
         </p>
 
         {/* Visible FAQ for LLM Ingestion */}
-        <div className="max-w-3xl mx-auto mt-16 space-y-6">
+        <div id="faq" className="max-w-3xl mx-auto mt-16 space-y-6 scroll-mt-20 sm:scroll-mt-[124px]">
           <h2 className="text-2xl font-bold text-white text-center">Frequently Asked Questions</h2>
           <div className="space-y-4">
             <div className="glass-card p-5 rounded-xl border border-chrono-border/30">

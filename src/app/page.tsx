@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 import { FILLER_LISTS } from "@/lib/seo/filler-lists";
-import { Clock } from "lucide-react";
 import { InteractiveSearch } from "@/components/InteractiveSearch";
 import { fetchCurrentlyAiring } from "@/app/actions";
 import { TopBanner } from "@/components/TopBanner";
@@ -12,7 +11,6 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { getBatchMediaImages } from "@/lib/anilist-client";
 import { SEO_TIERS } from "@/lib/seo/tiers";
 import { HowItWorks } from "@/components/HowItWorks";
-import { HeaderActions } from "@/components/HeaderActions";
 import { getCurrentSeasonSlug } from "@/lib/anilist/get-season-anime";
 import { getNews, relativeTime, CATEGORY_LABELS, fanTake, pickHomepageNews } from "@/lib/news";
 import { currentSeasonInfo, primaryChartYear } from "@/lib/dynamic-date";
@@ -117,34 +115,9 @@ export default async function Page() {
       {/* Dismissible Brand Marquee Banner */}
       <TopBanner guideCount={SEO_FRANCHISES.length} fillerCount={FILLER_LISTS.length} />
 
-      <header className="sticky top-0 z-50 border-b border-chrono-border/20 bg-background/70 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div
-              className="w-9 h-9 rounded-xl bg-chrono-primary flex items-center justify-center shadow-lg shadow-chrono-primary/25"
-              aria-hidden="true"
-            >
-              <Clock className="w-4 h-4 text-white" />
-            </div>
-            <div>
-              <span className="font-extrabold text-sm tracking-tight text-white block leading-none">
-                MyAniWatchOrder
-              </span>
-              <span className="text-[10px] text-[#a8a3b8] uppercase tracking-widest font-semibold">
-                Watch Orders, No Filler
-              </span>
-            </div>
-          </div>
-
-          {/* Use the HeaderActions client component here */}
-          <Suspense fallback={<div className="h-8 w-28 rounded-full skeleton" />}>
-            <HeaderActions />
-          </Suspense>
-        </div>
-      </header>
 
       {/* Primary Experience Container */}
-      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
+      <section className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
         {/*
           Server-rendered front door (Batch 1): H1, clarity line, verifiable
           counts, and real guide links in the initial HTML, outside the
@@ -188,10 +161,10 @@ export default async function Page() {
       </section>
 
       {seasonPicks.length > 0 && (
-        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+        <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">
                 {seasonInfo.label} {seasonInfo.seasonYear} is live · {seasonInfo.nextLabel} {seasonInfo.nextSeasonYear} starts in {seasonInfo.daysToNext} day{seasonInfo.daysToNext === 1 ? "" : "s"}
               </p>
               <h2 className="mt-1 text-2xl font-black text-white">{seasonInfo.label} {seasonInfo.seasonYear}: the season everyone will argue about</h2>
@@ -224,7 +197,7 @@ export default async function Page() {
                   <h3 className="text-xl font-black text-white">Start cold tonight — zero homework</h3>
                   <p className="mt-1 text-sm text-zinc-400">No prequel, no 200-episode debt. Episode 1 is the beginning.</p>
                 </div>
-                <Link href="/start-cold" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">See all start-cold picks →</Link>
+                <Link href="/start-cold" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-amber-400/50 px-5 py-3 text-sm font-black text-amber-300 transition hover:bg-amber-400/10">See all start-cold picks →</Link>
               </div>
               <ol className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-6">
                 {startCold.map((entry) => (
@@ -249,7 +222,7 @@ export default async function Page() {
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             <PollOfWeek />
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Fight us in public</p>
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">Fight us in public</p>
               <p className="mt-2 text-xl font-black text-white">Charts, news and filler roasts, daily.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {[
@@ -271,7 +244,7 @@ export default async function Page() {
 
 
       {(newsItems.length > 0 || chartTop5.length > 0) && (
-        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-12 space-y-10">
+        <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12 space-y-10">
           {newsItems.length > 0 && (
             <div>
               <div className="flex items-end justify-between gap-4">
@@ -335,7 +308,7 @@ export default async function Page() {
       )}
 
 
-      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-12" aria-label="Airing soon">
+      <section className="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12" aria-label="Airing soon">
         <h2 className="text-2xl font-black text-white">📺 Dropping next</h2>
         <p className="mt-1 text-sm text-zinc-400">Next episodes on the clock, from our daily AniList snapshot. Miss one and the group chat spoils it.</p>
         {airingRail.length > 0 ? (
@@ -365,14 +338,14 @@ export default async function Page() {
         )}
       </section>
 
-      <section className="mx-auto w-full max-w-5xl px-4 sm:px-6 pb-4">
+      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 pb-4">
         <Link href="/charts/filler-hall-of-shame" className="block rounded-2xl border border-red-400/40 bg-red-400/10 px-5 py-4 hover:border-red-400/70 transition-colors">
           <span className="text-lg font-black text-white">🏆 Filler Hall of Shame</span>
           <span className="mt-1 block text-sm text-zinc-300">{(() => { const top = buildFillerShameTable().ranked[0]; return top ? `${top.franchiseName} is ${top.fillerPct}% filler.` : "Filler, ranked."; })()} Which anime wastes the most of your life? Ranked, with hours saved.</span>
         </Link>
       </section>
 
-      <section className="mx-auto w-full max-w-5xl px-4 sm:px-6 pb-4" aria-label="Daily filler games">
+      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 pb-4" aria-label="Daily filler games">
         <FillerRoulette pool={roulettePool()} daily={dailyCursedArc()} />
         <Link href="/play" className="mt-4 block rounded-2xl border border-amber-400/40 bg-amber-400/10 px-5 py-4 hover:border-amber-400/70 transition-colors">
           <span className="text-lg font-black text-white">🗑️ Guess the Filler % — today&apos;s game</span>
@@ -380,7 +353,7 @@ export default async function Page() {
         </Link>
       </section>
 
-      <section className="mx-auto w-full max-w-5xl px-4 sm:px-6 pb-4">
+      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 pb-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <Link href="/start-cold" className="block rounded-2xl border border-amber-400/40 bg-amber-400/10 px-5 py-4 hover:border-amber-400/70 transition-colors">
             <span className="text-lg font-black text-white">🧊 Start cold tonight</span>
@@ -399,7 +372,7 @@ export default async function Page() {
 
       {/* Fully Informative Footer System */}
       <footer className="border-t border-chrono-border/20 bg-chrono-surface/20 py-10 backdrop-blur-md mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <span className="font-extrabold text-sm tracking-tight text-white block">
               Browse Guides
@@ -472,7 +445,7 @@ export default async function Page() {
             </div>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-chrono-border/10 text-center space-y-2 select-none">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-chrono-border/10 text-center space-y-2 select-none">
           <div className="flex items-center justify-center gap-4 text-[11px] font-semibold">
             <Link href="/privacy" className="text-[#a8a3b8] hover:text-white transition-colors">
               Privacy Policy
