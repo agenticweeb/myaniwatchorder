@@ -197,7 +197,7 @@ export default async function Page() {
               <h2 className="mt-1 text-2xl font-black text-white">{seasonInfo.label} {seasonInfo.seasonYear}: the season everyone will argue about</h2>
               <p className="mt-1 text-sm text-zinc-400">Most-wanted premieres, ranked by AniList list adds. Queue your catch-ups before episode 1 drops.</p>
             </div>
-            <Link href={`/season/${seasonInfo.slug}`} className="shrink-0 text-sm font-bold text-amber-400 hover:text-amber-300">Full season →</Link>
+            <Link href={`/season/${seasonInfo.slug}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">Full season →</Link>
           </div>
           <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {seasonPicks.map((entry) => (
@@ -219,8 +219,13 @@ export default async function Page() {
           </ol>
           {startCold.length > 0 && (
             <div className="mt-10">
-              <h3 className="text-xl font-black text-white">Start cold tonight — zero homework</h3>
-              <p className="mt-1 text-sm text-zinc-400">No prequel, no 200-episode debt. Episode 1 is the beginning.</p>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h3 className="text-xl font-black text-white">Start cold tonight — zero homework</h3>
+                  <p className="mt-1 text-sm text-zinc-400">No prequel, no 200-episode debt. Episode 1 is the beginning.</p>
+                </div>
+                <Link href="/start-cold" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">See all start-cold picks →</Link>
+              </div>
               <ol className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-6">
                 {startCold.map((entry) => (
                   <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
@@ -271,7 +276,7 @@ export default async function Page() {
             <div>
               <div className="flex items-end justify-between gap-4">
                 <h2 className="text-2xl font-black text-white">🔥 Anime news, fresh off the wire</h2>
-                <Link href="/news" className="shrink-0 text-sm font-bold text-amber-400 hover:text-amber-300">All news →</Link>
+                <Link href="/news" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">All news →</Link>
               </div>
               <div className="mt-5 grid gap-5 sm:grid-cols-3">
                 {newsItems.map((item) => (
@@ -304,7 +309,7 @@ export default async function Page() {
             <div>
               <div className="flex items-end justify-between gap-4">
                 <h2 className="text-2xl font-black text-white">📊 Best Anime of {chartYear} — Top 5</h2>
-                <Link href={`/charts/${chartYear}`} className="shrink-0 text-sm font-bold text-amber-400 hover:text-amber-300">Full chart →</Link>
+                <Link href={`/charts/${chartYear}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">Full chart →</Link>
               </div>
               <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-5">
                 {chartTop5.map((entry) => (
