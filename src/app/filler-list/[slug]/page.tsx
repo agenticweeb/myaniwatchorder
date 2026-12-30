@@ -11,6 +11,7 @@ import {
   siblingFillerLinks,
   watchOrderLinkForFiller,
 } from "@/lib/seo/internal-links";
+import { faqSchema } from "@/lib/seo/answers";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 
@@ -125,6 +126,18 @@ export default async function FillerListPage({
           <p className="text-sm sm:text-base text-chrono-text-muted leading-relaxed">
             {entry.description}
           </p>
+          <section aria-label="Direct answer" className="rounded-lg border-2 border-[#f2ead9]/25 bg-white/[0.03] p-5">
+            <h2 className="text-lg font-bold text-white">Which {arcMap.franchiseName} episodes can I skip?</h2>
+            <p className="mt-2 text-sm leading-6 text-zinc-300">
+              {skippableEpisodes > 0
+                ? `Skip ${skippableEpisodes.toLocaleString()} filler episodes (${fillerPct}% of ${totalEpisodes.toLocaleString()} mapped) and keep the ${Math.max(0, totalEpisodes - skippableEpisodes).toLocaleString()} core and recommended ones below. Every arc is labelled canon, recommended or skippable with exact episode ranges, so you refuse padding without losing plot, character beats or reveals.`
+                : `No verified skippable filler is mapped for ${arcMap.franchiseName} yet, so this page is an arc landmark guide, not a skip list. We never crown a series zero-percent filler without an episode-checked map — when verification lands, exact ranges will appear here with the same receipts.`}
+            </p>
+          </section>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema([
+            { q: `Which ${arcMap.franchiseName} episodes are filler?`, a: skippableEpisodes > 0 ? `${skippableEpisodes} of ${totalEpisodes} mapped episodes (${fillerPct}%) are skippable filler. The arc table below lists exact ranges labelled canon, recommended or skippable.` : `No verified skippable filler is mapped yet. This guide maps story arcs and landmarks; unverified zero-filler claims are never asserted.` },
+            { q: `Can I skip ${arcMap.franchiseName} filler without missing canon?`, a: "Yes — follow the canon and recommended tiers in order. Recommended filler is worth watching for character moments; skippable ranges can be refused without losing plot or reveals." },
+          ])) }} />
           <WatchlistButton
             slug={entry.watchOrderSlug ?? entry.slug}
             anilistId={SEO_FRANCHISES.find((f) => f.slug === (entry.watchOrderSlug ?? entry.slug))?.anilistId}

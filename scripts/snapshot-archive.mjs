@@ -17,7 +17,7 @@ const query = `
             startDate_greater: $start, startDate_lesser: $end) {
         id averageScore meanScore popularity favourites trending
         title { english romaji }
-        format status season seasonYear genres
+        format status episodes duration season seasonYear genres
         coverImage { large color }
         nextAiringEpisode { airingAt episode }
         relations { edges { relationType node { id format seasonYear } } }

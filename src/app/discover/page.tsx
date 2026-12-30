@@ -10,13 +10,24 @@ import { FeatureRail } from "@/components/FeatureRail";
 import { VibeHero } from "@/components/VibeHero";
 import { deriveLibraryShelves, LANE_ACCENTS } from "@/lib/discover-hub";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
+import { DeepFilterLibrary } from "@/components/DeepFilterLibrary";
+import { loadLibraryPool } from "@/lib/library-pool";
+import { parseLibraryFilters } from "@/lib/discover-library";
+import { faqSchema } from "@/lib/seo/answers";
 
 export const revalidate = 300;
 const title = "Discover Anime — Mood Lanes, Season Picks, Zero-Homework Starts";
 const description = "Find your next anime by mood and genre: trending this season, hidden gems, movie night, start-cold picks with zero prequel debt. Covers, scores, watchlist in one tap.";
-export const metadata: Metadata = { title, description, alternates: { canonical: "/discover" },
-  openGraph: { title, description, images: [{ url: `/api/chart-card?year=${primaryChartYear()}&view=trending`, width: 1600, height: 900 }] },
-  twitter: { card: "summary_large_image", title, description, images: [`/api/chart-card?year=${primaryChartYear()}&view=trending`] } };
+export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
+  const params = await searchParams;
+  const filtered = Object.keys(params).length > 0;
+  return { title, description, alternates: { canonical: "/discover" },
+    // Filter combinations are shareable, not indexable — canonical
+    // alone lets param URLs dilute; noindex,follow keeps links flowing.
+    ...(filtered ? { robots: { index: false, follow: true } } : {}),
+    openGraph: { title, description, images: [{ url: `/api/chart-card?year=${primaryChartYear()}&view=trending`, width: 1600, height: 900 }] },
+    twitter: { card: "summary_large_image", title, description, images: [`/api/chart-card?year=${primaryChartYear()}&view=trending`] } };
+}
 
 const MOODS: { label: string; emoji: string; genres: string[]; blurb: string; accent: (typeof LANE_ACCENTS)[string] }[] = [
   { label: "Cry properly", accent: LANE_ACCENTS.cry, emoji: "😭", genres: ["Drama", "Romance"], blurb: "Feelings first, plot armour last." },
@@ -40,7 +51,9 @@ function toEntry(e: ChartEntry): DiscoverEntry {
  *  Roulette deals one pick, and every lane shuffles client-side
  *  with escalating roasts. Watchlisted titles get badged and sink
  *  in shuffles instead of being re-sold to you. */
-export default async function DiscoverPage() {
+export default async function DiscoverPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const initialFilters = parseLibraryFilters(await searchParams);
+  const libraryPool = await loadLibraryPool();
   const now = new Date();
   const years = chartYears();
   const charts = await Promise.all(years.map((y) => getYearChart(y).catch(() => null)));
@@ -101,11 +114,24 @@ export default async function DiscoverPage() {
         Vibe search, mood lanes, library shelves, zero-homework starts and a
         roulette for the indecisive — one page, no duplicate doors, nothing static.
       </p>
+      <section aria-label="Direct answer" className="mt-5 max-w-3xl rounded-lg border-2 border-[#f2ead9]/25 bg-white/[0.03] p-5">
+        <p className="text-base leading-7 text-zinc-200">
+          What should you watch next? Filter the library below by type, genre, rating, year, season,
+          status and length — {libraryPool.length.toLocaleString()} titles in our AniList snapshot +
+          2010–today archive pool (not all of AniList), endless cards, shareable filter links. Prefer a mood? The lanes reshuffle daily, and
+          vibe search takes plain English like &ldquo;cozy fantasy with cooking&rdquo;.
+        </p>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema([
+        { q: "What anime should I watch next?", a: "Filter the deep-filter library on this page by genre, type, rating, year and season, or describe a vibe in plain English and let vibe search match verified AniList tags. Mood lanes and hidden gems reshuffle daily so the answer never goes stale." },
+        { q: "How do I find anime by genre, year and rating?", a: "Use the deep-filter library: type (TV, movie, ONA, OVA), genre, minimum AniList rating, year, season and sort order. Every filter combination is a shareable URL, and cards keep loading endlessly as you scroll." },
+        { q: "What are some short finished anime with no filler?", a: "Movies and TV shorts rated 75%+ are collected on the short & finished page; standalone titles with zero filler homework live on the zero-filler page. Both rank by AniList score and refresh from daily snapshots." },
+      ])) }} />
       <VibeHero />
       <div className="mt-5 sm:mt-8"><FeatureRail /></div>
       <div className="relative mt-6">
       <nav aria-label="Discover sections" className="relative z-40 flex sm:sticky sm:top-[72px] h-[52px] flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap border-y border-white/10 bg-transparent px-1 pr-16 [mask-image:linear-gradient(to_right,black_86%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:pr-1 sm:[mask-image:none]">
-        {[["Roulette", "#roulette", "#f472b6"], ["Airing now", "#airing", "#a3e635"], ["Mood lanes", "#mood", "#38bdf8"], ["Start cold", "#start-cold", "#22d3ee"], ["The shelves", "#library", "#a3e635"]].map(([label, href, color]) => (
+        {[["Roulette", "#roulette", "#f472b6"], ["Airing now", "#airing", "#a3e635"], ["Mood lanes", "#mood", "#38bdf8"], ["Start cold", "#start-cold", "#22d3ee"], ["Deep filters", "#deep-library", "#38bdf8"], ["The shelves", "#library", "#a3e635"]].map(([label, href, color]) => (
           <a key={href} href={href} style={{ borderColor: color, color }} className="inline-flex min-h-[44px] items-center rounded-md border-2 px-4 font-mono text-xs font-bold uppercase tracking-wide">{label}</a>
         ))}
       </nav>
@@ -131,11 +157,25 @@ export default async function DiscoverPage() {
         entries={startColdEntries} accent={LANE_ACCENTS["start-cold"]} /></div>
       <MoodTabs lanes={moodLanes} />
       </div>
+      <section id="deep-library" className="mt-14 scroll-mt-20 sm:scroll-mt-[124px]">
+        <span aria-hidden className="mono-stamp border-[#38bdf8] bg-[#38bdf8] text-black">LIBRARY</span>
+        <h2 className="section-title mt-2 text-white">Filter by type, genre, rating, year — endless cards</h2>
+        <p className="mt-1 max-w-2xl text-sm text-zinc-400">
+          The original Discovery Library filters, restored inside Discover: every title in our snapshot + archive pool —
+          a curated pool, not the full AniList catalogue. Set filters, copy the URL, send your exact shortlist to a friend.
+        </p>
+        <div className="mt-5"><DeepFilterLibrary entries={libraryPool} initial={initialFilters} /></div>
+        <nav aria-label="More ways to find your next anime" className="mt-10 flex flex-wrap gap-2">
+          {[["Short & finished", "/discover/short-finished"], ["Zero-filler homework", "/discover/zero-filler"], ["Hidden gems", "/discover/hidden-gems"], ["Finished Fate? Next", "/similar/fate-series"], ["Finished AoT? Next", "/similar/attack-on-titan"], ["All watch orders", "/watch-order"]].map(([label, href]) => (
+            <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-md border-2 border-white/20 px-4 font-mono text-xs font-bold uppercase tracking-wide text-zinc-200 hover:border-white/50">{label}</Link>
+          ))}
+        </nav>
+      </section>
       <section id="library" className="paper-band mt-14 scroll-mt-20 px-4 py-10 sm:scroll-mt-[124px] sm:px-6">
         <h2 className="section-title">The shelves</h2>
         <p className="mt-1 text-sm text-zinc-400">The original Discovery Library, restored in full — airing, trending, hidden gems, gateway, movie night and archive classics, re-dealt daily.</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href="/?tab=discover" className="btn-signal">Deep filters + full library →</Link>
+          <a href="#deep-library" className="btn-signal">Deep filters + full library ↓</a>
           <Link href="/watchlist" className="btn-outline">Your list shapes these shelves →</Link>
         </div>
         <p className="mt-2 text-xs text-zinc-500">Personalized picks: titles on your watchlist get badged and sink in shuffles. No account needed — your list lives on this device / your account.</p>

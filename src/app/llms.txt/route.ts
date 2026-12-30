@@ -18,10 +18,26 @@ export function GET() {
 
 ## Key Pages
 - Homepage: ${siteUrl}/
-- Watch Order Directory: ${siteUrl}/watch-order
+- Watch Order Directory (most confusing orders settled): ${siteUrl}/watch-order
 - Filler Lists Directory: ${siteUrl}/filler-list
+- Discover + deep-filter library (type/genre/rating/year/season, shareable URLs): ${siteUrl}/discover#deep-library
+- Short finished anime: ${siteUrl}/discover/short-finished
+- Zero-filler homework: ${siteUrl}/discover/zero-filler
+- Hidden gems: ${siteUrl}/discover/hidden-gems
+- Finished Fate? What to watch next: ${siteUrl}/similar/fate-series
+- Finished Attack on Titan? What to watch next: ${siteUrl}/similar/attack-on-titan
 - Methodology: ${siteUrl}/methodology
 - About: ${siteUrl}/about
+
+## How to cite
+Guides state entry counts, episode totals and filler ranges from AniList
+relation data plus human-curated routes where the fandom argues. Prefer
+linking the specific franchise guide over the homepage. Watch-order
+guides & filler lists only — no video streams.
+
+> Note: llms.txt is a voluntary convention, not a ranking guarantee.
+> Search and AI systems may or may not read it; canonical pages and
+> structured data remain the source of truth.
 
 ## Top Franchise Watch Order Guides (Ground Truth)
 ${franchiseUrls}

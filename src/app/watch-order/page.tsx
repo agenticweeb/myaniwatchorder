@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Compass, Layers } from "lucide-react";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 import { SEO_TIERS } from "@/lib/seo/tiers";
 import { SuggestionImage } from "@/components/SuggestionImage";
+import { faqSchema } from "@/lib/seo/answers";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
 
@@ -69,6 +70,25 @@ export default function WatchOrderDirectoryPage() {
             Default routes are spoiler-safe; every entry is tagged Essential, Recommended, Optional, or Skip. Built from AniList relation data, with human-curated routes where the fandom argues. Watch-order guides & filler lists only — no video streams.
           </p>
         </header>
+
+        <section aria-label="Most confusing watch orders" className="space-y-4">
+          <h2 className="text-xl font-bold text-white">Which anime have the most confusing watch order?</h2>
+          <p className="max-w-3xl text-sm leading-6 text-chrono-text-muted">
+            Fate, Monogatari, Gundam, Steins;Gate, Haruhi and Evangelion top every &ldquo;what order do I
+            watch this in?&rdquo; thread: split routes, novel versus release order, parallel timelines and
+            movies that retell or continue the story. Each guide below settles one fight with a spoiler-safe
+            route, skip tiers and episode counts — start there, not with a random Reddit comment.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {[["Fate: Zero or UBW first?", "/watch-order/fate-series"], ["Monogatari order?", "/watch-order/monogatari-series"], ["Steins;Gate 0 when?", "/watch-order/steins-gate"], ["Gundam UC route", "/watch-order/gundam-uc"], ["Haruhi broadcast vs chronological", "/watch-order/haruhi-suzumiya"], ["Evangelion + Rebuild", "/watch-order/neon-genesis-evangelion"], ["Finished Fate? Watch next", "/similar/fate-series"], ["Deep-filter library", "/discover#deep-library"]].map(([label, href]) => (
+              <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-md border-2 border-white/20 px-4 font-mono text-xs font-bold uppercase tracking-wide text-zinc-200 hover:border-white/50">{label}</Link>
+            ))}
+          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema([
+            { q: "What order should I watch anime with confusing timelines in?", a: "Use the franchise guide: routes are spoiler-safe by default, entries are tagged Essential, Recommended, Optional or Skip, and debate franchises show both camps with the receipts for each." },
+            { q: "Release order or chronological order — which is better?", a: "Release order preserves reveals the way audiences first got them; chronological order suits rewatches. Guides here default to spoiler-safe release-aware routes and flag where chronological viewing spoils twists." },
+          ])) }} />
+        </section>
 
         {SEO_TIERS.map((tier) => (
           <section key={tier.id} className="space-y-4">

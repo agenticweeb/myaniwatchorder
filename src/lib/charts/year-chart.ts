@@ -28,6 +28,8 @@ export interface SnapshotItem {
   title: { english?: string | null; romaji?: string | null };
   format?: string | null;
   status?: string | null;
+  episodes?: number | null;
+  duration?: number | null;
   season?: string | null;
   seasonYear?: number | null;
   genres?: string[];
@@ -54,6 +56,10 @@ export interface ChartEntry {
   /** Hidden gems: score percentile minus popularity percentile. */
   divergence?: number;
   genres: string[];
+  status?: string | null;
+  episodes?: number | null;
+  duration?: number | null;
+  hasPrequel?: boolean;
   season?: string | null;
   seasonYear?: number | null;
 }
@@ -124,6 +130,10 @@ function toEntry(item: SnapshotItem, rank: number, extra?: Partial<ChartEntry>):
     format: item.format ?? "TV",
     coverImage: item.coverImage?.large ?? "",
     genres: item.genres ?? [],
+    status: item.status ?? null,
+    episodes: item.episodes ?? null,
+    duration: item.duration ?? null,
+    hasPrequel: (item.relations?.edges ?? []).some((e) => e.relationType === "PREQUEL"),
     season: item.season ?? null,
     seasonYear: item.seasonYear ?? null,
     ...extra,
@@ -344,7 +354,7 @@ const LIVE_QUERY = `
             startDate_greater: $start, startDate_lesser: $end) {
         id averageScore meanScore popularity favourites trending
         title { english romaji }
-        format status season seasonYear genres
+        format status episodes duration season seasonYear genres
         coverImage { large color }
         nextAiringEpisode { airingAt episode }
         relations { edges { relationType node { id format seasonYear } } }
