@@ -174,8 +174,8 @@ test("thin-guide audit + enrichment next 5 from existing data only", () => {
 
 test("card truncate word-boundary + loose news match tightened", () => {
   assert.equal(truncateWords("short", 60), "short");
-  assert.equal(truncateWords("alpha beta gamma delta", 12), "alpha beta...");
-  assert.equal(truncateWords("supercalifragilistic", 5), "super...");
+  assert.equal(truncateWords("alpha beta gamma delta", 12), "alpha beta");
+  assert.equal(truncateWords("supercalifragilistic", 5), "super");
   const fr = [{ slug: "fate-series", name: "Fate Series" }, { slug: "cyberpunk-edgerunners", name: "Cyberpunk: Edgerunners" }];
   assert.equal(matchFranchise("Fate/strange Fake gets new trailer", fr), "fate-series");
   assert.equal(matchFranchise("A fate worse than death for the studio", fr), null);
