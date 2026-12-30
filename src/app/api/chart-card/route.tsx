@@ -434,7 +434,7 @@ export async function GET(request: NextRequest) {
           }}
         >
           <div style={{ display: "flex" }}>{`aniwatchorder.cc/charts/${year}`}</div>
-          <div style={{ display: "flex" }}>{`AniList data${chart.snapshotDate ? ` - ${chart.snapshotDate}` : ""}`}</div>
+          <div style={{ display: "flex" }}>{`${year} slate - AniList${chart.snapshotDate ? ` ${Number(chart.snapshotDate.slice(8, 10))} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(chart.snapshotDate.slice(5, 7)) - 1]}` : ""}`}</div>
         </div>
       </div>
     ),
