@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/fetch-news.mjs
-      - run: node scripts/publish-news.mjs
+      - run: node scripts/publish-content.mjs
         env:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
