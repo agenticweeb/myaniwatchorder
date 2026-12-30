@@ -1,0 +1,19 @@
+{
+ "posted": {
+  "studio-wars:2026-12-30:studio:10:1": {
+   "channels": [
+    "bluesky",
+    "discord",
+    "telegram",
+    "xpack"
+   ],
+   "at": "2026-12-30T09:52:21.388Z",
+   "title": "Production I.G vs Studio Pierrot",
+   "entities": [
+    "production-i-g",
+    "studio-pierrot"
+   ],
+   "image": "https://aniwatchorder.cc/api/chart-card?view=versus&label=Studio%20Wars&a=Production%20I.G&am=6%2C433%20favs%20-%20avg%2082.5%25&b=Studio%20Pierrot&bm=3%2C537%20favs%20-%20avg%2081.5%25"
+  }
+ }
+}
