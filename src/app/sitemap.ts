@@ -35,6 +35,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/passport` },
     { url: `${baseUrl}/court` },
     { url: `${baseUrl}/panic` },
+    { url: `${baseUrl}/discover/short-finished` },
+    { url: `${baseUrl}/discover/zero-filler` },
+    { url: `${baseUrl}/discover/hidden-gems` },
   ];
 
   const franchisePages: MetadataRoute.Sitemap = SEO_FRANCHISES.map((franchise) => ({
@@ -71,5 +74,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const franchiseNewsPages: MetadataRoute.Sitemap = franchisesWithNews(getNews().items)
     .filter((f) => f.sitemapEligible && SEO_FRANCHISES.some((x) => x.slug === f.slug))
     .map((f) => ({ url: `${baseUrl}/news/${f.slug}`, lastModified: f.latest }));
-  return [...staticPages, ...peoplePages, ...chartPages, ...franchisePages, ...fillerPages, ...seasonPages, ...franchiseNewsPages];
+  const similarPages: MetadataRoute.Sitemap = [
+    "fate-series", "steins-gate", "attack-on-titan", "demon-slayer",
+    "jujutsu-kaisen", "chainsaw-man", "hunter-x-hunter", "vinland-saga",
+    "mushoku-tensei", "cyberpunk-edgerunners", "jojo-bizarre-adventure",
+    "my-hero-academia",
+  ].map((slug) => ({ url: `${baseUrl}/similar/${slug}` }));
+  return [...staticPages, ...similarPages, ...peoplePages, ...chartPages, ...franchisePages, ...fillerPages, ...seasonPages, ...franchiseNewsPages];
 }

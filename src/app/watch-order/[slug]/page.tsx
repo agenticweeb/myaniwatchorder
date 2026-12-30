@@ -370,7 +370,8 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
               aria-label="Direct answer"
               className="mx-auto mb-10 max-w-3xl rounded-lg border border-chrono-border/30 bg-chrono-surface/30 p-5 text-left"
             >
-              <p className="text-sm leading-6 text-chrono-text-muted">
+              <h2 className="text-lg font-bold text-white">What order do I watch {franchise.name} in?</h2>
+              <p className="mt-2 text-sm leading-6 text-chrono-text-muted">
                 {editorialGuide
                   ? editorialGuide.intro
                   : firstEntry

@@ -36,6 +36,8 @@ const structuredData = {
       "logo": `${siteUrl}/apple-icon.png`,
       "sameAs": [
         "https://x.com/WatchOrderHQ",
+        "https://bsky.app/profile/watchorderhq.bsky.social",
+        "https://t.me/WatchOrderHQ",
         "https://github.com/agenticweeb/myaniwatchorder"
       ]
     },

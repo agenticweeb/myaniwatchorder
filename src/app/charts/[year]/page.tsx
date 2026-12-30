@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { WatchlistButton } from "@/components/WatchlistButton";
 import { ShareBar } from "@/components/ShareBar";
 import { PollOfWeek } from "@/components/PollOfWeek";
+import { faqSchema } from "@/lib/seo/answers";
 import {
   getYearChart,
   listChartYears,
@@ -153,6 +154,22 @@ export default async function YearChartPage({
             : "temporarily unavailable"}
         ). Scores move daily; argue accordingly. Cover art via AniList.
       </p>
+      {chart.views.topRated[0] ? (
+        <section aria-label="Direct answer" className="mt-6 max-w-3xl rounded-lg border-2 border-[#f2ead9]/25 bg-white/[0.03] p-5">
+          <h2 className="text-lg font-bold text-white">What is the best anime of {year}?</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-300">
+            {chart.views.topRated[0].title} leads {year} at {chart.views.topRated[0].score}% on AniList,
+            ahead of {chart.views.topRated[1]?.title ?? "the field"} ({chart.views.topRated[1]?.score ?? "—"}%)
+            and {chart.views.topRated[2]?.title ?? "third place"} ({chart.views.topRated[2]?.score ?? "—"}%).
+            Rankings need {POPULARITY_FLOOR.toLocaleString()}+ list adds, so small-sample scores cannot
+            hijack the crown; popularity, favourites and hidden-gem views below settle the other fights.
+          </p>
+        </section>
+      ) : null}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema([
+        { q: `What is the best anime of ${year}?`, a: chart.views.topRated[0] ? `${chart.views.topRated[0].title} at ${chart.views.topRated[0].score}% on AniList, from snapshot data with a ${POPULARITY_FLOOR.toLocaleString()}+ list-add floor.` : `Chart data for ${year} is collecting; no winner is asserted without snapshot data.` },
+        { q: `What ${year} anime should I watch next?`, a: "Start with the non-sequel standouts for zero homework, hidden gems for overlooked quality, or filter the full library on Discover by genre, rating and season." },
+      ])) }} />
       {chart.source === "unavailable" ? (
         <p className="mt-6 rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">
           Chart data is temporarily unavailable. The daily snapshot will refill
