@@ -68,7 +68,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
   if (!entries.length) return null;
 
   return (
-    <div className="glass-card p-6 flex flex-col items-center gap-4 border border-chrono-border/30">
+    <div className="ticket-card p-6 flex flex-col items-center gap-4 border border-chrono-border/30">
       <div className="text-center max-w-md">
         <h3 className="font-bold text-chrono-text text-sm flex items-center justify-center gap-1.5">
           <Sparkles className="w-4 h-4 text-chrono-accent animate-pulse" />
@@ -101,12 +101,11 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
       <div className="absolute left-[-9999px] top-[-9999px] pointer-events-none select-none">
         <div
           ref={cardRef}
-          className="w-[800px] bg-[#0a0a0f] p-8 rounded-2xl border border-[#1f1f2e] text-white flex flex-col justify-between relative overflow-hidden"
+          className="w-[800px] bg-[#0a0a0f] p-8 rounded-lg border border-[#1f1f2e] text-white flex flex-col justify-between relative overflow-hidden"
           style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
         >
           {/* Radial light ring visual accents */}
-          <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-purple-600/10 rounded-full blur-[100px]" />
-          <div className="absolute bottom-0 left-0 w-[250px] h-[250px] bg-indigo-600/10 rounded-full blur-[80px]" />
+          <div className="absolute inset-0 opacity-60" aria-hidden="true" />
 
           {/* LARGE ROTATED WATERMARK IN THE BACKGROUND */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-0">
@@ -121,12 +120,12 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
           <div className="flex justify-between items-center border-b border-[#1f1f2e] pb-5 mb-6 relative z-10">
             <div className="flex items-center gap-4">
               {franchiseImage && (
-                <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-white/10 shrink-0">
+                <div className="w-16 h-16 rounded-lg overflow-hidden border-2 border-white/10 shrink-0">
                   <img src={getProxyUrl(franchiseImage)} alt={franchise} className="w-full h-full object-cover" crossOrigin="anonymous" />
                 </div>
               )}
               <div>
-                <span className="text-xs font-black tracking-widest text-indigo-400 uppercase bg-indigo-500/10 px-2.5 py-1 rounded-md">
+                <span className="text-xs font-black tracking-widest text-[#ff7a6b] uppercase bg-[#e63b2e]/10 px-2.5 py-1 rounded-md">
                   Time-Saved Receipt
                 </span>
                 <h2 className="text-3xl font-extrabold text-white mt-2 tracking-tight">
@@ -137,7 +136,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
                   <span>•</span>
                   <span>{totalEpisodes} episodes</span>
                   <span>•</span>
-                  <span className="text-indigo-400">{totalDuration} runtime</span>
+                  <span className="text-[#ff7a6b]">{totalDuration} runtime</span>
                 </div>
               </div>
             </div>
@@ -145,13 +144,13 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
             {/* Prominent Corner Watermark */}
             <div className="text-right flex flex-col items-end">
               <span className="text-xs font-bold tracking-wider text-zinc-500 uppercase">Curated by</span>
-              <span className="text-sm font-black text-indigo-400 uppercase tracking-widest mt-0.5">@WatchOrderHQ</span>
+              <span className="text-sm font-black text-[#ff7a6b] uppercase tracking-widest mt-0.5">@WatchOrderHQ</span>
               <span className="text-xs text-zinc-500 tracking-wider font-semibold mt-0.5">aniwatchorder.cc</span>
             </div>
           </div>
 
           {/* VIRAL BRAG METRICS BLOCK */}
-          <div className="my-6 p-5 rounded-xl bg-gradient-to-r from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 flex items-center justify-between relative z-10">
+          <div className="my-6 p-5 rounded-lg bg-[#e63b2e] border border-[#e63b2e]/30 flex items-center justify-between relative z-10">
             <div className="flex flex-col items-center text-center w-1/3">
               <span className="text-4xl font-black text-emerald-400">{receipt.canonEpisodes}</span>
               <span className="text-xs text-zinc-400 uppercase tracking-wider mt-1">Canon Episodes Kept</span>
@@ -163,7 +162,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
             </div>
             <div className="w-px h-12 bg-white/10 mx-4" />
             <div className="flex flex-col items-center text-center w-1/3">
-              <span className="text-4xl font-black text-indigo-400 flex items-center gap-1">
+              <span className="text-4xl font-black text-[#ff7a6b] flex items-center gap-1">
                 <Clock className="w-6 h-6" /> {savedHours}h
               </span>
               <span className="text-xs text-zinc-400 uppercase tracking-wider mt-1">Time Saved</span>
@@ -183,9 +182,9 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
               return (
                 <div
                   key={e.id || idx}
-                  className="bg-[#12121e]/85 border border-[#1f1f2e] p-3 rounded-xl flex items-center gap-4"
+                  className="bg-[#12121e]/85 border border-[#1f1f2e] p-3 rounded-lg flex items-center gap-4"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-indigo-600/20 text-indigo-400 font-black text-xs flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-[#e63b2e]/20 text-[#ff7a6b] font-black text-xs flex items-center justify-center shrink-0">
                     {num}
                   </div>
 
@@ -210,7 +209,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
                         "text-xs font-bold px-1.5 py-0.5 rounded uppercase tracking-wider",
                         e.tier === "essential" && "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
                         e.tier === "recommended" && "bg-blue-500/10 text-blue-400 border border-blue-500/20",
-                        e.tier === "optional" && "bg-amber-500/10 text-amber-400 border border-amber-500/20",
+                        e.tier === "optional" && "bg-red-500/10 text-red-400 border border-red-500/20",
                         e.tier === "skip" && "bg-rose-500/10 text-rose-400 border border-rose-500/20"
                       )}>
                         {e.tier || "essential"}
@@ -233,12 +232,12 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
             })}
 
             {remainingCount > 0 && (
-              <div className="bg-[#12121e]/40 border border-dashed border-[#1f1f2e] p-3 rounded-xl text-center">
+              <div className="bg-[#12121e]/40 border border-dashed border-[#1f1f2e] p-3 rounded-lg text-center">
                 <p className="text-xs font-semibold text-zinc-400">
                   + {remainingCount} more entries in this custom watch path
                 </p>
                 <p className="text-xs text-zinc-500 mt-0.5">
-                  Explore full dynamic flowchart, skipping rules & notes at <span className="text-indigo-400 font-bold">aniwatchorder.cc</span>
+                  Explore full dynamic flowchart, skipping rules & notes at <span className="text-[#ff7a6b] font-bold">aniwatchorder.cc</span>
                 </p>
               </div>
             )}
@@ -247,7 +246,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
           {/* Footer with watermark layout */}
           <div className="border-t border-[#1f1f2e] pt-5 flex justify-between items-center relative z-10">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+              <div className="w-6 h-6 rounded-lg bg-[#e63b2e] flex items-center justify-center">
                 <Sparkles className="w-3.5 h-3.5 text-white" />
               </div>
               <span className="font-extrabold text-sm tracking-tight text-white">MyAniWatchOrder</span>
@@ -255,7 +254,7 @@ export function ShareCard({ result, shareUrl }: ShareCardProps) {
 
             <div className="text-right max-w-[420px]">
               <span className="text-xs text-zinc-500 block uppercase font-bold tracking-wider">This exact path + progress</span>
-              <span className="text-xs font-semibold text-indigo-300 break-all">
+              <span className="text-xs font-semibold text-[#ffb3ab] break-all">
                 {shareUrl || "aniwatchorder.cc"}
               </span>
             </div>

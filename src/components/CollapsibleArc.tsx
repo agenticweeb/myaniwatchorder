@@ -35,7 +35,7 @@ export function CollapsibleArc({ arc, children, defaultOpen = false }: Collapsib
   const mins = totalMins % 60;
 
   return (
-    <div className="rounded-2xl border border-chrono-border/40 bg-chrono-surface/20 overflow-hidden mb-4">
+    <div className="rounded-lg border border-chrono-border/40 bg-chrono-surface/20 overflow-hidden mb-4">
       {/* ARC HEADER */}
       <button
         onClick={() => setIsOpen(!isOpen)}

@@ -49,13 +49,13 @@ export default function ResetPasswordPage() {
 
   return (
     <main className="min-h-dvh flex items-center justify-center px-4 py-12">
-      <div className="glass-card w-full max-w-md p-6 sm:p-8 border border-chrono-border/40 space-y-5">
+      <div className="ticket-card w-full max-w-md p-6 sm:p-8 border border-chrono-border/40 space-y-5">
         <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-chrono-text-muted hover:text-white">
           <ArrowLeft className="w-4 h-4" /> Back to MyAniWatchOrder
         </Link>
 
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-chrono-primary/15 text-chrono-primary flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-chrono-primary/15 text-chrono-primary flex items-center justify-center">
             <KeyRound className="w-5 h-5" />
           </div>
           <div>
@@ -65,7 +65,7 @@ export default function ResetPasswordPage() {
         </div>
 
         {status === "success" ? (
-          <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-3">
+          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-3">
             <div className="flex items-center gap-2 text-sm font-bold text-emerald-300">
               <CheckCircle2 className="w-4 h-4" /> Password updated
             </div>

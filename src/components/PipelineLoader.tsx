@@ -62,13 +62,13 @@ export function PipelineLoader({ isComplete, onFinished }: PipelineLoaderProps) 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[99999] flex items-center justify-center bg-chrono-bg/95 backdrop-blur-md"
+      className="fixed inset-0 z-[99999] flex items-center justify-center bg-chrono-bg/95"
     >
-      <div className="w-full max-w-md mx-4 rounded-2xl border border-white/10 bg-black/40 p-6 font-mono shadow-2xl shadow-chrono-primary/10">
+      <div className="w-full max-w-md mx-4 rounded-lg border border-white/10 bg-black/40 p-6 font-mono shadow-[6px_6px_0_#000]">
         <div className="flex items-center gap-2 mb-5 pb-4 border-b border-white/10">
           <div className="flex gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
-            <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
+            <span className="w-2.5 h-2.5 rounded-full bg-lime-400/70" />
             <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
           </div>
           <span className="ml-2 text-xs text-chrono-text-dim tracking-wide">
@@ -114,7 +114,7 @@ export function PipelineLoader({ isComplete, onFinished }: PipelineLoaderProps) 
 
         <div className="mt-5 h-1 w-full rounded-full bg-white/10 overflow-hidden">
           <motion.div
-            className="h-full bg-gradient-to-r from-chrono-primary to-chrono-accent"
+            className="h-full bg-chrono-primary"
             initial={{ width: '0%' }}
             animate={{ width: `${((activeIndex + (isComplete ? 1 : 0.5)) / STEPS.length) * 100}%` }}
             transition={{ ease: 'easeOut', duration: 0.4 }}

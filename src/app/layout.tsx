@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -13,6 +13,8 @@ const inter = Inter({
   display: "swap",
   variable: "--font-inter",
 });
+
+const anton = Anton({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-display" });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -139,7 +141,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} dark antialiased`}>
+    <html lang="en" className={`${inter.variable} ${anton.variable} ${jetbrainsMono.variable} dark antialiased`}>
       <body className="bg-background text-foreground min-h-dvh relative pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 overflow-x-hidden font-sans selection:bg-chrono-primary/30 selection:text-white">
         {/* Feed autodiscovery: explicit link because page-level
             alternates.canonical overrides layout alternates.types in
@@ -150,8 +152,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <div className="fixed inset-0 kinetic-grid pointer-events-none z-0" aria-hidden="true" />
-        <div className="hidden sm:block fixed top-[-15%] left-[-10%] w-[55vw] h-[55vw] max-w-[640px] rounded-full bg-chrono-primary/10 blur-[120px] pointer-events-none z-0" aria-hidden="true" />
-        <div className="hidden sm:block fixed bottom-[-15%] right-[-10%] w-[50vw] h-[50vw] max-w-[560px] rounded-full bg-chrono-accent/5 blur-[110px] pointer-events-none z-0" aria-hidden="true" />
+        <div className="speedlines hidden sm:block fixed inset-y-0 left-0 w-24 pointer-events-none z-0" aria-hidden="true" />
+        <div className="speedlines hidden sm:block fixed inset-y-0 right-0 w-24 pointer-events-none z-0" aria-hidden="true" />
         
         <div className="relative z-10">
           <NuqsAdapter>

@@ -36,12 +36,12 @@ export function PollOfWeek() {
   return (
     <section
       aria-label="Debate poll of the week"
-      className="rounded-2xl border border-white/15 bg-white/[0.03] p-5"
+      className="rounded-lg border border-white/15 bg-white/[0.03] p-5"
     >
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-red-400">
         🗳️ Debate poll · week {week}
       </p>
-      <h2 className="mt-2 text-xl font-black text-white">{poll.question}</h2>
+      <h2 className="mt-2 text-xl text-white">{poll.question}</h2>
       <p className="mt-1 text-sm text-zinc-300">{poll.context}</p>
       <div className="mt-4 grid gap-2">
         {poll.options.map((option) => {
@@ -52,9 +52,9 @@ export function PollOfWeek() {
               type="button"
               onClick={() => vote(option)}
               aria-pressed={chosen}
-              className={`min-h-[44px] rounded-xl border px-4 py-2.5 text-left text-sm font-bold transition-colors ${
+              className={`min-h-[44px] rounded-lg border px-4 py-2.5 text-left text-sm font-bold transition-colors ${
                 chosen
-                  ? "border-amber-400 text-white"
+                  ? "border-red-400 text-white"
                   : "border-white/15 text-zinc-200 hover:border-white/15 hover:text-zinc-200"
               }`}
             >

@@ -38,7 +38,7 @@ export function DashboardDiscoverSection({
               <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-chrono-primary">
                 <Sparkles className="h-3.5 w-3.5" /> Personalized for you
               </p>
-              <h2 className="mt-1 text-xl font-black text-white">
+              <h2 className="mt-1 text-xl text-white">
                 {sourceTitle ? `Because you explored ${sourceTitle}` : "Recommended starting universes"}
               </h2>
               {topGenres.length > 0 && (
@@ -71,7 +71,7 @@ export function DashboardDiscoverSection({
                 <Link
                   key={rec.anilistId}
                   href={href}
-                  className="group glass-card overflow-hidden border border-chrono-border/30 hover:border-chrono-primary/50 transition-all flex flex-col"
+                  className="group ticket-card overflow-hidden border border-chrono-border/30 hover:border-chrono-primary/50 transition-all flex flex-col"
                 >
                   <div className="relative aspect-[2/3] bg-chrono-surface overflow-hidden">
                     <SuggestionImage
@@ -109,7 +109,7 @@ export function DashboardDiscoverSection({
               <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.22em] text-rose-400">
                 <Flame className="h-3.5 w-3.5" /> Live seasonal tracker
               </p>
-              <h2 className="mt-1 text-xl font-black text-white">Airing this week</h2>
+              <h2 className="mt-1 text-xl text-white">Airing this week</h2>
             </div>
             <Link
               href="/watch-order"
@@ -133,7 +133,7 @@ export function DashboardDiscoverSection({
                 <Link
                   key={show.id}
                   href={`/?id=${show.id}`}
-                  className="group flex items-center gap-3 rounded-2xl border border-chrono-border/30 bg-white/[0.025] p-3 hover:border-chrono-primary/40 hover:bg-white/[0.05] transition-all"
+                  className="group flex items-center gap-3 rounded-lg border border-chrono-border/30 bg-white/[0.025] p-3 hover:border-chrono-primary/40 hover:bg-white/[0.05] transition-all"
                 >
                   <div className="h-14 w-10 shrink-0 overflow-hidden rounded-lg bg-chrono-surface">
                     <SuggestionImage
@@ -163,11 +163,11 @@ export function DashboardDiscoverSection({
       )}
 
       {/* Filler-Skip Quick Access */}
-      <section className="glass-card rounded-2xl border border-chrono-border/30 p-5 sm:p-6 space-y-4">
+      <section className="ticket-card rounded-lg border border-chrono-border/30 p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-chrono-primary" />
-            <h2 className="text-sm font-black uppercase tracking-wider text-white">
+            <h2 className="text-sm uppercase tracking-wider text-white">
               Quick Filler-Skip Guides
             </h2>
           </div>

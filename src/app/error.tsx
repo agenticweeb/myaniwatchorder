@@ -20,8 +20,8 @@ export default function GlobalError({
       role="alert"
       aria-live="assertive"
     >
-      <div className="glass-card max-w-md w-full p-8 text-center space-y-4">
-        <div className="mx-auto w-12 h-12 rounded-2xl bg-rose-500/15 flex items-center justify-center">
+      <div className="ticket-card max-w-md w-full p-8 text-center space-y-4">
+        <div className="mx-auto w-12 h-12 rounded-lg bg-rose-500/15 flex items-center justify-center">
           <AlertTriangle className="w-6 h-6 text-rose-400" aria-hidden="true" />
         </div>
         <h1 className="page-title text-lg font-bold text-white">Something went wrong</h1>

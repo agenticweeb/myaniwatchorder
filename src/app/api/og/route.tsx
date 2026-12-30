@@ -67,7 +67,6 @@ export async function GET(request: NextRequest) {
                 <div style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '180px', background: 'linear-gradient(to right, rgba(10,10,15,0), #0a0a0f)' }} />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', padding: '56px 60px', height: '100%', justifyContent: 'space-between', flex: 1, position: 'relative' }}>
-                <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(ellipse at top right, ${palette.primary}22, transparent 60%)` }} />
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
                   <div style={{ fontSize: '17px', color: palette.accent, textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: '12px' }}>MyAniWatchOrder · Watch Order</div>
                   <div style={{ fontSize: `${titleSize}px`, fontWeight: 800, color: 'white', lineHeight: 1.1, maxWidth: '600px' }}>{franchise}</div>
@@ -82,7 +81,6 @@ export async function GET(request: NextRequest) {
       : new ImageResponse(
           (
             <div style={{ display: 'flex', flexDirection: 'column', width: '1200px', height: '630px', background: '#0a0a0f', position: 'relative', overflow: 'hidden', fontFamily: 'Inter, sans-serif' }}>
-              <div style={{ display: 'flex', position: 'absolute', inset: 0, background: `radial-gradient(ellipse at top right, ${palette.primary}22, transparent 60%)` }} />
               <div style={{ display: 'flex', flexDirection: 'column', padding: '60px', height: '100%', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
                   <div style={{ fontSize: '18px', color: palette.accent, textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: '12px' }}>MyAniWatchOrder · Watch Order</div>

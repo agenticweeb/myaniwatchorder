@@ -156,7 +156,7 @@ export function HeaderActions() {
           {socialsOpen && (
             <div
               role="menu"
-              className="absolute top-full right-0 mt-2 w-56 bg-chrono-surface/95 backdrop-blur-xl border border-chrono-border/30 rounded-2xl shadow-2xl p-1.5 z-50"
+              className="absolute top-full right-0 mt-2 w-56 bg-chrono-surface/95 border border-chrono-border/30 rounded-lg shadow-[6px_6px_0_#000] p-1.5 z-50"
             >
               {SOCIALS.map((s) => (
                 <a
@@ -166,7 +166,7 @@ export function HeaderActions() {
                   rel="noopener noreferrer"
                   onClick={() => setSocialsOpen(false)}
                   role="menuitem"
-                  className="flex min-h-[44px] items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 transition-colors group"
+                  className="flex min-h-[44px] items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors group"
                 >
                   <span className="text-[#a8a3b8] group-hover:text-white transition-colors shrink-0">{s.icon}</span>
                   <span className="min-w-0">
@@ -205,7 +205,7 @@ export function HeaderActions() {
         ) : (
           <button
             onClick={() => setIsAuthOpen(true)}
-            className="flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border border-white/15 px-3.5 py-1.5 rounded-full hover:bg-white/[0.12] transition-all cursor-pointer"
+            className="flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border-2 border-[#f2ead9]/50 px-3.5 shadow-[3px_3px_0_#000] py-1.5 rounded-md hover:bg-white/[0.12] transition-all cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5 text-chrono-primary" />
             <span className="hidden sm:inline">Sign In</span>
@@ -218,7 +218,7 @@ export function HeaderActions() {
         {user ? (
           <Link
             href="/account"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-chrono-surface/50 text-[#a8a3b8] hover:text-white transition-colors"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-chrono-surface/50 text-[#a8a3b8] hover:text-white transition-colors"
             aria-label="Account"
           >
             <User className="w-4 h-4" />
@@ -226,7 +226,7 @@ export function HeaderActions() {
         ) : (
           <button
             onClick={() => setIsAuthOpen(true)}
-            className="flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border border-white/15 px-3 py-1.5 rounded-full hover:bg-white/[0.12] transition-all cursor-pointer"
+            className="flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-white bg-white/[0.06] border-2 border-[#f2ead9]/50 px-3 py-1.5 shadow-[3px_3px_0_#000] rounded-md hover:bg-white/[0.12] transition-all cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5 text-chrono-primary" />
             <span>Sign In</span>
@@ -234,7 +234,7 @@ export function HeaderActions() {
         )}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-chrono-surface/50 text-[#a8a3b8] hover:text-white transition-colors"
+          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md bg-chrono-surface/50 text-[#a8a3b8] hover:text-white transition-colors"
           aria-label="Menu"
         >
           {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -243,7 +243,7 @@ export function HeaderActions() {
 
       {/* Mobile Dropdown Menu — solid background + high z-index so page tabs never bleed through */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full right-2 mt-2 w-56 bg-zinc-950 border border-chrono-border/50 rounded-2xl shadow-2xl p-2 space-y-1 z-[110]">
+        <div className="md:hidden absolute top-full right-2 mt-2 w-56 bg-zinc-950 border border-chrono-border/50 rounded-lg shadow-[6px_6px_0_#000] p-2 space-y-1 z-[110]">
           <Link
             href="/discover"
             onClick={() => setMobileMenuOpen(false)}
@@ -347,7 +347,7 @@ export function HeaderActions() {
       {notice && (
         <div
           role="alert"
-          className={`fixed top-20 right-4 z-[120] max-w-sm rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl flex items-center justify-between gap-3 ${
+          className={`fixed top-20 right-4 z-[120] max-w-sm rounded-lg border px-4 py-3 text-xs font-semibold shadow-[6px_6px_0_#000] flex items-center justify-between gap-3 ${
             notice.tone === "error"
               ? "border-rose-500/40 bg-zinc-950 text-rose-300"
               : "border-emerald-500/40 bg-zinc-950 text-emerald-300"
