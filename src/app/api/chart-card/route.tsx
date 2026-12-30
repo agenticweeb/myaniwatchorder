@@ -38,6 +38,96 @@ export async function GET(request: NextRequest) {
   const cardH = pin ? 1500 : 900;
 
   const genericView = searchParams.get("view");
+  // Versus card: both fighters + disputed numbers on the card itself.
+  if (genericView === "versus") {
+    const clean = (v: string | null, max: number) => truncateWords(cardText(v ?? ""), max);
+    const label = clean(searchParams.get("label"), 40) || "Versus";
+    const a = clean(searchParams.get("a"), 44); const b = clean(searchParams.get("b"), 44);
+    const am = clean(searchParams.get("am"), 44); const bm = clean(searchParams.get("bm"), 44);
+    if (!a || !b || !am || !bm) return Response.json({ error: "Versus needs a, am, b, bm." }, { status: 400 });
+    const side = (name: string, metric: string, color: string) => (
+      <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 22, padding: "44px 40px", borderRadius: 28, background: "#1a191f", border: `4px solid ${color}` }}>
+        <div style={{ display: "flex", fontSize: 52, fontWeight: 900, lineHeight: 1.1 }}>{name}</div>
+        <div style={{ display: "flex", fontSize: 38, fontWeight: 800, color }}>{metric}</div>
+      </div>
+    );
+    return new ImageResponse(
+      (<div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0e0e10", color: "#f4efe6", padding: "56px 72px", fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+          <div style={{ display: "flex", fontSize: 54, fontWeight: 900 }}>{label}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+        </div>
+        <div style={{ display: "flex", alignItems: "stretch", gap: 36, marginTop: 52 }}>
+          {side(a, am, "#38bdf8")}
+          <div style={{ display: "flex", alignItems: "center", fontSize: 64, fontWeight: 900, color: "#f87171" }}>VS</div>
+          {side(b, bm, "#f472b6")}
+        </div>
+        <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a8a3b8" }}>
+          <div style={{ display: "flex" }}>aniwatchorder.cc</div>
+          <div style={{ display: "flex" }}>Pick a side - no fence-sitting</div>
+        </div>
+      </div>),
+      { width: cardW, height: cardH, headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" } }
+    );
+  }
+  // Tier-list rows + roulette slot card: image must show the format
+  // the text sells, not a generic filler-shame list.
+  if (genericView === "tier" || genericView === "roulette") {
+    const clean = (v: string | null, max: number) => truncateWords(cardText(v ?? ""), max);
+    const franchise = clean(searchParams.get("franchise"), 36);
+    const arc = clean(searchParams.get("arc"), 52);
+    const eps = clampCardInt(searchParams.get("eps"), 10000);
+    const hours = clampCardHours(searchParams.get("hours"));
+    if (!franchise || !arc || eps < 1) return Response.json({ error: "Tier/roulette needs franchise, arc, eps." }, { status: 400 });
+    const sArc = clean(searchParams.get("s"), 52);
+    const sEps = clampCardInt(searchParams.get("seps"), 10000);
+    const rows = genericView === "tier" ? [
+      { tier: "S", color: "#f5a623", name: sArc || "G-8 Arc (One Piece)", metric: sEps ? `${sEps} eps - filler fans defend` : "filler fans defend" },
+      { tier: "A", color: "#4ade80", name: "Your pick goes here", metric: "fight in replies" },
+      { tier: "B", color: "#38bdf8", name: "Skippable but harmless", metric: "background noise tier" },
+      { tier: "F", color: "#f87171", name: `${franchise} - ${arc}`, metric: `${eps} eps - ${hours}h skippable` },
+    ] : null;
+    const reels = genericView === "roulette" ? [
+      { label: "FRANCHISE", value: franchise, color: "#38bdf8" },
+      { label: "CURSED ARC", value: arc, color: "#f472b6" },
+      { label: "AT STAKE", value: `${eps} eps - ${hours}h`, color: "#f87171" },
+    ] : null;
+    return new ImageResponse(
+      (<div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0e0e10", color: "#f4efe6", padding: "56px 72px", fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+          <div style={{ display: "flex", fontSize: 54, fontWeight: 900 }}>{genericView === "tier" ? "Arc Tier List" : "Filler Roulette"}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+        </div>
+        {rows ? (<div style={{ display: "flex", flexDirection: "column", marginTop: 44, gap: 18 }}>
+          {rows.map((r) => (
+            <div key={r.tier} style={{ display: "flex", alignItems: "center", gap: 28, padding: "18px 28px", borderRadius: 20, background: "#1a191f", border: `3px solid ${r.color}` }}>
+              <div style={{ display: "flex", width: 72, fontSize: 52, fontWeight: 900, color: r.color }}>{r.tier}</div>
+              <div style={{ display: "flex", flex: 1, fontSize: 34, fontWeight: 700 }}>{r.name}</div>
+              <div style={{ display: "flex", fontSize: 28, color: "#a8a3b8" }}>{r.metric}</div>
+            </div>))}
+        </div>) : null}
+        {reels ? (<div style={{ display: "flex", flexDirection: "column", marginTop: 44, gap: 22 }}>
+          <div style={{ display: "flex", gap: 24 }}>
+            {reels.map((r) => (
+              <div key={r.label} style={{ display: "flex", flexDirection: "column", flex: 1, gap: 14, padding: "30px 28px", borderRadius: 24, background: "#1a191f", border: `4px solid ${r.color}` }}>
+                <div style={{ display: "flex", fontSize: 24, fontWeight: 800, color: r.color }}>{r.label}</div>
+                <div style={{ display: "flex", fontSize: 36, fontWeight: 900, lineHeight: 1.15 }}>{r.value}</div>
+              </div>))}
+          </div>
+          <div style={{ display: "flex", justifyContent: "center", gap: 32, marginTop: 12 }}>
+            <div style={{ display: "flex", fontSize: 40, fontWeight: 900, color: "#4ade80" }}>ENDURE</div>
+            <div style={{ display: "flex", fontSize: 40, fontWeight: 900, color: "#a8a3b8" }}>or</div>
+            <div style={{ display: "flex", fontSize: 40, fontWeight: 900, color: "#f87171" }}>SKIP</div>
+          </div>
+        </div>) : null}
+        <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a8a3b8" }}>
+          <div style={{ display: "flex" }}>aniwatchorder.cc/charts/filler-hall-of-shame</div>
+          <div style={{ display: "flex" }}>{genericView === "tier" ? "S tier is correct - fight us on F" : "Spin your suffering"}</div>
+        </div>
+      </div>),
+      { width: cardW, height: cardH, headers: { "Cache-Control": "public, max-age=3600, s-maxage=3600" } }
+    );
+  }
   // Batch9 share cards: passport (clamped local numbers), court verdict
   // stamp (validated slug+camp), panic (validated slug+level), guide OG.
   if (genericView === "passport" || genericView === "court" || genericView === "panic" || genericView === "guide") {
@@ -126,18 +216,26 @@ export async function GET(request: NextRequest) {
       sub = "aniwatchorder.cc/charts/studios";
       lines = chart.items.slice(0, 10).map((e) => ({ name: e.name, metric: `${e.favourites.toLocaleString()} favs` }));
     } else if (genericView === "play") {
-      heading = "Guess the Filler %";
+      const slug = searchParams.get("slug");
+      const focus = slug ? buildFillerShameTable().ranked.find((r) => fillerShameSlug(r) === slug) : undefined;
+      if (slug && !focus) return Response.json({ error: "Unknown play slug." }, { status: 400 });
+      heading = focus ? `Guess: ${focus.franchiseName} filler %` : "Guess the Filler %";
       sub = "aniwatchorder.cc/play";
       lines = [
+        ...(focus ? [{ name: `${focus.totalEps.toLocaleString()} mapped episodes`, metric: "answer in game" }] : []),
         { name: "Daily game - 5 guesses", metric: "higher / lower" },
         { name: "Filler Roulette", metric: "endure or skip" },
         { name: "Streak on your device", metric: "no fake tally" },
       ];
     } else {
-      heading = "What Will It Cost Your Life?";
+      const slug = searchParams.get("slug");
+      const all = buildTimeCost().filter((r) => !(r.fillerEps === 0 && !r.verified));
+      const focus = slug ? all.find((r) => fillerShameSlug(r) === slug) : undefined;
+      if (slug && !focus) return Response.json({ error: "Unknown time-cost slug." }, { status: 400 });
+      heading = focus ? `${focus.franchiseName}: ${focus.shortestHours}h shortest path` : "What Will It Cost Your Life?";
       sub = "aniwatchorder.cc/charts/time-cost";
-      lines = buildTimeCost().filter((r) => !(r.fillerEps === 0 && !r.verified)).slice(0, 10)
-        .map((r) => ({ name: r.franchiseName, metric: `${r.shortestHours}h shortest path` }));
+      lines = (focus ? [focus, ...all.filter((r) => r !== focus)] : all).slice(0, 10)
+        .map((r) => ({ name: r.franchiseName, metric: `${r.shortestEps} eps - ${r.shortestHours}h` }));
     }
     return new ImageResponse(
       (
@@ -218,7 +316,7 @@ export async function GET(request: NextRequest) {
   const view = parseChartView(searchParams.get("view") ?? "top-rated");
   if (year == null || view == null) {
     return Response.json(
-      { error: "Invalid year or view. Use year=YYYY&view=top-rated|most-popular|non-sequel|risers|most-favourited|trending|hidden-gems|filler-shame|characters|studios|time-cost|play|passport|court|panic|guide" },
+      { error: "Invalid year or view. Use year=YYYY&view=top-rated|most-popular|non-sequel|risers|most-favourited|trending|hidden-gems|filler-shame|characters|studios|time-cost|play|passport|court|panic|guide|versus|tier|roulette" },
       { status: 400 }
     );
   }
@@ -259,7 +357,7 @@ export async function GET(request: NextRequest) {
               >
                 <div style={{ display: "flex", width: 64, color: "#f5a623", fontWeight: 900 }}>{entry.rank}</div>
                 <div style={{ display: "flex", flex: 1, fontWeight: 700 }}>
-                  {cardText(entry.title).length > 52 ? `${cardText(entry.title).slice(0, 52)}...` : cardText(entry.title)}
+                  {truncateWords(cardText(entry.title), 52)}
                 </div>
                 <div style={{ display: "flex", color: "#a8a3b8", fontSize: 32 }}>
                   {entry.scoreDelta != null
