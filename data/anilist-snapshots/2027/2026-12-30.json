@@ -9,13 +9,15 @@
    "meanScore": null,
    "popularity": 61599,
    "favourites": 779,
-   "trending": 2,
+   "trending": 3,
    "title": {
     "english": "DAN DA DAN Season 3",
     "romaji": "Dandadan 3rd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -66,13 +68,15 @@
    "meanScore": null,
    "popularity": 57565,
    "favourites": 870,
-   "trending": 2,
+   "trending": 5,
    "title": {
     "english": "The Eminence in Shadow: Lost Echoes",
     "romaji": "Kage no Jitsuryokusha ni Naritakute!: Zankyou-hen"
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -120,13 +124,15 @@
    "meanScore": null,
    "popularity": 55419,
    "favourites": 839,
-   "trending": 2,
+   "trending": 5,
    "title": {
     "english": null,
     "romaji": "Tokidoki Bosotto Rossiya-go de Dereru Tonari no Alya-san Season 2"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -174,13 +180,15 @@
    "meanScore": null,
    "popularity": 54160,
    "favourites": 736,
-   "trending": 8,
+   "trending": 9,
    "title": {
     "english": "MASHLE: MAGIC AND MUSCLES The Tri-Magicathlon Divine Visionary Final Exam Arc",
     "romaji": "MASHLE: Sanma Taisou Shinkakusha Saishuu Shiken-hen"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -223,13 +231,15 @@
    "meanScore": null,
    "popularity": 54127,
    "favourites": 607,
-   "trending": 4,
+   "trending": 7,
    "title": {
     "english": null,
     "romaji": "Sousou no Frieren 3rd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "FALL",
    "seasonYear": 2027,
    "genres": [
@@ -269,13 +279,15 @@
    "meanScore": null,
    "popularity": 50344,
    "favourites": 436,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": "Delicious in Dungeon Season 2",
     "romaji": "Dungeon Meshi 2nd Season"
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "FALL",
    "seasonYear": 2027,
    "genres": [
@@ -315,13 +327,15 @@
    "meanScore": null,
    "popularity": 50007,
    "favourites": 835,
-   "trending": 17,
+   "trending": 14,
    "title": {
     "english": "The Guy She Was Interested In Wasn't a Guy At All",
     "romaji": "Ki ni Natteru Hito ga Otoko ja Nakatta"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 12,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -355,13 +369,15 @@
    "meanScore": null,
    "popularity": 48292,
    "favourites": 796,
-   "trending": 3,
+   "trending": 8,
    "title": {
     "english": "Shangri-La Frontier Season 3",
     "romaji": "Shangri-La Frontier 3rd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -406,13 +422,15 @@
    "meanScore": null,
    "popularity": 41676,
    "favourites": 714,
-   "trending": 8,
+   "trending": 10,
    "title": {
     "english": "Kagurabachi",
     "romaji": "Kagurabachi"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -454,6 +472,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -495,13 +515,15 @@
    "meanScore": null,
    "popularity": 37734,
    "favourites": 462,
-   "trending": 6,
+   "trending": 8,
    "title": {
     "english": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2",
     "romaji": "Sekai Saikou no Ansatsusha, Isekai Kizoku ni Tensei suru 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -555,13 +577,15 @@
    "meanScore": null,
    "popularity": 37229,
    "favourites": 612,
-   "trending": 5,
+   "trending": 6,
    "title": {
     "english": "THE ONE PIECE",
     "romaji": "THE ONE PIECE"
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": 7,
+   "duration": 43,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -602,13 +626,15 @@
    "meanScore": null,
    "popularity": 35488,
    "favourites": 357,
-   "trending": 5,
+   "trending": 6,
    "title": {
     "english": null,
     "romaji": "Chainsaw Man: Shikaku-hen"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -649,13 +675,15 @@
    "meanScore": null,
    "popularity": 35257,
    "favourites": 525,
-   "trending": 3,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Mushoku Tensei III: Isekai Ittara Honki Dasu Part 2"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -696,13 +724,15 @@
    "meanScore": null,
    "popularity": 32243,
    "favourites": 384,
-   "trending": 1,
+   "trending": 3,
    "title": {
     "english": "Gachiakuta Season 2",
     "romaji": "Gachiakuta 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -742,13 +772,15 @@
    "meanScore": null,
    "popularity": 32097,
    "favourites": 324,
-   "trending": 9,
+   "trending": 8,
    "title": {
     "english": null,
     "romaji": "Jujutsu Kaisen: Shimetsu Kaiyuu - Kouhen"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "FALL",
    "seasonYear": 2027,
    "genres": [
@@ -788,13 +820,15 @@
    "meanScore": null,
    "popularity": 29578,
    "favourites": 243,
-   "trending": 10,
+   "trending": 11,
    "title": {
     "english": "Sekiro: No Defeat",
     "romaji": "SEKIRO: NO DEFEAT"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 8,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -837,6 +871,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -886,13 +922,15 @@
    "meanScore": null,
    "popularity": 25657,
    "favourites": 326,
-   "trending": 1,
+   "trending": 3,
    "title": {
     "english": "The Wrong Way to Use Healing Magic Season 2",
     "romaji": "Chiyu Mahou no Machigatta Tsukaikata 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -931,13 +969,15 @@
    "meanScore": null,
    "popularity": 24335,
    "favourites": 194,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Haikyuu!!: VS Chiisana Kyojin"
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -988,13 +1028,15 @@
    "meanScore": null,
    "popularity": 24005,
    "favourites": 229,
-   "trending": 4,
+   "trending": 8,
    "title": {
     "english": "One Punch Man Season 3 Part 2",
     "romaji": "One Punch Man 3 Part 2"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -1038,13 +1080,15 @@
    "meanScore": null,
    "popularity": 23367,
    "favourites": 148,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": "Skip and Loafer Season 2",
     "romaji": "Skip to Loafer 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -1091,6 +1135,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 12,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -1132,13 +1178,15 @@
    "meanScore": null,
    "popularity": 21933,
    "favourites": 242,
-   "trending": 1,
+   "trending": 3,
    "title": {
     "english": null,
     "romaji": "Tensei Shitara Slime Datta Ken 4th Season Part 3 & Part 4"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -1195,13 +1243,15 @@
    "meanScore": null,
    "popularity": 21637,
    "favourites": 224,
-   "trending": 5,
+   "trending": 3,
    "title": {
     "english": "Spice and Wolf: MERCHANT MEETS THE WISE WOLF Season 2",
     "romaji": "Ookami to Koushinryou: MERCHANT MEETS THE WISE WOLF 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -1244,13 +1294,15 @@
    "meanScore": null,
    "popularity": 21621,
    "favourites": 162,
-   "trending": 2,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Bocchi the Rock!: Hoshi no Ashiato"
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -1297,13 +1349,15 @@
    "meanScore": null,
    "popularity": 21152,
    "favourites": 215,
-   "trending": 8,
+   "trending": 3,
    "title": {
     "english": "Now That We Draw",
     "romaji": "Kakunaru Ue wa"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -1338,13 +1392,15 @@
    "meanScore": null,
    "popularity": 20702,
    "favourites": 243,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 5th Season 2-nensei-hen Ni Gakki - Zenhan"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -1391,13 +1447,15 @@
    "meanScore": null,
    "popularity": 20149,
    "favourites": 171,
-   "trending": 2,
+   "trending": 1,
    "title": {
     "english": "MARRIAGETOXIN Season 2",
     "romaji": "MARRIAGETOXIN 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -1441,13 +1499,15 @@
    "meanScore": null,
    "popularity": 19266,
    "favourites": 145,
-   "trending": 5,
+   "trending": 3,
    "title": {
     "english": "SPY x FAMILY Season 4",
     "romaji": "SPY×FAMILY Season 4"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "FALL",
    "seasonYear": 2027,
    "genres": [
@@ -1496,13 +1556,15 @@
    "meanScore": null,
    "popularity": 18973,
    "favourites": 222,
-   "trending": 0,
+   "trending": 3,
    "title": {
     "english": null,
     "romaji": "Tate no Yuusha no Nariagari Season 5"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -1550,13 +1612,15 @@
    "meanScore": null,
    "popularity": 18907,
    "favourites": 188,
-   "trending": 7,
+   "trending": 6,
    "title": {
     "english": "Are You a Jirai Girl, Chihara-san?",
     "romaji": "Jirai nan desu ka? Chihara-san"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -1591,13 +1655,15 @@
    "meanScore": null,
    "popularity": 17811,
    "favourites": 239,
-   "trending": 2,
+   "trending": 3,
    "title": {
     "english": "I Got a Cheat Skill in Another World and Became Unrivaled in the Real World, Too 2nd Season",
     "romaji": "Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -1648,6 +1714,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -1695,13 +1763,15 @@
    "meanScore": null,
    "popularity": 17068,
    "favourites": 218,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Nozomanu Fushi no Boukensha 2nd Season"
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -1741,13 +1811,15 @@
    "meanScore": null,
    "popularity": 15537,
    "favourites": 122,
-   "trending": 2,
+   "trending": 3,
    "title": {
     "english": null,
     "romaji": "Kaijuu 8-gou: Kanketsu-hen"
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -1801,6 +1873,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -1858,6 +1932,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -1892,13 +1968,15 @@
    "meanScore": null,
    "popularity": 15244,
    "favourites": 175,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Mahou Shoujo ni Akogarete 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -1939,13 +2017,15 @@
    "meanScore": null,
    "popularity": 15042,
    "favourites": 161,
-   "trending": 4,
+   "trending": 10,
    "title": {
     "english": null,
     "romaji": "Ruri Dragon"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "FALL",
    "seasonYear": 2027,
    "genres": [
@@ -1993,13 +2073,15 @@
    "meanScore": null,
    "popularity": 13368,
    "favourites": 77,
-   "trending": 4,
+   "trending": 3,
    "title": {
     "english": "Hirayasumi",
     "romaji": "Hirayasumi"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2034,13 +2116,15 @@
    "meanScore": null,
    "popularity": 13157,
    "favourites": 118,
-   "trending": 5,
+   "trending": 3,
    "title": {
     "english": "The Kept Man of the Princess Knight",
     "romaji": "Himekishi-sama no Himo"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 13,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2085,13 +2169,15 @@
    "meanScore": null,
    "popularity": 12696,
    "favourites": 159,
-   "trending": 3,
+   "trending": 0,
    "title": {
     "english": "Berserk of Gluttony Season 2",
     "romaji": "Boushoku no Berserk 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -2133,13 +2219,15 @@
    "meanScore": null,
    "popularity": 12492,
    "favourites": 146,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": "Medaka Kuroiwa is Impervious to My Charms Season 2",
     "romaji": "Kuroiwa Medaka ni Watashi no Kawaii ga Tsuujinai 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2181,13 +2269,15 @@
    "meanScore": null,
    "popularity": 12490,
    "favourites": 103,
-   "trending": 4,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Youchien WARS"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -2230,6 +2320,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -2250,13 +2342,15 @@
    "meanScore": null,
    "popularity": 11955,
    "favourites": 113,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": "STEEL BALL RUN JoJo's Bizarre Adventure 4th - 6th STAGE",
     "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 4th-6th STAGE"
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": 12,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -2301,13 +2395,15 @@
    "meanScore": null,
    "popularity": 11781,
    "favourites": 182,
-   "trending": 2,
+   "trending": 5,
    "title": {
     "english": "Lord of Mysteries Season 2",
     "romaji": "Guimi Zhi Zhu: Wu Mian Ren Pian"
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": 14,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2352,6 +2448,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "FALL",
    "seasonYear": 2027,
    "genres": [
@@ -2394,13 +2492,15 @@
    "meanScore": null,
    "popularity": 11522,
    "favourites": 63,
-   "trending": 4,
+   "trending": 2,
    "title": {
     "english": null,
     "romaji": "Bless"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2440,6 +2540,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -2477,6 +2579,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -2515,13 +2619,15 @@
    "meanScore": null,
    "popularity": 10709,
    "favourites": 55,
-   "trending": 3,
+   "trending": 5,
    "title": {
     "english": null,
     "romaji": "SPY×FAMILY THE MOVIE 2"
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -2562,13 +2668,15 @@
    "meanScore": null,
    "popularity": 10688,
    "favourites": 113,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "GATE 2: Jieitai Kano Umi nite, Kaku Tatakaeri"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -2617,13 +2725,15 @@
    "meanScore": null,
    "popularity": 10572,
    "favourites": 169,
-   "trending": 0,
+   "trending": 2,
    "title": {
     "english": null,
     "romaji": "Date A Live F Last Date"
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2677,6 +2787,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2709,13 +2821,15 @@
    "meanScore": null,
    "popularity": 10206,
    "favourites": 86,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": "Otherworldly Munchkin: Let's Speedrun the Dungeon with Only 1 HP!",
     "romaji": "Isekai Munchkin: HP 1 no Mama de Saikyou Saisoku Dungeon Kouryaku"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2750,13 +2864,15 @@
    "meanScore": null,
    "popularity": 9914,
    "favourites": 96,
-   "trending": 9,
+   "trending": 6,
    "title": {
     "english": "Bride of the Barrier Master",
     "romaji": "Kekkaishi no Ichirinka"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2798,6 +2914,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2832,13 +2950,15 @@
    "meanScore": null,
    "popularity": 9877,
    "favourites": 54,
-   "trending": 3,
+   "trending": 1,
    "title": {
     "english": "Akane-banashi Season 2",
     "romaji": "Akane-banashi 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -2886,6 +3006,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -2933,13 +3055,15 @@
    "meanScore": null,
    "popularity": 9692,
    "favourites": 125,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Megane, Tokidoki, Yankee-kun"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -2978,6 +3102,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3016,13 +3142,15 @@
    "meanScore": null,
    "popularity": 8888,
    "favourites": 119,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Amayo no Tsuki"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3062,13 +3190,15 @@
    "meanScore": null,
    "popularity": 8831,
    "favourites": 77,
-   "trending": 5,
+   "trending": 2,
    "title": {
     "english": "Isshiki-san Wants to Know Love",
     "romaji": "Isshiki-san wa Koi wo Shiritai."
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -3105,13 +3235,15 @@
    "meanScore": null,
    "popularity": 8696,
    "favourites": 76,
-   "trending": 4,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "ONE PIECE FILM: GOD VALLEY"
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -3146,13 +3278,15 @@
    "meanScore": null,
    "popularity": 8232,
    "favourites": 107,
-   "trending": 3,
+   "trending": 4,
    "title": {
     "english": "Welcome to Demon School! Iruma-kun: IruMafia Edition",
     "romaji": "Mairimashita! Iruma-kun: if Episode of Mafia"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 12,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -3194,13 +3328,15 @@
    "meanScore": null,
    "popularity": 8208,
    "favourites": 48,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Haikyuu!!: Bakemono-tachi no Iku Tokoro"
    },
    "format": "SPECIAL",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3247,6 +3383,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 12,
+   "duration": 24,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3277,13 +3415,15 @@
    "meanScore": null,
    "popularity": 7631,
    "favourites": 44,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "GIRLS BAND CRY THE MOVIE"
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -3326,13 +3466,15 @@
    "meanScore": null,
    "popularity": 7590,
    "favourites": 110,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Dark Gathering 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -3379,6 +3521,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -3421,13 +3565,15 @@
    "meanScore": null,
    "popularity": 7496,
    "favourites": 80,
-   "trending": 5,
+   "trending": 4,
    "title": {
     "english": "Magical Buffs: The Support Caster is Stronger Than He Realized!",
     "romaji": "Zatsuyou Fuyojutsu-shi ga Jibun no Saikyou ni Kizuku Made"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -3466,13 +3612,15 @@
    "meanScore": null,
    "popularity": 7495,
    "favourites": 56,
-   "trending": 7,
+   "trending": 2,
    "title": {
     "english": "MURCIÉLAGO",
     "romaji": "MURCIÉLAGO"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -3507,13 +3655,15 @@
    "meanScore": null,
    "popularity": 7212,
    "favourites": 95,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Nisemono no Renkinjutsushi"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3556,6 +3706,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3603,6 +3755,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3641,6 +3795,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3686,6 +3842,8 @@
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3717,13 +3875,15 @@
    "meanScore": null,
    "popularity": 6243,
    "favourites": 54,
-   "trending": 2,
+   "trending": 3,
    "title": {
     "english": null,
     "romaji": "Kusunoki-san wa Koukou Debut ni Shippaishiteiru"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -3754,13 +3914,15 @@
    "meanScore": null,
    "popularity": 6218,
    "favourites": 42,
-   "trending": 3,
+   "trending": 2,
    "title": {
     "english": null,
     "romaji": "Dengeki Daisy"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -3795,13 +3957,15 @@
    "meanScore": null,
    "popularity": 6139,
    "favourites": 62,
-   "trending": 6,
+   "trending": 3,
    "title": {
     "english": "The Final-Boss Prince is Somehow Obsessed with the Chubby Villainess: Reincarnated Me",
     "romaji": "Odebu Akujo ni Tensei Shitara, Naze ka Last Boss Ouji-sama ni Shuuchaku Sareteimasu"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -3835,13 +3999,15 @@
    "meanScore": null,
    "popularity": 6007,
    "favourites": 82,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": "The Fable Season 2",
     "romaji": "The Fable 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -3893,6 +4059,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -3933,6 +4101,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -3972,13 +4142,15 @@
    "meanScore": null,
    "popularity": 5928,
    "favourites": 53,
-   "trending": 2,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Majo to Youhei"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -4017,13 +4189,15 @@
    "meanScore": null,
    "popularity": 5904,
    "favourites": 46,
-   "trending": 5,
+   "trending": 2,
    "title": {
     "english": "Mercedes and the Waning Moon",
     "romaji": "Kaketa Tsuki no Mercedes"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -4074,6 +4248,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -4094,13 +4270,15 @@
    "meanScore": null,
    "popularity": 5806,
    "favourites": 46,
-   "trending": 8,
+   "trending": 9,
    "title": {
     "english": null,
     "romaji": "Hotaru no Yomeiri 2nd Season"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -4139,13 +4317,15 @@
    "meanScore": null,
    "popularity": 5691,
    "favourites": 91,
-   "trending": 2,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "World Trigger: 1st SEASON"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "FALL",
    "seasonYear": 2027,
    "genres": [
@@ -4185,13 +4365,15 @@
    "meanScore": null,
    "popularity": 5597,
    "favourites": 63,
-   "trending": 3,
+   "trending": 4,
    "title": {
     "english": "My Sword Saint Master Is Too Cute to Live With!",
     "romaji": "Doukyo Shiteiru Kensei no Onna Shishou ga Kawaisugite Mainichi Shiawase desu"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -4227,13 +4409,15 @@
    "meanScore": null,
    "popularity": 5401,
    "favourites": 47,
-   "trending": 6,
+   "trending": 2,
    "title": {
     "english": "Giant Ojosama",
     "romaji": "Giant Ojou-sama"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -4270,13 +4454,15 @@
    "meanScore": null,
    "popularity": 5335,
    "favourites": 63,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": null,
     "romaji": "Zombie no Afureta Sekai de Ore dake ga Osowarenai"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -4320,13 +4506,15 @@
    "meanScore": null,
    "popularity": 5213,
    "favourites": 47,
-   "trending": 3,
+   "trending": 1,
    "title": {
     "english": "Gacha Girl Corps",
     "romaji": "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -4379,6 +4567,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 13,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -4403,13 +4593,15 @@
    "meanScore": null,
    "popularity": 4727,
    "favourites": 27,
-   "trending": 4,
+   "trending": 5,
    "title": {
     "english": "Tales of Matsurika: The Girl Who Never Forgets",
     "romaji": "Matsurika Kanriden"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -4452,13 +4644,15 @@
    "meanScore": null,
    "popularity": 4668,
    "favourites": 30,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": null,
     "romaji": "Aoashi 2nd Season Part 2"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 12,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -4503,6 +4697,8 @@
    },
    "format": null,
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [],
@@ -4528,15 +4724,17 @@
    "id": 98476,
    "averageScore": null,
    "meanScore": null,
-   "popularity": 4587,
+   "popularity": 4612,
    "favourites": 25,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Biblia Koshodou no Jiken Techou"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -4583,13 +4781,15 @@
    "meanScore": null,
    "popularity": 4573,
    "favourites": 61,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": "Teenage Mercenary",
     "romaji": "Nyuugaku Youhei"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -4627,6 +4827,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -4665,6 +4867,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -4712,6 +4916,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -4743,13 +4949,15 @@
    "meanScore": null,
    "popularity": 4275,
    "favourites": 30,
-   "trending": 3,
+   "trending": 4,
    "title": {
     "english": "Multi-mind Mayhem",
     "romaji": "Isekai Tensei Soudouki"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -4799,6 +5007,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -4836,6 +5046,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -4882,6 +5094,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -4921,13 +5135,15 @@
    "meanScore": null,
    "popularity": 4072,
    "favourites": 28,
-   "trending": 3,
+   "trending": 2,
    "title": {
     "english": "The Cat and the Dragon Season 2",
     "romaji": "Neko to Ryuu 2nd Season"
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -4977,13 +5193,15 @@
    "meanScore": null,
    "popularity": 4042,
    "favourites": 31,
-   "trending": 3,
+   "trending": 4,
    "title": {
     "english": "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now",
     "romaji": "Boukensha License wo Hakudatsu Sareta Ossan Dakedo, Manamusume ga Dekita no de Nonbiri Jinsei wo Ouka Suru"
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5033,6 +5251,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -5064,13 +5284,15 @@
    "meanScore": null,
    "popularity": 3977,
    "favourites": 21,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": "Girl meets Rock!",
     "romaji": "Futsuu no Keionbu"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -5101,13 +5323,15 @@
    "meanScore": null,
    "popularity": 3973,
    "favourites": 26,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "CHERRY AND VIRGIN"
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": 87,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5132,13 +5356,15 @@
    "meanScore": null,
    "popularity": 3902,
    "favourites": 35,
-   "trending": 6,
+   "trending": 4,
    "title": {
     "english": "The Diary of a Middle-Aged Sage's Carefree Life in Another World",
     "romaji": "Arafou Kenja no Isekai Seikatsu Nikki"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5189,13 +5415,15 @@
    "meanScore": null,
    "popularity": 3801,
    "favourites": 45,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": null,
     "romaji": "Ogami Tsumiki to Kinichijou."
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -5227,13 +5455,15 @@
    "meanScore": null,
    "popularity": 3685,
    "favourites": 22,
-   "trending": 1,
+   "trending": 3,
    "title": {
     "english": null,
     "romaji": "Maiden Blood"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -5262,6 +5492,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -5293,13 +5525,15 @@
    "meanScore": null,
    "popularity": 3531,
    "favourites": 32,
-   "trending": 3,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Romelia Senki: Maou wo Taoshita nochi mo Jinrui Yabasou dakara Guntai Soshiki Shita Part II"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 12,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -5354,6 +5588,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [],
@@ -5381,13 +5617,15 @@
    "meanScore": null,
    "popularity": 3461,
    "favourites": 31,
-   "trending": 7,
+   "trending": 2,
    "title": {
     "english": null,
     "romaji": "Toratsugumi: Tsugumi Project"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5420,6 +5658,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -5465,6 +5705,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5498,13 +5740,15 @@
    "meanScore": null,
    "popularity": 3392,
    "favourites": 82,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Phantom Busters"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -5537,13 +5781,15 @@
    "meanScore": null,
    "popularity": 3346,
    "favourites": 22,
-   "trending": 7,
+   "trending": 5,
    "title": {
     "english": "Because I, the True Saint, was Banished, that Country is Done For!",
     "romaji": "Shin no Seijo de aru Watashi wa Tsuihou Saremashita. Dakara Kono Kuni wa Mou Owari desu"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5586,13 +5832,15 @@
    "meanScore": null,
    "popularity": 3305,
    "favourites": 42,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Shiguang Dailiren III Part Two"
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -5624,13 +5872,15 @@
    "meanScore": null,
    "popularity": 3269,
    "favourites": 24,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": "Everyone’s Darling Has a Secret",
     "romaji": "Houkago no Idol ni wa Himitsu ga Aru"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -5661,13 +5911,15 @@
    "meanScore": null,
    "popularity": 3243,
    "favourites": 15,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": "Fate Rewinder",
     "romaji": "Unmei no Makimodoshi"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -5700,13 +5952,15 @@
    "meanScore": null,
    "popularity": 3207,
    "favourites": 38,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Saikyou Mahoushi no Inton Keikaku"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -5754,13 +6008,15 @@
    "meanScore": null,
    "popularity": 3183,
    "favourites": 21,
-   "trending": 5,
+   "trending": 2,
    "title": {
     "english": "REINCARNATED IN A WORLD OF ROLEPLAYING GAME DAN-KATSU A GAMER STARTS A NEW GAME OF \"ADVICES TO PROGRESS THROUGH THE DUNGEONS\"",
     "romaji": "Game Sekai Tensei <Dankatsu>: Gamer wa [Dungeon Shuukatsu no Susume] wo <Hajime kara> Play Suru"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5804,13 +6060,15 @@
    "meanScore": null,
    "popularity": 3171,
    "favourites": 17,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Shin Samurai-den YAIBA 2"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5852,13 +6110,15 @@
    "meanScore": null,
    "popularity": 3087,
    "favourites": 22,
-   "trending": 6,
+   "trending": 2,
    "title": {
     "english": "The Eternal Fool's Words of Wisdom: A Pawsitively Fantastic Adventure",
     "romaji": "Yuukyuu no Gusha Asley no, Kenja no Susume"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5902,13 +6162,15 @@
    "meanScore": null,
    "popularity": 3029,
    "favourites": 22,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Namida Ame to Serenade"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -5941,13 +6203,15 @@
    "meanScore": null,
    "popularity": 2957,
    "favourites": 34,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": "Booty Royale: Never Go Down Without a Fight!",
     "romaji": "Hagure Idol: Jigoku-hen"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -5980,13 +6244,15 @@
    "meanScore": null,
    "popularity": 2932,
    "favourites": 44,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Ore to Yuu-nii!"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -6020,13 +6286,15 @@
    "meanScore": null,
    "popularity": 2896,
    "favourites": 17,
-   "trending": 3,
+   "trending": 2,
    "title": {
     "english": "ARCANADEA",
     "romaji": "ARCANADEA"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [],
@@ -6055,6 +6323,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6085,13 +6355,15 @@
    "meanScore": null,
    "popularity": 2869,
    "favourites": 31,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": null,
     "romaji": "Tougen Anki: Nikko・Kegon no Taki-hen Part 2"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -6131,13 +6403,15 @@
    "meanScore": null,
    "popularity": 2826,
    "favourites": 10,
-   "trending": 4,
+   "trending": 2,
    "title": {
     "english": "Red Riding Hood: A Detective Story",
     "romaji": "Akazukin, Tabi no Tochuu de Shitai to Deau."
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -6178,6 +6452,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -6219,6 +6495,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -6257,6 +6535,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6294,6 +6574,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6325,13 +6607,15 @@
    "meanScore": null,
    "popularity": 2659,
    "favourites": 38,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Otome Game no Heroine de Saikyou Survival"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -6378,6 +6662,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -6408,13 +6694,15 @@
    "meanScore": null,
    "popularity": 2494,
    "favourites": 31,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Nue no Onmyouji"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -6445,13 +6733,15 @@
    "meanScore": null,
    "popularity": 2437,
    "favourites": 35,
-   "trending": 13,
+   "trending": 18,
    "title": {
     "english": null,
     "romaji": "Mera×Death: Shinigami to Boku no Ijou na Koi"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -6494,6 +6784,8 @@
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6527,13 +6819,15 @@
    "meanScore": null,
    "popularity": 2360,
    "favourites": 10,
-   "trending": 3,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Kidou Senshi Gundam RG XARX-ZERO"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -6571,6 +6865,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6609,6 +6905,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6640,13 +6938,15 @@
    "meanScore": null,
    "popularity": 2150,
    "favourites": 11,
-   "trending": 3,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Isekai Douraku ni Akitara"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -6698,6 +6998,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6736,6 +7038,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -6765,13 +7069,15 @@
    "meanScore": null,
    "popularity": 1908,
    "favourites": 21,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Mukuwarenakatta Murabito A, Kizoku ni Hirowarete Dekiai sareru Ue ni, Jitsu wa Motteita Densetsu-kyuu no Kami Skill mo Kakusei shita"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6809,13 +7115,15 @@
    "meanScore": null,
    "popularity": 1906,
    "favourites": 10,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "99-kai Danzai sareta Loop Reijou desu ga Konse wa \"Chouzetsu Aisare Mode\" desu tte!? Shin no Chikara ni Mezamete Hajimaru 100-kaime no Jinsei"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6854,13 +7162,15 @@
    "meanScore": null,
    "popularity": 1900,
    "favourites": 17,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Love Live! Hasunosora Jogakuin School Idol Club"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 7,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -6901,6 +7211,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -6939,13 +7251,15 @@
    "meanScore": null,
    "popularity": 1873,
    "favourites": 19,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "7-nin no Nemuri Hime"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -6977,13 +7291,15 @@
    "meanScore": null,
    "popularity": 1865,
    "favourites": 19,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Ousama no Propose"
    },
    "format": null,
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -7031,6 +7347,8 @@
    },
    "format": null,
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -7061,13 +7379,15 @@
    "meanScore": null,
    "popularity": 1813,
    "favourites": 14,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": "Tenkaichi: The Greatest Warrior Under the Rising Sun",
     "romaji": "Tenkaichi: Nihon Saikyou Bugeisha Ketteisen"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -7105,6 +7425,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -7157,13 +7479,15 @@
    "meanScore": null,
    "popularity": 1684,
    "favourites": 16,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": "He Does a Body Good",
     "romaji": "Karada ni Ii Otoko"
    },
    "format": null,
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -7197,13 +7521,15 @@
    "meanScore": null,
    "popularity": 1653,
    "favourites": 12,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": "Digimon Crest Azul",
     "romaji": "Digimon: Ao no Akashi"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -7247,6 +7573,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -7292,6 +7620,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": 137,
    "season": null,
    "seasonYear": null,
    "genres": [],
@@ -7310,13 +7640,15 @@
    "meanScore": null,
    "popularity": 1599,
    "favourites": 20,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Charisma"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -7477,6 +7809,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -7515,13 +7849,15 @@
    "meanScore": null,
    "popularity": 1582,
    "favourites": 13,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Koudo ni Hattatsu Shita Igaku wa Mahou to Kubetsu ga Tsukanai"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -7558,6 +7894,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -7591,13 +7929,15 @@
    "meanScore": null,
    "popularity": 1530,
    "favourites": 8,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": null,
     "romaji": "Ma no Monotachi wa Kuwadateru"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -7635,6 +7975,8 @@
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -7666,13 +8008,15 @@
    "meanScore": null,
    "popularity": 1458,
    "favourites": 9,
-   "trending": 8,
+   "trending": 7,
    "title": {
     "english": null,
     "romaji": "PSYЯEN: Kagetora Dakkan-hen"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": 3,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -7712,13 +8056,15 @@
    "meanScore": null,
    "popularity": 1392,
    "favourites": 10,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Ramen Aka Neko: Sono ni"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -7761,13 +8107,15 @@
    "meanScore": null,
    "popularity": 1368,
    "favourites": 6,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": null,
     "romaji": "Nabe ni Dangan wo Ukenagara"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -7800,13 +8148,15 @@
    "meanScore": null,
    "popularity": 1335,
    "favourites": 7,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Akuyaku Reijou no Tsuihougo! Kyoukai Kaikaku Gohan de Yuuyuu Sister Kurashii"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -7855,6 +8205,8 @@
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -7900,6 +8252,8 @@
    },
    "format": "TV_SHORT",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -7946,6 +8300,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -7983,6 +8339,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [],
@@ -8008,6 +8366,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [],
@@ -8042,6 +8402,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8082,6 +8444,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8119,6 +8483,8 @@
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8157,13 +8523,15 @@
    "meanScore": null,
    "popularity": 1181,
    "favourites": 3,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "FUNtasic Precure!"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -8368,6 +8736,8 @@
    },
    "format": "ONA",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8413,6 +8783,8 @@
    },
    "format": null,
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8449,6 +8821,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SUMMER",
    "seasonYear": 2027,
    "genres": [
@@ -8487,6 +8861,8 @@
    },
    "format": null,
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -8507,13 +8883,15 @@
    "meanScore": null,
    "popularity": 1109,
    "favourites": 5,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Shuiro no Kamen Part 2"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -8560,6 +8938,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8587,6 +8967,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8616,13 +8998,15 @@
    "meanScore": null,
    "popularity": 1046,
    "favourites": 8,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": null,
     "romaji": "Aoharu Once More"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "WINTER",
    "seasonYear": 2027,
    "genres": [
@@ -8673,13 +9057,15 @@
    "meanScore": null,
    "popularity": 980,
    "favourites": 14,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": null,
     "romaji": "Senren＊Banka"
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -8716,6 +9102,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8762,6 +9150,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8799,6 +9189,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": "SPRING",
    "seasonYear": 2027,
    "genres": [
@@ -8836,6 +9228,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8873,6 +9267,8 @@
    },
    "format": "MOVIE",
    "status": "NOT_YET_RELEASED",
+   "episodes": 1,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8901,6 +9297,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [
@@ -8946,6 +9344,8 @@
    },
    "format": "TV",
    "status": "NOT_YET_RELEASED",
+   "episodes": null,
+   "duration": null,
    "season": null,
    "seasonYear": null,
    "genres": [

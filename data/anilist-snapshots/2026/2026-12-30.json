@@ -9,13 +9,15 @@
    "meanScore": 86,
    "popularity": 284210,
    "favourites": 9863,
-   "trending": 21,
+   "trending": 20,
    "title": {
     "english": "JUJUTSU KAISEN Season 3: The Culling Game Part 1",
     "romaji": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -71,13 +73,15 @@
    "meanScore": 85,
    "popularity": 248782,
    "favourites": 12251,
-   "trending": 18,
+   "trending": 19,
    "title": {
     "english": "Witch Hat Atelier",
     "romaji": "Tongari Boushi no Atelier"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -125,13 +129,15 @@
    "meanScore": 87,
    "popularity": 245319,
    "favourites": 9283,
-   "trending": 11,
+   "trending": 17,
    "title": {
     "english": "Frieren: Beyond Journey’s End Season 2",
     "romaji": "Sousou no Frieren 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 10,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -187,13 +193,15 @@
    "meanScore": 82,
    "popularity": 187989,
    "favourites": 4210,
-   "trending": 10,
+   "trending": 17,
    "title": {
     "english": "Hell’s Paradise Season 2",
     "romaji": "Jigokuraku 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -234,13 +242,15 @@
    "meanScore": 86,
    "popularity": 185477,
    "favourites": 7445,
-   "trending": 29,
+   "trending": 23,
    "title": {
     "english": "Mushoku Tensei: Jobless Reincarnation Season 3",
     "romaji": "Mushoku Tensei III: Isekai Ittara Honki Dasu"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 14,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -297,13 +307,15 @@
    "meanScore": 80,
    "popularity": 175275,
    "favourites": 4846,
-   "trending": 5,
+   "trending": 14,
    "title": {
     "english": "Sentenced to Be a Hero",
     "romaji": "Yuusha Kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 25,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -351,13 +363,15 @@
    "meanScore": 90,
    "popularity": 165400,
    "favourites": 10497,
-   "trending": 26,
+   "trending": 18,
    "title": {
     "english": "Re:ZERO -Starting Life in Another World- Season 4",
     "romaji": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 19,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -417,13 +431,15 @@
    "meanScore": 83,
    "popularity": 154381,
    "favourites": 5846,
-   "trending": 24,
+   "trending": 31,
    "title": {
     "english": "That Time I Got Reincarnated as a Slime Season 4",
     "romaji": "Tensei Shitara Slime Datta Ken 4th Season Part 1 & 2"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 24,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -480,13 +496,15 @@
    "meanScore": 78,
    "popularity": 151713,
    "favourites": 3588,
-   "trending": 21,
+   "trending": 16,
    "title": {
     "english": "Daemons of the Shadow Realm",
     "romaji": "Yomi no Tsugai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 24,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -536,13 +554,15 @@
    "meanScore": 81,
    "popularity": 145773,
    "favourites": 5588,
-   "trending": 26,
+   "trending": 18,
    "title": {
     "english": "Smoking Behind the Supermarket with You",
     "romaji": "Super no Ura de Yani Suu Futari"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -582,13 +602,15 @@
    "meanScore": 82,
    "popularity": 141908,
    "favourites": 5986,
-   "trending": 21,
+   "trending": 17,
    "title": {
     "english": "You and I Are Polar Opposites",
     "romaji": "Seihantai na Kimi to Boku"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -651,6 +673,8 @@
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 10,
+   "duration": 28,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -682,13 +706,15 @@
    "meanScore": 84,
    "popularity": 130158,
    "favourites": 4015,
-   "trending": 77,
+   "trending": 79,
    "title": {
     "english": "The Apothecary Diaries Season 3",
     "romaji": "Kusuriya no Hitorigoto 3rd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -782,6 +808,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -837,6 +865,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 16,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -899,13 +929,15 @@
    "meanScore": 88,
    "popularity": 126198,
    "favourites": 4925,
-   "trending": 121,
+   "trending": 106,
    "title": {
     "english": "Black Clover Season 2",
     "romaji": "Black Clover 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -952,13 +984,15 @@
    "meanScore": 86,
    "popularity": 118843,
    "favourites": 4053,
-   "trending": 4,
+   "trending": 8,
    "title": {
     "english": "OSHI NO KO Season 3",
     "romaji": "[Oshi no Ko] 3rd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 11,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -1015,13 +1049,15 @@
    "meanScore": 79,
    "popularity": 112519,
    "favourites": 4008,
-   "trending": 9,
+   "trending": 11,
    "title": {
     "english": "I Made Friends with the Second Prettiest Girl in My Class",
     "romaji": "Class de 2-banme ni Kawaii Onnanoko to Tomodachi ni Natta"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -1060,13 +1096,15 @@
    "meanScore": 88,
    "popularity": 106814,
    "favourites": 5141,
-   "trending": 20,
+   "trending": 9,
    "title": {
     "english": "BLEACH: Thousand-Year Blood War - The Calamity",
     "romaji": "BLEACH: Sennen Kessen-hen - Kashin-tan"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 10,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -1106,13 +1144,15 @@
    "meanScore": 80,
    "popularity": 104064,
    "favourites": 2287,
-   "trending": 13,
+   "trending": 9,
    "title": {
     "english": "Saga of Tanya the Evil Season 2",
     "romaji": "Youjo Senki II"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -1167,13 +1207,15 @@
    "meanScore": 76,
    "popularity": 100920,
    "favourites": 1919,
-   "trending": 12,
+   "trending": 9,
    "title": {
     "english": "MARRIAGETOXIN",
     "romaji": "MARRIAGETOXIN"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -1214,13 +1256,15 @@
    "meanScore": 83,
    "popularity": 100721,
    "favourites": 4484,
-   "trending": 32,
+   "trending": 41,
    "title": {
     "english": "The Ramparts of Ice",
     "romaji": "Koori no Jouheki"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 14,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -1269,13 +1313,15 @@
    "meanScore": 80,
    "popularity": 100473,
    "favourites": 2742,
-   "trending": 94,
+   "trending": 73,
    "title": {
     "english": "Overgeared",
     "romaji": "Tempal: Item no Chikara"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -1316,13 +1362,15 @@
    "meanScore": 82,
    "popularity": 96611,
    "favourites": 2158,
-   "trending": 6,
+   "trending": 9,
    "title": {
     "english": "Fire Force Season 3 Part 2",
     "romaji": "Enen no Shouboutai: San no Shou Part 2"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -1371,13 +1419,15 @@
    "meanScore": 87,
    "popularity": 91531,
    "favourites": 3851,
-   "trending": 5,
+   "trending": 3,
    "title": {
     "english": "STEEL BALL RUN JoJo's Bizarre Adventure 1st STAGE",
     "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 1st STAGE"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 47,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -1428,13 +1478,15 @@
    "meanScore": 71,
    "popularity": 89470,
    "favourites": 2248,
-   "trending": 10,
+   "trending": 14,
    "title": {
     "english": "Chainsmoker Cat",
     "romaji": "Yani Neko"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -1474,13 +1526,15 @@
    "meanScore": 83,
    "popularity": 87965,
    "favourites": 2345,
-   "trending": 7,
+   "trending": 5,
    "title": {
     "english": "Dr. STONE SCIENCE FUTURE Cour 3",
     "romaji": "Dr. STONE: SCIENCE FUTURE Part 3"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -1529,13 +1583,15 @@
    "meanScore": 82,
    "popularity": 87726,
    "favourites": 2507,
-   "trending": 5,
+   "trending": 6,
    "title": {
     "english": "Fate/strange Fake",
     "romaji": "Fate/strange Fake"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 25,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -1593,13 +1649,15 @@
    "meanScore": 71,
    "popularity": 86420,
    "favourites": 2114,
-   "trending": 7,
+   "trending": 10,
    "title": {
     "english": "The Angel Next Door Spoils Me Rotten2",
     "romaji": "Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -1646,13 +1704,15 @@
    "meanScore": 69,
    "popularity": 85679,
    "favourites": 1752,
-   "trending": 61,
+   "trending": 59,
    "title": {
     "english": "The Exiled Heavy Knight Knows How to Game the System",
     "romaji": "Tsuihou Sareta Tensei Juukishi wa Game Chishiki de Musou Suru"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 26,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -1691,13 +1751,15 @@
    "meanScore": 68,
    "popularity": 81341,
    "favourites": 1285,
-   "trending": 11,
+   "trending": 4,
    "title": {
     "english": "BLACK TORCH",
     "romaji": "BLACK TORCH"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -1731,13 +1793,15 @@
    "meanScore": 67,
    "popularity": 77712,
    "favourites": 1320,
-   "trending": 8,
+   "trending": 5,
    "title": {
     "english": "Jack-of-All-Trades, Party of None",
     "romaji": "Yuusha Party wo Oidasareta Kiyou Binbou"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -1793,13 +1857,15 @@
    "meanScore": 75,
    "popularity": 77168,
    "favourites": 1777,
-   "trending": 7,
+   "trending": 5,
    "title": {
     "english": "Gals Can't Be Kind to Otaku!?",
     "romaji": "Otaku ni Yasashii Gal wa Inai!?"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -1830,13 +1896,15 @@
    "meanScore": 84,
    "popularity": 77038,
    "favourites": 2924,
-   "trending": 24,
+   "trending": 15,
    "title": {
     "english": "You and I Are Polar Opposites Season 2",
     "romaji": "Seihantai na Kimi to Boku 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -1877,13 +1945,15 @@
    "meanScore": 77,
    "popularity": 75411,
    "favourites": 2020,
-   "trending": 57,
+   "trending": 64,
    "title": {
     "english": "Firefly Wedding",
     "romaji": "Hotaru no Yomeiri"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -1930,13 +2000,15 @@
    "meanScore": 79,
    "popularity": 71349,
    "favourites": 1750,
-   "trending": 100,
+   "trending": 72,
    "title": {
     "english": "Even the Student Council Has Its Holes!",
     "romaji": "Seitokai ni mo Ana wa Aru!"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -1984,13 +2056,15 @@
    "meanScore": 84,
    "popularity": 69402,
    "favourites": 4814,
-   "trending": 4,
+   "trending": 5,
    "title": {
     "english": "Cosmic Princess Kaguya!",
     "romaji": "Chou Kaguya-hime!"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 140,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -2073,13 +2147,15 @@
    "meanScore": 75,
    "popularity": 68399,
    "favourites": 1502,
-   "trending": 9,
+   "trending": 11,
    "title": {
     "english": "I Want to End this Love Game",
     "romaji": "Aishiteru Game wo Owarasetai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -2111,13 +2187,15 @@
    "meanScore": 82,
    "popularity": 68389,
    "favourites": 1638,
-   "trending": 57,
+   "trending": 62,
    "title": {
     "english": "Fool Night",
     "romaji": "Fool Night"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 26,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -2150,13 +2228,15 @@
    "meanScore": 74,
    "popularity": 68328,
    "favourites": 1227,
-   "trending": 59,
+   "trending": 67,
    "title": {
     "english": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
     "romaji": "Tsuihou Sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka Suru.: Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -2203,7 +2283,7 @@
    "id": 103303,
    "averageScore": 74,
    "meanScore": 74,
-   "popularity": 67049,
+   "popularity": 67134,
    "favourites": 1121,
    "trending": 6,
    "title": {
@@ -2212,6 +2292,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 25,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -2251,13 +2333,15 @@
    "meanScore": 84,
    "popularity": 65698,
    "favourites": 2188,
-   "trending": 5,
+   "trending": 7,
    "title": {
     "english": "NIPPON SANGOKU: The Three Nations of the Crimson Sun",
     "romaji": "Nippon Sangoku"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 26,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -2297,13 +2381,15 @@
    "meanScore": 70,
    "popularity": 63589,
    "favourites": 1110,
-   "trending": 9,
+   "trending": 8,
    "title": {
     "english": "Trapped in a Dating Sim: The World of Otome Games is Tough for Mobs Season 2",
     "romaji": "Otomege Sekai wa Mob ni Kibishii Sekai desu 2"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -2352,13 +2438,15 @@
    "meanScore": 76,
    "popularity": 62392,
    "favourites": 1190,
-   "trending": 23,
+   "trending": 27,
    "title": {
     "english": "Reincarnated as a Sword Season 2",
     "romaji": "Tensei Shitara Ken Deshita 2nd Season"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -2414,13 +2502,15 @@
    "meanScore": 75,
    "popularity": 62256,
    "favourites": 1489,
-   "trending": 6,
+   "trending": 7,
    "title": {
     "english": "I Want to Love You Till Your Dying Day",
     "romaji": "Kimi ga Shinu made Koi wo Shitai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -2460,13 +2550,15 @@
    "meanScore": 84,
    "popularity": 62142,
    "favourites": 2751,
-   "trending": 5,
+   "trending": 13,
    "title": {
     "english": "Love Unseen Beneath the Clear Night Sky",
     "romaji": "Toumei na Yoru ni Kakeru Kimi to, Me ni Mienai Koi wo Shita."
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -2505,13 +2597,15 @@
    "meanScore": 72,
    "popularity": 61738,
    "favourites": 1092,
-   "trending": 5,
+   "trending": 7,
    "title": {
     "english": "HELL MODE: The Hardcore Gamer Dominates in Another World with Garbage Balancing",
     "romaji": "Hell Mode: Yarikomi-zuki no Gamer wa Haisettei no Isekai de Musou Suru"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -2559,13 +2653,15 @@
    "meanScore": 83,
    "popularity": 60959,
    "favourites": 1450,
-   "trending": 78,
+   "trending": 56,
    "title": {
     "english": "Blue Box Season 2",
     "romaji": "Ao no Hako Season 2"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -2620,6 +2716,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -2652,13 +2750,15 @@
    "meanScore": 63,
    "popularity": 59989,
    "favourites": 933,
-   "trending": 4,
+   "trending": 7,
    "title": {
     "english": "From Overshadowed to Overpowered: Second Reincarnation of a Talentless Sage",
     "romaji": "Rakudai Kenja no Gakuin Musou: Nidome no Tensei, S-Rank Cheat Majutsushi Bouken-roku"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -2698,13 +2798,15 @@
    "meanScore": 86,
    "popularity": 59551,
    "favourites": 2008,
-   "trending": 18,
+   "trending": 10,
    "title": {
     "english": "STEEL BALL RUN JoJo's Bizarre Adventure 2nd - 3rd STAGE",
     "romaji": "JoJo no Kimyou na Bouken: Steel Ball Run - 2nd & 3rd STAGE"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 11,
+   "duration": 23,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -2755,13 +2857,15 @@
    "meanScore": 77,
    "popularity": 59531,
    "favourites": 1432,
-   "trending": 3,
+   "trending": 5,
    "title": {
     "english": "THE GHOST IN THE SHELL",
     "romaji": "Koukaku Kidoutai: THE GHOST IN THE SHELL"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 10,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -2834,13 +2938,15 @@
    "meanScore": 81,
    "popularity": 58439,
    "favourites": 1937,
-   "trending": 11,
+   "trending": 16,
    "title": {
     "english": "Though I Am an Inept Villainess",
     "romaji": "Futsutsuka na Akujo de wa Gozaimasu ga: Suuguu Chouso Torikae Den"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 11,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -2888,13 +2994,15 @@
    "meanScore": 74,
    "popularity": 57704,
    "favourites": 1321,
-   "trending": 6,
+   "trending": 12,
    "title": {
     "english": "Tune In to the Midnight Heart",
     "romaji": "Mayonaka Heart Tune"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -2933,13 +3041,15 @@
    "meanScore": 73,
    "popularity": 57147,
    "favourites": 1182,
-   "trending": 5,
+   "trending": 3,
    "title": {
     "english": "Farming Life in Another World 2",
     "romaji": "Isekai Nonbiri Nouka 2"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -2986,13 +3096,15 @@
    "meanScore": 74,
    "popularity": 57002,
    "favourites": 1283,
-   "trending": 6,
+   "trending": 8,
    "title": {
     "english": "Chained Soldier Season 2",
     "romaji": "Mato Seihei no Slave 2"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -3043,13 +3155,15 @@
    "meanScore": 87,
    "popularity": 56431,
    "favourites": 3451,
-   "trending": 4,
+   "trending": 10,
    "title": {
     "english": "Journal with Witch",
     "romaji": "Ikoku Nikki"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -3080,13 +3194,15 @@
    "meanScore": 66,
    "popularity": 56153,
    "favourites": 854,
-   "trending": 5,
+   "trending": 4,
    "title": {
     "english": "Skeleton Knight in Another World Season 2",
     "romaji": "Gaikotsu Kishi-sama, Tadaima Isekai e Odekakechuu II"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -3127,13 +3243,15 @@
    "meanScore": 71,
    "popularity": 55056,
    "favourites": 1226,
-   "trending": 0,
+   "trending": 6,
    "title": {
     "english": "SHIBOYUGI: Playing Death Games to Put Food on the Table",
     "romaji": "Shibou Yuugi de Meshi wo Kuu."
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 11,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -3183,13 +3301,15 @@
    "meanScore": 62,
    "popularity": 54312,
    "favourites": 717,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": "There was a Cute Girl in the Hero’s Party, so I Tried Confessing to Her",
     "romaji": "Yuusha Party ni Kawaii Ko ga Ita no de, Kokuhaku Shitemita."
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -3238,13 +3358,15 @@
    "meanScore": 78,
    "popularity": 54140,
    "favourites": 1034,
-   "trending": 6,
+   "trending": 5,
    "title": {
     "english": "Clevatess Season 2",
     "romaji": "Clevatess II: Majuu no Ou to Itsuwari no Yuusha Denshou"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -3284,13 +3406,15 @@
    "meanScore": 74,
    "popularity": 53923,
    "favourites": 905,
-   "trending": 4,
+   "trending": 6,
    "title": {
     "english": "KILL BLUE",
     "romaji": "Kill Ao"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -3329,13 +3453,15 @@
    "meanScore": 69,
    "popularity": 53532,
    "favourites": 870,
-   "trending": 4,
+   "trending": 6,
    "title": {
     "english": "Mistress Kanan is Devilishly Easy",
     "romaji": "Kanan-sama wa Akumade Choroi"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -3383,6 +3509,8 @@
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 120,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -3426,13 +3554,15 @@
    "meanScore": 72,
    "popularity": 51954,
    "favourites": 773,
-   "trending": 6,
+   "trending": 2,
    "title": {
     "english": "From Old Country Bumpkin to Master Swordsman II",
     "romaji": "Katainaka no Ossan, Kensei ni Naru II"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -3489,13 +3619,15 @@
    "meanScore": 83,
    "popularity": 51496,
    "favourites": 1581,
-   "trending": 5,
+   "trending": 7,
    "title": {
     "english": "Jaadugar: A Witch in Mongolia",
     "romaji": "Tenmaku no Jaadugar"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -3533,6 +3665,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -3564,13 +3698,15 @@
    "meanScore": 86,
    "popularity": 51326,
    "favourites": 1936,
-   "trending": 70,
+   "trending": 63,
    "title": {
     "english": "The Ramparts of Ice Season 2",
     "romaji": "Koori no Jouheki 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 25,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -3611,13 +3747,15 @@
    "meanScore": 78,
    "popularity": 51228,
    "favourites": 2062,
-   "trending": 6,
+   "trending": 7,
    "title": {
     "english": "Tamon's B-Side",
     "romaji": "Tamon-kun Ima Docchi!?"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -3665,13 +3803,15 @@
    "meanScore": 76,
    "popularity": 51096,
    "favourites": 1268,
-   "trending": 3,
+   "trending": 4,
    "title": {
     "english": "Agents of the Four Seasons: Dance of Spring",
     "romaji": "Shunkashuutou Daikousha: Haru no Mai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 14,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -3734,6 +3874,8 @@
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 104,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -3790,13 +3932,15 @@
    "meanScore": 72,
    "popularity": 50269,
    "favourites": 873,
-   "trending": 9,
+   "trending": 5,
    "title": {
     "english": "HELL MODE: The Hardcore Gamer Dominates in Another World with Garbage Balancing Season 2",
     "romaji": "Hell Mode: Yarikomi-zuki no Gamer wa Haisettei no Isekai de Musou Suru 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 25,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -3852,13 +3996,15 @@
    "meanScore": 69,
    "popularity": 50164,
    "favourites": 819,
-   "trending": 1,
+   "trending": 4,
    "title": {
     "english": "Rich Girl Caretaker: I'm Secretly the Caregiver of the Most Popular Girl in This Rich Kid School",
     "romaji": "Saijo no Osewa: Takane no Hanadarake na Meimonkou de, Gakuin Ichi no Ojou-sama (Seikatsu Nouryoku Kaimu) wo Kagenagara Osewa suru Koto ni Narimashita"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -3897,13 +4043,15 @@
    "meanScore": 83,
    "popularity": 48105,
    "favourites": 1444,
-   "trending": 5,
+   "trending": 1,
    "title": {
     "english": "Dorohedoro Season 2",
     "romaji": "Dorohedoro Season 2"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 11,
+   "duration": 25,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -3954,13 +4102,15 @@
    "meanScore": 82,
    "popularity": 47970,
    "favourites": 650,
-   "trending": 0,
+   "trending": 2,
    "title": {
     "english": null,
     "romaji": "Made in Abyss: Mezameru Shinpi"
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 71,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -4011,13 +4161,15 @@
    "meanScore": 68,
    "popularity": 47921,
    "favourites": 665,
-   "trending": 6,
+   "trending": 13,
    "title": {
     "english": "Oh Boy, Was I Wrong About Her",
     "romaji": "Tenkousaki no Seiso Karen na Bishoujo ga, Mukashi Danshi to Omotte Issho ni Asonda Osananajimi datta Ken"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -4056,13 +4208,15 @@
    "meanScore": 83,
    "popularity": 47903,
    "favourites": 1085,
-   "trending": 13,
+   "trending": 5,
    "title": {
     "english": "Grand Blue Dreaming Season 3",
     "romaji": "Grand Blue Season 3"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -4110,13 +4264,15 @@
    "meanScore": 66,
    "popularity": 47327,
    "favourites": 594,
-   "trending": 4,
+   "trending": 1,
    "title": {
     "english": "LIAR GAME",
     "romaji": "LIAR GAME"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 26,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -4155,13 +4311,15 @@
    "meanScore": 80,
    "popularity": 47164,
    "favourites": 1203,
-   "trending": 3,
+   "trending": 5,
    "title": {
     "english": "The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You Season 3",
     "romaji": "Kimi no Koto ga Dai Dai Dai Dai Daisuki na 100-nin no Kanojo 3rd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -4201,13 +4359,15 @@
    "meanScore": 75,
    "popularity": 46880,
    "favourites": 1034,
-   "trending": 8,
+   "trending": 10,
    "title": {
     "english": "KAIJU GIRL CARAMELISE",
     "romaji": "Otome Kaijuu Caraméliser"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -4247,13 +4407,15 @@
    "meanScore": 82,
    "popularity": 46768,
    "favourites": 565,
-   "trending": 1,
+   "trending": 4,
    "title": {
     "english": "Witch on the Holy Night",
     "romaji": "Mahoutsukai no Yoru"
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 129,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -4349,13 +4511,15 @@
    "meanScore": 62,
    "popularity": 46643,
    "favourites": 623,
-   "trending": 6,
+   "trending": 10,
    "title": {
     "english": "I Became a Legend After My 10 Year-Long Last Stand",
     "romaji": "Koko wa Ore ni Makasete Saki ni Ike to Ittekara 10-nen ga Tattara Densetsu ni Natteita."
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -4395,13 +4559,15 @@
    "meanScore": 81,
    "popularity": 46552,
    "favourites": 1195,
-   "trending": 8,
+   "trending": 6,
    "title": {
     "english": "Welcome to Demon School! Iruma-kun Season 4",
     "romaji": "Mairimashita! Iruma-kun 4"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 24,
+   "duration": 25,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -4449,13 +4615,15 @@
    "meanScore": 69,
    "popularity": 46322,
    "favourites": 744,
-   "trending": 4,
+   "trending": 9,
    "title": {
     "english": "Tomb Raider King",
     "romaji": "Dogul Wang"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -4487,13 +4655,15 @@
    "meanScore": 66,
    "popularity": 45790,
    "favourites": 740,
-   "trending": 3,
+   "trending": 1,
    "title": {
     "english": "Noble Reincarnation: Born Blessed, So I'll Obtain Ultimate Power",
     "romaji": "Kizoku Tensei: Megumareta Umare kara Saikyou no Chikara wo Eru"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -4533,13 +4703,15 @@
    "meanScore": 76,
    "popularity": 45618,
    "favourites": 867,
-   "trending": 34,
+   "trending": 24,
    "title": {
     "english": "Tokyo Revengers: War of the Three Titans Arc",
     "romaji": "Tokyo Revengers: Santen Sensou-hen"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -4588,13 +4760,15 @@
    "meanScore": 79,
    "popularity": 45071,
    "favourites": 1089,
-   "trending": 39,
+   "trending": 35,
    "title": {
     "english": "Hello, I am a Witch and my Crush Wants me to Make a Love Potion!",
     "romaji": "Doumo, Suki na Hito ni Horegusuri wo Irai Sareta Majo desu."
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -4640,6 +4814,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -4670,13 +4846,15 @@
    "meanScore": 81,
    "popularity": 43641,
    "favourites": 854,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": "My Hero Academia More",
     "romaji": "Boku no Hero Academia No. 170+1: More"
    },
    "format": "SPECIAL",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 23,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -4723,13 +4901,15 @@
    "meanScore": 77,
    "popularity": 43463,
    "favourites": 839,
-   "trending": 4,
+   "trending": 6,
    "title": {
     "english": "Ascendance of a Bookworm: Adopted Daughter of an Archduke",
     "romaji": "Honzuki no Gekokujou: Ryoushu no Youjo"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 24,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -4785,13 +4965,15 @@
    "meanScore": 84,
    "popularity": 43256,
    "favourites": 2262,
-   "trending": 3,
+   "trending": 2,
    "title": {
     "english": "Love Through A Prism",
     "romaji": "Prism Rondo"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 20,
+   "duration": 27,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -4822,13 +5004,15 @@
    "meanScore": 79,
    "popularity": 43255,
    "favourites": 881,
-   "trending": 6,
+   "trending": 1,
    "title": {
     "english": "Akane-banashi",
     "romaji": "Akane-banashi"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 25,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -4866,13 +5050,15 @@
    "meanScore": 67,
    "popularity": 43238,
    "favourites": 1003,
-   "trending": 4,
+   "trending": 3,
    "title": {
     "english": "NEEDY GIRL OVERDOSE",
     "romaji": "NEEDY GIRL OVERDOSE"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 25,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -4937,13 +5123,15 @@
    "meanScore": 68,
    "popularity": 42947,
    "favourites": 759,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": "Easygoing Territory Defense by the Optimistic Lord",
     "romaji": "Okiraku Ryoushu no Tanoshii Ryouchi Bouei: Seisan-kei Majutsu de Na mo na Kimura wo Saikyou no Jousai Toshi ni"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -4982,13 +5170,15 @@
    "meanScore": 61,
    "popularity": 42894,
    "favourites": 597,
-   "trending": 1,
+   "trending": 6,
    "title": {
     "english": "The Villager of Level 999",
     "romaji": "LV999 no Murabito"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -5029,13 +5219,15 @@
    "meanScore": 77,
    "popularity": 42780,
    "favourites": 915,
-   "trending": 8,
+   "trending": 6,
    "title": {
     "english": "The Klutzy Class Monitor and the Girl with the Short Skirt",
     "romaji": "Ponkotsu Fuuki Iin to Skirt take ga Futekisetsu na JK no Hanashi"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -5074,6 +5266,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -5114,13 +5308,15 @@
    "meanScore": 71,
    "popularity": 42024,
    "favourites": 591,
-   "trending": 18,
+   "trending": 23,
    "title": {
     "english": "A Returner's Magic Should be Special Season 2",
     "romaji": "Kikansha no Mahou wa Tokubetsu desu 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -5175,6 +5371,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -5213,13 +5411,15 @@
    "meanScore": 74,
    "popularity": 39816,
    "favourites": 598,
-   "trending": 23,
+   "trending": 26,
    "title": {
     "english": "Nia Liston: The Merciless Maiden",
     "romaji": "Kyouran Reijou Nia Liston"
    },
    "format": "TV",
    "status": "RELEASING",
+   "episodes": 25,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -5269,13 +5469,15 @@
    "meanScore": 65,
    "popularity": 39621,
    "favourites": 488,
-   "trending": 5,
+   "trending": 1,
    "title": {
     "english": "Kunon the Sorcerer Can See",
     "romaji": "Majutsushi Kunon wa Mieteiru"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -5315,13 +5517,15 @@
    "meanScore": 69,
    "popularity": 39534,
    "favourites": 596,
-   "trending": 82,
+   "trending": 58,
    "title": {
     "english": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
     "romaji": "Mezametara Saikyou Soubi to Uchuusen-mochi datta node, Ikkodate Mezashite Youhei to shite Jiyuu ni Ikitai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -5364,13 +5568,15 @@
    "meanScore": 76,
    "popularity": 38931,
    "favourites": 1188,
-   "trending": 1,
+   "trending": 3,
    "title": {
     "english": "Goodbye, Lara",
     "romaji": "Sayonara Lara"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -5410,13 +5616,15 @@
    "meanScore": 87,
    "popularity": 38465,
    "favourites": 600,
-   "trending": 2,
+   "trending": 3,
    "title": {
     "english": "Rascal Does Not Dream of a Dear Friend",
     "romaji": "Seishun Buta Yarou wa Dear Friend no Yume wo Minai"
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 118,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -5465,13 +5673,15 @@
    "meanScore": 66,
    "popularity": 37808,
    "favourites": 751,
-   "trending": 18,
+   "trending": 10,
    "title": {
     "english": "I'm Dating a Dark Summoner",
     "romaji": "Dark Summoner to Dekiteiru"
    },
    "format": "TV_SHORT",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 12,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -5512,13 +5722,15 @@
    "meanScore": 68,
    "popularity": 37734,
    "favourites": 572,
-   "trending": 5,
+   "trending": 4,
    "title": {
     "english": "The Frontier Lord Begins with Zero Subjects",
     "romaji": "Ryoumin 0-Nin Start no Henkyou Ryoushu-sama"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 25,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -5561,13 +5773,15 @@
    "meanScore": 57,
    "popularity": 37674,
    "favourites": 491,
-   "trending": 3,
+   "trending": 1,
    "title": {
     "english": "The strongest job is apparently not a hero or a sage, but an appraiser (provisional)!",
     "romaji": "Saikyou no Shokugyou wa Yuusha demo Kenja demo Naku Kanteishi (Kari) Rashii desu yo?"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -5608,13 +5822,15 @@
    "meanScore": 82,
    "popularity": 37146,
    "favourites": 373,
-   "trending": 5,
+   "trending": 8,
    "title": {
     "english": "The Apothecary Diaries: The Late Lady’s Treasure",
     "romaji": "Kusuriya no Hitorigoto: Bouhi no Hihou"
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 119,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -5660,6 +5876,8 @@
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -5700,13 +5918,15 @@
    "meanScore": 80,
    "popularity": 36377,
    "favourites": 950,
-   "trending": 26,
+   "trending": 34,
    "title": {
     "english": "Dragon Ball Super: Beerus",
     "romaji": "Dragon Ball Super: Beerus"
    },
    "format": "TV",
    "status": "RELEASING",
+   "episodes": null,
+   "duration": 23,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -5773,13 +5993,15 @@
    "meanScore": 72,
    "popularity": 36366,
    "favourites": 519,
-   "trending": 20,
+   "trending": 18,
    "title": {
     "english": "As a Reincarnated Aristocrat, I'll Use My Appraisal Skill to Rise in the World Season 3",
     "romaji": "Tensei Kizoku, Kantei Skill de Nariagaru 3rd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -5818,13 +6040,15 @@
    "meanScore": 81,
    "popularity": 36090,
    "favourites": 1758,
-   "trending": 1,
+   "trending": 4,
    "title": {
     "english": "Go For It, Nakamura-kun!!",
     "romaji": "Ganbare! Nakamura-kun!!"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -5864,13 +6088,15 @@
    "meanScore": 63,
    "popularity": 35367,
    "favourites": 430,
-   "trending": 18,
+   "trending": 12,
    "title": {
     "english": "Magic Repo Man: Dumped by My Party, I’ll Cash In With a Cute Support Fairy to Become the Strongest!",
     "romaji": "Kashita Maryoku wa [Revo Barai] de Kyousei Choushuu"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -5909,6 +6135,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -5939,13 +6167,15 @@
    "meanScore": 67,
    "popularity": 34624,
    "favourites": 442,
-   "trending": 2,
+   "trending": 1,
    "title": {
     "english": "TRIGUN STARGAZE",
     "romaji": "TRIGUN STARGAZE"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -5994,13 +6224,15 @@
    "meanScore": 66,
    "popularity": 34219,
    "favourites": 358,
-   "trending": 64,
+   "trending": 59,
    "title": {
     "english": "Full Clearing Another World under a Goddess with Zero Believers",
     "romaji": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -6039,13 +6271,15 @@
    "meanScore": 71,
    "popularity": 34191,
    "favourites": 605,
-   "trending": 19,
+   "trending": 21,
    "title": {
     "english": "Magical Explorer",
     "romaji": "Magical★Explorer: Eroge no Yuujin Chara ni Tensei Shitakedo, Game Chishiki Tsukatte Jiyuu ni Ikiru"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -6087,13 +6321,15 @@
    "meanScore": 68,
    "popularity": 33060,
    "favourites": 526,
-   "trending": 1,
+   "trending": 3,
    "title": {
     "english": "I Got a Cheat Skill in Another World and Became Unrivaled in The Real World, Too (Special) - The Legendary Dragon—Awakens",
     "romaji": "Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta"
    },
    "format": "SPECIAL",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 47,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -6150,13 +6386,15 @@
    "meanScore": 84,
    "popularity": 32688,
    "favourites": 726,
-   "trending": 23,
+   "trending": 14,
    "title": {
     "english": "Aoashi Season 2",
     "romaji": "Aoashi 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -6202,13 +6440,15 @@
    "meanScore": 57,
    "popularity": 32632,
    "favourites": 396,
-   "trending": 3,
+   "trending": 2,
    "title": {
     "english": "The World's Strongest Rearguard",
     "romaji": "Sekai Saikyou no Kouei: Meikyuukoku no Shinjin Tansakusha"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -6248,13 +6488,15 @@
    "meanScore": 80,
    "popularity": 32614,
    "favourites": 543,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": "The Dangers in My Heart: The Movie",
     "romaji": "Boku no Kokoro no Yabai Yatsu Movie"
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 102,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -6310,13 +6552,15 @@
    "meanScore": 73,
    "popularity": 32165,
    "favourites": 570,
-   "trending": 1,
+   "trending": 5,
    "title": {
     "english": "Hanaori-san Still Wants to Fight in the Next Life",
     "romaji": "Hanaori-san wa Tensei Shite mo Kenka ga Shitai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -6348,13 +6592,15 @@
    "meanScore": 75,
    "popularity": 32158,
    "favourites": 541,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": "Young Ladies Don't Play Fighting Games",
     "romaji": "Tai-Ari deshita.: Ojou-sama wa Kakutou Game nante Shinai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -6384,13 +6630,15 @@
    "meanScore": 77,
    "popularity": 31670,
    "favourites": 378,
-   "trending": 2,
+   "trending": 1,
    "title": {
     "english": "The Elusive Samurai Season 2",
     "romaji": "Nige Jouzu no Wakagimi 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -6436,6 +6684,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -6466,13 +6716,15 @@
    "meanScore": 64,
    "popularity": 30654,
    "favourites": 366,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": "ROLL OVER AND DIE: I Will Fight for an Ordinary Life with My Love and Cursed Sword!",
     "romaji": "\"Omae Gotoki ga Maou ni Kateru to Omou na\" to Yuusha Party wo Tsuihou Sareta node, Outo de Kimama ni Kurashitai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -6514,13 +6766,15 @@
    "meanScore": 77,
    "popularity": 30113,
    "favourites": 530,
-   "trending": 20,
+   "trending": 14,
    "title": {
     "english": "A Wild Last Boss Appeared! Season 2",
     "romaji": "Yasei no Last Boss ga Arawareta! 2nd Season"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -6560,13 +6814,15 @@
    "meanScore": 64,
    "popularity": 30078,
    "favourites": 378,
-   "trending": 1,
+   "trending": 3,
    "title": {
     "english": "The Insipid Prince's Furtive Grab for the Throne",
     "romaji": "Saikyou Degarashi Ouji no Anyaku Teii Arasoi: Munou wo Enjiru SS Rank Ouji wa Koui Keishou-sen wo Kage kara Shihai suru"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -6608,13 +6864,15 @@
    "meanScore": 72,
    "popularity": 29836,
    "favourites": 431,
-   "trending": 23,
+   "trending": 21,
    "title": {
     "english": "The World's Strongest Witch",
     "romaji": "Sekai Saikyou no Majo, Hajimemashita"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -6654,13 +6912,15 @@
    "meanScore": 66,
    "popularity": 29766,
    "favourites": 362,
-   "trending": 1,
+   "trending": 3,
    "title": {
     "english": "Dead Account",
     "romaji": "Dead Account"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -6691,13 +6951,15 @@
    "meanScore": 66,
    "popularity": 29608,
    "favourites": 352,
-   "trending": 19,
+   "trending": 15,
    "title": {
     "english": "So What's Wrong with Getting Reborn as a Goblin?",
     "romaji": "Tensei Goblin Dakedo Shitsumon Aru?"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -6732,13 +6994,15 @@
    "meanScore": 69,
    "popularity": 29544,
    "favourites": 431,
-   "trending": 1,
+   "trending": 4,
    "title": {
     "english": "A Livid Lady’s Guide to Getting Even: How I Crushed My Homeland with My Mighty Grimoires",
     "romaji": "Buchigire Reijou wa Houfuku wo Chikaimashita.: Madousho no Chikara de Sokoku wo Tataki Tsubushimasu"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -6784,6 +7048,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -6831,13 +7097,15 @@
    "meanScore": 70,
    "popularity": 29402,
    "favourites": 398,
-   "trending": 5,
+   "trending": 9,
    "title": {
     "english": "The Detective Is Already Dead Season 2",
     "romaji": "Tantei wa Mou, Shindeiru. Season 2"
    },
    "format": "TV",
-   "status": "RELEASING",
+   "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -6851,10 +7119,7 @@
     "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx152677-gtJbgjE94lCN.png",
     "color": null
    },
-   "nextAiringEpisode": {
-    "airingAt": 1798633800,
-    "episode": 13
-   },
+   "nextAiringEpisode": null,
    "relations": {
     "edges": [
      {
@@ -6897,6 +7162,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -6928,13 +7195,15 @@
    "meanScore": 70,
    "popularity": 28842,
    "favourites": 396,
-   "trending": 13,
+   "trending": 8,
    "title": {
     "english": "The Classroom of the Black Cat and a Witch",
     "romaji": "Kuroneko to Majo no Kyoushitsu"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 24,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -6966,13 +7235,15 @@
    "meanScore": 66,
    "popularity": 28806,
    "favourites": 365,
-   "trending": 11,
+   "trending": 14,
    "title": {
     "english": "The Cold Sato-san is Only Sweet to Me",
     "romaji": "Shiotaiou no Satou-san ga Ore ni dake Amai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -7011,13 +7282,15 @@
    "meanScore": 68,
    "popularity": 28749,
    "favourites": 400,
-   "trending": 38,
+   "trending": 29,
    "title": {
     "english": "PSYREN",
     "romaji": "PSYЯEN"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 10,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -7057,13 +7330,15 @@
    "meanScore": 63,
    "popularity": 28702,
    "favourites": 434,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": "Reincarnated as a Dragon Hatchling",
     "romaji": "Tensei Shitara Dragon no Tamago Datta: Saikyou Igai Mezasa Nee"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -7103,13 +7378,15 @@
    "meanScore": 78,
    "popularity": 28575,
    "favourites": 676,
-   "trending": 2,
+   "trending": 7,
    "title": {
     "english": "The Cat and the Dragon",
     "romaji": "Neko to Ryuu"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -7156,13 +7433,15 @@
    "meanScore": 64,
    "popularity": 28370,
    "favourites": 367,
-   "trending": 27,
+   "trending": 22,
    "title": {
     "english": "The Iceblade Sorcerer Shall Rule the World II",
     "romaji": "Hyouken no Majutsushi ga Sekai wo Suberu II"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -7209,6 +7488,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -7240,13 +7521,15 @@
    "meanScore": 69,
    "popularity": 27848,
    "favourites": 603,
-   "trending": 5,
+   "trending": 3,
    "title": {
     "english": "The Ogre's Bride",
     "romaji": "Oni no Hanayome"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -7293,6 +7576,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -7331,13 +7616,15 @@
    "meanScore": 69,
    "popularity": 27563,
    "favourites": 366,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": "The Darwin Incident",
     "romaji": "Darwin Jihen"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -7375,6 +7662,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 25,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -7423,13 +7712,15 @@
    "meanScore": 75,
    "popularity": 26590,
    "favourites": 417,
-   "trending": 22,
+   "trending": 14,
    "title": {
     "english": "Romelia War Chronicle",
     "romaji": "Romelia Senki: Maou wo Taoshita nochi mo Jinrui Yabasou dakara Guntai Soshiki Shita"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -7477,13 +7768,15 @@
    "meanScore": 73,
    "popularity": 26531,
    "favourites": 511,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": "Kaya-chan Isn't Scary",
     "romaji": "Kaya-chan wa Kowakunai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -7523,6 +7816,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -7561,13 +7856,15 @@
    "meanScore": 72,
    "popularity": 26374,
    "favourites": 431,
-   "trending": 13,
+   "trending": 10,
    "title": {
     "english": "TOUGEN ANKI: Nikko Kegon Falls Arc",
     "romaji": "Tougen Anki: Nikko・Kegon no Taki-hen"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -7615,13 +7912,15 @@
    "meanScore": 69,
    "popularity": 25882,
    "favourites": 334,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": "The Holy Grail of Eris",
     "romaji": "Eris no Seihai"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -7663,13 +7962,15 @@
    "meanScore": 70,
    "popularity": 25535,
    "favourites": 392,
-   "trending": 3,
+   "trending": 2,
    "title": {
     "english": "Heroine? Saint? No, I’m an All-Works Maid (And Proud of It)!",
     "romaji": "Heroine? Seijo? Iie, All Works Maid desu (Ko)!"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -7708,13 +8009,15 @@
    "meanScore": 64,
    "popularity": 25083,
    "favourites": 305,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": "An Adventurer’s Daily Grind at Age 29",
     "romaji": "29-sai Dokushin Chuuken Boukensha no Nichijou"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -7746,13 +8049,15 @@
    "meanScore": 79,
    "popularity": 25034,
    "favourites": 706,
-   "trending": 0,
+   "trending": 3,
    "title": {
     "english": "There's No Freaking Way I'll Be Your Lover! Unless… ~Next Shine~",
     "romaji": "Watashi ga Koibito ni Nareru Wake Nai jan, Muri Muri! (※Muri ja Nakatta!?): Next Shine!"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 5,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -7791,13 +8096,15 @@
    "meanScore": 71,
    "popularity": 25025,
    "favourites": 422,
-   "trending": 1,
+   "trending": 6,
    "title": {
     "english": "Always a Catch!",
     "romaji": "Nigashita Sakana wa Ookikatta ga Tsuriageta Sakana ga Ookisugita Ken"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -7844,6 +8151,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -7882,6 +8191,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -7929,13 +8240,15 @@
    "meanScore": 87,
    "popularity": 24957,
    "favourites": 1227,
-   "trending": 8,
+   "trending": 9,
    "title": {
     "english": "False Memory (2026)",
     "romaji": "Jiyi Guanli Ju (2026)"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 7,
+   "duration": 29,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -7969,13 +8282,15 @@
    "meanScore": 62,
    "popularity": 24621,
    "favourites": 398,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": "Rent-a-Girlfriend Season 5",
     "romaji": "Kanojo, Okarishimasu 5th Season"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -8022,13 +8337,15 @@
    "meanScore": 70,
    "popularity": 24452,
    "favourites": 348,
-   "trending": 10,
+   "trending": 7,
    "title": {
     "english": "A Tale of the Secret Saint",
     "romaji": "Tensei shita Dai Seijo wa, Seijo de Aru Koto wo Hita Kakusu"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -8076,13 +8393,15 @@
    "meanScore": 72,
    "popularity": 24237,
    "favourites": 278,
-   "trending": 1,
+   "trending": 4,
    "title": {
     "english": "The World Is Dancing",
     "romaji": "World Is Dancing"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -8112,13 +8431,15 @@
    "meanScore": 59,
    "popularity": 24024,
    "favourites": 380,
-   "trending": 2,
+   "trending": 3,
    "title": {
     "english": "KAMUI ---He's behind you",
     "romaji": "Ushiro no Shoumen Kamui-san"
    },
    "format": "TV_SHORT",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 12,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -8165,6 +8486,8 @@
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -8196,13 +8519,15 @@
    "meanScore": 63,
    "popularity": 23962,
    "favourites": 288,
-   "trending": 5,
+   "trending": 9,
    "title": {
     "english": "The Oblivious Saint Can't Contain Her Power",
     "romaji": "Mujikaku Seijo wa Kyou mo Muishiki ni Chikara wo Tare Nagasu"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -8242,13 +8567,15 @@
    "meanScore": 71,
    "popularity": 23605,
    "favourites": 487,
-   "trending": 3,
+   "trending": 4,
    "title": {
     "english": "My Ribdiculous Reincarnation",
     "romaji": "Megami \"Isekai Tensei Nani ni Naritai Desu ka\" Ore \"Yuusha no Rokkotsu de\""
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -8279,13 +8606,15 @@
    "meanScore": 83,
    "popularity": 23364,
    "favourites": 396,
-   "trending": 3,
+   "trending": 0,
    "title": {
     "english": "Golden Kamuy Final Season",
     "romaji": "Golden Kamuy: Saishuushou"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -8341,13 +8670,15 @@
    "meanScore": 66,
    "popularity": 23204,
    "favourites": 264,
-   "trending": 1,
+   "trending": 3,
    "title": {
     "english": "Rooster Fighter",
     "romaji": "Niwatori Fighter"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 23,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -8380,13 +8711,15 @@
    "meanScore": 69,
    "popularity": 22973,
    "favourites": 260,
-   "trending": 11,
+   "trending": 7,
    "title": {
     "english": "FX Fighter Kurumi-chan",
     "romaji": "FX Senshi Kurumi-chan"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -8425,13 +8758,15 @@
    "meanScore": 69,
    "popularity": 22507,
    "favourites": 314,
-   "trending": 18,
+   "trending": 15,
    "title": {
     "english": "The Vermilion Mask",
     "romaji": "Shuiro no Kamen"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -8471,13 +8806,15 @@
    "meanScore": 86,
    "popularity": 22312,
    "favourites": 638,
-   "trending": 2,
+   "trending": 8,
    "title": {
     "english": "Link Click Season 3",
     "romaji": "Shiguang Dailiren III Part One"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 21,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -8518,13 +8855,15 @@
    "meanScore": 76,
    "popularity": 22152,
    "favourites": 259,
-   "trending": 16,
+   "trending": 14,
    "title": {
     "english": "GROTESQQQUE",
     "romaji": "GROTESQQQUE"
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 3,
+   "duration": 35,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -8575,13 +8914,15 @@
    "meanScore": 67,
    "popularity": 21561,
    "favourites": 291,
-   "trending": 0,
+   "trending": 7,
    "title": {
     "english": "MAO",
     "romaji": "MAO"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 26,
+   "duration": 25,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -8621,6 +8962,8 @@
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -8661,13 +9004,15 @@
    "meanScore": 79,
    "popularity": 21302,
    "favourites": 353,
-   "trending": 11,
+   "trending": 13,
    "title": {
     "english": "Ranma1/2 (2024) Season 3",
     "romaji": "Ranma 1/2 (2024) 3rd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -8715,13 +9060,15 @@
    "meanScore": 71,
    "popularity": 21158,
    "favourites": 256,
-   "trending": 12,
+   "trending": 5,
    "title": {
     "english": "A Certain Dark Item",
     "romaji": "Toaru Anbu no ITEM"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 11,
+   "duration": 23,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -8768,13 +9115,15 @@
    "meanScore": 66,
    "popularity": 21078,
    "favourites": 217,
-   "trending": 3,
+   "trending": 1,
    "title": {
     "english": "Scum of the Brave",
     "romaji": "Yuusha no Kuzu"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 24,
+   "duration": 23,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -8824,13 +9173,15 @@
    "meanScore": 84,
    "popularity": 21017,
    "favourites": 500,
-   "trending": 3,
+   "trending": 2,
    "title": {
     "english": "Medalist Season 2",
     "romaji": "Medalist 2nd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 9,
+   "duration": 23,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -8878,13 +9229,15 @@
    "meanScore": 69,
    "popularity": 21015,
    "favourites": 374,
-   "trending": 3,
+   "trending": 1,
    "title": {
     "english": "Hana-Kimi",
     "romaji": "Hanazakari no Kimitachi e"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -8933,13 +9286,15 @@
    "meanScore": 71,
    "popularity": 20870,
    "favourites": 401,
-   "trending": 4,
+   "trending": 1,
    "title": {
     "english": "Kusunoki's Garden of Gods",
     "romaji": "Kami no Niwatsuki Kusunoki-tei"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -8979,13 +9334,15 @@
    "meanScore": 76,
    "popularity": 20653,
    "favourites": 308,
-   "trending": 2,
+   "trending": 1,
    "title": {
     "english": "My Hero Academia: I am a hero too",
     "romaji": "Boku no Hero Academia: I am a hero too"
    },
    "format": "SPECIAL",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 6,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -9033,13 +9390,15 @@
    "meanScore": 81,
    "popularity": 20089,
    "favourites": 570,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": "Release that Witch",
     "romaji": "Fangkai Nage Nüwu"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 8,
+   "duration": 22,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -9072,13 +9431,15 @@
    "meanScore": 78,
    "popularity": 19955,
    "favourites": 328,
-   "trending": 9,
+   "trending": 8,
    "title": {
     "english": "Chitose Is in the Ramune Bottle 2nd Cour",
     "romaji": "Chitose-kun wa Ramune Bin no Naka Part 2"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 11,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -9132,6 +9493,8 @@
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 103,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -9188,13 +9551,15 @@
    "meanScore": 60,
    "popularity": 19410,
    "favourites": 197,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": "Killed again, Mr. Detective.",
     "romaji": "Mata Korosarete Shimatta no desu ne, Tantei-sama"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -9234,13 +9599,15 @@
    "meanScore": 69,
    "popularity": 19034,
    "favourites": 282,
-   "trending": 2,
+   "trending": 4,
    "title": {
     "english": "Even a Replica Can Fall in Love",
     "romaji": "Replica Datte, Koi wo Suru."
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -9287,6 +9654,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -9316,13 +9685,15 @@
    "meanScore": 64,
    "popularity": 18766,
    "favourites": 216,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": "A Misanthrope Teaches a Class for Demi-Humans",
     "romaji": "Jingai Kyoushitsu no Ningengirai Kyoushi"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -9364,13 +9735,15 @@
    "meanScore": 72,
    "popularity": 18735,
    "favourites": 269,
-   "trending": 11,
+   "trending": 5,
    "title": {
     "english": "Sasaki and Peeps Season 2",
     "romaji": "Sasaki to Pii-chan Season 2"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -9418,13 +9791,15 @@
    "meanScore": 66,
    "popularity": 18480,
    "favourites": 223,
-   "trending": 2,
+   "trending": 0,
    "title": {
     "english": "Champignon Witch",
     "romaji": "Champignon no Majo"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -9456,13 +9831,15 @@
    "meanScore": 74,
    "popularity": 18273,
    "favourites": 328,
-   "trending": 1,
+   "trending": 2,
    "title": {
     "english": "Victoria of Many Faces",
     "romaji": "Tefuda ga Oome no Victoria"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 9,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -9511,13 +9888,15 @@
    "meanScore": 67,
    "popularity": 18131,
    "favourites": 128,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": "ALL YOU NEED IS KILL",
     "romaji": "ALL YOU NEED IS KILL"
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 82,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -9558,13 +9937,15 @@
    "meanScore": 64,
    "popularity": 18070,
    "favourites": 213,
-   "trending": 0,
+   "trending": 3,
    "title": {
     "english": "The Forsaken Saintess and Her Foodie Roadtrip in Another World",
     "romaji": "Suterare Seijo no Isekai Gohantabi: Kakure Skill de Camping Car wo Shoukan Shimashita"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -9605,13 +9986,15 @@
    "meanScore": 68,
    "popularity": 18013,
    "favourites": 243,
-   "trending": 16,
+   "trending": 11,
    "title": {
     "english": "Even Though I'm a Super Timid Noble Girl, I Accepted the Bet From My Cunning Fiancé",
     "romaji": "Yowaki MAX Reijou Nano ni, Ratsuwan Konyakusha-sama no Kake ni Notte Shimatta"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
@@ -9651,13 +10034,15 @@
    "meanScore": 75,
    "popularity": 17988,
    "favourites": 251,
-   "trending": 1,
+   "trending": 0,
    "title": {
     "english": "BAKI-DOU: The Invincible Samurai",
     "romaji": "BAKI-DOU"
    },
    "format": "ONA",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "WINTER",
    "seasonYear": 2026,
    "genres": [
@@ -9719,6 +10104,8 @@
    },
    "format": "MOVIE",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 109,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -9765,6 +10152,8 @@
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 13,
+   "duration": 24,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -9803,6 +10192,8 @@
    },
    "format": "SPECIAL",
    "status": "FINISHED",
+   "episodes": 1,
+   "duration": 23,
    "season": "SUMMER",
    "seasonYear": 2026,
    "genres": [
@@ -9843,13 +10234,15 @@
    "meanScore": 67,
    "popularity": 17659,
    "favourites": 222,
-   "trending": 0,
+   "trending": 1,
    "title": {
     "english": "Reborn as a Vending Machine, I Now Wander the Dungeon Season 3",
     "romaji": "Jidou Hanbaiki ni Umarekawatta Ore wa Meikyuu wo Samayou 3rd Season"
    },
    "format": "TV",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 24,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -9890,13 +10283,15 @@
    "meanScore": 47,
    "popularity": 17300,
    "favourites": 190,
-   "trending": 0,
+   "trending": 2,
    "title": {
     "english": "Marika's Love Meter Malfunction",
     "romaji": "Marika-chan no Koukando wa Bukkowareteiru"
    },
    "format": "TV_SHORT",
    "status": "FINISHED",
+   "episodes": 8,
+   "duration": 6,
    "season": "SPRING",
    "seasonYear": 2026,
    "genres": [
@@ -9930,13 +10325,15 @@
    "meanScore": 47,
    "popularity": 17208,
    "favourites": 254,
-   "trending": 5,
+   "trending": 7,
    "title": {
     "english": "My Girlfriend's Friend",
     "romaji": "Kanojo no Tomodachi"
    },
    "format": "TV_SHORT",
    "status": "FINISHED",
+   "episodes": 12,
+   "duration": 12,
    "season": "FALL",
    "seasonYear": 2026,
    "genres": [
