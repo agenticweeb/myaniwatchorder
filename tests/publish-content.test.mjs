@@ -192,3 +192,17 @@ test("critic 8.2: duel is photo-finish rivalry", () => {
   const post = buildPost("character-duel", ctx, new Date("2026-12-30T12:00:00Z"), 0);
   assert.ok(post.summary.includes("separated by only 10 favourites"), post.summary);
 });
+
+test("versus cards carry covers both sides + top titles", () => {
+  const visual = { ...ctx, items: [item(1, 90, 200000), item(6, 88, 150000, ["Mecha"])],
+    characters: [{ id: 1, name: "A", favourites: 100, mediaTitle: "Show A", image: "https://s4.anilist.co/a.png" },
+      { id: 2, name: "B", favourites: 90, mediaTitle: "Show B", image: "https://s4.anilist.co/b.png" }],
+    studios: [{ id: 1, name: "S1", favourites: 100, avgScore: 82, topTitle: "T1", topCover: "https://s4.anilist.co/t1.jpg" },
+      { id: 2, name: "S2", favourites: 90, avgScore: 80, topTitle: "T2", topCover: "https://s4.anilist.co/t2.jpg" }] };
+  for (const type of ["character-duel", "studio-wars", "episode-war"]) {
+    const post = buildPost(type, visual, new Date("2026-12-30T12:00:00Z"), 0);
+    assert.ok(post.image.includes("ca=") && post.image.includes("cb="), `${type} covers both sides: ${post.image}`);
+  }
+  const studio = buildPost("studio-wars", visual, new Date("2026-12-30T12:00:00Z"), 0);
+  assert.ok(decodeURIComponent(studio.image).includes("ta=Top: T1"), "studio top title on card");
+});
