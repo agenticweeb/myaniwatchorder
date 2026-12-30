@@ -5,12 +5,12 @@ export default function AccountLoading() {
       aria-busy="true"
       aria-label="Loading your anime journey"
     >
-      <div className="w-12 h-12 rounded-2xl skeleton" />
+      <div className="w-12 h-12 rounded-lg skeleton" />
       <div className="space-y-3 w-full max-w-md">
         <div className="h-8 skeleton w-3/4 mx-auto" />
         <div className="h-4 skeleton w-full" />
         <div className="h-4 skeleton w-5/6 mx-auto" />
-        <div className="h-14 skeleton w-full mt-6 rounded-xl" />
+        <div className="h-14 skeleton w-full mt-6 rounded-lg" />
       </div>
     </main>
   );

@@ -44,7 +44,7 @@ const faqStructuredData = {
 export default function AboutPage() {
   return (
     <main className="min-h-dvh relative flex flex-col text-chrono-text">
-      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
+      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 border-b border-chrono-border/20">
         <div className="max-w-3xl mx-auto w-full px-4 py-3">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />

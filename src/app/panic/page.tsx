@@ -44,7 +44,7 @@ export default function PanicPage() {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <p className="text-xs font-black uppercase tracking-[0.25em] text-red-400">Sequel Panic Room</p>
-      <h1 className="page-title mt-1 font-black text-white">A sequel got announced. Now what?</h1>
+      <h1 className="page-title mt-1 text-white">A sequel got announced. Now what?</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
         Only renewal stories matched to a guide we own enter this room. Countdowns appear only when coverage
         states a premiere date — otherwise TBA, honestly. Tiers use our catch-up math at 24 minutes per episode,
@@ -52,24 +52,24 @@ export default function PanicPage() {
         {generatedAt ? ` News feed updated ${generatedAt.slice(0, 10)}.` : ""}
       </p>
       {entries.length === 0 ? (
-        <section className="mt-8 rounded-3xl border border-emerald-400/30 bg-emerald-400/5 p-6">
-          <h2 className="text-2xl font-black text-white">Panic level: calm. No matched renewals right now.</h2>
+        <section className="mt-8 rounded-lg border border-emerald-400/30 bg-emerald-400/5 p-6">
+          <h2 className="text-2xl text-white">Panic level: calm. No matched renewals right now.</h2>
           <p className="mt-2 text-sm leading-6 text-zinc-400">
             The current news feed carries no renewal story matched to one of our franchise guides, so there is
             no deadline to panic about — and we will not manufacture one. When a matched renewal lands, this room
             fills itself from the hourly news feed.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link href="/news" className="inline-flex min-h-[44px] items-center rounded-full bg-amber-400 px-4 text-sm font-black text-black">Read the news wire →</Link>
-            <Link href="/passport" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200">Check your passport stamps</Link>
+            <Link href="/news" className="inline-flex min-h-[44px] items-center rounded-md bg-red-400 px-4 text-sm font-black text-black">Read the news wire →</Link>
+            <Link href="/passport" className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200">Check your passport stamps</Link>
           </div>
         </section>
       ) : (
         <div className="mt-8 space-y-6">
           {entries.map((e) => (
-            <article key={e.slug} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
+            <article key={e.slug} className="rounded-lg border border-white/10 bg-white/[0.03] p-5 sm:p-7">
               {panicLevelLabel(e.level) && <p className="text-xs font-black uppercase tracking-[0.2em] text-red-300">Panic level: {panicLevelLabel(e.level)}</p>}
-              <h2 className="mt-1 text-2xl font-black text-white">{e.title}</h2>
+              <h2 className="mt-1 text-2xl text-white">{e.title}</h2>
               <a href={e.url} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm font-bold text-zinc-100 hover:text-zinc-200">{e.headline}</a>
               <p className="mt-1 text-xs text-zinc-500">{e.source} · {e.publishedAt.slice(0, 10)}</p>
               <p className="mt-3 text-sm text-zinc-300">
@@ -83,7 +83,7 @@ export default function PanicPage() {
                   <p className="mt-2 text-sm text-zinc-400">Catch-up load: {e.totalEpisodes} episodes in our guide data{e.fillerEpisodes > 0 ? `, ${e.fillerEpisodes} skippable filler` : ""} ≈ {e.hours}h after filler skip.</p>
                   <div className="mt-4 grid gap-3 sm:grid-cols-3">
                     {e.tiers.map((t) => (
-                      <div key={t.id} className="rounded-2xl border border-white/10 p-4">
+                      <div key={t.id} className="rounded-lg border border-white/10 p-4">
                         <p className="font-black text-white">{t.label}</p>
                         <p className="mt-1 text-2xl font-black text-zinc-100">{t.epsPerDay}<span className="text-sm text-zinc-400"> eps/day</span></p>
                         <p className="text-sm text-zinc-400">{t.daysNeeded} days to finish. {t.note}</p>
@@ -95,10 +95,10 @@ export default function PanicPage() {
                 <p className="mt-2 text-sm text-zinc-400">Episode total is not in our curated data for this franchise, so tier math is withheld rather than guessed. The guide still has the route.</p>
               )}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={panicCardPath(e.slug, e.level)} alt={`${e.title} panic card`} className="mt-5 w-full rounded-2xl border border-white/10" loading="lazy" />
+              <img src={panicCardPath(e.slug, e.level)} alt={`${e.title} panic card`} className="mt-5 w-full rounded-lg border border-white/10" loading="lazy" />
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <Link href={`/watch-order/${e.slug}`} className="inline-flex min-h-[44px] items-center rounded-full bg-amber-400 px-4 text-sm font-black text-black">Start the catch-up →</Link>
-                <a href={panicCardPath(e.slug, e.level)} download={`${e.slug}-panic.png`} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200">Download PNG</a>
+                <Link href={`/watch-order/${e.slug}`} className="inline-flex min-h-[44px] items-center rounded-md bg-red-400 px-4 text-sm font-black text-black">Start the catch-up →</Link>
+                <a href={panicCardPath(e.slug, e.level)} download={`${e.slug}-panic.png`} className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200">Download PNG</a>
                 <ShareBar title={`${e.title} sequel panic${panicLevelLabel(e.level) ? ` level: ${panicLevelLabel(e.level)}` : " — level unrated, episode total unknown"}`} url={`https://aniwatchorder.cc${panicSharePath(e.slug, e.level)}`} />
               </div>
             </article>
@@ -107,7 +107,7 @@ export default function PanicPage() {
       )}
       <nav aria-label="More" className="mt-10 flex flex-wrap gap-2">
         {[["/news", "News wire"], ["/court", "⚖️ Order Court"], ["/passport", "🛂 Anime Passport"]].map(([href, label]) => (
-          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">{label}</Link>
+          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">{label}</Link>
         ))}
       </nav>
     </main>

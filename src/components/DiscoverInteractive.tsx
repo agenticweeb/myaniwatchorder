@@ -84,17 +84,18 @@ export function DiscoverLane({ heading, blurb, href, entries, variant = "large",
   }
 
   return (
-    <section className={variant === "compact" ? "mt-9" : "mt-14"}>
+    <section className={`${variant === "compact" ? "mt-9" : "mt-14"} border-l-8 pl-4 sm:pl-5 ${accent?.border ?? "border-white/20"}`}>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className={`${variant === "compact" ? "text-xl font-black" : "section-title"} ${accent?.heading ?? "text-white"}`}>{heading}</h2>
+          <span aria-hidden className={`mono-stamp ${accent?.chip ?? "border-white bg-white text-black"}`}>LANE</span>
+          <h2 className={`mt-2 ${variant === "compact" ? "section-title text-[1.65rem]" : "section-title"} ${accent?.heading ?? "text-white"}`}>{heading}</h2>
           <p className="mt-1 text-sm text-zinc-400">{blurb}</p>
           <p aria-live="polite" className="mt-1 text-xs font-bold text-zinc-400">{shuffleRoast(shuffles)}</p>
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={shuffle}
             className="min-h-[44px] rounded-full border border-white/20 px-4 text-sm font-black text-zinc-200 hover:bg-white/5">
-            🔀 Shuffle lane{shuffles > 0 ? ` (${shuffles})` : ""}
+            Shuffle lane{shuffles > 0 ? ` (${shuffles})` : ""}
           </button>
           {href ? <Link href={href} className="inline-flex min-h-[44px] items-center px-2 text-sm font-bold text-white underline underline-offset-4">More →</Link> : null}
         </div>
@@ -126,13 +127,13 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
 
   if (!pick) {
     return (
-      <section aria-label="Mood Roulette" className="mt-10 overflow-hidden rounded-3xl border border-rose-400/40 bg-white/[0.03] p-6 shadow-2xl shadow-black/40 sm:p-8">
-        <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">🎲 Mood Roulette</p>
-        <h2 className="mt-2 text-3xl font-black leading-tight text-white sm:text-4xl">One pull. One show. No scrolling.</h2>
+      <section aria-label="Mood Roulette" className="mt-10 overflow-hidden rounded-lg border border-rose-400/40 bg-white/[0.03] p-6 shadow-[6px_6px_0_#000] sm:p-8">
+        <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">Mood Roulette</p>
+        <h2 className="mt-2 text-3xl leading-tight text-white sm:text-4xl">One pull. One show. No scrolling.</h2>
         <p className="mt-1 text-sm text-zinc-300">The machine is loaded with tonight&apos;s pool. Your pick is in there — pull to reveal it.</p>
         <button type="button" onClick={pull}
-          className="mt-4 min-h-[44px] rounded-full bg-amber-400 px-5 text-sm font-black text-black hover:bg-amber-300">
-          🎲 Pull my pick
+          className="mt-4 min-h-[44px] rounded-full bg-red-400 px-5 text-sm font-black text-black hover:bg-red-300">
+          Pull my pick
         </button>
       </section>
     );
@@ -141,7 +142,7 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
   const onList = watchlistKeys.has(pick.guideSlug ?? pick.slug) || watchlistKeys.has(String(pick.anilistId));
   const href = pick.guideSlug ? `/watch-order/${pick.guideSlug}` : `https://anilist.co/anime/${pick.anilistId}`;
   return (
-    <section aria-label="Mood Roulette" className="mt-10 overflow-hidden rounded-3xl border border-rose-400/40 bg-white/[0.03] shadow-2xl shadow-black/40">
+    <section aria-label="Mood Roulette" className="mt-10 overflow-hidden rounded-lg border border-rose-400/40 bg-white/[0.03] shadow-[6px_6px_0_#000]">
       <div className="grid sm:grid-cols-[240px_1fr]">
         {pick.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -150,8 +151,8 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
           <div aria-hidden className="flex min-h-40 items-center justify-center bg-[#141318] text-5xl font-black text-zinc-500">{pick.title.slice(0, 1)}</div>
         )}
         <div className="p-6 sm:p-8">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">🎲 Mood Roulette</p>
-          <h2 className="mt-2 text-3xl font-black leading-tight text-white sm:text-4xl">{pick.title}</h2>
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">Mood Roulette</p>
+          <h2 className="mt-2 text-3xl leading-tight text-white sm:text-4xl">{pick.title}</h2>
           <p className="mt-1 text-sm font-bold text-zinc-300">
             {pick.score ?? "—"}% · {pick.genres.slice(0, 3).join(" / ")}
             {onList ? " · ✓ already on your list" : ""}
@@ -159,11 +160,11 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
           {rerolls > 0 ? <p aria-live="polite" className="mt-2 text-sm text-zinc-300">{rerollRoast(rerolls)}</p> : null}
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <button type="button" onClick={pull}
-              className="min-h-[44px] rounded-full bg-amber-400 px-5 text-sm font-black text-black hover:bg-amber-300">
-              🎲 {rerolls === 0 ? "Reroll" : `Reroll (${rerolls})`}
+              className="min-h-[44px] rounded-full bg-red-400 px-5 text-sm font-black text-black hover:bg-red-300">
+              {rerolls === 0 ? "Reroll" : `Reroll (${rerolls})`}
             </button>
             <a href={href} {...(!pick.guideSlug ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 text-sm font-black text-white hover:border-white/50">
+              className="inline-flex min-h-[44px] items-center rounded-md border border-white/25 px-5 text-sm font-black text-white hover:border-white/50">
               {pick.guideSlug ? "Watch order →" : "AniList ↗"}
             </a>
             <WatchlistButton slug={pick.guideSlug ?? pick.slug} anilistId={pick.anilistId} title={pick.title} coverImage={pick.coverImage ?? undefined} />
@@ -188,11 +189,11 @@ export function MoodTabs({ lanes }: { lanes: { label: string; emoji: string; blu
         {lanes.map((m, i) => (
           <button key={m.label} role="tab" aria-selected={i === active} type="button" onClick={() => setActive(i)}
             className={`min-h-[44px] shrink-0 rounded-full border px-4 text-sm font-bold ${i === active ? (m.accent?.chip ?? "border-white bg-white text-black") : "border-white/15 text-zinc-200 hover:border-white/40"}`}>
-            {m.emoji} {m.label}
+            <span aria-hidden className="mono-stamp mr-2">{String(i + 1).padStart(2, "0")}</span>{m.label}
           </button>
         ))}
       </div>
-      <DiscoverLane key={lane.label} heading={`${lane.emoji} ${lane.label}`} blurb={lane.blurb} entries={lane.entries} accent={lane.accent} />
+      <DiscoverLane key={lane.label} heading={lane.label} blurb={lane.blurb} entries={lane.entries} accent={lane.accent} />
     </section>
   );
 }

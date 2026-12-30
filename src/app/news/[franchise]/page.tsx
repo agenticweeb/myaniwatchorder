@@ -41,16 +41,16 @@ export default async function FranchiseNewsPage({ params }: { params: Promise<{ 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Franchise news</p>
-      <h1 className="page-title mt-1 font-black text-white">{franchise.name} news</h1>
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-red-400">Franchise news</p>
+      <h1 className="page-title mt-1 text-white">{franchise.name} news</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
         {items.length} matched stor{items.length === 1 ? "y" : "ies"} from the hourly wire. Headlines link to the
         source; the catch-up route is ours.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <Link href={`/watch-order/${slug}`} className="inline-flex min-h-[44px] items-center rounded-full bg-amber-400 px-4 text-sm font-black text-black">Catch up: {franchise.name} watch order →</Link>
-        <Link href="/panic" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200">🚨 Panic Room</Link>
-        <Link href="/news" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200">All anime news</Link>
+        <Link href={`/watch-order/${slug}`} className="inline-flex min-h-[44px] items-center rounded-md bg-red-400 px-4 text-sm font-black text-black">Catch up: {franchise.name} watch order →</Link>
+        <Link href="/panic" className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200">🚨 Panic Room</Link>
+        <Link href="/news" className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200">All anime news</Link>
       </div>
       <div className="mt-8 space-y-4">
         {items.map((item) => (
@@ -71,10 +71,10 @@ export default async function FranchiseNewsPage({ params }: { params: Promise<{ 
       </div>
       {others.length > 0 && (
         <nav aria-label="Other franchise news" className="mt-10">
-          <h2 className="font-black text-white">More franchise news</h2>
+          <h2 className="text-white">More franchise news</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {others.map((f) => (
-              <Link key={f.slug} href={`/news/${f.slug}`} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">
+              <Link key={f.slug} href={`/news/${f.slug}`} className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">
                 {getFranchiseBySlug(f.slug)?.name} ({f.count})
               </Link>
             ))}

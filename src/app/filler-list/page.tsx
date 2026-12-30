@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 export default function FillerListDirectoryPage() {
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
+      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
@@ -64,7 +64,7 @@ export default function FillerListDirectoryPage() {
           </p>
         </header>
 
-        <Link href="/charts/filler-hall-of-shame" className="block rounded-2xl border border-red-400/40 bg-red-400/10 px-5 py-4 hover:border-red-400/70 transition-colors">
+        <Link href="/charts/filler-hall-of-shame" className="block rounded-lg border border-red-400/40 bg-red-400/10 px-5 py-4 hover:border-red-400/70 transition-colors">
           <span className="font-black text-white">🏆 Filler Hall of Shame →</span>
           <span className="mt-1 block text-sm text-zinc-300">Which anime wastes the most of your life? Filler % ranked, hours saved counted.</span>
         </Link>
@@ -80,7 +80,7 @@ export default function FillerListDirectoryPage() {
               <Link
                 key={item.slug}
                 href={`/filler-list/${item.slug}`}
-                className="glass-card p-5 border border-chrono-border/30 hover:border-chrono-primary/50 transition-all group flex flex-col justify-between gap-4"
+                className="ticket-card p-5 border border-chrono-border/30 hover:border-chrono-primary/50 transition-all group flex flex-col justify-between gap-4"
               >
                 <div>
                   <span className="text-xs font-black uppercase tracking-wider text-chrono-primary">

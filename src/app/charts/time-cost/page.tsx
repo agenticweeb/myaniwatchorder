@@ -38,7 +38,7 @@ export default function TimeCostPage() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <ChartTabs current={"/charts/time-cost"} />
 
-      <h1 className="page-title mt-8 font-black text-white">⏱️ What will it cost your life?</h1>
+      <h1 className="page-title mt-8 text-white">⏱️ What will it cost your life?</h1>
       <p className="mt-3 text-zinc-300">
         Episode counts lie. Hours do not. This is the shortest honest path to
         &ldquo;caught up&rdquo; for every franchise we map — skippable filler
@@ -62,7 +62,7 @@ export default function TimeCostPage() {
       <ol className="mt-10 divide-y divide-white/[0.06]">
         {rows.map((row, idx) => (
           <li key={row.rootAnilistId} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-4">
-            <span className="w-8 text-lg font-black text-amber-400">{idx + 1}</span>
+            <span className="w-8 text-lg font-black text-red-400">{idx + 1}</span>
             {row.coverImage ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={row.coverImage} alt={`${row.franchiseName} cover`} loading="lazy"
@@ -96,12 +96,12 @@ export default function TimeCostPage() {
                   : ` · no filler flagged in our map (unverified)`}
               </span>
               <span className="mt-2 block h-2 w-full max-w-md overflow-hidden rounded-full bg-white/10" role="img" aria-label={`${row.shortestHours} hours shortest path`}>
-                <span className="block h-full rounded-full bg-amber-400"
+                <span className="block h-full rounded-full bg-red-400"
                       style={{ width: `${Math.min(100, (row.shortestHours / Math.max(...rows.map((r) => r.shortestHours))) * 100)}%` }} />
               </span>
             </span>
             <span className="text-right">
-              <span className="block text-2xl font-black text-amber-400">{row.shortestHours.toLocaleString()}h</span>
+              <span className="block text-2xl font-black text-red-400">{row.shortestHours.toLocaleString()}h</span>
               <span className="block text-xs text-zinc-500">shortest path</span>
             </span>
           </li>
@@ -111,7 +111,7 @@ export default function TimeCostPage() {
 
       {unverifiedZero.length > 0 && (
         <section aria-label="Zero filler flagged, not yet verified" className="mt-12">
-          <h2 className="text-2xl font-black text-white">Zero filler flagged — not verified yet</h2>
+          <h2 className="text-2xl text-white">Zero filler flagged — not verified yet</h2>
           <p className="mt-1 text-sm text-zinc-400">
             Our maps flag no filler here, but nobody has source-checked that claim,
             so these sit unranked instead of posing as a clean shortest path.

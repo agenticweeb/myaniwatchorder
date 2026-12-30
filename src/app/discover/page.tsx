@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAiringRail, getYearChart, type ChartEntry } from "@/lib/charts/year-chart";
-import { chartYears, currentSeasonInfo, primaryChartYear } from "@/lib/dynamic-date";
+import { chartYears, currentSeasonInfo, issueNumber, primaryChartYear } from "@/lib/dynamic-date";
 import { dailyLaneOrder, weekdayLane } from "@/lib/discover-rotation";
 import { dateKey, seededShuffle } from "@/lib/roulette";
 import { DiscoverLane, MoodRoulette, MoodTabs, type DiscoverEntry } from "@/components/DiscoverInteractive";
 import { ShareBar } from "@/components/ShareBar";
+import { FeatureRail } from "@/components/FeatureRail";
 import { VibeHero } from "@/components/VibeHero";
 import { deriveLibraryShelves, LANE_ACCENTS } from "@/lib/discover-hub";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
@@ -93,26 +94,29 @@ export default async function DiscoverPage() {
       guideSlug: guide?.slug ?? null, note: `Ep ${a.episode} in ${a.countdown}` };
   });
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">Discover · one door, every lane reshuffles daily</p>
-      <h1 className="page-title mt-2 font-black tracking-tight text-[#f4efe6] sm:">Your next obsession starts here</h1>
-      <p className="mt-2 max-w-2xl text-sm text-zinc-400">
+    <main className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-12">
+      <p className="issue-header text-[#e63b2e]">Issue #{issueNumber()} — Discover · one door, every lane reshuffles daily</p>
+      <h1 className="page-title mt-2 tracking-tight text-[#f2ead9] sm:">Your next obsession starts here</h1>
+      <p className="mt-1.5 line-clamp-2 max-w-2xl text-sm text-zinc-400 sm:line-clamp-none">
         Vibe search, mood lanes, library shelves, zero-homework starts and a
         roulette for the indecisive — one page, no duplicate doors, nothing static.
       </p>
       <VibeHero />
-      <nav aria-label="Discover sections" className="relative z-40 mt-6 flex sm:sticky sm:top-[72px] h-[52px] flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap border-y border-white/10 bg-transparent px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {[["Roulette", "#roulette"], ["Airing now", "#airing"], ["Mood lanes", "#mood"], ["Start cold", "#start-cold"], ["The shelves", "#library"]].map(([label, href]) => (
-          <a key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">{label}</a>
+      <div className="mt-5 sm:mt-8"><FeatureRail /></div>
+      <div className="relative mt-6">
+      <nav aria-label="Discover sections" className="relative z-40 flex sm:sticky sm:top-[72px] h-[52px] flex-nowrap items-center gap-2 overflow-x-auto whitespace-nowrap border-y border-white/10 bg-transparent px-1 pr-16 [mask-image:linear-gradient(to_right,black_86%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:pr-1 sm:[mask-image:none]">
+        {[["Roulette", "#roulette", "#f472b6"], ["Airing now", "#airing", "#a3e635"], ["Mood lanes", "#mood", "#38bdf8"], ["Start cold", "#start-cold", "#22d3ee"], ["The shelves", "#library", "#a3e635"]].map(([label, href, color]) => (
+          <a key={href} href={href} style={{ borderColor: color, color }} className="inline-flex min-h-[44px] items-center rounded-md border-2 px-4 font-mono text-xs font-bold uppercase tracking-wide">{label}</a>
         ))}
-        <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-black to-transparent sm:hidden" />
       </nav>
+      <span aria-hidden className="pointer-events-none absolute right-1 top-1/2 z-50 -translate-y-1/2 rounded-md border-2 border-[#f2ead9]/60 bg-[#0e0e10] px-2 py-1 font-mono text-xs font-bold uppercase tracking-wide text-[#f2ead9] sm:hidden">Scroll →</span>
+      </div>
       <div id="roulette" className="scroll-mt-20 sm:scroll-mt-[124px]"><MoodRoulette pool={roulettePool} /></div>
       <div id="airing" className="scroll-mt-20 sm:scroll-mt-[124px]">
       {airingEntries.length > 0 ? (
-        <DiscoverLane heading="📺 Airing now — dropping next" blurb="Soonest next episodes from the daily snapshot. Countdowns on every card." entries={airingEntries} accent={LANE_ACCENTS.airing} />
+        <DiscoverLane heading="Airing now — dropping next" blurb="Soonest next episodes from the daily snapshot. Countdowns on every card." entries={airingEntries} accent={LANE_ACCENTS.airing} />
       ) : (
-        <section className="mt-14"><h2 className={`section-title ${LANE_ACCENTS.airing.heading}`}>📺 Airing now</h2>
+        <section className="mt-14"><h2 className={`section-title ${LANE_ACCENTS.airing.heading}`}>Airing now</h2>
         <p className="mt-1 text-sm text-zinc-400">Collecting airing times from the daily snapshot — check the homepage <Link href="/" className="font-bold text-white underline underline-offset-4">Dropping next rail</Link> meanwhile.</p></section>
       )}
       </div>
@@ -127,12 +131,12 @@ export default async function DiscoverPage() {
         entries={startColdEntries} accent={LANE_ACCENTS["start-cold"]} /></div>
       <MoodTabs lanes={moodLanes} />
       </div>
-      <section id="library" className="scroll-mt-20 sm:scroll-mt-[124px]">
-        <h2 className="mt-14 text-2xl font-black text-white">The shelves</h2>
+      <section id="library" className="paper-band mt-14 scroll-mt-20 px-4 py-10 sm:scroll-mt-[124px] sm:px-6">
+        <h2 className="section-title">The shelves</h2>
         <p className="mt-1 text-sm text-zinc-400">The original Discovery Library, restored in full — airing, trending, hidden gems, gateway, movie night and archive classics, re-dealt daily.</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href="/?tab=discover" className="inline-flex min-h-[48px] items-center rounded-full bg-white px-5 text-sm font-black text-black hover:bg-zinc-200">Deep filters + full library →</Link>
-          <Link href="/watchlist" className="inline-flex min-h-[48px] items-center rounded-full border border-white/25 px-5 text-sm font-black text-white hover:border-white/60">Your list shapes these shelves →</Link>
+          <Link href="/?tab=discover" className="btn-signal">Deep filters + full library →</Link>
+          <Link href="/watchlist" className="btn-outline">Your list shapes these shelves →</Link>
         </div>
         <p className="mt-2 text-xs text-zinc-500">Personalized picks: titles on your watchlist get badged and sink in shuffles. No account needed — your list lives on this device / your account.</p>
         {libraryShelves.map((shelf) => (

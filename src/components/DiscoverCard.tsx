@@ -64,7 +64,7 @@ export function DiscoverCard({ card, onSelect }: DiscoverCardProps) {
       aria-label={`Select ${card.title}`}
     >
       <div
-        className="relative aspect-[2/3] overflow-hidden rounded-xl bg-chrono-surface shadow-lg
+        className="relative aspect-[2/3] overflow-hidden rounded-lg bg-chrono-surface shadow-lg
                    border border-chrono-border/10 transition-all duration-300
                    group-hover:border-chrono-primary/40 group-hover:shadow-xl"
         style={card.coverColor ? { backgroundColor: card.coverColor } : undefined}

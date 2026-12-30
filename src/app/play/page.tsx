@@ -27,8 +27,8 @@ export default function PlayPage() {
   const pool = roulettePool();
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Play</p>
-      <h1 className="page-title mt-1 font-black text-white">Guess the filler. Spin the curse.</h1>
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-red-400">Play</p>
+      <h1 className="page-title mt-1 text-white">Guess the filler. Spin the curse.</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
         Two daily games built on our real arc maps — the same numbers behind the{" "}
         <Link href="/charts/filler-hall-of-shame" className="font-bold text-zinc-100 hover:text-zinc-200">
@@ -43,7 +43,7 @@ export default function PlayPage() {
         src="/api/chart-card?view=filler-shame"
         alt="Filler Hall of Shame chart card — franchises ranked by filler percentage"
         loading="lazy"
-        className="mt-6 w-full rounded-2xl border border-white/10"
+        className="mt-6 w-full rounded-lg border border-white/10"
       />
       <div className="mt-8">
         <GuessFillerGame challenge={challenge} day={dateKey(now)} />
@@ -60,7 +60,7 @@ export default function PlayPage() {
           { href: "/filler-list", label: "🗑️ All filler lists" },
         ].map((l) => (
           <Link key={l.href} href={l.href}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
+            className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
             {l.label}
           </Link>
         ))}

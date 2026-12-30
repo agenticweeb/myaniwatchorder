@@ -71,7 +71,7 @@ export default async function SeasonPage({ params }: Props) {
 
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
+      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
@@ -102,7 +102,7 @@ export default async function SeasonPage({ params }: Props) {
         </div>
 
         {shows.length === 0 ? (
-          <div className="glass-card rounded-2xl border border-chrono-border/30 p-8 text-center">
+          <div className="ticket-card rounded-lg border border-chrono-border/30 p-8 text-center">
             <p className="text-sm text-chrono-text-muted">
               No shows indexed for {seasonName} {parsed.seasonYear} yet — check back shortly.
             </p>
@@ -115,7 +115,7 @@ export default async function SeasonPage({ params }: Props) {
                 href={SEO_FRANCHISES.find((franchise) => franchise.anilistId === show.anilistId)?.slug
                   ? `/watch-order/${SEO_FRANCHISES.find((franchise) => franchise.anilistId === show.anilistId)?.slug}`
                   : `/?q=${encodeURIComponent(show.title)}`}
-                className="glass-card rounded-2xl overflow-hidden text-left border border-chrono-border/30
+                className="ticket-card rounded-lg overflow-hidden text-left border border-chrono-border/30
                            hover:border-chrono-primary/50 transition-all group"
               >
                 <div className="relative aspect-[2/3] overflow-hidden bg-chrono-surface">
@@ -129,7 +129,7 @@ export default async function SeasonPage({ params }: Props) {
                   <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between">
                     {show.score ? (
                       <span className="flex items-center gap-1 text-xs font-bold text-white">
-                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                        <Star className="w-3 h-3 fill-red-400 text-red-400" />
                         {(show.score / 10).toFixed(1)}
                       </span>
                     ) : (
@@ -159,7 +159,7 @@ export default async function SeasonPage({ params }: Props) {
           </div>
         )}
 
-        <div className="mt-12 glass-card rounded-2xl border border-chrono-border/20 p-6 text-center">
+        <div className="mt-12 ticket-card rounded-lg border border-chrono-border/20 p-6 text-center">
           <p className="text-sm text-chrono-text-muted">
             Not seeing your show?{" "}
             <Link href="/" className="inline-flex min-h-[44px] items-center text-chrono-primary font-bold hover:underline">
@@ -186,7 +186,7 @@ export default async function SeasonPage({ params }: Props) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/40 bg-white/5 px-4 text-sm font-semibold text-chrono-text-muted hover:text-white hover:border-chrono-primary/50 transition-colors"
+                  className="inline-flex min-h-[44px] items-center rounded-md border border-chrono-border/40 bg-white/5 px-4 text-sm font-semibold text-chrono-text-muted hover:text-white hover:border-chrono-primary/50 transition-colors"
                 >
                   {link.label}
                 </Link>

@@ -18,7 +18,7 @@ const METRICS = [
 
 export function FranchiseDNA({ dna, franchiseName }: FranchiseDNAProps) {
   return (
-    <div className="w-full max-w-5xl mx-auto p-6 rounded-2xl bg-white/5 border border-white/10 mt-6">
+    <div className="w-full max-w-5xl mx-auto p-6 rounded-lg bg-white/5 border border-white/10 mt-6">
       <div className="mb-6">
         <h3 className="text-lg font-semibold text-white/90 mb-1">
           {franchiseName} Complexity Report
@@ -50,7 +50,7 @@ export function FranchiseDNA({ dna, franchiseName }: FranchiseDNAProps) {
                 </div>
                 <span className={`text-sm font-bold ${
                   value >= 8 ? 'text-red-400' : 
-                  value >= 5 ? 'text-yellow-400' : 
+                  value >= 5 ? 'text-lime-300' : 
                   'text-green-400'
                 }`}>
                   {value}/10
@@ -60,9 +60,9 @@ export function FranchiseDNA({ dna, franchiseName }: FranchiseDNAProps) {
               <div className="h-2 bg-white/5 rounded-full overflow-hidden">
                 <motion.div
                   className={`h-full rounded-full ${
-                    value >= 8 ? 'bg-gradient-to-r from-red-500 to-orange-500' :
-                    value >= 5 ? 'bg-gradient-to-r from-yellow-500 to-amber-500' :
-                    'bg-gradient-to-r from-green-500 to-emerald-500'
+                    value >= 8 ? 'bg-red-500' :
+                    value >= 5 ? 'bg-lime-400' :
+                    'bg-green-500'
                   }`}
                   initial={{ width: 0 }}
                   animate={{ width: `${percentage}%` }}

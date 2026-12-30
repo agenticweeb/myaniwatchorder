@@ -40,7 +40,7 @@ export function SiteFooter() {
             <Link
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-semibold text-chrono-text-muted hover:text-white transition-colors"
+              className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-chrono-text-muted hover:text-white transition-colors"
             >
               {link.label}
             </Link>
@@ -54,7 +54,7 @@ export function SiteFooter() {
             { href: "https://x.com/WatchOrderHQ", label: "X @WatchOrderHQ" },
           ].map((link) => (
             <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
-               className="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-semibold text-chrono-text-muted hover:text-white transition-colors">
+               className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-chrono-text-muted hover:text-white transition-colors">
               {link.label}
             </a>
           ))}

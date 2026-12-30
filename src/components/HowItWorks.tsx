@@ -28,9 +28,9 @@ export function HowItWorks() {
 
       {/* Asymmetric bento: 1 primary wide card + 2 stacked precision cards */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <article className="md:col-span-7 glass-card p-6 sm:p-7 flex flex-col justify-between gap-6">
+        <article className="md:col-span-7 ticket-card p-6 sm:p-7 flex flex-col justify-between gap-6">
           <div className="flex items-center justify-between">
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-chrono-primary/30 bg-chrono-primary/15 text-chrono-primary">
+            <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-chrono-primary/30 bg-chrono-primary/15 text-chrono-primary">
               <Search className="h-5 w-5" />
             </div>
             <span className="font-mono text-xs text-chrono-text-dim tabular-data">STEP 01</span>
@@ -46,7 +46,7 @@ export function HowItWorks() {
         </article>
 
         <div className="md:col-span-5 flex flex-col gap-4">
-          <article className="glass-card p-5 flex-1 flex flex-col justify-between gap-3">
+          <article className="ticket-card p-5 flex-1 flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between">
               <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-sky-400">
                 <Route className="h-4 w-4" />
@@ -61,7 +61,7 @@ export function HowItWorks() {
             </div>
           </article>
 
-          <article className="glass-card p-5 flex-1 flex flex-col justify-between gap-3">
+          <article className="ticket-card p-5 flex-1 flex flex-col justify-between gap-3">
             <div className="flex items-center justify-between">
               <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-emerald-400">
                 <CheckCircle2 className="h-4 w-4" />

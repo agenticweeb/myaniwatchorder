@@ -39,13 +39,13 @@ export function HomepageDiscovery({ items, onSelect, onOpenLibrary }: HomepageDi
             <button
               type="button"
               onClick={() => onSelect(item)}
-              className="group glass-card flex w-full items-center gap-3 p-3 text-left transition-all hover:-translate-y-0.5 active:scale-[0.985] cursor-pointer"
+              className="group ticket-card flex w-full items-center gap-3 p-3 text-left transition-all hover:-translate-y-0.5 active:scale-[0.985] cursor-pointer"
             >
-              <div className="h-20 w-14 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-chrono-surface shadow-lg">
+              <div className="h-20 w-14 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-chrono-surface shadow-lg">
                 <SuggestionImage src={item.imageUrl} alt={item.title} franchise={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-2 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-violet-200">
+                <span className="inline-flex items-center gap-1 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-2 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-[#f2ead9]">
                   <Sparkles className="h-2.5 w-2.5" /> {item.tag}
                 </span>
                 <h3 className="mt-1 line-clamp-1 text-sm font-bold text-white group-hover:text-chrono-primary transition-colors">{item.title}</h3>

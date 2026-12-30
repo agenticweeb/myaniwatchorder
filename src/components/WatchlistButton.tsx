@@ -55,7 +55,7 @@ export function WatchlistButton({
             addWatchlist({ slug, anilistId, title, coverImage });
             setJustSaved(true);
           }}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-chrono-border/40 bg-white/[0.04] px-5 text-sm font-bold text-white transition-colors hover:bg-white/[0.09]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-chrono-border/40 bg-white/[0.04] px-5 text-sm font-bold text-white transition-colors hover:bg-white/[0.09]"
         >
           <Bookmark className="h-4 w-4 shrink-0" /> <span className="whitespace-nowrap">+ Watchlist</span>
         </button>
@@ -65,7 +65,7 @@ export function WatchlistButton({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 text-sm font-bold text-emerald-200">
+      <span className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-emerald-400/30 bg-emerald-400/10 px-4 text-sm font-bold text-emerald-200">
         <BookmarkCheck className="h-4 w-4" /> On your watchlist
       </span>
       <label className="sr-only" htmlFor={`watchlist-status-${slug}`}>
@@ -88,7 +88,7 @@ export function WatchlistButton({
       <button
         type="button"
         onClick={() => removeWatchlist(slug)}
-        className="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-semibold text-chrono-text-muted transition-colors hover:text-white"
+        className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-chrono-text-muted transition-colors hover:text-white"
       >
         Remove
       </button>

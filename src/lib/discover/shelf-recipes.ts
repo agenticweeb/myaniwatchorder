@@ -58,7 +58,7 @@ export interface ShelfRecipe {
   id: ShelfId;
   title: string;
   subtitle: string;
-  /** Tailwind gradient stops for the shelf header accent (literals here are scanner-visible). */
+  /** Solid lane colour for the shelf header accent (literals here are scanner-visible). */
   accent: string;
   perPage: number;
   /** Redis TTL (seconds) — how fresh this shelf must stay. */
@@ -96,7 +96,7 @@ export const SHELVES: ShelfRecipe[] = [
     id: "trending",
     title: "Trending This Season",
     subtitle: "What everyone is watching right now",
-    accent: "from-fuchsia-500 to-violet-600",
+    accent: "text-fuchsia-500",
     perPage: 15,
     cacheTtlSeconds: 900, // 15 min — time-sensitive
     useCurrentSeason: true,
@@ -110,7 +110,7 @@ export const SHELVES: ShelfRecipe[] = [
     id: "airing-now",
     title: "Airing Now",
     subtitle: "New episodes this week — with countdowns",
-    accent: "from-sky-400 to-cyan-600",
+    accent: "text-sky-400",
     perPage: 15,
     cacheTtlSeconds: 600, // 10 min — countdown freshness
     variables: {
@@ -124,7 +124,7 @@ export const SHELVES: ShelfRecipe[] = [
     id: "underrated-gems",
     title: "Underrated Gems",
     subtitle: "Critically adored, criminally unwatched",
-    accent: "from-amber-400 to-orange-600",
+    accent: "text-red-400",
     perPage: 15,
     cacheTtlSeconds: 86400, // 24 h — barely time-sensitive
     variables: {
@@ -141,7 +141,7 @@ export const SHELVES: ShelfRecipe[] = [
     id: "gateway",
     title: "Gateway Anime",
     subtitle: "Perfect first watches — short, iconic, addictive",
-    accent: "from-emerald-400 to-teal-600",
+    accent: "text-emerald-400",
     perPage: 12, // heuristic only; ~6 editorial picks get prepended
     cacheTtlSeconds: 604800, // 7 days — evergreen
     variables: {
@@ -166,7 +166,7 @@ export const SHELVES: ShelfRecipe[] = [
     id: "movie-night",
     title: "One-Sitting Masterpieces",
     subtitle: "A complete story tonight — no homework required",
-    accent: "from-rose-500 to-red-700",
+    accent: "text-rose-500",
     perPage: 15,
     cacheTtlSeconds: 604800, // 7 days
     variables: {
@@ -180,7 +180,7 @@ export const SHELVES: ShelfRecipe[] = [
     id: "hidden-classics",
     title: "Hidden Classics",
     subtitle: "Pre-2010 essentials most new fans miss",
-    accent: "from-indigo-400 to-blue-600",
+    accent: "text-indigo-400",
     perPage: 15,
     cacheTtlSeconds: 604800, // 7 days
     variables: {

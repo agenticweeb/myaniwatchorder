@@ -95,7 +95,7 @@ export default async function FillerListPage({
 
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
+      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
           <Link href="/filler-list" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
@@ -143,7 +143,7 @@ export default async function FillerListPage({
           ) : null}
 
           <div className="grid grid-cols-3 gap-3 pt-2">
-            <div className="glass-card p-4 border border-chrono-border/30">
+            <div className="ticket-card p-4 border border-chrono-border/30">
               <div className="text-xl font-black text-white">
                 {hasOngoingRange ? `${totalEpisodes}+` : totalEpisodes}
               </div>
@@ -153,7 +153,7 @@ export default async function FillerListPage({
             </div>
             {skippableEpisodes > 0 ? (
               <>
-                <div className="glass-card p-4 border border-emerald-500/25">
+                <div className="ticket-card p-4 border border-emerald-500/25">
                   <div className="text-xl font-black text-emerald-400">
                     {totalEpisodes - skippableEpisodes}
                   </div>
@@ -161,7 +161,7 @@ export default async function FillerListPage({
                     Core / Recommended
                   </div>
                 </div>
-                <div className="glass-card p-4 border border-rose-500/25">
+                <div className="ticket-card p-4 border border-rose-500/25">
                   <div className="text-xl font-black text-rose-400">
                     {skippableEpisodes} ({fillerPct}%)
                   </div>
@@ -172,7 +172,7 @@ export default async function FillerListPage({
               </>
             ) : (
               <>
-                <div className="glass-card p-4 border border-emerald-500/25">
+                <div className="ticket-card p-4 border border-emerald-500/25">
                   <div className="text-xl font-black text-emerald-400">
                     {sortedArcs.length}
                   </div>
@@ -180,7 +180,7 @@ export default async function FillerListPage({
                     Story Arcs
                   </div>
                 </div>
-                <div className="glass-card p-4 border border-chrono-primary/25">
+                <div className="ticket-card p-4 border border-chrono-primary/25">
                   <div className="text-sm sm:text-base font-black text-chrono-primary pt-1">
                     Arc Landmarks
                   </div>
@@ -215,7 +215,7 @@ export default async function FillerListPage({
               ? ` For ${arcMap.franchiseName}, filler is scattered single cases rather than arcs: ${scatteredFillerEpisodes} anime-original episodes are flagged individually in the counts above, inside the era blocks below.`
               : ""}
           </p>
-          <div className="overflow-x-auto rounded-2xl border border-chrono-border/30 bg-chrono-surface/35">
+          <div className="overflow-x-auto rounded-lg border border-chrono-border/30 bg-chrono-surface/35">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-xs uppercase tracking-wider text-chrono-text-dim">
                 <tr>
@@ -266,7 +266,7 @@ export default async function FillerListPage({
           </div>
         </section>
 
-        <div className="glass-card p-6 border border-chrono-border/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="ticket-card p-6 border border-chrono-border/30 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-sm text-chrono-text-muted">
             Want movies, OVAs, and custom finish-date pacing for{" "}
             <strong className="text-white">{arcMap.franchiseName}</strong>?
@@ -293,7 +293,7 @@ export default async function FillerListPage({
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/40 bg-white/5 px-4 text-sm font-semibold text-chrono-text-muted hover:text-white hover:border-chrono-primary/50 transition-colors"
+                  className="inline-flex min-h-[44px] items-center rounded-md border border-chrono-border/40 bg-white/5 px-4 text-sm font-semibold text-chrono-text-muted hover:text-white hover:border-chrono-primary/50 transition-colors"
                 >
                   {link.label}
                 </Link>

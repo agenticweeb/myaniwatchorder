@@ -79,7 +79,7 @@ export function BecauseYouGeneratedShelf({ onSelect }: Props) {
     <section className="group/shelf relative">
       <div className="mb-3 flex items-end justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="bg-gradient-to-r from-violet-400 to-fuchsia-500 bg-clip-text text-base font-extrabold tracking-tight text-transparent sm:text-lg">
+          <h2 className="text-fuchsia-300 text-base font-extrabold tracking-tight sm:text-lg">
             Because you generated {lastGenerated.title}
           </h2>
           <p className="mt-0.5 text-xs text-chrono-text-dim">
@@ -87,18 +87,16 @@ export function BecauseYouGeneratedShelf({ onSelect }: Props) {
           </p>
         </div>
         <div className="hidden shrink-0 gap-1.5 opacity-0 transition-opacity group-hover/shelf:opacity-100 sm:flex">
-          <button onClick={() => scroll(-1)} className="rounded-full bg-white/10 p-2 text-white backdrop-blur transition hover:bg-white/25 cursor-pointer">
+          <button onClick={() => scroll(-1)} className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/25 cursor-pointer">
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <button onClick={() => scroll(1)} className="rounded-full bg-white/10 p-2 text-white backdrop-blur transition hover:bg-white/25 cursor-pointer">
+          <button onClick={() => scroll(1)} className="rounded-full bg-white/10 p-2 text-white transition hover:bg-white/25 cursor-pointer">
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       <div className="relative">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-chrono-bg to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-chrono-bg to-transparent" />
 
         <div
           id="because-track"
@@ -107,7 +105,7 @@ export function BecauseYouGeneratedShelf({ onSelect }: Props) {
           {loading
             ? Array.from({ length: 6 }).map((_, i) => (
                 <div key={i} className="w-[140px] sm:w-[160px] shrink-0">
-                  <div className="skeleton aspect-[2/3] rounded-xl border border-chrono-border/10" />
+                  <div className="skeleton aspect-[2/3] rounded-lg border border-chrono-border/10" />
                   <div className="skeleton mt-2 h-3 w-3/4 rounded" />
                 </div>
               ))

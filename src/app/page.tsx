@@ -12,9 +12,10 @@ import { SEO_TIERS } from "@/lib/seo/tiers";
 import { HowItWorks } from "@/components/HowItWorks";
 import { getCurrentSeasonSlug } from "@/lib/anilist/get-season-anime";
 import { getNews, relativeTime, CATEGORY_LABELS, fanTake, pickHomepageNews } from "@/lib/news";
-import { currentSeasonInfo, primaryChartYear } from "@/lib/dynamic-date";
+import { currentSeasonInfo, issueNumber, primaryChartYear } from "@/lib/dynamic-date";
 import { buildFillerShameTable } from "@/lib/charts/filler-shame";
 import { getAiringRail, getYearChart } from "@/lib/charts/year-chart";
+import { FeatureRail } from "@/components/FeatureRail";
 import { PollOfWeek } from "@/components/PollOfWeek";
 import { FillerRoulette } from "@/components/FillerRoulette";
 import { dailyCursedArc, roulettePool } from "@/lib/roulette";
@@ -52,6 +53,17 @@ const BASE_SUGGESTIONS = [
 ];
 
 // 2. Make the page an async Server Component
+function shortCoverTitle(title: string): string {
+  const lower = title.toLowerCase();
+  if (lower.includes("steel ball run")) return "Steel Ball Run";
+  if (lower.includes("thousand-year blood war")) return "BLEACH TYBW";
+  if (lower.startsWith("re:zero")) return "Re:ZERO S4";
+  if (lower.startsWith("black clover")) return "Black Clover S2";
+  if (lower.startsWith("mashle")) return "MASHLE";
+  const season = title.match(/ Season (\d+)/)?.[1];
+  const base = title.replace(/ - .*$/, "").replace(/: .*$/, "");
+  return (season ? `${base} S${season}` : base).slice(0, 34);
+}
 export default async function Page() {
   // Combine BASE_SUGGESTIONS with all anime from SEO_TIERS to ensure we fetch images for all of them
   const tierAnime = SEO_TIERS.flatMap(t => t.anime).map(a => {
@@ -119,7 +131,7 @@ export default async function Page() {
 
 
       {/* Primary Experience Container */}
-      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12 sm:space-y-16">
+      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-10 space-y-8 sm:space-y-10">
         {/*
           Server-rendered front door (Batch 1): H1, clarity line, verifiable
           counts, and real guide links in the initial HTML, outside the
@@ -127,46 +139,60 @@ export default async function Page() {
           independently revertible — this block is purely additive.
           Kept compact so search stays in the first 360x640 viewport.
         */}
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-          <div>
-            <p className="eyebrow">Watch orders · filler lists · zero streams</p>
-            <h1 className="page-title mt-4 font-black leading-[0.98] tracking-tight text-[#f4efe6] sm:">
-              Zero first or UBW first? <span className="text-[#f5a623]">We settle it.</span>
+        <div className="halftone grid min-w-0 items-center gap-5 py-2 sm:gap-8 lg:grid-cols-[1.08fr_0.92fr]">
+          <div className="min-w-0">
+            <p className="issue-header text-[#e63b2e]">Issue #{issueNumber()} — watch orders · filler lists · zero streams</p><span className="stamp mt-3">Settled with numbers</span>
+            <h1 className="page-title mt-3 sm:mt-4 leading-[0.98] tracking-tight text-[#f2ead9] sm:">
+              Zero first or UBW first? <span className="text-[#e63b2e]">We settle it.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-chrono-text-muted sm:text-lg">
+            <p className="mt-3 max-w-xl text-sm sm:mt-5 sm:text-base leading-relaxed text-chrono-text-muted sm:text-lg">
               Every tangled franchise, untangled: what to watch, in what order,
               what to skip. {SEO_FRANCHISES.length} guides · {FILLER_LISTS.length} filler lists —
               settled with numbers, not vibes.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/watch-order/fate-series" className="btn-amber">Settle Fate first →</Link>
+            <div className="mt-4 flex flex-nowrap gap-2 sm:mt-7 sm:flex-wrap sm:gap-3 [&>a]:min-w-0 [&>a]:flex-1 [&>a]:!px-2 [&>a]:text-center [&>a]:whitespace-nowrap [&>a]:overflow-hidden [&>a]:!text-[12px] [&>a]:leading-none [&>a]:min-h-[48px] sm:[&>a]:min-h-[52px] sm:[&>a]:flex-none sm:[sm:[&>a]:px-6>a]:!px-6 sm:[&>a]:!text-base">
+              <Link href="/watch-order/fate-series" className="btn-signal">Settle Fate first →</Link>
               <Link href="/discover" className="btn-outline">Find tonight&apos;s show</Link>
             </div>
-            <p className="mt-4 text-sm text-chrono-text-dim">
+            <p className="mt-3 hidden text-sm text-chrono-text-dim sm:block">
               Popular: <Link href="/watch-order/monogatari-series" className="font-bold text-white underline underline-offset-4">Monogatari</Link>
               {" · "}<Link href="/filler-list/naruto" className="font-bold text-white underline underline-offset-4">Naruto filler</Link>
               {" · "}<Link href="/filler-list/one-piece" className="font-bold text-white underline underline-offset-4">One Piece filler</Link>
             </p>
+            <dl aria-label="Site receipts" className="mt-6 hidden grid-cols-3 divide-x-2 divide-[#f2ead9]/20 border-y-2 border-[#f2ead9]/20 py-3 sm:grid">
+              {[[String(SEO_FRANCHISES.length),"guides settled"],[String(FILLER_LISTS.length),"filler lists mapped"],[chartTop5[0]?.score ? `${chartTop5[0].score}%` : "—",`top of ${chartYear}`]].map(([v,l],i)=>(
+                <div key={l} className={i===0?"pr-4":"px-4"}><dt className="order-2 font-mono text-xs uppercase tracking-wider text-zinc-400">{l}</dt><dd className="font-mono text-2xl font-black" style={{color:["#38bdf8","#a3e635","#f472b6"][i]}}>{v}</dd></div>
+              ))}
+            </dl>
+            <nav aria-label="Fan extras" className="mt-4 hidden flex-wrap gap-2 sm:flex">
+              {[["Order Court","/court","#a78bfa"],["Daily Game","/play","#a3e635"],["Roulette","/discover#roulette","#f472b6"],["Passport","/passport","#22d3ee"]].map(([label,href,color])=>(
+                <Link key={href} href={href} style={{borderColor:color,color}} className="inline-flex min-h-[44px] items-center rounded-md border-2 px-3 font-mono text-xs font-bold uppercase tracking-wide shadow-[3px_3px_0_#000] transition hover:-translate-y-0.5">{label} →</Link>
+              ))}
+            </nav>
           </div>
           {heroCovers.length > 0 ? (
-            <ol aria-label="Trending covers" className="grid grid-cols-3 gap-3 sm:gap-4">
+            <div className="relative -mx-4 min-w-0 sm:mx-0">
+            <ol aria-label="Trending covers" className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 pr-14 [mask-image:linear-gradient(to_right,black_82%,transparent_98%)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 sm:pr-0 sm:[mask-image:none]">
               {heroCovers.map((entry, i) => (
-                <li key={entry.anilistId} className={`card-surface overflow-hidden ${i % 3 === 1 ? "translate-y-4" : ""}`}>
+                <li key={entry.anilistId} className={`card-surface w-[31%] flex-none basis-[31%] snap-start overflow-hidden sm:w-auto sm:basis-auto ${i % 3 === 1 ? "sm:translate-y-3 sm:rotate-1" : i % 3 === 2 ? "sm:-rotate-1" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={entry.coverImage ?? ""} alt={`${entry.title} cover`} loading={i < 3 ? "eager" : "lazy"} className="aspect-[3/4] w-full object-cover" />
-                  <p className="line-clamp-2 h-[2.5rem] overflow-hidden px-2.5 py-1.5 text-xs font-bold leading-snug text-white">{entry.title}</p>
+                  <img src={entry.coverImage ?? ""} alt={`${shortCoverTitle(entry.title)} cover`} loading={i < 3 ? "eager" : "lazy"} className="aspect-[3/4] w-full object-cover sm:aspect-[4/4.4]" />
+                  <p className="line-clamp-2 h-[2.5rem] overflow-hidden px-2.5 py-1.5 text-xs font-bold leading-snug text-white">{shortCoverTitle(entry.title)}</p>
                 </li>
               ))}
             </ol>
+            <span aria-hidden className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-md border-2 border-[#f2ead9]/70 bg-[#0e0e10]/90 px-2 py-1 font-mono text-xs font-bold uppercase tracking-wide text-[#f2ead9] sm:hidden">More →</span>
+            </div>
           ) : null}
         </div>
         <ErrorBoundary>
-          <Suspense fallback={<div className="h-48 w-full rounded-2xl skeleton" />}>
+          <Suspense fallback={<div className="h-48 w-full rounded-lg skeleton" />}>
             <InteractiveSearch initialSuggestions={suggestionsWithImages} airingAnime={airingAnime} guideCount={SEO_FRANCHISES.length} fillerCount={FILLER_LISTS.length} />
           </Suspense>
         </ErrorBoundary>
       </section>
 
+      <FeatureRail />
       {seasonPicks.length > 0 && (
         <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 pb-16 pt-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -174,10 +200,10 @@ export default async function Page() {
               <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">
                 {seasonInfo.label} {seasonInfo.seasonYear} is live · {seasonInfo.nextLabel} {seasonInfo.nextSeasonYear} starts in {seasonInfo.daysToNext} day{seasonInfo.daysToNext === 1 ? "" : "s"}
               </p>
-              <h2 className="mt-1 text-2xl font-black text-white">{seasonInfo.label} {seasonInfo.seasonYear}: the season everyone will argue about</h2>
+              <h2 className="mt-1 border-l-8 border-[#22d3ee] pl-3 text-2xl text-white">{seasonInfo.label} {seasonInfo.seasonYear}: the season everyone will argue about</h2>
               <p className="mt-1 text-sm text-zinc-400">Most-wanted premieres, ranked by AniList list adds. Queue your catch-ups before episode 1 drops.</p>
             </div>
-            <Link href={`/season/${seasonInfo.slug}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:border-[#f5a623] hover:text-[#f5a623]">Full season →</Link>
+            <Link href={`/season/${seasonInfo.slug}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-md border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:border-[#22d3ee] hover:text-[#22d3ee]">Full season →</Link>
           </div>
           <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {seasonPicks.map((entry) => (
@@ -204,7 +230,7 @@ export default async function Page() {
                   <h3 className="text-xl font-black text-white">Start cold tonight — zero homework</h3>
                   <p className="mt-1 text-sm text-zinc-400">No prequel, no 200-episode debt. Episode 1 is the beginning.</p>
                 </div>
-                <Link href="/start-cold" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-white/15 px-5 py-3 text-sm font-black text-zinc-100 transition hover:bg-white/[0.04]">See all start-cold picks →</Link>
+                <Link href="/start-cold" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-lg border border-white/15 px-5 py-3 text-sm font-black text-zinc-100 transition hover:bg-white/[0.04]">See all start-cold picks →</Link>
               </div>
               <ol className="mt-4 grid grid-cols-3 gap-4 sm:grid-cols-6">
                 {startCold.map((entry) => (
@@ -228,7 +254,7 @@ export default async function Page() {
           )}
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             <PollOfWeek />
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <div className="rounded-lg border border-white/10 bg-white/[0.03] p-5">
               <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">Fight us in public</p>
               <p className="mt-2 text-xl font-black text-white">Charts, news and filler roasts, daily.</p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -239,7 +265,7 @@ export default async function Page() {
                   { label: "X @WatchOrderHQ", href: "https://x.com/WatchOrderHQ" },
                 ].map((c) => (
                   <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer"
-                     className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
+                     className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
                     {c.label}
                   </a>
                 ))}
@@ -251,12 +277,12 @@ export default async function Page() {
 
 
       {(newsItems.length > 0 || chartTop5.length > 0) && (
-        <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-14 border-t border-white/10">
+        <section className="paper-band w-full px-4 sm:px-6 py-14"><div className="mx-auto w-full max-w-7xl space-y-14">
           {newsItems.length > 0 && (
             <div>
               <div className="flex items-end justify-between gap-4">
-                <h2 className="text-2xl font-black text-white">Anime news, fresh off the wire</h2>
-                <Link href="/news" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:border-[#f5a623] hover:text-[#f5a623]">All news →</Link>
+                <h2 className="border-l-8 border-[#38bdf8] pl-3 text-2xl text-white">Anime news, fresh off the wire</h2>
+                <Link href="/news" className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-md border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:border-[#38bdf8] hover:text-[#38bdf8]">All news →</Link>
               </div>
               <div className="mt-5 grid gap-5 sm:grid-cols-3">
                 {newsItems.map((item) => (
@@ -288,8 +314,8 @@ export default async function Page() {
           {chartTop5.length > 0 && (
             <div>
               <div className="flex items-end justify-between gap-4">
-                <h2 className="text-2xl font-black text-white">Best Anime of {chartYear} — Top 5</h2>
-                <Link href={`/charts/${chartYear}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:border-[#f5a623] hover:text-[#f5a623]">Full chart →</Link>
+                <h2 className="border-l-8 border-[#a3e635] pl-3 text-2xl text-white">Best Anime of {chartYear} — Top 5</h2>
+                <Link href={`/charts/${chartYear}`} className="inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-md border border-white/25 px-5 py-3 text-sm font-black text-white transition hover:border-[#a3e635] hover:text-[#a3e635]">Full chart →</Link>
               </div>
               <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-5">
                 {chartTop5.map((entry) => (
@@ -311,12 +337,12 @@ export default async function Page() {
               </ol>
             </div>
           )}
-        </section>
+        </div></section>
       )}
 
 
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-14 border-t border-white/10" aria-label="Airing soon">
-        <h2 className="text-2xl font-black text-white">Dropping next</h2>
+        <h2 className="border-l-8 border-[#f472b6] pl-3 text-2xl text-white">Dropping next</h2>
         <p className="mt-1 text-sm text-zinc-400">Next episodes on the clock, from our daily AniList snapshot. Miss one and the group chat spoils it.</p>
         {airingRail.length > 0 ? (
           <ol className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -338,7 +364,7 @@ export default async function Page() {
             })}
           </ol>
         ) : (
-          <p className="mt-5 rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200">
+          <p className="mt-5 rounded-lg border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200">
             Collecting airing times — the next daily snapshot carries episode
             countdowns, and this rail fills itself. No fake timers meanwhile.
           </p>
@@ -346,7 +372,7 @@ export default async function Page() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-4">
-        <Link href="/charts/filler-hall-of-shame" className="block rounded-2xl border border-red-400/40 bg-red-400/10 px-5 py-4 hover:border-red-400/70 transition-colors">
+        <Link href="/charts/filler-hall-of-shame" className="block rounded-lg border border-red-400/40 bg-red-400/10 px-5 py-4 hover:border-red-400/70 transition-colors">
           <span className="text-lg font-black text-white">🏆 Filler Hall of Shame</span>
           <span className="mt-1 block text-sm text-zinc-300">{(() => { const top = buildFillerShameTable().ranked[0]; return top ? `${top.franchiseName} is ${top.fillerPct}% filler.` : "Filler, ranked."; })()} Which anime wastes the most of your life? Ranked, with hours saved.</span>
         </Link>
@@ -354,7 +380,7 @@ export default async function Page() {
 
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-4" aria-label="Daily filler games">
         <FillerRoulette pool={roulettePool()} daily={dailyCursedArc()} />
-        <Link href="/play" className="mt-4 block rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-white/15 transition-colors">
+        <Link href="/play" className="mt-4 block rounded-lg border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-white/15 transition-colors">
           <span className="text-lg font-black text-white">🗑️ Guess the Filler % — today&apos;s game</span>
           <span className="mt-1 block text-sm text-zinc-300">Five guesses, higher/lower, real arc-map numbers. Conan is 47.7% — can you call today&apos;s board? Streak stays on your device.</span>
         </Link>
@@ -362,7 +388,7 @@ export default async function Page() {
 
       <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pb-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Link href="/charts/time-cost" className="block rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-white/15 transition-colors">
+          <Link href="/charts/time-cost" className="block rounded-lg border border-white/15 bg-white/[0.03] px-5 py-4 hover:border-white/15 transition-colors">
             <span className="text-lg font-black text-white">⏱️ What will it cost your life?</span>
             <span className="mt-1 block text-sm text-zinc-300">Catch-up hours per franchise, filler already cut.</span>
           </Link>

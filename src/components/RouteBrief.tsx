@@ -30,16 +30,15 @@ export function RouteBrief({ summary, firstEntry, totalEntries, totalEpisodes, t
   if (!firstEntry) return null;
   const trailerUrl = firstEntry.trailerUrl || null;
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-chrono-primary/30 bg-gradient-to-br from-chrono-primary/15 via-chrono-surface/80 to-fuchsia-950/20 p-4 sm:p-5" aria-labelledby="route-brief-title">
-      <div className="absolute -right-10 -top-16 h-40 w-40 rounded-full bg-chrono-primary/20 blur-3xl" aria-hidden="true" />
+    <section className="relative overflow-hidden rounded-lg border border-chrono-primary/30 bg-chrono-primary p-4 sm:p-5" aria-labelledby="route-brief-title">
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="flex w-full items-center gap-3 sm:w-[42%] sm:min-w-0">
-          <div className="h-24 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black/30 shadow-xl sm:h-20 sm:w-14">
+          <div className="h-24 w-16 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black/30 shadow-xl sm:h-20 sm:w-14">
             <SuggestionImage src={firstEntry.imageUrl} alt={firstEntry.title} franchise={firstEntry.title} priority className="h-full w-full object-cover" />
           </div>
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.18em] text-chrono-primary"><Route className="h-3.5 w-3.5" /> Route brief</p>
-            <h2 id="route-brief-title" className="mt-1 text-lg font-black text-white">{progress === 100 ? "Journey complete" : "Your first move"}</h2>
+            <h2 id="route-brief-title" className="mt-1 text-lg text-white">{progress === 100 ? "Journey complete" : "Your first move"}</h2>
             <p className="line-clamp-2 text-sm font-semibold leading-snug text-white/80">{firstEntry.title}</p>
             <span className="mt-1 inline-flex rounded-full bg-emerald-500/15 px-2 py-0.5 text-xs font-black uppercase tracking-wider text-emerald-300">{firstEntry.tier}</span>
           </div>

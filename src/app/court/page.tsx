@@ -22,8 +22,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export default function CourtPage() {
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Order Court</p>
-      <h1 className="page-title mt-1 font-black text-white">The watch order is on trial.</h1>
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-red-400">Order Court</p>
+      <h1 className="page-title mt-1 text-white">The watch order is on trial.</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
         Evidence comes from the same debate data behind each guide — spoiler-safe, no plot points named.
         Your verdict is stamped on this device only. There is no global tally and we will not invent one.
@@ -31,7 +31,7 @@ export default function CourtPage() {
       <div className="mt-8"><CourtClient trials={allTrials()} /></div>
       <nav aria-label="More" className="mt-10 flex flex-wrap gap-2">
         {[["/passport", "🛂 Anime Passport"], ["/panic", "🚨 Sequel Panic Room"], ["/play", "Play"]].map(([href, label]) => (
-          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">{label}</Link>
+          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">{label}</Link>
         ))}
       </nav>
     </main>
