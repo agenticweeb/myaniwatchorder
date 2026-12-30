@@ -88,14 +88,14 @@ export function GuessFillerGame({ challenge, day }: { challenge: PublicGuessChal
   }
 
   return (
-    <section aria-label="Guess the filler game" className="rounded-2xl border border-white/15 bg-white/[0.03] p-5">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">🗑️ Daily game · {day} (UTC)</p>
-      <h2 className="mt-2 text-2xl font-black leading-snug text-white">{challenge.prompt}</h2>
+    <section aria-label="Guess the filler game" className="rounded-lg border border-white/15 bg-white/[0.03] p-5">
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-red-400">🗑️ Daily game · {day} (UTC)</p>
+      <h2 className="mt-2 text-2xl leading-snug text-white">{challenge.prompt}</h2>
       <p className="mt-1 text-sm text-zinc-300">{challenge.hint} {MAX_GUESSES} guesses. Higher/lower after each miss.
         {challenge.verified ? " Source-verified numbers." : " Fan-mapped numbers, labelled as such."}</p>
       <ol className="mt-4 grid gap-2">
         {results.map((r, i) => (
-          <li key={i} className="flex items-center justify-between rounded-xl border border-white/15 bg-black/30 px-4 py-2.5 text-sm font-bold text-white">
+          <li key={i} className="flex items-center justify-between rounded-lg border border-white/15 bg-black/30 px-4 py-2.5 text-sm font-bold text-white">
             <span>{r.emoji} Guess {i + 1}: {r.value}{challenge.unit}</span>
             <span className={r.feedback === "win" ? "text-emerald-300" : "text-zinc-100"}>
               {r.feedback === "win" ? "NAILED IT 🎉" : r.feedback === "higher" ? "Higher ↑ (more filler than that)" : "Lower ↓ (less filler than that)"}
@@ -113,7 +113,7 @@ export function GuessFillerGame({ challenge, day }: { challenge: PublicGuessChal
               placeholder={challenge.unit === "%" ? "e.g. 35" : "e.g. 24"}
               className="min-h-[44px] w-32 rounded-full border border-white/20 bg-black/40 px-4 text-sm font-bold text-white placeholder:text-zinc-500" />
             <button type="button" onClick={() => void submit()} disabled={judging}
-              className="min-h-[44px] rounded-full bg-amber-400 px-5 text-sm font-black text-black hover:bg-amber-300 disabled:opacity-60">
+              className="min-h-[44px] rounded-full bg-red-400 px-5 text-sm font-black text-black hover:bg-red-300 disabled:opacity-60">
               {judging ? "Judging…" : `Guess (${MAX_GUESSES - results.length} left)`}
             </button>
           </div>
@@ -127,15 +127,15 @@ export function GuessFillerGame({ challenge, day }: { challenge: PublicGuessChal
           {game.reveal ? <p className="mt-1 text-sm text-zinc-200">{game.reveal}</p> : null}
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" onClick={copyShare}
-              className="min-h-[44px] rounded-full bg-amber-400 px-5 text-sm font-black text-black hover:bg-amber-300">
+              className="min-h-[44px] rounded-full bg-red-400 px-5 text-sm font-black text-black hover:bg-red-300">
               {copied ? "Copied ✓" : "Copy emoji grid"}
             </button>
             <Link href="/charts/filler-hall-of-shame"
-              className="inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-5 text-sm font-black text-white hover:border-white/15">
+              className="inline-flex min-h-[44px] items-center rounded-md border border-white/25 px-5 text-sm font-black text-white hover:border-white/15">
               See the full ranking →
             </Link>
           </div>
-          <pre className="mt-3 whitespace-pre-wrap rounded-xl border border-white/10 bg-black/30 p-3 text-xs text-zinc-300">{shareGrid(emojis, won, day)}</pre>
+          <pre className="mt-3 whitespace-pre-wrap rounded-lg border border-white/10 bg-black/30 p-3 text-xs text-zinc-300">{shareGrid(emojis, won, day)}</pre>
         </div>
       )}
       <p className="mt-4 text-xs leading-5 text-zinc-400">

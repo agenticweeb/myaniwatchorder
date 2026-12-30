@@ -36,22 +36,22 @@ export function ConnectedAccountsSection() {
   };
 
   return (
-    <section className="glass-card rounded-2xl border border-chrono-border/30 p-6">
+    <section className="ticket-card rounded-lg border border-chrono-border/30 p-6">
       <h2 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2 mb-4">
         <Link2 className="w-4 h-4 text-chrono-primary" /> Sign-In Methods
       </h2>
 
       {identities === null ? (
         <div className="space-y-2">
-          <div className="skeleton h-10 rounded-xl" />
-          <div className="skeleton h-10 rounded-xl" />
+          <div className="skeleton h-10 rounded-lg" />
+          <div className="skeleton h-10 rounded-lg" />
         </div>
       ) : (
         <ul className="space-y-2">
           {identities.map((identity) => (
             <li
               key={identity.identity_id}
-              className="flex items-center justify-between gap-3 rounded-xl border border-chrono-border/20 bg-white/[0.02] px-4 py-3"
+              className="flex items-center justify-between gap-3 rounded-lg border border-chrono-border/20 bg-white/[0.02] px-4 py-3"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span className="w-8 h-8 rounded-lg bg-chrono-primary/15 flex items-center justify-center text-xs font-black text-chrono-primary shrink-0">

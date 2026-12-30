@@ -87,18 +87,18 @@ export function FillerRoulette({ pool, daily }: { pool: RouletteArc[]; daily: Ro
 
   const isDaily = current.franchiseName === daily.franchiseName && current.arcName === daily.arcName && !choice && !spinning;
   return (
-    <section aria-label="Filler Roulette" className="rounded-2xl border border-red-400/40 bg-red-400/[0.06] p-5">
+    <section aria-label="Filler Roulette" className="rounded-lg border border-red-400/40 bg-red-400/[0.06] p-5">
       <p className="text-xs font-black uppercase tracking-[0.25em] text-red-300">🎰 Filler Roulette</p>
-      <h2 className="mt-2 text-xl font-black text-white">Spin. Get cursed. Endure it or skip it.</h2>
+      <h2 className="mt-2 text-xl text-white">Spin. Get cursed. Endure it or skip it.</h2>
       <p className="mt-1 text-sm text-zinc-300">
         Every slot is a real mapped filler block from our arc maps — no invented arcs.
         {isDaily ? " This one is today's cursed arc, same for everyone until UTC midnight." : ""}
       </p>
       <div
         aria-live="polite"
-        className={`mt-4 rounded-xl border border-white/15 bg-black/40 px-4 py-4 text-center transition-transform ${spinning ? "scale-[0.99] opacity-80" : ""}`}
+        className={`mt-4 rounded-lg border border-white/15 bg-black/40 px-4 py-4 text-center transition-transform ${spinning ? "scale-[0.99] opacity-80" : ""}`}
       >
-        <p className="text-xs font-black uppercase tracking-widest text-amber-400">{current.franchiseName}</p>
+        <p className="text-xs font-black uppercase tracking-widest text-red-400">{current.franchiseName}</p>
         <p className="mt-1 text-lg font-black leading-snug text-white">{current.arcName}</p>
         <p className="mt-1 text-sm font-bold text-zinc-300">
           {current.eps} episodes · {current.hours}h · {current.pctOfSeries}% of the series

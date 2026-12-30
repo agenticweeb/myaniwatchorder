@@ -157,7 +157,7 @@ export function CatchUpBridge({
   };
 
   const inputClass =
-    "min-h-[44px] w-full min-w-0 rounded-xl border border-chrono-border/50 bg-white/5 px-3 text-sm text-white";
+    "min-h-[44px] w-full min-w-0 rounded-lg border border-chrono-border/50 bg-white/5 px-3 text-sm text-white";
   const buttonClass =
     "inline-flex min-h-[44px] items-center justify-center rounded-full border border-chrono-border/60 bg-white/5 px-4 text-sm font-semibold text-white hover:border-chrono-primary/50 transition-colors";
 
@@ -165,7 +165,7 @@ export function CatchUpBridge({
     <section
       id="catch-up"
       aria-label="Catch-up bridge"
-      className="mx-auto mt-12 max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 sm:p-6 text-left"
+      className="mx-auto mt-12 max-w-3xl rounded-lg border border-chrono-border/30 bg-chrono-surface/30 p-5 sm:p-6 text-left"
     >
       <h2 className="text-xl font-bold text-white">Catch-Up Bridge</h2>
       <p className="mt-1 text-sm leading-6 text-chrono-text-muted">
@@ -234,7 +234,7 @@ export function CatchUpBridge({
         <label className="flex min-h-[44px] items-center gap-2 text-sm font-semibold text-white">
           Pace
           <input
-            className="min-h-[44px] w-20 rounded-xl border border-chrono-border/50 bg-white/5 px-3 text-sm text-white"
+            className="min-h-[44px] w-20 rounded-lg border border-chrono-border/50 bg-white/5 px-3 text-sm text-white"
             type="number"
             inputMode="numeric"
             min={1}
@@ -246,7 +246,7 @@ export function CatchUpBridge({
         </label>
       </div>
 
-      <div className="mt-4 rounded-xl border border-chrono-border/30 bg-white/[0.03] p-4">
+      <div className="mt-4 rounded-lg border border-chrono-border/30 bg-white/[0.03] p-4">
         {result.caughtUp ? (
           <p className="text-sm leading-6 text-chrono-text-muted">
             You&apos;re already caught up — nothing canon is left after{" "}

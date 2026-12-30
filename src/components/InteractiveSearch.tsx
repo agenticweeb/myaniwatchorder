@@ -667,10 +667,10 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
               <h2 className="mt-1 text-xl font-extrabold tracking-tight text-white sm:text-2xl">Search any anime</h2>
               <p className="mt-1 text-xs text-chrono-text-muted sm:text-sm">Find a franchise, then get the watch order that makes sense.</p>
             </div>
-            <span className="hidden rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-xs font-bold text-violet-200 sm:inline-flex">{guideCount ? `${guideCount} guides` : "Franchise guides"}</span>
+            <span className="hidden rounded-md border border-chrono-primary/25 bg-chrono-primary/10 px-3 py-1.5 text-xs font-bold text-[#f2ead9] sm:inline-flex">{guideCount ? `${guideCount} guides` : "Franchise guides"}</span>
           </div>
           <label htmlFor="chrono-search" className="sr-only">Search any anime title</label>
-          <div role="search" aria-label="Search for an anime watch order" className="rounded-2xl border border-chrono-primary/35 bg-chrono-surface/70 p-2 shadow-2xl shadow-chrono-primary/10 ring-1 ring-white/5">
+          <div role="search" aria-label="Search for an anime watch order" className="rounded-lg border border-chrono-primary/35 bg-chrono-surface/70 p-2 shadow-[6px_6px_0_#000] ring-1 ring-white/5">
           <div className="relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-chrono-primary pointer-events-none" />
               <input
@@ -721,7 +721,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
           <p className="mt-2 px-1 text-xs text-chrono-text-dim">Try a franchise name, even an obscure one. Select a result to customize your route.</p>
 
           {dropdownOpen && (results.length > 0 || isSearching || (debouncedQuery.length >= 3 && searchData?.success)) && (
-            <ul id={listboxId} role="listbox" className="absolute top-[calc(100%+0.5rem)] left-0 right-0 bg-[#0d0d16] border border-white/15 rounded-2xl overflow-hidden shadow-2xl z-[70] max-h-96 overflow-y-auto p-1.5 backdrop-blur-xl">
+            <ul id={listboxId} role="listbox" className="absolute top-[calc(100%+0.5rem)] left-0 right-0 bg-[#0d0d16] border border-white/15 rounded-lg overflow-hidden shadow-[6px_6px_0_#000] z-[70] max-h-96 overflow-y-auto p-1.5">
               {isSearching && results.length === 0 && (
                 <li className="p-4 text-center text-chrono-text-dim text-sm">
                   <Loader2 className="w-4 h-4 animate-spin inline-block mr-2" />
@@ -739,7 +739,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                     type="button"
                     onClick={() => handleSelect(item)}
                     className={cn(
-                      "w-full flex items-center gap-3 p-3 rounded-xl text-left transition-colors",
+                      "w-full flex items-center gap-3 p-3 rounded-lg text-left transition-colors",
                       highlight === i ? "bg-chrono-primary/20 ring-1 ring-chrono-primary/40" : "hover:bg-white/5"
                     )}
                   >
@@ -790,20 +790,20 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
               : "hidden"
           )}
         >
-          <div className="rounded-2xl border-2 border-white/15 bg-white/[0.04] p-5 sm:p-6">
+          <div className="rounded-lg border-2 border-white/15 bg-white/[0.04] p-5 sm:p-6">
             <p className="text-xl font-black text-white sm:text-2xl">✨ Tell us the vibe. We find the show.</p>
             <p className="mt-1 text-sm text-zinc-300">Vibe Search lives on Discover now — one door, same grounded engine.</p>
-            <a href="/discover" className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-xl bg-amber-400 px-6 py-4 text-base font-black text-black shadow-lg shadow-amber-400/25 transition hover:bg-amber-300 sm:text-lg">
+            <a href="/discover" className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-lg bg-red-400 px-6 py-4 text-base font-black text-black shadow-lg shadow-red-400/25 transition hover:bg-red-300 sm:text-lg">
               Open Vibe Search on Discover →
             </a>
           </div>
 
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-2xl font-black text-white">📚 Library Shelves</h2>
+              <h2 className="text-2xl text-white">Library Shelves</h2>
               <p className="mt-1 text-sm text-zinc-400">Trending, gems, gateway picks and classics — re-dealt daily on Discover.</p>
             </div>
-            <a href="/discover#library" className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-black transition hover:bg-amber-300">
+            <a href="/discover#library" className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-red-400 px-5 py-3 text-sm font-black text-black transition hover:bg-red-300">
               See all shelves on Discover →
             </a>
           </div>
@@ -819,7 +819,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
             }}
           />
           {/* CTA: Direct users to the filter section */}
-          <div className="relative overflow-hidden rounded-2xl border border-chrono-primary/30 bg-chrono-primary/10 p-5 sm:p-6">
+          <div className="relative overflow-hidden rounded-lg border border-chrono-primary/30 bg-chrono-primary/10 p-5 sm:p-6">
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <h3 className="text-base sm:text-lg font-bold text-white">Find your next favorite</h3>
@@ -833,7 +833,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                   const filterBar = document.querySelector('[data-filter-bar]');
                   filterBar?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }}
-                className="flex min-h-[44px] items-center gap-2 text-xs font-bold text-white bg-chrono-primary px-4 py-2.5 rounded-full hover:bg-chrono-primary/90 transition-colors cursor-pointer shrink-0"
+                className="flex min-h-[44px] items-center gap-2 text-xs font-bold text-white bg-chrono-primary px-4 py-2.5 rounded-md hover:bg-chrono-primary/90 transition-colors cursor-pointer shrink-0"
               >
                 <SlidersHorizontal className="w-4 h-4" />
                 <span className="hidden sm:inline">Open Advanced Filters</span>
@@ -842,7 +842,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
             </div>
           </div>
 
-          <div data-filter-bar className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-chrono-surface/30 p-4 rounded-2xl border border-chrono-border/10">
+          <div data-filter-bar className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-chrono-surface/30 p-4 rounded-lg border border-chrono-border/10">
             <button
               type="button"
               onClick={() => setShowFilters(!showFilters)}
@@ -856,7 +856,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-chrono-surface border border-chrono-border text-chrono-text text-xs rounded-xl px-3 py-2 focus:ring-1 focus:ring-chrono-primary cursor-pointer font-bold"
+                className="bg-chrono-surface border border-chrono-border text-chrono-text text-xs rounded-lg px-3 py-2 focus:ring-1 focus:ring-chrono-primary cursor-pointer font-bold"
               >
                 <option value="popularity">Sort by Popularity</option>
                 <option value="score">Sort by Score</option>
@@ -864,7 +864,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                 <option value="title">Sort by Title</option>
               </select>
 
-              <div className="flex items-center rounded-xl bg-chrono-surface border border-chrono-border p-1">
+              <div className="flex items-center rounded-lg bg-chrono-surface border border-chrono-border p-1">
                 <button
                   type="button"
                   onClick={() => setDiscoverLayout("grid")}
@@ -891,7 +891,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                 exit={{ height: 0, opacity: 0 }}
                 className="overflow-hidden"
               >
-                <div className="glass-card p-6 grid grid-cols-1 md:grid-cols-3 gap-6 rounded-2xl border border-chrono-border/20">
+                <div className="ticket-card p-6 grid grid-cols-1 md:grid-cols-3 gap-6 rounded-lg border border-chrono-border/20">
                   {/* Genre multi-select selector */}
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-chrono-text-muted uppercase tracking-wider block">Genres (Multi-select)</label>
@@ -899,7 +899,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                       <button
                         type="button"
                         onClick={() => handleGenreToggle("All")}
-                        className={cn("px-2.5 py-1 text-xs rounded-full border cursor-pointer", selectedGenres.length === 0 ? "bg-chrono-primary/20 border-chrono-primary text-chrono-primary font-bold" : "bg-black/10 border-chrono-border text-chrono-text-dim")}
+                        className={cn("px-2.5 py-1 text-xs rounded-md border cursor-pointer", selectedGenres.length === 0 ? "bg-chrono-primary/20 border-chrono-primary text-chrono-primary font-bold" : "bg-black/10 border-chrono-border text-chrono-text-dim")}
                       >
                         All
                       </button>
@@ -910,7 +910,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                             type="button"
                             key={g}
                             onClick={() => handleGenreToggle(g)}
-                            className={cn("px-2.5 py-1 text-xs rounded-full border cursor-pointer transition-all", isSelected ? "bg-chrono-primary/20 border-chrono-primary text-chrono-primary font-bold shadow-lg shadow-chrono-primary/5" : "bg-black/10 border-chrono-border text-chrono-text-dim")}
+                            className={cn("px-2.5 py-1 text-xs rounded-md border cursor-pointer transition-all", isSelected ? "bg-chrono-primary/20 border-chrono-primary text-chrono-primary font-bold shadow-lg shadow-chrono-primary/5" : "bg-black/10 border-chrono-border text-chrono-text-dim")}
                           >
                             {g}
                           </button>
@@ -952,7 +952,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                       <select
                         value={selectedYear}
                         onChange={(e) => setSelectedYear(e.target.value)}
-                        className="bg-chrono-surface border border-chrono-border text-chrono-text text-xs rounded-xl w-full p-2.5 cursor-pointer font-semibold"
+                        className="bg-chrono-surface border border-chrono-border text-chrono-text text-xs rounded-lg w-full p-2.5 cursor-pointer font-semibold"
                       >
                         <option value="All Time">All Time</option>
                         <option value="2020s">2020s (Modern)</option>
@@ -968,7 +968,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                       <select
                         value={selectedLang}
                         onChange={(e) => setSelectedYearLang(e.target.value)}
-                        className="bg-chrono-surface border border-chrono-border text-chrono-text text-xs rounded-xl w-full p-2.5 cursor-pointer font-semibold"
+                        className="bg-chrono-surface border border-chrono-border text-chrono-text text-xs rounded-lg w-full p-2.5 cursor-pointer font-semibold"
                       >
                         {LANGUAGES.map((lang) => (
                           <option key={lang.code} value={lang.code}>
@@ -993,7 +993,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                             key={opt.name}
                             onClick={() => handleSlopToggle(opt.name)}
                             className={cn(
-                              "px-2.5 py-1 text-xs rounded-full border cursor-pointer transition-all",
+                              "px-2.5 py-1 text-xs rounded-md border cursor-pointer transition-all",
                               active
                                 ? "bg-rose-500/20 border-rose-500/60 text-rose-300 font-bold"
                                 : "bg-black/10 border-chrono-border text-chrono-text-dim hover:text-chrono-text"
@@ -1020,11 +1020,11 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
           )}>
             {discoverLoading && discoverList.length === 0 ? (
               [...Array(6)].map((_, i) => (
-                <div key={i} className={cn("skeleton h-44 border border-chrono-border/10 shadow-lg", discoverLayout === "grid" ? "rounded-2xl" : "rounded-xl")} />
+                <div key={i} className={cn("skeleton h-44 border border-chrono-border/10 shadow-lg", discoverLayout === "grid" ? "rounded-lg" : "rounded-lg")} />
               ))
             ) : discoverList.length === 0 ? (
               discoverIsError ? (
-                <div className="glass-card p-8 text-center space-y-3 rounded-2xl md:col-span-3">
+                <div className="ticket-card p-8 text-center space-y-3 rounded-lg md:col-span-3">
                   <p className="text-sm text-chrono-text-muted">Couldn&apos;t reach AniList just now.</p>
                   <button
                     type="button"
@@ -1035,7 +1035,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                   </button>
                 </div>
               ) : (
-                <div className="glass-card p-8 text-center text-chrono-text-muted rounded-2xl md:col-span-3">
+                <div className="ticket-card p-8 text-center text-chrono-text-muted rounded-lg md:col-span-3">
                   No anime found matching your dynamic filter criteria. Try expanding your search.
                 </div>
               )
@@ -1047,15 +1047,15 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                     key={s.anilistId}
                     onClick={() => handleSelectSuggestion(s)}
                     className={cn(
-                      "glass-card cursor-pointer border border-chrono-border/10 hover:border-chrono-primary/30 group text-left w-full",
-                      discoverLayout === "grid" ? "overflow-hidden rounded-2xl flex flex-col" : "p-3 flex items-center justify-between gap-4 rounded-xl"
+                      "ticket-card cursor-pointer border border-chrono-border/10 hover:border-chrono-primary/30 group text-left w-full",
+                      discoverLayout === "grid" ? "overflow-hidden rounded-lg flex flex-col" : "p-3 flex items-center justify-between gap-4 rounded-lg"
                     )}
                   >
                     {discoverLayout === "grid" ? (
                       <>
                         <div className="aspect-[16/10] relative overflow-hidden bg-chrono-surface">
                           <SuggestionImage src={s.imageUrl} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                          <span className="absolute bottom-2 left-2 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-chrono-primary/80 text-white">
+                          <span className="absolute bottom-2 left-2 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-chrono-primary/80 text-white">
                             ★ {s.score.toFixed(1)}
                           </span>
                         </div>
@@ -1123,7 +1123,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
       {/* Selected Config preferences (only shown when user explicitly chooses Adjust schedule) */}
       {selected && !finalData && !generating && !error && (
         <div className="max-w-2xl mx-auto space-y-6 animate-slide-up">
-          <div className="glass-card p-4 flex items-center justify-between gap-4 border-l-4 border-chrono-primary">
+          <div className="ticket-card p-4 flex items-center justify-between gap-4 border-l-4 border-chrono-primary">
             <div className="flex items-center gap-4 min-w-0">
               <div className="w-12 h-16 rounded-lg overflow-hidden bg-chrono-surface border border-white/5 shrink-0">
                 <SuggestionImage src={selected.imageUrl} alt="" franchise={selected.title} className="w-full h-full object-cover" />
@@ -1157,7 +1157,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
 
       {/* Error Block */}
       {error && (
-        <div className="max-w-2xl mx-auto glass-card p-5 border-l-4 border-rose-500 animate-fade-in space-y-3">
+        <div className="max-w-2xl mx-auto ticket-card p-5 border-l-4 border-rose-500 animate-fade-in space-y-3">
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
             <div>
@@ -1176,7 +1176,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
       {finalData && (
         <div ref={resultsRef} className="max-w-5xl mx-auto space-y-5 animate-slide-up scroll-mt-20">
           {/* Sticky Contextual Toolbar */}
-          <div className="relative z-40 sm:sticky sm:top-16 -mx-4 mb-2 px-4 py-2 bg-chrono-bg/90 backdrop-blur-xl border-b border-chrono-border/20">
+          <div className="relative z-40 sm:sticky sm:top-16 -mx-4 mb-2 px-4 py-2 bg-chrono-bg/90 border-b border-chrono-border/20">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <button
                 type="button"
@@ -1266,12 +1266,12 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
                     <a
                       key={a.title}
                       href={href}
-                      className="glass-card p-0 overflow-hidden text-left group border border-chrono-border/30 hover:border-chrono-primary/40 transition-all cursor-pointer"
+                      className="ticket-card p-0 overflow-hidden text-left group border border-chrono-border/30 hover:border-chrono-primary/40 transition-all cursor-pointer"
                     >
                       <div className="aspect-[16/10] relative overflow-hidden bg-chrono-surface">
                         <SuggestionImage src={imageUrl} alt={a.title} franchise={a.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                        <span className="absolute bottom-2 left-2 text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-chrono-primary/80 text-white">{a.tag}</span>
+                        <span className="absolute bottom-2 left-2 text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-chrono-primary/80 text-white">{a.tag}</span>
                       </div>
                       <div className="p-3">
                         <h4 className="text-sm font-bold text-white group-hover:text-chrono-primary transition-colors line-clamp-1">{a.title}</h4>
@@ -1288,7 +1288,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
       {/* Floating feedback system */}
       <div className="fixed bottom-4 right-4 z-[100] hidden lg:block">
         {feedbackOpen ? (
-          <div className="glass-card w-[min(100vw-2rem,22rem)] p-4 shadow-2xl animate-slide-up border border-chrono-border/50 bg-zinc-950/95">
+          <div className="ticket-card w-[min(100vw-2rem,22rem)] p-4 shadow-[6px_6px_0_#000] animate-slide-up border border-chrono-border/50 bg-zinc-950/95">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-bold text-white">Feedback</h3>
               <button type="button" onClick={() => setFeedbackOpen(false)} aria-label="Close feedback" className="text-chrono-text-dim hover:text-white cursor-pointer"><X className="w-4 h-4" /></button>
@@ -1346,7 +1346,7 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
             type="button"
             onClick={() => { setFeedbackError(null); setFeedbackOpen(true); }}
             aria-label="Open feedback form"
-            className="flex min-h-[44px] items-center gap-2 rounded-full border border-white/15 bg-zinc-900/90 px-4 py-2 text-zinc-300 shadow-lg shadow-black/40 transition-colors hover:border-white/40 hover:text-white cursor-pointer"
+            className="flex min-h-[44px] items-center gap-2 rounded-md border-2 border-[#f2ead9]/50 bg-zinc-900 px-4 py-2 font-mono uppercase tracking-wide text-zinc-200 shadow-[3px_3px_0_#000] transition-colors hover:border-white/40 hover:text-white cursor-pointer"
           >
             <MessageSquare className="w-4 h-4" />
             <span className="hidden sm:inline text-xs font-bold">Feedback</span>

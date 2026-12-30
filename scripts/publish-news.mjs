@@ -8,21 +8,28 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// Varied skeletons: same emoji-caps header + same question every post
+// reads as a bot. Variant picked deterministically from the story id.
 export const HOOKS = {
-  announcement: "🚨 ANIME NEWS DROP",
-  trailer: "🎬 NEW TRAILER JUST LANDED",
-  renewal: "🔥 IT'S COMING BACK",
-  delay: "😭 DELAY ALERT",
-  record: "🏆 RECORD BROKEN",
-  other: "📰 ANIME NEWS",
+  announcement: ["🚨 ANIME NEWS DROP", "Well, this just got announced", "New anime just entered the chat"],
+  trailer: ["🎬 NEW TRAILER JUST LANDED", "Trailer's out. Judging it in 90 seconds", "First look just dropped"],
+  renewal: ["🔥 IT'S COMING BACK", "It's actually coming back", "Sequel confirmed, backlog panic begins"],
+  delay: ["😭 DELAY ALERT", "Delayed. Deep breaths, everyone"],
+  record: ["🏆 RECORD BROKEN", "A record just fell"],
+  other: ["📰 ANIME NEWS", "From the anime wire"],
 };
 export const QUESTIONS = {
-  announcement: "W or L announcement? 👇",
-  trailer: "Trailer selling you or nah? 👇",
-  renewal: "Hyped or should they have let it rest? 👇",
-  delay: "Worth the wait or momentum killed? 👇",
-  record: "Deserved or overrated? 👇",
-  other: "Thoughts? 👇",
+  announcement: ["First reaction?", "Where does this land on your watchlist?", "What would make this a must-watch for you?"],
+  trailer: ["What did the trailer actually sell you on?", "Which shot hooked you, if any?"],
+  renewal: ["What must it deliver?", "How are you catching up before it lands?", "What arc are you praying they adapt well?"],
+  delay: ["What are you watching while you wait?"],
+  record: ["How long does this record survive?"],
+  other: ["What's your take?", "What are we missing here?"],
+};
+const variantOf = (pool, item) => {
+  const key = String(item.id ?? item.title ?? "");
+  let h = 0; for (const ch of key) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return pool[h % pool.length];
 };
 export const isSensitive = (item) =>
   /\b(dies|died|death|passes away|passed away|obituary|funeral|hospitali[sz]ed|arrested|suicide)\b/i
@@ -47,8 +54,8 @@ export function importanceScore(item, now = new Date()) {
     - lowSignal
     - (isSensitive(item) ? 80 : 0);
 }
-export const hookFor = (item) => item.hook ?? (isSensitive(item) ? "🕊️ REST IN PEACE" : (HOOKS[item.category] ?? HOOKS.other));
-export const questionFor = (item) => item.question ?? (isSensitive(item) ? "Thank you for the stories. 🕊️" : (QUESTIONS[item.category] ?? QUESTIONS.other));
+export const hookFor = (item) => item.hook ?? (isSensitive(item) ? "🕊️ REST IN PEACE" : variantOf(HOOKS[item.category] ?? HOOKS.other, item));
+export const questionFor = (item) => item.question ?? (isSensitive(item) ? "Thank you for the stories. 🕊️" : variantOf(QUESTIONS[item.category] ?? QUESTIONS.other, item));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** Shorten at a word boundary — never mid-word ("Has Its Ho…" is slop). */
@@ -69,6 +76,22 @@ export function shortenWords(text, max) {
   return out;
 }
 const graphemeLen = (t) => [...t].length;
+/** Three readable orders, varied per post so 21 posts never read as
+ *  one bot stamp. News + top-10 keep header-first (attribution/list
+ *  readability); own-data formats rotate header/title/question-first. */
+export const ORDERS = {
+  "header-title-evidence-question": ["hook", "title", "summary", "link", "question"],
+  "title-evidence-question": ["title", "summary", "link", "question"],
+  "question-title-evidence": ["question", "title", "summary", "link"],
+};
+export function structureFor(item) {
+  if (item?.attribution !== false || item?.type === "news" || item?.type === "top10" || String(item?.title ?? "").includes("\n")) {
+    return "header-title-evidence-question";
+  }
+  const key = `${item?.type ?? ""}:${item?.title ?? ""}`;
+  let h = 0; for (const ch of key) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return Object.keys(ORDERS)[h % 3];
+}
 /** Hook + title + summary(numbers/take) + question within limit.
  *  Overflow order: drop the via-line first, then shorten summary at a
  *  word boundary, then title. Summary must never silently vanish. */
@@ -78,28 +101,70 @@ export function fitPost(item, limit, { via = true } = {}) {
   // posts (attribution:false). News source+link never drops for length.
   const showVia = via && item.attribution !== false;
   const viaLine = showVia ? `via ${item.source}: ${item.url}` : null;
-  const build = (title, summary, withVia) =>
-    [hook, title, summary, withVia ? viaLine : null, question].filter(Boolean).join("\n\n");
-  let title = item.title; let summary = item.summary ?? "";
-  let text = build(title, summary, showVia);
+  // CTA destination in copy where the channel allows links (Bluesky
+  // here; X main stays link-free, link rides the self-reply).
+  // Source line rides the CTA line once, small — not its own paragraph.
+  const furniture = (() => {
+    let h = 0; for (const ch of String(item.title ?? "")) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+    const forms = [
+      `${item.cta ? `${item.cta} · ` : ""}${item.sourceLine ? `${item.sourceLine} · ` : ""}${item.url}`,
+      `${item.cta ?? "More"}${item.sourceLine ? ` · ${item.sourceLine}` : ""}: ${item.url}`,
+      `${item.sourceLine ? `${item.sourceLine} · ` : ""}${item.url}`,
+      `${item.sourceLine ? `${item.sourceLine} data — ` : ""}${item.url}`,
+    ];
+    return forms[h % forms.length];
+  })();
+  const ctaLine = via && item.attribution === false && item.url && item.linkInCopy !== false
+    ? furniture : null;
+  const linkLine = viaLine ?? ctaLine;
+  const order = ORDERS[structureFor(item)];
+  const build = (title, summary, withLink) => {
+    const blocks = { hook, title, summary, question,
+      link: withLink ? linkLine : (item.sourceLine ?? null) };
+    const parts = order.map((k) => blocks[k]).filter(Boolean);
+    // Multiline list titles (top 10) use single newlines so all ten
+    // full titles fit the character budget without abbreviation.
+    return parts.join(title.includes("\n") ? "\n" : "\n\n");
+  };
+  // Sentence-aware summary shrink: never end mid-thought ("Meanwhile").
+  const shrinkSummary = (textIn, max) => {
+    if (graphemeLen(textIn) <= max) return textIn;
+    const cut = [...textIn].slice(0, max).join("");
+    const at = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+    if (at > max * 0.45) return cut.slice(0, at + 1);
+    return shortenWords(textIn, max);
+  };
+  let title = item.title;
+  let summary = (item.summary ?? "").replace(via ? /$^/ : /\s*·\s*(?:https?:\/\/)?aniwatchorder\.cc\/\S+/g, "");
+  let text = build(title, summary, true);
   if (graphemeLen(text) <= limit) return text;
   if (!showVia) {
-    const fixed = graphemeLen(build(title, "", false)) + 2;
-    summary = shortenWords(summary, Math.max(40, limit - fixed));
-    text = build(title, summary, false);
+    // Multiline titles (top-10 rows) must never be word-shrunk into a
+    // collapsed blob: summary absorbs all overflow, then drops.
+    if (title.includes("\n")) {
+      const fixedMl = graphemeLen(build(title, "", true)) + 1;
+      const room = limit - fixedMl;
+      // Never leave a decapitated evidence fragment ("Biggest crowd").
+      summary = room >= 40 ? shrinkSummary(summary, room) : "";
+      text = build(title, summary, true);
+      if (graphemeLen(text) <= limit) return text;
+      return build(title, "", true);
+    }
+    // Own-data: CTA + source line are fixed costs, summary/title shrink.
+    const fixed = graphemeLen(build(title, "", true)) + 2;
+    summary = shrinkSummary(summary, Math.max(40, limit - fixed));
+    text = build(title, summary, true);
     if (graphemeLen(text) <= limit) return text;
-    const fixed2 = graphemeLen(build("", summary, false)) + 2;
+    const fixed2 = graphemeLen(build("", summary, true)) + 2;
     title = shortenWords(title, Math.max(30, limit - fixed2));
-    return build(title, summary, false);
+    return build(title, summary, true);
   }
   // News: cap headline first so summary keeps substance; via stays.
-  title = shortenWords(title, 72);
+  title = shortenWords(title, 52);
   text = build(title, summary, true);
   if (graphemeLen(text) <= limit) return text;
   let fixed = graphemeLen(build(title, "", true)) + 2;
-  const firstSentence = summary.match(/^[^.!?]+[.!?]/)?.[0];
-  summary = firstSentence && graphemeLen(firstSentence) <= Math.max(24, limit - fixed)
-    ? firstSentence : shortenWords(summary, Math.max(24, limit - fixed));
+  summary = shrinkSummary(summary, Math.max(24, limit - fixed));
   text = build(title, summary, true);
   if (graphemeLen(text) <= limit) return text;
   fixed = graphemeLen(build("", summary, true)) + 2;
@@ -107,19 +172,20 @@ export function fitPost(item, limit, { via = true } = {}) {
   text = build(title, summary, true);
   if (graphemeLen(text) <= limit) return text;
   fixed = graphemeLen(build(title, "", true)) + 2;
-  summary = shortenWords(summary, Math.max(16, limit - fixed));
+  summary = shrinkSummary(summary, Math.max(16, limit - fixed));
   return build(title, summary, true);
 }
 
 export function formatTelegram(item) {
-  const credit = item.attribution === false ? item.url : `via ${esc(item.source)}: ${item.url}`;
-  return `${hookFor(item)}\n\n<b>${esc(item.title)}</b>\n\n${esc(item.summary)}\n\n${credit}\n\n<b>${questionFor(item)}</b>`;
+  const credit = item.attribution === false ? `${item.cta ?? "More"}: ${item.url}` : `via ${esc(item.source)}: ${item.url}`;
+  const src = item.sourceLine ? `\n\n${esc(item.sourceLine)}` : "";
+  return `${hookFor(item)}\n\n<b>${esc(item.title)}</b>\n\n${esc(item.summary)}${src}\n\n${credit}\n\n<b>${questionFor(item)}</b>`;
 }
 export function formatBluesky(item) { return fitPost(item, 300); }
 export function formatDiscord(item) {
   return { embeds: [{
     title: `${hookFor(item)}: ${item.title}`.slice(0, 256),
-    description: `${item.summary}\n\n${questionFor(item)}`,
+    description: `${item.summary}${item.sourceLine ? `\n\n${item.sourceLine}` : ""}\n\n${questionFor(item)}`,
     url: item.url, color: 0xf5a623,
     footer: { text: item.attribution === false ? "aniwatchorder.cc" : `via ${item.source} · aniwatchorder.cc` },
     timestamp: item.publishedAt,
@@ -134,9 +200,15 @@ export function formatXPack(item) {
   ];
 }
 export function pickUnposted(items, published, now = new Date()) {
+  // Freshness preference: a story under 72h old beats a stale one of
+  // similar importance — posting 5-day-old "news" reads as a bot.
+  const freshBonus = (i) => {
+    const ageH = (now.getTime() - new Date(i.publishedAt).getTime()) / 3600000;
+    return Number.isFinite(ageH) && ageH <= 72 ? 12 : 0;
+  };
   return items
     .filter((i) => !published.posted?.[i.id])
-    .sort((a, b) => importanceScore(b, now) - importanceScore(a, now)
+    .sort((a, b) => (importanceScore(b, now) + freshBonus(b)) - (importanceScore(a, now) + freshBonus(a))
       || String(b.publishedAt ?? "").localeCompare(String(a.publishedAt ?? "")))[0] ?? null;
 }
 

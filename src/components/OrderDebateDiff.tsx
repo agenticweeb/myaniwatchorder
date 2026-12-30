@@ -52,7 +52,7 @@ export function OrderDebateDiff({
   return (
     <section
       aria-label={`${debate.franchise} order debate`}
-      className="mx-auto mt-12 max-w-3xl rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-5 sm:p-6 text-left"
+      className="mx-auto mt-12 max-w-3xl rounded-lg border border-chrono-border/30 bg-chrono-surface/30 p-5 sm:p-6 text-left"
     >
       <h2 className="text-xl font-bold text-white">Order Debate Diff</h2>
       <p className="mt-1 text-sm font-semibold text-white">{debate.question}</p>
@@ -71,7 +71,7 @@ export function OrderDebateDiff({
             type="button"
             aria-pressed={activeCamp === camp.id}
             onClick={() => setActiveCamp(camp.id)}
-            className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-semibold transition-colors ${
+            className={`inline-flex min-h-[44px] items-center rounded-md border px-4 text-sm font-semibold transition-colors ${
               activeCamp === camp.id
                 ? "border-chrono-primary/70 bg-white/10 text-white"
                 : "border-chrono-border/60 bg-white/5 text-chrono-text-muted hover:text-white"
@@ -86,7 +86,7 @@ export function OrderDebateDiff({
         {debate.camps.map((camp) => (
           <article
             key={camp.id}
-            className={`min-w-0 rounded-xl border p-4 ${
+            className={`min-w-0 rounded-lg border p-4 ${
               activeCamp === camp.id
                 ? "border-chrono-primary/50 bg-white/[0.05]"
                 : "border-chrono-border/30 bg-white/[0.02]"
@@ -135,7 +135,7 @@ export function OrderDebateDiff({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-chrono-border/60 bg-white/5 px-4 text-sm font-semibold text-white hover:border-chrono-primary/50 transition-colors"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-chrono-border/60 bg-white/5 px-4 text-sm font-semibold text-white hover:border-chrono-primary/50 transition-colors"
         >
           {copied ? "Copied!" : "Copy debate summary (Reddit Markdown)"}
         </button>

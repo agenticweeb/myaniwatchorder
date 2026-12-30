@@ -35,7 +35,7 @@ export function ShareBar({
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 transition-colors hover:border-white/15 hover:text-zinc-100"
+          className="inline-flex min-h-[44px] shrink-0 items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 transition-colors hover:border-white/15 hover:text-zinc-100"
         >
           {l.label}
         </a>
@@ -50,7 +50,7 @@ export function ShareBar({
             setCopied(false);
           }
         }}
-        className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 transition-colors hover:border-white/15 hover:text-zinc-100"
+        className="inline-flex min-h-[44px] shrink-0 items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 transition-colors hover:border-white/15 hover:text-zinc-100"
       >
         {copied ? "Copied ✓" : "Copy link"}
       </button>

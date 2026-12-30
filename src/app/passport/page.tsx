@@ -31,8 +31,8 @@ export default function PassportPage() {
   }));
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Anime Passport</p>
-      <h1 className="page-title mt-1 font-black text-white">Every franchise leaves a stamp.</h1>
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-red-400">Anime Passport</p>
+      <h1 className="page-title mt-1 text-white">Every franchise leaves a stamp.</h1>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">
         Built from progress and watchlist saved on this device (the same store the guides write to).
         Hours assume 24 minutes per episode and say so. Filler-refused hours come from our{" "}
@@ -41,7 +41,7 @@ export default function PassportPage() {
       <div className="mt-8"><PassportClient fillerRows={fillerRows} /></div>
       <nav aria-label="More" className="mt-10 flex flex-wrap gap-2">
         {[["/court", "⚖️ Order Court"], ["/panic", "🚨 Sequel Panic Room"], ["/watchlist", "Your watchlist"], ["/play", "Play"]].map(([href, label]) => (
-          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">{label}</Link>
+          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15">{label}</Link>
         ))}
       </nav>
     </main>

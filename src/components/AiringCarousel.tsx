@@ -53,7 +53,7 @@ export function AiringCarousel({ anime, onSelect }: Props) {
             className="group relative flex-shrink-0 w-[160px] sm:w-[180px] md:w-[200px] cursor-pointer"
             onClick={() => onSelect?.(item)}
           >
-            <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-gray-900 shadow-lg transition-transform duration-200 group-hover:scale-[1.02] group-active:scale-[0.98]">
+            <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-gray-900 shadow-lg transition-transform duration-200 group-hover:scale-[1.02] group-active:scale-[0.98]">
               <SafeImage
                 src={item.coverImage}
                 alt={item.title}
@@ -67,7 +67,7 @@ export function AiringCarousel({ anime, onSelect }: Props) {
                 <CountdownBadge airingAt={item.nextAiringEpisode.airingAt} episode={item.nextAiringEpisode.episode} />
               )}
 
-              <div className="absolute top-2 left-2 rounded-md bg-black/70 px-1.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm z-10">
+              <div className="absolute top-2 left-2 rounded-md bg-black/70 px-1.5 py-0.5 text-xs font-medium text-white z-10">
                 <span className="flex items-center gap-1">
                   <Tv size={10} />
                   {item.episodes ?? '?'} eps

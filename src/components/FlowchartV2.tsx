@@ -54,7 +54,7 @@ import {
 // Click-only export cards (html-to-image) load on demand, not in initial JS.
 const TimeBudgetCard = dynamic(
   () => import("@/components/TimeBudgetCard").then((m) => m.TimeBudgetCard),
-  { ssr: false, loading: () => <div className="h-24 animate-pulse rounded-2xl bg-white/5" aria-hidden="true" /> }
+  { ssr: false, loading: () => <div className="h-24 animate-pulse rounded-lg bg-white/5" aria-hidden="true" /> }
 );
 import { useProgress } from "@/hooks/useProgress";
 import { cn } from "@/lib/utils";
@@ -66,7 +66,7 @@ import {
 import { buildFocusedResult } from "@/lib/focus-entry";
 const ShareCard = dynamic(
   () => import("@/components/ShareCard").then((m) => m.ShareCard),
-  { ssr: false, loading: () => <div className="h-24 animate-pulse rounded-2xl bg-white/5" aria-hidden="true" /> }
+  { ssr: false, loading: () => <div className="h-24 animate-pulse rounded-lg bg-white/5" aria-hidden="true" /> }
 );
 import { FranchiseDNA } from "@/components/FranchiseDNA";
 import { SkipLedgerSignal } from "@/components/SkipLedgerSignal";
@@ -132,10 +132,10 @@ const tierConfig: Record<
   },
   optional: {
     label: "Optional",
-    color: "text-amber-400",
-    bg: "bg-amber-500/10",
-    border: "border-amber-500/25",
-    badge: "bg-amber-500/15 text-zinc-100 border-amber-500/30",
+    color: "text-red-400",
+    bg: "bg-red-500/10",
+    border: "border-red-500/25",
+    badge: "bg-red-500/15 text-zinc-100 border-red-500/30",
     shadow: "shadow-[0_0_15px_rgba(251,191,36,0.12)]",
   },
   skip: {
@@ -545,14 +545,14 @@ export default function FlowchartV2({
 
   if (!data?.paths?.length) {
     return (
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-8 text-center">
-        <AlertTriangle className="w-8 h-8 text-amber-500 mx-auto mb-3" />
+      <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-8 text-center">
+        <AlertTriangle className="w-8 h-8 text-red-500 mx-auto mb-3" />
         <h3 className="text-white font-semibold">No watch order generated</h3>
       </div>
     );
   }
 
-  // Extract color and fallback to indigo if missing
+  // Extract color and fallback to signal red if missing
   const themeColor = data.franchiseColor || "#a78bfa";
 
   return (
@@ -568,7 +568,7 @@ export default function FlowchartV2({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="flex items-center gap-3 rounded-2xl border border-chrono-primary/30 bg-chrono-primary/10 px-4 py-3"
+            className="flex items-center gap-3 rounded-lg border border-chrono-primary/30 bg-chrono-primary/10 px-4 py-3"
           >
             <button
               onClick={() => setFocusEntry(null)}
@@ -588,22 +588,22 @@ export default function FlowchartV2({
       {sharedActive && (
         <div
           role="status"
-          className="flex flex-wrap items-center gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3"
+          className="flex flex-wrap items-center gap-3 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3"
         >
-          <p className="text-sm text-amber-100/90 flex-1 min-w-[220px]">
+          <p className="text-sm text-red-100/90 flex-1 min-w-[220px]">
             You&apos;re viewing a shared progress snapshot
             {activePath ? ` on the ${activePath.name} path` : ""}. Your own
             progress is untouched.
           </p>
           <button
             onClick={applySharedProgress}
-            className="inline-flex min-h-[44px] items-center rounded-full bg-amber-500/20 px-4 text-sm font-bold text-amber-100 hover:bg-amber-500/30 transition-colors cursor-pointer"
+            className="inline-flex min-h-[44px] items-center rounded-md bg-red-500/20 px-4 text-sm font-bold text-red-100 hover:bg-red-500/30 transition-colors cursor-pointer"
           >
             Apply to my progress
           </button>
           <button
             onClick={() => setSharedDismissed(true)}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-amber-500/30 px-4 text-sm font-semibold text-amber-100/80 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex min-h-[44px] items-center rounded-md border border-red-500/30 px-4 text-sm font-semibold text-red-100/80 hover:text-white transition-colors cursor-pointer"
           >
             Dismiss
           </button>
@@ -613,7 +613,7 @@ export default function FlowchartV2({
       {/* Hero header */}
       {/* Dynamic border and ambient glow using --theme-accent */}
       <div 
-        className="glass-card overflow-hidden relative border rounded-2xl transition-colors duration-500" 
+        className="ticket-card overflow-hidden relative border rounded-lg transition-colors duration-500" 
         style={{ 
           borderColor: `${themeColor}40`, 
           boxShadow: `0 0 80px -20px ${themeColor}` 
@@ -622,7 +622,7 @@ export default function FlowchartV2({
         <div className="absolute inset-0 pointer-events-none">
           {heroImage && (
             <div
-              className="absolute inset-0 opacity-20 blur-2xl scale-110"
+              className="absolute inset-0 opacity-20 scale-110"
               style={{
                 backgroundImage: `url(${heroImage})`,
                 backgroundSize: "cover",
@@ -630,13 +630,13 @@ export default function FlowchartV2({
               }}
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-br from-chrono-bg via-chrono-bg/95 to-chrono-primary/20" />
+          <div className="absolute inset-0 bg-chrono-bg" />
         </div>
 
         <div className="relative p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row gap-6">
             {heroImage && (
-              <div className="w-28 h-40 sm:w-32 sm:h-48 rounded-xl overflow-hidden border border-white/10 shadow-2xl shrink-0 mx-auto sm:mx-0">
+              <div className="w-28 h-40 sm:w-32 sm:h-48 rounded-lg overflow-hidden border border-white/10 shadow-[6px_6px_0_#000] shrink-0 mx-auto sm:mx-0">
                 <SuggestionImage
                   src={heroImage}
                   alt={data.franchise}
@@ -653,7 +653,7 @@ export default function FlowchartV2({
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                   {data.franchise}
                 </h2>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-chrono-primary/20 text-violet-200 border border-violet-500/30 uppercase tracking-wider">
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-chrono-primary/20 text-[#f2ead9] border border-[#e63b2e]/40 uppercase tracking-wider">
                   {data.classification.replace(/_/g, " ")}
                 </span>
               </div>
@@ -677,7 +677,7 @@ export default function FlowchartV2({
                     {data.graphStats?.totalNodesDiscovered || 0} seasons, movies & OVAs checked on AniList
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-zinc-100">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-zinc-100">
                     <Info className="w-3.5 h-3.5" />
                     Built from AniList ({data.graphStats?.totalNodesDiscovered || 0} entries)
                   </span>
@@ -702,9 +702,9 @@ export default function FlowchartV2({
               )}
 
               {data.whyConfusing && (
-                <div className="flex gap-2 text-sm bg-amber-500/10 border border-amber-500/25 rounded-xl p-3 max-w-3xl">
-                  <Info className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-                  <span className="text-amber-100/85">
+                <div className="flex gap-2 text-sm bg-red-500/10 border border-red-500/25 rounded-lg p-3 max-w-3xl">
+                  <Info className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+                  <span className="text-red-100/85">
                     <span className="font-semibold text-zinc-100">
                       Why it confuses people:{" "}
                     </span>
@@ -785,7 +785,7 @@ export default function FlowchartV2({
                     </div>
                     <div className="h-2 bg-black/40 rounded-full overflow-hidden border border-white/5">
                       <div
-                        className="h-full bg-gradient-to-r from-chrono-primary to-chrono-accent transition-all duration-500"
+                        className="h-full bg-chrono-primary transition-all duration-500"
                         style={{ width: `${completionRate}%` }}
                       />
                     </div>
@@ -824,7 +824,7 @@ export default function FlowchartV2({
                   key={path.id}
                   onClick={() => setActivePathId(path.id)}
                   className={cn(
-                    "flex-shrink-0 flex flex-col items-start gap-1.5 px-4 py-3 rounded-2xl border text-left transition-all min-w-[210px] max-w-[280px] cursor-pointer",
+                    "flex-shrink-0 flex flex-col items-start gap-1.5 px-4 py-3 rounded-lg border text-left transition-all min-w-[210px] max-w-[280px] cursor-pointer",
                     isActive
                       ? "bg-chrono-primary/15 text-white border-chrono-primary shadow-lg shadow-chrono-primary/15"
                       : "bg-chrono-surface/80 text-zinc-300 border-chrono-border hover:border-chrono-primary/40"
@@ -838,7 +838,7 @@ export default function FlowchartV2({
                           "text-xs font-bold px-1.5 py-0.5 rounded-full",
                           isActive
                             ? "bg-chrono-primary/30 text-white"
-                            : "bg-violet-500/20 text-violet-300"
+                            : "bg-[#e63b2e]/20 text-[#ffb3ab]"
                         )}
                       >
                         RECOMMENDED
@@ -880,7 +880,7 @@ export default function FlowchartV2({
             <button onClick={() => toggleTier("recommended")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("recommended") ? "bg-sky-500/20 border-sky-500/50 text-sky-300" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
               Recommended
             </button>
-            <button onClick={() => toggleTier("optional")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("optional") ? "bg-amber-500/20 border-amber-500/50 text-zinc-100" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
+            <button onClick={() => toggleTier("optional")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("optional") ? "bg-red-500/20 border-red-500/50 text-zinc-100" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
               Optional
             </button>
             <button onClick={() => toggleTier("skip")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("skip") ? "bg-zinc-700/40 border-zinc-600 text-zinc-400" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
@@ -901,7 +901,7 @@ export default function FlowchartV2({
               <div
                 key={group.id}
                 className={cn(
-                  "rounded-2xl border overflow-hidden backdrop-blur-sm transition-all duration-300",
+                  "rounded-lg border overflow-hidden transition-all duration-300",
                   isMain
                     ? "border-chrono-primary/25 bg-chrono-surface/50"
                     : "border-chrono-border/50 bg-chrono-surface/30"
@@ -914,9 +914,9 @@ export default function FlowchartV2({
                   <div className="flex items-center gap-3 flex-1 min-w-0">
                     <div
                       className={cn(
-                        "p-2 rounded-xl transition-colors",
+                        "p-2 rounded-lg transition-colors",
                         isMain
-                          ? "bg-chrono-primary/20 text-violet-200"
+                          ? "bg-chrono-primary/20 text-[#f2ead9]"
                           : "bg-zinc-800 text-zinc-400"
                       )}
                     >
@@ -971,13 +971,13 @@ export default function FlowchartV2({
                     >
                       <div className="p-4 space-y-4 bg-black/25 border-t border-white/5 relative film-stripe">
                         {group.orderNote && (
-                          <div className="flex gap-2 text-xs text-sky-200/90 bg-sky-500/10 border border-sky-500/20 rounded-xl p-3">
+                          <div className="flex gap-2 text-xs text-sky-200/90 bg-sky-500/10 border border-sky-500/20 rounded-lg p-3">
                             <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />
                             <span>{group.orderNote}</span>
                           </div>
                         )}
                         <div className="relative">
-                          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-chrono-primary/40 to-transparent hidden sm:block" />
+                          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-chrono-primary hidden sm:block" />
                           <div className="space-y-4">
                             {(() => {
                               // 1. Filter and slice the entries (Smart Windowing)
@@ -1077,7 +1077,7 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
       {/* Secondary analytics & export tools — positioned below the watch order so Entry #1 stays above the fold */}
       <div className="space-y-4 pt-2">
         <details className="group">
-          <summary className="flex items-center justify-between cursor-pointer glass-card rounded-2xl border border-chrono-border/20 px-5 py-4 hover:border-chrono-primary/30 transition-all list-none">
+          <summary className="flex items-center justify-between cursor-pointer ticket-card rounded-lg border border-chrono-border/20 px-5 py-4 hover:border-chrono-primary/30 transition-all list-none">
             <div className="flex items-center gap-3">
               <Clock className="w-4 h-4 text-chrono-primary" />
               <span className="text-sm font-bold text-white">
@@ -1097,7 +1097,7 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
         </details>
 
         <details className="group">
-          <summary className="flex items-center justify-between cursor-pointer glass-card rounded-2xl border border-chrono-border/20 px-5 py-4 hover:border-chrono-primary/30 transition-all list-none">
+          <summary className="flex items-center justify-between cursor-pointer ticket-card rounded-lg border border-chrono-border/20 px-5 py-4 hover:border-chrono-primary/30 transition-all list-none">
             <div className="flex items-center gap-3">
               <Sparkles className="w-4 h-4 text-chrono-primary" />
               <span className="text-sm font-bold text-white">
@@ -1129,8 +1129,8 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
       {isCalOpen &&
         typeof window !== "undefined" &&
         createPortal(
-          <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-[99999]">
-            <div className="glass-card w-full max-w-md overflow-hidden shadow-2xl border border-chrono-border rounded-2xl">
+          <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-[99999]">
+            <div className="ticket-card w-full max-w-md overflow-hidden shadow-[6px_6px_0_#000] border border-chrono-border rounded-lg">
               <div className="p-5 border-b border-chrono-border/40 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <CalendarDays className="w-5 h-5 text-chrono-primary" />
@@ -1145,8 +1145,8 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
               </div>
               <div className="p-5 space-y-4">
                 {customSchedule?.enabled ? (
-                  <div className="flex gap-2.5 text-xs text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-4 leading-relaxed">
-                    <CalendarCheck2 className="w-5 h-5 flex-shrink-0 text-indigo-400" />
+                  <div className="flex gap-2.5 text-xs text-[#ffb3ab] bg-[#e63b2e]/10 border border-[#e63b2e]/30 rounded-lg p-4 leading-relaxed">
+                    <CalendarCheck2 className="w-5 h-5 flex-shrink-0 text-[#ff7a6b]" />
                     <div>
                       <span className="font-bold text-white block mb-0.5">Custom Schedule Active</span>
                       Calendar events will be scheduled precisely within your active days and hours as configured in your preferences. Daily pace is overridden.
@@ -1232,8 +1232,8 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
       {activeTrailerUrl &&
         typeof window !== "undefined" &&
         createPortal(
-          <div className="fixed inset-0 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 z-[99999]">
-            <div className="w-full max-w-3xl aspect-video rounded-2xl overflow-hidden relative border border-zinc-800 shadow-2xl bg-black">
+          <div className="fixed inset-0 bg-black/90 flex items-center justify-center p-4 z-[99999]">
+            <div className="w-full max-w-3xl aspect-video rounded-lg overflow-hidden relative border border-zinc-800 shadow-[6px_6px_0_#000] bg-black">
               <button
                 onClick={() => setActiveTrailerUrl(null)}
                 className="absolute top-4 right-4 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white z-50 border border-white/10"
@@ -1267,8 +1267,8 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
 
       {/* Custom Share Modal */}
       {isShareOpen && typeof window !== "undefined" && createPortal(
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-[99999]" onClick={() => setIsShareOpen(false)}>
-          <div className="glass-card w-full max-w-sm overflow-hidden shadow-2xl border border-chrono-border rounded-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-[99999]" onClick={() => setIsShareOpen(false)}>
+          <div className="ticket-card w-full max-w-sm overflow-hidden shadow-[6px_6px_0_#000] border border-chrono-border rounded-lg" onClick={(e) => e.stopPropagation()}>
             <div className="p-5 border-b border-chrono-border/40 flex items-center justify-between">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Share2 className="w-5 h-5 text-chrono-primary" />
@@ -1283,39 +1283,39 @@ const arcGroups = groupByHeuristic(windowedEntries, rootAnilistId);
                 Share your {data.franchise} watch order with your friends!
               </p>
               <div className="grid grid-cols-3 gap-4">
-                <button onClick={() => shareToPlatform('whatsapp')} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
+                <button onClick={() => shareToPlatform('whatsapp')} className="flex flex-col items-center gap-2 p-3 rounded-lg hover:bg-chrono-surface transition-colors cursor-pointer group">
                   <div className="w-12 h-12 rounded-full bg-green-500/10 border border-green-500/20 flex items-center justify-center group-hover:bg-green-500/20 transition-colors">
                     <MessageCircle className="w-5 h-5 text-green-400" />
                   </div>
                   <span className="text-xs text-chrono-text-dim font-medium">WhatsApp</span>
                 </button>
-                <button onClick={() => shareToPlatform('twitter')} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
+                <button onClick={() => shareToPlatform('twitter')} className="flex flex-col items-center gap-2 p-3 rounded-lg hover:bg-chrono-surface transition-colors cursor-pointer group">
                   <div className="w-12 h-12 rounded-full bg-sky-500/10 border border-sky-500/20 flex items-center justify-center group-hover:bg-sky-500/20 transition-colors">
                     <Twitter className="w-5 h-5 text-sky-400" />
                   </div>
                   <span className="text-xs text-chrono-text-dim font-medium">X / Twitter</span>
                 </button>
-                <button onClick={() => shareToPlatform('facebook')} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
+                <button onClick={() => shareToPlatform('facebook')} className="flex flex-col items-center gap-2 p-3 rounded-lg hover:bg-chrono-surface transition-colors cursor-pointer group">
                   <div className="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
                     <Facebook className="w-5 h-5 text-blue-400" />
                   </div>
                   <span className="text-xs text-chrono-text-dim font-medium">Facebook</span>
                 </button>
-                <button onClick={() => shareToPlatform('telegram')} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
+                <button onClick={() => shareToPlatform('telegram')} className="flex flex-col items-center gap-2 p-3 rounded-lg hover:bg-chrono-surface transition-colors cursor-pointer group">
                   <div className="w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
                     <Send className="w-5 h-5 text-cyan-400" />
                   </div>
                   <span className="text-xs text-chrono-text-dim font-medium">Telegram</span>
                 </button>
-                <button onClick={() => shareToPlatform('email')} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
-                  <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/20 flex items-center justify-center group-hover:bg-amber-500/20 transition-colors">
-                    <Mail className="w-5 h-5 text-amber-400" />
+                <button onClick={() => shareToPlatform('email')} className="flex flex-col items-center gap-2 p-3 rounded-lg hover:bg-chrono-surface transition-colors cursor-pointer group">
+                  <div className="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center group-hover:bg-red-500/20 transition-colors">
+                    <Mail className="w-5 h-5 text-red-400" />
                   </div>
                   <span className="text-xs text-chrono-text-dim font-medium">Email</span>
                 </button>
-                <button onClick={handleCopyLink} className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-chrono-surface transition-colors cursor-pointer group">
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${linkCopied ? 'bg-emerald-500/20 border border-emerald-500/30' : 'bg-violet-500/10 border border-violet-500/20 group-hover:bg-violet-500/20'}`}>
-                    {linkCopied ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5 text-violet-400" />}
+                <button onClick={handleCopyLink} className="flex flex-col items-center gap-2 p-3 rounded-lg hover:bg-chrono-surface transition-colors cursor-pointer group">
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${linkCopied ? 'bg-emerald-500/20 border border-emerald-500/30' : 'bg-[#e63b2e]/10 border border-[#e63b2e]/25 group-hover:bg-[#e63b2e]/20'}`}>
+                    {linkCopied ? <Check className="w-5 h-5 text-emerald-400" /> : <Copy className="w-5 h-5 text-[#ff7a6b]" />}
                   </div>
                   <span className="text-xs text-chrono-text-dim font-medium">{linkCopied ? 'Copied!' : 'Copy Link'}</span>
                 </button>
@@ -1413,7 +1413,7 @@ function StudioFlagBadge({ flag }: { flag: string }) {
           else openTooltip();
         }}
       >
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded-full cursor-pointer touch-manipulation">
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-400 bg-red-500/10 border border-red-500/20 px-1.5 py-0.5 rounded-full cursor-pointer touch-manipulation">
           <AlertTriangle className="w-3 h-3" /> Studio Change
         </span>
       </div>
@@ -1429,7 +1429,7 @@ function StudioFlagBadge({ flag }: { flag: string }) {
             }}
             className="z-[99999] w-64 rounded-lg border border-slate-700 bg-slate-800 p-3 shadow-xl text-xs text-slate-400 leading-relaxed pointer-events-none"
           >
-            <div className="flex items-center gap-2 text-amber-400 font-bold mb-1">
+            <div className="flex items-center gap-2 text-red-400 font-bold mb-1">
               <AlertTriangle className="w-3.5 h-3.5" /> Animation Studio Changed
             </div>
             <p>
@@ -1491,7 +1491,7 @@ function EntryNode({
               : entry.tier === "recommended"
                 ? "bg-sky-500 border-sky-500 text-white"
                 : entry.tier === "optional"
-                  ? "bg-amber-500 border-amber-500 text-white"
+                  ? "bg-red-500 border-red-500 text-white"
                   : "bg-zinc-600 border-zinc-600 text-white"
         )}
       >
@@ -1500,7 +1500,7 @@ function EntryNode({
 
       <div
         className={cn(
-          "glass-card mb-3 transition-all border rounded-2xl duration-300",
+          "ticket-card mb-3 transition-all border rounded-lg duration-300",
           tier.border,
           tier.bg,
           tier.shadow,
@@ -1514,7 +1514,7 @@ function EntryNode({
           role="button"
           tabIndex={0}
           aria-expanded={isExpanded}
-          className="p-3.5 sm:p-4 cursor-pointer flex gap-4 touch-manipulation active:bg-white/5 active:scale-[0.99] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chrono-primary rounded-2xl"
+          className="p-3.5 sm:p-4 cursor-pointer flex gap-4 touch-manipulation active:bg-white/5 active:scale-[0.99] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chrono-primary rounded-lg"
           onClick={onToggle}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -1524,7 +1524,7 @@ function EntryNode({
           }}
         >
           {/* Card Poster with premium watermark */}
-          <div className="w-14 h-20 sm:w-16 sm:h-24 rounded-xl overflow-hidden bg-zinc-900 border border-white/5 shrink-0 relative">
+          <div className="w-14 h-20 sm:w-16 sm:h-24 rounded-lg overflow-hidden bg-zinc-900 border border-white/5 shrink-0 relative">
             <SuggestionImage
               src={entry.imageUrl}
               alt={entry.title}
@@ -1534,7 +1534,7 @@ function EntryNode({
             <div className="absolute top-1 left-1">
               <span
                 className={cn(
-                  "text-xs font-bold px-1.5 py-0.5 rounded border backdrop-blur-md",
+                  "text-xs font-bold px-1.5 py-0.5 rounded border",
                   tier.badge
                 )}
               >
@@ -1554,7 +1554,7 @@ function EntryNode({
                 </span>
               )}
               {entry.arcName && (
-                <span className="text-xs text-violet-300 bg-violet-500/10 px-2 py-0.5 rounded-full">
+                <span className="text-xs text-[#ffb3ab] bg-[#e63b2e]/10 px-2 py-0.5 rounded-full">
                   {entry.arcName}
                 </span>
               )}
@@ -1578,7 +1578,7 @@ function EntryNode({
               <div className={cn(
                 "mt-1.5 text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full w-fit",
                 entry.tier === "recommended" && "bg-sky-500/10 text-sky-400 border border-sky-500/20",
-                entry.tier === "optional" && "bg-amber-500/10 text-amber-400 border border-amber-500/20",
+                entry.tier === "optional" && "bg-red-500/10 text-red-400 border border-red-500/20",
                 entry.tier === "skip" && "bg-red-500/10 text-red-400 border border-red-500/20"
               )}>
                 {entry.tier === "recommended" && "Enhances main story"}
@@ -1601,8 +1601,8 @@ function EntryNode({
               ) : null}
               {entry.year ? <span>· {entry.year}</span> : null}
               {entry.malScore || entry.anilistScore ? (
-                <span className="inline-flex items-center gap-1 text-amber-400">
-                  <Star className="w-3 h-3 fill-amber-400" />
+                <span className="inline-flex items-center gap-1 text-red-400">
+                  <Star className="w-3 h-3 fill-red-400" />
                   {(entry.malScore || entry.anilistScore || 0).toFixed(1)}
                 </span>
               ) : null}
@@ -1634,7 +1634,7 @@ function EntryNode({
                 onToggleWatched();
               }}
               className={cn(
-                "w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer touch-manipulation",
+                "w-9 h-9 rounded-lg flex items-center justify-center transition-all cursor-pointer touch-manipulation",
                 isWatched
                   ? "bg-emerald-500/20 text-emerald-400"
                   : "bg-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-700 active:scale-95"
@@ -1685,9 +1685,9 @@ function EntryNode({
                     </div>
                     {entry.skipWarning && (
                       <div className="flex gap-2">
-                        <AlertTriangle className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                        <AlertTriangle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
                         <div>
-                          <p className="text-xs font-bold text-amber-400 uppercase">
+                          <p className="text-xs font-bold text-red-400 uppercase">
                             If you skip
                           </p>
                           <p className="text-sm text-zinc-400 mt-1 leading-relaxed">
@@ -1730,7 +1730,7 @@ function EntryNode({
                                     ? "bg-emerald-500/20 text-emerald-300"
                                     : String(r.type).includes("filler")
                                       ? "bg-red-500/20 text-red-300"
-                                      : "bg-amber-500/20 text-zinc-100"
+                                      : "bg-red-500/20 text-zinc-100"
                                 )}
                               >
                                 {String(r.type).replace(/_/g, " ")}
@@ -1782,7 +1782,7 @@ function EntryNode({
                           {entry.watchIf.map((t) => (
                             <span
                               key={t}
-                              className="text-xs px-2 py-0.5 bg-violet-500/10 text-violet-300 rounded-full border border-violet-500/20"
+                              className="text-xs px-2 py-0.5 bg-[#e63b2e]/10 text-[#ffb3ab] rounded-full border border-[#e63b2e]/25"
                             >
                               {t}
                             </span>
@@ -1807,7 +1807,7 @@ function EntryNode({
                             e.stopPropagation();
                             onFocus();
                           }}
-                          className="btn-secondary py-2 px-3 text-xs font-semibold inline-flex items-center gap-1.5 border border-violet-500/40 text-violet-200 hover:bg-violet-500/10 cursor-pointer"
+                          className="btn-secondary py-2 px-3 text-xs font-semibold inline-flex items-center gap-1.5 border border-[#e63b2e]/40 text-[#f2ead9] hover:bg-[#e63b2e]/10 cursor-pointer"
                         >
                           <Target className="w-3.5 h-3.5" /> Focus this season
                         </button>

@@ -26,7 +26,7 @@ export default async function CharactersPage() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <ChartTabs current={"/charts/characters"} />
 
-      <h1 className="page-title mt-8 font-black text-white">Most Loved Characters</h1>
+      <h1 className="page-title mt-8 text-white">Most Loved Characters</h1>
       <p className="mt-3 text-zinc-300">
         Not strongest. Not best written. Most claimed. AniList favourites,
         raw count — the popularity war every fandom actually fights.
@@ -39,7 +39,7 @@ export default async function CharactersPage() {
       </p>
 
       {items.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
+        <p className="mt-6 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
           Collecting the first snapshot. The monthly character job has not
           landed yet, so there are no numbers here — we would rather show
           you an empty chart than invent a ranking. Check back after the
@@ -56,16 +56,16 @@ export default async function CharactersPage() {
                     <img
                       src={entry.image}
                       alt={`${entry.name} portrait`}
-                      className={`mx-auto w-full rounded-2xl object-cover ${i === 1 ? "aspect-[3/4.4] ring-2 ring-amber-400" : "aspect-[3/4]"}`}
+                      className={`mx-auto w-full rounded-lg object-cover ${i === 1 ? "aspect-[3/4.4] ring-2 ring-red-400" : "aspect-[3/4]"}`}
                     />
                   ) : (
-                    <div aria-hidden className={`mx-auto flex w-full items-center justify-center rounded-2xl bg-[#141318] text-3xl font-black text-zinc-500 ${i === 1 ? "aspect-[3/4.4]" : "aspect-[3/4]"}`}>
+                    <div aria-hidden className={`mx-auto flex w-full items-center justify-center rounded-lg bg-[#141318] text-3xl font-black text-zinc-500 ${i === 1 ? "aspect-[3/4.4]" : "aspect-[3/4]"}`}>
                       {entry.name.slice(0, 1)}
                     </div>
                   )}
                   <p className="mt-3 text-2xl">{["🥈", "🥇", "🥉"][i]}</p>
                   <p className="mt-1 line-clamp-2 text-sm font-black text-white sm:text-base">{entry.name}</p>
-                  <p className="text-sm font-bold text-amber-400">
+                  <p className="text-sm font-bold text-red-400">
                     {entry.favourites.toLocaleString()} favourites
                   </p>
                   {entry.mediaTitle ? (
@@ -79,7 +79,7 @@ export default async function CharactersPage() {
           <ol className="mt-8 divide-y divide-white/[0.06]">
             {items.map((entry, idx) => (
               <li key={entry.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
-                <span className="w-8 text-lg font-black text-amber-400">{idx + 1}</span>
+                <span className="w-8 text-lg font-black text-red-400">{idx + 1}</span>
                 {entry.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={entry.image} alt="" loading="lazy" className="h-20 w-14 shrink-0 rounded-lg object-cover" />
@@ -95,7 +95,7 @@ export default async function CharactersPage() {
                     {entry.mediaTitle ? ` · ${entry.mediaTitle}` : ""}
                   </span>
                   <span className="mt-2 block h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/10" aria-hidden>
-                    <span className="block h-full rounded-full bg-amber-400" style={{ width: `${barPercent(entry.favourites, max)}%` }} />
+                    <span className="block h-full rounded-full bg-red-400" style={{ width: `${barPercent(entry.favourites, max)}%` }} />
                   </span>
                 </span>
               </li>

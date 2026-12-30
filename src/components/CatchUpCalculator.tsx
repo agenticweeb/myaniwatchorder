@@ -43,9 +43,9 @@ export function CatchUpCalculator({
   return (
     <section
       aria-label={`Catch-up calculator for ${franchiseName}`}
-      className="mt-10 rounded-2xl border border-white/15 bg-white/[0.03] p-5"
+      className="mt-10 rounded-lg border border-white/15 bg-white/[0.03] p-5"
     >
-      <h2 className="text-xl font-black text-white">
+      <h2 className="text-xl text-white">
         ⏳ Can you catch up before the sequel drops?
       </h2>
       <p className="mt-1 text-sm text-zinc-400">
@@ -68,7 +68,7 @@ export function CatchUpCalculator({
             value={watched}
             onChange={(e) => setWatched(e.target.value)}
             placeholder="0"
-            className="mt-1 min-h-[44px] w-full rounded-xl border border-white/15 bg-black/40 px-3 text-white"
+            className="mt-1 min-h-[44px] w-full rounded-lg border border-white/15 bg-black/40 px-3 text-white"
           />
         </label>
         <label className="block text-sm font-bold text-zinc-200">
@@ -77,7 +77,7 @@ export function CatchUpCalculator({
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="mt-1 min-h-[44px] w-full rounded-xl border border-white/15 bg-black/40 px-3 text-white [color-scheme:dark]"
+            className="mt-1 min-h-[44px] w-full rounded-lg border border-white/15 bg-black/40 px-3 text-white [color-scheme:dark]"
           />
         </label>
         {fillerEpisodes > 0 ? (
@@ -86,7 +86,7 @@ export function CatchUpCalculator({
               type="checkbox"
               checked={skipFiller}
               onChange={(e) => setSkipFiller(e.target.checked)}
-              className="h-5 w-5 accent-amber-400"
+              className="h-5 w-5 accent-red-400"
             />
             Skip estimated filler (up to {fillerEpisodes.toLocaleString()} eps)
           </label>

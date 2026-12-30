@@ -38,22 +38,23 @@ export function VibeHero() {
   }
 
   return (
-    <section aria-labelledby="vibe-hero-title" className="mt-6 rounded-3xl border border-violet-400/40 bg-white/[0.03] p-5 sm:p-8">
-      <h2 id="vibe-hero-title" className="text-3xl font-black text-white sm:text-4xl">Tell us the vibe. We find the show.</h2>
-      <p className="mt-1 text-sm text-zinc-400">Mood, reference anime, hard nos — plain words. Every match is a real AniList title with the reason it fits. No invented shows, ever.</p>
-      <form className="mt-4 flex flex-col gap-2 sm:flex-row" onSubmit={(e) => { e.preventDefault(); void run(value); }}>
+    <section aria-labelledby="vibe-hero-title" className="mt-3 rounded-lg sm:mt-6 border-2 border-[#e63b2e] bg-[#141318] p-3.5 shadow-[6px_6px_0_#000] sm:p-8">
+      <h2 id="vibe-hero-title" className="text-[1.35rem] leading-[1.05] text-white sm:text-4xl">Tell us the vibe. We find the show.</h2>
+      <p className="mt-1 text-xs leading-snug text-zinc-400 sm:text-sm">Mood, reference anime, hard nos — plain words. Every match is a real AniList title with the reason it fits. No invented shows, ever.</p>
+      <form className="mt-3 flex flex-col gap-2 sm:mt-4 sm:flex-row" onSubmit={(e) => { e.preventDefault(); void run(value); }}>
         <input value={value} maxLength={200} onChange={(e) => setValue(e.target.value)}
           placeholder="cozy cry, but make it sci-fi…" aria-label="Describe the vibe you want"
-          className="min-h-[52px] min-w-0 flex-1 rounded-2xl border border-white/15 bg-black/40 px-4 text-base text-white outline-none placeholder:text-zinc-500 focus:border-amber-400" />
-        <button type="submit" disabled={loading} className="min-h-[52px] rounded-2xl bg-amber-400 px-6 text-base font-black text-black hover:bg-amber-300 disabled:opacity-60">
+          className="min-h-[48px] sm:min-h-[52px] min-w-0 flex-1 rounded-lg border border-white/15 bg-black/40 px-4 text-base text-white outline-none placeholder:text-zinc-500 focus:border-red-400" />
+        <button type="submit" disabled={loading} className="btn-signal disabled:opacity-60">
           {loading ? "Reading the vibe…" : "Find my show"}
         </button>
       </form>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {VIBE_CHIPS.map((c) => (
+      <div className="mt-2.5 flex flex-nowrap gap-2 overflow-x-auto pb-1 pr-8 [mask-image:linear-gradient(to_right,black_86%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-3 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:pr-0 sm:[mask-image:none]">
+        {VIBE_CHIPS.map((c, i) => (
           <button key={c.label} type="button" onClick={() => void run(c.prompt)}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
-            {c.label}
+            className="inline-flex min-h-[40px] shrink-0 items-center whitespace-nowrap rounded-md border-2 px-2.5 sm:min-h-[44px] sm:px-3 font-mono text-xs font-bold uppercase tracking-wide text-zinc-100"
+            style={{ borderColor: ["#38bdf8","#e63b2e","#a78bfa","#34d399","#f472b6","#22d3ee"][i % 6] }}>
+            <span aria-hidden className="mr-1.5 border border-current px-1 text-[10px]">{String(i + 1).padStart(2, "0")}</span>{c.label}
           </button>
         ))}
       </div>

@@ -12,18 +12,18 @@ export function GuideEnrichmentSection({ slug, hasCalculator = true, showDescrip
   if (!enrich) return null;
   const hasNews = getNews().items.some((i) => i.franchiseSlug === slug);
   return (
-    <section className="mx-auto mt-12 max-w-3xl rounded-3xl border border-white/10 bg-white/[0.03] p-6" aria-label={`${enrich.name} at a glance`}>
+    <section className="mx-auto mt-12 max-w-3xl rounded-lg border border-white/10 bg-white/[0.03] p-6" aria-label={`${enrich.name} at a glance`}>
       <div className="flex gap-5">
         {enrich.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={enrich.coverImage} alt={`${enrich.name} cover`} loading="lazy" className="hidden h-40 w-28 shrink-0 rounded-xl object-cover sm:block" />
+          <img src={enrich.coverImage} alt={`${enrich.name} cover`} loading="lazy" className="hidden h-40 w-28 shrink-0 rounded-lg object-cover sm:block" />
         ) : null}
         <div className="min-w-0">
-          <h2 className="text-2xl font-black text-white">{enrich.name} at a glance</h2>
+          <h2 className="text-2xl text-white">{enrich.name} at a glance</h2>
           {showDescription && <p className="mt-2 text-sm leading-6 text-chrono-text-muted">{enrich.description}</p>}
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
-            {enrich.tierLabel && <span className="rounded-full border border-white/15 px-3 py-1 text-zinc-100">{enrich.tierLabel}{enrich.tierTag ? ` · ${enrich.tierTag}` : ""}</span>}
-            <span className="rounded-full border border-white/15 px-3 py-1 text-zinc-300">{enrich.curated ? "Curated ground-truth route" : enrich.thin ? "Thin guide — generated route, not yet human-reviewed" : "Generated route, checked against source data"}</span>
+            {enrich.tierLabel && <span className="rounded-md border border-white/15 px-3 py-1 text-zinc-100">{enrich.tierLabel}{enrich.tierTag ? ` · ${enrich.tierTag}` : ""}</span>}
+            <span className="rounded-md border border-white/15 px-3 py-1 text-zinc-300">{enrich.curated ? "Curated ground-truth route" : enrich.thin ? "Thin guide — generated route, not yet human-reviewed" : "Generated route, checked against source data"}</span>
           </div>
         </div>
       </div>
@@ -32,7 +32,7 @@ export function GuideEnrichmentSection({ slug, hasCalculator = true, showDescrip
           {enrich.dna.map((d) => (
             <div key={d.label} className="flex items-center gap-3 text-sm">
               <span className="w-32 shrink-0 font-semibold text-zinc-300">{d.label}</span>
-              <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-amber-400" style={{ width: `${d.value * 10}%` }} /></span>
+              <span className="h-2 flex-1 overflow-hidden rounded-md bg-white/10"><span className="block h-full rounded-md bg-red-400" style={{ width: `${d.value * 10}%` }} /></span>
               <span className="w-10 text-right font-black text-white">{d.value}/10</span>
             </div>
           ))}
@@ -42,10 +42,10 @@ export function GuideEnrichmentSection({ slug, hasCalculator = true, showDescrip
       <p className="mt-4 text-sm leading-6 text-chrono-text-muted">{enrich.catchupNote}</p>
       {enrich.debateQuestion && <p className="mt-2 text-sm text-chrono-text-muted">Contested order: {enrich.debateQuestion}</p>}
       <div className="mt-4 flex flex-wrap gap-2">
-        {hasNews && <Link href={enrich.newsHref} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200">{enrich.name} news</Link>}
-        <Link href="/panic" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200">Sequel Panic Room</Link>
-        <Link href="/passport" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200">Stamp your passport</Link>
-        {enrich.courtHref && <Link href={enrich.courtHref} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200">Order Court</Link>}
+        {hasNews && <Link href={enrich.newsHref} className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200">{enrich.name} news</Link>}
+        <Link href="/panic" className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200">Sequel Panic Room</Link>
+        <Link href="/passport" className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200">Stamp your passport</Link>
+        {enrich.courtHref && <Link href={enrich.courtHref} className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200">Order Court</Link>}
       </div>
     </section>
   );

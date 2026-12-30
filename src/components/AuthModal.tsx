@@ -184,7 +184,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
 
   const modal = (
     <div
-      className="fixed inset-0 z-[200] overflow-y-auto overscroll-contain bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[200] overflow-y-auto overscroll-contain bg-black/60"
       role="presentation"
       // onMouseDown + contains() instead of onClick: click fires on mouseUP,
       // so a text-selection drag that started inside the form and released
@@ -202,7 +202,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
           role="dialog"
           aria-modal="true"
           aria-labelledby={headingId}
-          className="w-full max-w-sm rounded-2xl border border-white/10 bg-zinc-950 p-6 shadow-2xl"
+          className="w-full max-w-sm rounded-lg border border-white/10 bg-zinc-950 p-6 shadow-[6px_6px_0_#000]"
         >
           {/* Header */}
           <div className="flex items-start justify-between mb-5">
@@ -234,7 +234,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
               type="button"
               onClick={() => handleOAuth("google")}
               disabled={oauthLoading !== null || status === "loading"}
-              className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-white py-2.5 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+              className="w-full flex items-center justify-center gap-3 rounded-lg border border-white/10 bg-white py-2.5 text-sm font-semibold text-zinc-900 transition-colors hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
             >
               <GoogleIcon />
               <span>{oauthLoading === "google" ? "Redirecting…" : "Continue with Google"}</span>
@@ -244,7 +244,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
               type="button"
               onClick={() => handleOAuth("discord")}
               disabled={oauthLoading !== null || status === "loading"}
-              className="w-full flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#5865F2] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4752C4] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+              className="w-full flex items-center justify-center gap-3 rounded-lg border border-white/10 bg-[#5865F2] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4752C4] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
             >
               <DiscordIcon />
               <span>{oauthLoading === "discord" ? "Redirecting…" : "Continue with Discord"}</span>
@@ -270,7 +270,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
               <button
                 type="button"
                 onClick={() => { setStatus("idle"); setSuccessMsg(null); setMode("login"); }}
-                className="mt-2 text-xs font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                className="mt-2 text-xs font-semibold text-[#ff7a6b] hover:text-[#ffb3ab] cursor-pointer"
               >
                 Back to Login
               </button>
@@ -293,7 +293,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
                   placeholder="you@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#e63b2e]"
                 />
               </div>
 
@@ -307,7 +307,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
                       <button
                         type="button"
                         onClick={() => { setMode("forgot"); setErrorMsg(null); setStatus("idle"); }}
-                        className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                        className="text-xs font-semibold text-[#ff7a6b] hover:text-[#ffb3ab] cursor-pointer"
                       >
                         Forgot password?
                       </button>
@@ -323,7 +323,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
                     placeholder={mode === "login" ? "Your password" : "At least 6 characters"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full rounded-lg border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#e63b2e]"
                   />
                 </div>
               )}
@@ -331,7 +331,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
               <button
                 type="submit"
                 disabled={status === "loading" || !email.trim() || (mode !== "forgot" && !password) || (mode === "signup" && !agreedToTerms)}
-                className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                className="w-full rounded-lg bg-[#e63b2e] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#e63b2e] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
               >
                 {status === "loading"
                   ? "Please wait…"
@@ -348,15 +348,15 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
                     type="checkbox"
                     checked={agreedToTerms}
                     onChange={(e) => setAgreedToTerms(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-indigo-500"
+                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-[#e63b2e]"
                   />
                   <span className="text-xs text-zinc-400 leading-relaxed">
                     I agree to the{" "}
-                    <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold">
+                    <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-[#ff7a6b] hover:text-[#ffb3ab] font-semibold">
                       Terms of Service
                     </a>{" "}
                     and{" "}
-                    <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300 font-semibold">
+                    <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#ff7a6b] hover:text-[#ffb3ab] font-semibold">
                       Privacy Policy
                     </a>
                     .
@@ -382,7 +382,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
                   <button
                     type="button"
                     onClick={() => { setMode("signup"); setErrorMsg(null); setStatus("idle"); }}
-                    className="font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                    className="font-semibold text-[#ff7a6b] hover:text-[#ffb3ab] cursor-pointer"
                   >
                     Sign Up
                   </button>
@@ -393,7 +393,7 @@ export function AuthModal({ isOpen, onClose, redirectTo = "/" }: AuthModalProps)
                   <button
                     type="button"
                     onClick={() => { setMode("login"); setErrorMsg(null); setStatus("idle"); }}
-                    className="font-semibold text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                    className="font-semibold text-[#ff7a6b] hover:text-[#ffb3ab] cursor-pointer"
                   >
                     Login
                   </button>
@@ -423,7 +423,7 @@ function CloseIcon() {
 function GoogleIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
-      <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z" />
+      <path fill="#e63b2e" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z" />
       <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z" />
       <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z" />
       <path fill="#1976D2" d="M43.611 20.083H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z" />

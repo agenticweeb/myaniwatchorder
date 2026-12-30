@@ -34,7 +34,7 @@ const steps = [
 export default function MethodologyPage() {
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <div className="relative z-40 sm:sticky sm:top-16 border-b border-chrono-border/20 bg-background/80 backdrop-blur-xl">
+      <div className="relative z-40 sm:sticky sm:top-16 border-b border-chrono-border/20 bg-background/80">
         <div className="mx-auto w-full max-w-4xl px-4 py-3">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-chrono-text-muted transition-colors hover:text-white">
             <ArrowLeft className="h-4 w-4" /> Back to MyAniWatchOrder
@@ -51,7 +51,7 @@ export default function MethodologyPage() {
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {steps.map(({ icon: Icon, title, body }) => (
-            <section key={title} className="rounded-2xl border border-chrono-border/25 bg-chrono-surface/35 p-6">
+            <section key={title} className="rounded-lg border border-chrono-border/25 bg-chrono-surface/35 p-6">
               <Icon className="h-5 w-5 text-chrono-primary" aria-hidden="true" />
               <h2 className="mt-4 text-lg font-bold text-white">{title}</h2>
               <p className="mt-3 text-sm leading-7 text-chrono-text-muted">{body}</p>
@@ -59,7 +59,7 @@ export default function MethodologyPage() {
           ))}
         </div>
 
-        <section className="mt-10 rounded-2xl border border-chrono-border/25 bg-chrono-surface/25 p-6 sm:p-8">
+        <section className="mt-10 rounded-lg border border-chrono-border/25 bg-chrono-surface/25 p-6 sm:p-8">
           <h2 className="text-xl font-bold text-white">Human-curated vs. auto-generated guides</h2>
           <p className="mt-3 text-sm leading-7 text-chrono-text-muted">
             Every guide page is labeled. <strong className="text-white">Human-curated guides</strong> (currently
@@ -102,7 +102,7 @@ export default function MethodologyPage() {
           <h2 className="text-xl font-bold text-white">Explore the guides</h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {["fate-series", "monogatari-series", "steins-gate", "gundam-uc", "one-piece", "naruto", "bleach", "dragon-ball", "neon-genesis-evangelion", "jojo-bizarre-adventure"].map((slug) => (
-              <Link key={slug} href={`/watch-order/${slug}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-chrono-primary/25 bg-chrono-primary/10 px-4 text-sm font-bold text-chrono-primary hover:bg-chrono-primary/20">
+              <Link key={slug} href={`/watch-order/${slug}`} className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-chrono-primary/25 bg-chrono-primary/10 px-4 text-sm font-bold text-chrono-primary hover:bg-chrono-primary/20">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 {slug.replaceAll("-", " ")}
               </Link>

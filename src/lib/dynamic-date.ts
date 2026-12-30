@@ -25,6 +25,10 @@ export function chartYears(now = new Date()): number[] {
 /** Primary chart year lags the calendar until February: in January the
  *  new year has days of data and thin scores, so "best of" still means
  *  the year that just closed. From Feb 1 the new year takes over. */
+export function issueNumber(now = new Date()): number {
+  const day = Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86400000);
+  return (day % 900) + 100;
+}
 export function primaryChartYear(now = new Date()): number {
   return now.getUTCMonth() === 0 ? now.getUTCFullYear() - 1 : now.getUTCFullYear();
 }

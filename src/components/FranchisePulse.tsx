@@ -13,7 +13,7 @@ interface Props {
 const TIERS = [
   { id: 'essential', label: 'Essential', color: 'bg-emerald-500' },
   { id: 'recommended', label: 'Rec.', color: 'bg-sky-500' },
-  { id: 'optional', label: 'Opt.', color: 'bg-amber-500' },
+  { id: 'optional', label: 'Opt.', color: 'bg-red-500' },
   { id: 'skip', label: 'Skip', color: 'bg-zinc-600' },
 ];
 

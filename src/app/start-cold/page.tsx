@@ -56,8 +56,8 @@ export default async function StartColdPage({
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">Zero homework</p>
-      <h1 className="page-title mt-2 font-black text-white">🧊 Start cold tonight</h1>
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-red-400">Zero homework</p>
+      <h1 className="page-title mt-2 text-white">🧊 Start cold tonight</h1>
       <p className="mt-3 max-w-2xl text-zinc-300">
         No prequel. No &ldquo;watch these 14 seasons first.&rdquo; Episode 1 is
         the beginning, and the score says it is worth your evening. Pick a
@@ -74,7 +74,7 @@ export default async function StartColdPage({
         <Link
           href="/start-cold"
           aria-current={!active ? "page" : undefined}
-          className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold ${
+          className={`inline-flex min-h-[44px] items-center rounded-md border px-4 text-sm font-bold ${
             !active ? "border-white/15 text-zinc-100" : "border-white/15 text-zinc-200 hover:border-white/15 hover:text-zinc-100"
           }`}
         >
@@ -85,7 +85,7 @@ export default async function StartColdPage({
             key={g}
             href={`/start-cold?genre=${encodeURIComponent(g)}`}
             aria-current={active === g ? "page" : undefined}
-            className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold ${
+            className={`inline-flex min-h-[44px] items-center rounded-md border px-4 text-sm font-bold ${
               active === g ? "border-white/15 text-zinc-100" : "border-white/15 text-zinc-200 hover:border-white/15 hover:text-zinc-100"
             }`}
           >
@@ -97,7 +97,7 @@ export default async function StartColdPage({
       {picks.length > 0 ? (
         <ol className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {picks.map((entry, idx) => (
-            <li key={entry.anilistId} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
+            <li key={entry.anilistId} className="overflow-hidden rounded-lg border border-white/10 bg-white/[0.03]">
               {entry.coverImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy"
@@ -108,7 +108,7 @@ export default async function StartColdPage({
                 </div>
               )}
               <div className="p-3">
-                <p className="text-xs font-black text-amber-400">
+                <p className="text-xs font-black text-red-400">
                   {entry.score != null ? `${entry.score}%` : "unscored"} · {entry.format}
                 </p>
                 <p className="mt-0.5 line-clamp-2 text-sm font-bold leading-snug text-white">{entry.title}</p>
@@ -119,7 +119,7 @@ export default async function StartColdPage({
           ))}
         </ol>
       ) : (
-        <p className="mt-8 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
+        <p className="mt-8 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
           No start-cold picks in this genre in the current snapshot. Try
           another genre — we would rather show an empty shelf than pad it with
           sequels.
