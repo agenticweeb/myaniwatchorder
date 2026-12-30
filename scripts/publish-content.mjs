@@ -112,8 +112,21 @@ function pickAvoid(ctx, pool, cycle, keyFn, imageFn = null) {
   const lastSeen = (cand) => Math.max(...[keyFn(cand)].map((k) => [...recentE].lastIndexOf(k)), -1);
   return [...pool].sort((x, y) => lastSeen(x) - lastSeen(y))[0];
 }
-const versusCard = (label, a, am, b, bm) => cardImg(
-  `view=versus&label=${encodeURIComponent(label)}&a=${encodeURIComponent(a)}&am=${encodeURIComponent(am)}&b=${encodeURIComponent(b)}&bm=${encodeURIComponent(bm)}`);
+/** Visual versus: covers/portraits both sides + top titles, not text
+ *  boxes. Card route validates ca/cb host = s4.anilist.co only. */
+const versusCard = (label, a, am, b, bm, extra = {}) => cardImg(
+  `view=versus&label=${encodeURIComponent(label)}&a=${encodeURIComponent(a)}&am=${encodeURIComponent(am)}&b=${encodeURIComponent(b)}&bm=${encodeURIComponent(bm)}`
+  + (extra.ca ? `&ca=${encodeURIComponent(extra.ca)}` : "") + (extra.cb ? `&cb=${encodeURIComponent(extra.cb)}` : "")
+  + (extra.ta ? `&ta=${encodeURIComponent(extra.ta)}` : "") + (extra.tb ? `&tb=${encodeURIComponent(extra.tb)}` : ""));
+/** Franchise cover from snapshot/archive items (tier/roulette tiles). */
+function franchiseCover(ctx, franchise) {
+  const base = franchise.toLowerCase().replace(/:.*$/, "").trim();
+  const pool = [...(ctx.items ?? []), ...Object.values(ctx.archive ?? {}).flat()];
+  const hit = pool.find((i) => titleOf(i).toLowerCase().startsWith(base) && i.coverImage?.large)
+    ?? pool.find((i) => titleOf(i).toLowerCase().includes(base) && i.coverImage?.large);
+  return hit?.coverImage?.large ?? null;
+}
+const coverParam = (ctx, franchise) => { const c = franchiseCover(ctx, franchise); return c ? `&ca=${encodeURIComponent(c)}` : ""; };
 
 /** Arc-level filler blocks parsed from src/data/arc-maps/*.ts (the same
  *  maps the Hall of Shame computes from). Roulette/tier posts name a
@@ -245,7 +258,7 @@ function buildPostInner(type, ctx, date = new Date(), cycle = 0) {
       return { ...base, id: `duel:${a.id}:${b.id}`, entities: [slugify(a.name), slugify(b.name)], hook: "⚔️ CHARACTER DUEL",
         title: `${a.name} (${num(a.favourites)} favourites) vs ${b.name} (${num(b.favourites)})`,
         summary: `${short(a.mediaTitle, 36)} vs ${short(b.mediaTitle, 36)} — separated by only ${num(Math.abs(a.favourites - b.favourites))} favourites on AniList. One fandom push flips this ranking. Your heart breaks the tie.`,
-        url: `${SITE}/charts/characters`, ...versusCard("Character Duel", a.name, `${num(a.favourites)} favs`, b.name, `${num(b.favourites)} favs`),
+        url: `${SITE}/charts/characters`, ...versusCard("Character Duel", a.name, `${num(a.favourites)} favs`, b.name, `${num(b.favourites)} favs`, { ca: a.image, cb: b.image, ta: short(a.mediaTitle, 40), tb: short(b.mediaTitle, 40) }),
         question: "Who wins the oshi war? Pick a side, no fence-sitting. 👇" };
     }
     case "studio-wars": {
@@ -256,7 +269,7 @@ function buildPostInner(type, ctx, date = new Date(), cycle = 0) {
       return { ...base, id: `studio:${a.id}:${b.id}`, entities: [slugify(a.name), slugify(b.name)], hook: "🏭 STUDIO WARS",
         title: `${a.name} vs ${b.name}`,
         summary: `${a.name}: ${num(a.favourites)} favourites, avg ${a.avgScore}% across top titles (${short(a.topTitle, 36)}). ${b.name}: ${num(b.favourites)}, avg ${b.avgScore}% (${short(b.topTitle, 36)}).`,
-        url: `${SITE}/charts/studios`, ...versusCard("Studio Wars", a.name, `${num(a.favourites)} favs - avg ${a.avgScore}%`, b.name, `${num(b.favourites)} favs - avg ${b.avgScore}%`),
+        url: `${SITE}/charts/studios`, ...versusCard("Studio Wars", a.name, `${num(a.favourites)} favs - avg ${a.avgScore}%`, b.name, `${num(b.favourites)} favs - avg ${b.avgScore}%`, { ca: a.topCover, cb: b.topCover, ta: `Top: ${short(a.topTitle, 40)}`, tb: `Top: ${short(b.topTitle, 40)}` }),
         question: "Whose name on a poster makes you instantly seated? 👇" };
     }
     case "filler-shame": {
@@ -361,7 +374,7 @@ function buildPostInner(type, ctx, date = new Date(), cycle = 0) {
       return { ...base, id: `top10:${a.id}`, hook: `🏆 TOP 10 ANIME OF ${year} (${snapLabel})`,
         title: `1. ${short(titleOf(a), 30)} ${a.averageScore}%${arrow(a, 1)} · 2. ${short(titleOf(b), 30)} ${b.averageScore}%${arrow(b, 2)} · 3. ${short(titleOf(c), 30)} ${c.averageScore}%${arrow(c, 3)}`,
         summary: `4. ${short(titleOf(d), 34)} ${d.averageScore}%${arrow(d, 4)} · 5. ${short(titleOf(e), 34)} ${e.averageScore}%${arrow(e, 5)}. ${moveNote} ${num(a.popularity)} tracking the #1.`,
-        url: `${SITE}/charts/${year}`, ...cardImg(`year=${year}&view=top-rated`),
+        url: `${SITE}/charts/${year}`, ...cardImg(`year=${year}&view=top-rated${a.coverImage?.large ? `&ca=${encodeURIComponent(a.coverImage.large)}` : ""}`),
         question: "Who got robbed out of the top 10? Name them. 👇" };
     }
     case "roulette": {
@@ -373,7 +386,7 @@ function buildPostInner(type, ctx, date = new Date(), cycle = 0) {
         title: `Today's cursed arc: ${arc.franchiseName} — ${short(arc.arcName, 44)} (${arc.eps} eps)`,
         summary: `${arc.hours} hours of skippable filler in one mapped block.${arc.verified ? " Source-verified count." : " Fan-mapped count, labelled honest."} Endure it or skip it — your call, coward.`,
         url: `${SITE}/charts/filler-hall-of-shame`,
-        ...cardImg(`view=roulette&franchise=${encodeURIComponent(arc.franchiseName)}&arc=${encodeURIComponent(short(arc.arcName, 44))}&eps=${arc.eps}&hours=${arc.hours}`),
+        ...cardImg(`view=roulette&franchise=${encodeURIComponent(arc.franchiseName)}&arc=${encodeURIComponent(short(arc.arcName, 44))}&eps=${arc.eps}&hours=${arc.hours}${coverParam(ctx, arc.franchiseName)}`),
         question: "Endure or skip? Screenshot your spin. 👇" };
     }
     case "episode-war": {
@@ -394,7 +407,7 @@ function buildPostInner(type, ctx, date = new Date(), cycle = 0) {
         title: `${short(titleOf(a), 44)} vs ${short(titleOf(b), 44)}`,
         summary: `${a.averageScore}% with ${num(a.popularity)} tracking vs ${b.averageScore}% with ${num(b.popularity)} (${snapLabel}). Season averages, no invented episode ratings.`,
         url: `${SITE}/discover`,
-        ...versusCard("Season-Score Duel", short(titleOf(a), 40), `${a.averageScore}% - ${num(a.popularity)} tracking`, short(titleOf(b), 40), `${b.averageScore}% - ${num(b.popularity)} tracking`),
+        ...versusCard("Season-Score Duel", short(titleOf(a), 40), `${a.averageScore}% - ${num(a.popularity)} tracking`, short(titleOf(b), 40), `${b.averageScore}% - ${num(b.popularity)} tracking`, { ca: a.coverImage?.large, cb: b.coverImage?.large }),
         question: "Higher score or bigger crowd — whose season wins? 👇" };
     }
     case "tier-list": {
@@ -407,7 +420,7 @@ function buildPostInner(type, ctx, date = new Date(), cycle = 0) {
         title: `${arc.franchiseName} — ${short(arc.arcName, 40)}: F tier, no debate?`,
         summary: `${arc.eps} skippable episodes, ${arc.hours} hours in one block.${sTier ? ` Meanwhile ${sTier.franchiseName} ${sTier.arcName} (${sTier.eps} eps) is filler fans actually defend — S tier.` : ""} Rank the rest.`,
         url: `${SITE}/charts/filler-hall-of-shame`,
-        ...cardImg(`view=tier&franchise=${encodeURIComponent(arc.franchiseName)}&arc=${encodeURIComponent(short(arc.arcName, 44))}&eps=${arc.eps}&hours=${arc.hours}${sTier ? `&s=${encodeURIComponent(`${sTier.franchiseName} ${sTier.arcName}`)}&seps=${sTier.eps}` : ""}`),
+        ...cardImg(`view=tier&franchise=${encodeURIComponent(arc.franchiseName)}&arc=${encodeURIComponent(short(arc.arcName, 44))}&eps=${arc.eps}&hours=${arc.hours}${sTier ? `&s=${encodeURIComponent(`${sTier.franchiseName} ${sTier.arcName}`)}&seps=${sTier.eps}` : ""}${coverParam(ctx, arc.franchiseName)}`),
         question: "Your S tier arc and F tier arc — go. 👇" };
     }
     case "court": {

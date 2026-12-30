@@ -30,6 +30,14 @@ function cardText(t: string): string {
     .trim();
 }
 
+/** Cover params (ca/cb) are user-supplied URLs rendered server-side:
+ *  AniList CDN host only, https only — no SSRF / arbitrary image proxy. */
+function validCover(v: string | null): string | null {
+  if (!v || v.length > 300) return null;
+  try { const u = new URL(v); return u.protocol === "https:" && u.hostname === "s4.anilist.co" ? u.toString() : null; }
+  catch { return null; }
+}
+
 /** 1600x900 chart card. Ink-black, paper-white, amber. No gradients. */
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -44,11 +52,22 @@ export async function GET(request: NextRequest) {
     const label = clean(searchParams.get("label"), 40) || "Versus";
     const a = clean(searchParams.get("a"), 44); const b = clean(searchParams.get("b"), 44);
     const am = clean(searchParams.get("am"), 44); const bm = clean(searchParams.get("bm"), 44);
+    const ta = clean(searchParams.get("ta"), 48); const tb = clean(searchParams.get("tb"), 48);
+    const ca = validCover(searchParams.get("ca")); const cb = validCover(searchParams.get("cb"));
     if (!a || !b || !am || !bm) return Response.json({ error: "Versus needs a, am, b, bm." }, { status: 400 });
-    const side = (name: string, metric: string, color: string) => (
-      <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 22, padding: "44px 40px", borderRadius: 28, background: "#1a191f", border: `4px solid ${color}` }}>
-        <div style={{ display: "flex", fontSize: 52, fontWeight: 900, lineHeight: 1.1 }}>{name}</div>
-        <div style={{ display: "flex", fontSize: 38, fontWeight: 800, color }}>{metric}</div>
+    const side = (name: string, metric: string, color: string, cover: string | null, top: string) => (
+      <div style={{ display: "flex", flex: 1, gap: 30, padding: "36px", borderRadius: 28, background: "#1a191f", border: `4px solid ${color}` }}>
+        {cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={cover} alt="" width={250} height={356} style={{ display: "flex", borderRadius: 18, objectFit: "cover" }} />
+        ) : (
+          <div style={{ display: "flex", width: 250, height: 356, borderRadius: 18, background: "#26242e", alignItems: "center", justifyContent: "center", fontSize: 90, fontWeight: 900, color }}>{name.slice(0, 1)}</div>
+        )}
+        <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 20, justifyContent: "center" }}>
+          <div style={{ display: "flex", fontSize: 50, fontWeight: 900, lineHeight: 1.08 }}>{name}</div>
+          <div style={{ display: "flex", fontSize: 36, fontWeight: 800, color, lineHeight: 1.2 }}>{metric}</div>
+          {top ? <div style={{ display: "flex", fontSize: 30, color: "#a8a3b8", lineHeight: 1.25 }}>{top}</div> : null}
+        </div>
       </div>
     );
     return new ImageResponse(
@@ -57,10 +76,10 @@ export async function GET(request: NextRequest) {
           <div style={{ display: "flex", fontSize: 54, fontWeight: 900 }}>{label}</div>
           <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
         </div>
-        <div style={{ display: "flex", alignItems: "stretch", gap: 36, marginTop: 52 }}>
-          {side(a, am, "#38bdf8")}
+        <div style={{ display: "flex", alignItems: "stretch", gap: 28, marginTop: 40 }}>
+          {side(a, am, "#38bdf8", ca, ta)}
           <div style={{ display: "flex", alignItems: "center", fontSize: 64, fontWeight: 900, color: "#f87171" }}>VS</div>
-          {side(b, bm, "#f472b6")}
+          {side(b, bm, "#f472b6", cb, tb)}
         </div>
         <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a8a3b8" }}>
           <div style={{ display: "flex" }}>aniwatchorder.cc</div>
@@ -79,6 +98,7 @@ export async function GET(request: NextRequest) {
     const eps = clampCardInt(searchParams.get("eps"), 10000);
     const hours = clampCardHours(searchParams.get("hours"));
     if (!franchise || !arc || eps < 1) return Response.json({ error: "Tier/roulette needs franchise, arc, eps." }, { status: 400 });
+    const cover = validCover(searchParams.get("ca"));
     const sArc = clean(searchParams.get("s"), 52);
     const sEps = clampCardInt(searchParams.get("seps"), 10000);
     const rows = genericView === "tier" ? [
@@ -98,7 +118,9 @@ export async function GET(request: NextRequest) {
           <div style={{ display: "flex", fontSize: 54, fontWeight: 900 }}>{genericView === "tier" ? "Arc Tier List" : "Filler Roulette"}</div>
           <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
         </div>
-        {rows ? (<div style={{ display: "flex", flexDirection: "column", marginTop: 44, gap: 18 }}>
+        <div style={{ display: "flex", marginTop: 40, gap: 40 }}>
+        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+        {rows ? (<div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           {rows.map((r) => (
             <div key={r.tier} style={{ display: "flex", alignItems: "center", gap: 28, padding: "18px 28px", borderRadius: 20, background: "#1a191f", border: `3px solid ${r.color}` }}>
               <div style={{ display: "flex", width: 72, fontSize: 52, fontWeight: 900, color: r.color }}>{r.tier}</div>
@@ -106,7 +128,7 @@ export async function GET(request: NextRequest) {
               <div style={{ display: "flex", fontSize: 28, color: "#a8a3b8" }}>{r.metric}</div>
             </div>))}
         </div>) : null}
-        {reels ? (<div style={{ display: "flex", flexDirection: "column", marginTop: 44, gap: 22 }}>
+        {reels ? (<div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ display: "flex", gap: 24 }}>
             {reels.map((r) => (
               <div key={r.label} style={{ display: "flex", flexDirection: "column", flex: 1, gap: 14, padding: "30px 28px", borderRadius: 24, background: "#1a191f", border: `4px solid ${r.color}` }}>
@@ -120,6 +142,15 @@ export async function GET(request: NextRequest) {
             <div style={{ display: "flex", fontSize: 40, fontWeight: 900, color: "#f87171" }}>SKIP</div>
           </div>
         </div>) : null}
+        </div>
+        {cover ? (
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={cover} alt="" width={300} height={428} style={{ display: "flex", borderRadius: 20, objectFit: "cover" }} />
+            <div style={{ display: "flex", fontSize: 28, fontWeight: 800, color: "#f87171" }}>{franchise}</div>
+          </div>
+        ) : null}
+        </div>
         <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a8a3b8" }}>
           <div style={{ display: "flex" }}>aniwatchorder.cc/charts/filler-hall-of-shame</div>
           <div style={{ display: "flex" }}>{genericView === "tier" ? "S tier is correct - fight us on F" : "Spin your suffering"}</div>
@@ -376,13 +407,13 @@ export async function GET(request: NextRequest) {
             ))
           )}
           </div>
-          {!pin && entries.slice(0, 3).some((e) => e.coverImage) ? (
+          {!pin && (validCover(searchParams.get("ca")) || entries.slice(0, 3).some((e) => e.coverImage)) ? (
             <div style={{ display: "flex", gap: 18 }}>
-              {entries.slice(0, 3).map((entry) => (
+              {entries.slice(0, 3).map((entry, idx) => (
                 <div key={`cover-${entry.anilistId}`} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-                  {entry.coverImage ? (
+                  {(idx === 0 && validCover(searchParams.get("ca"))) || entry.coverImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={entry.coverImage} alt="" width={168} height={238}
+                    <img src={(idx === 0 && validCover(searchParams.get("ca"))) || entry.coverImage || ""} alt="" width={168} height={238}
                          style={{ display: "flex", borderRadius: 16, objectFit: "cover" }} />
                   ) : (
                     <div style={{ display: "flex", width: 168, height: 238, borderRadius: 16, background: "#1a191f" }} />
