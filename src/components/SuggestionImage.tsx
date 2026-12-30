@@ -76,18 +76,8 @@ export function SuggestionImage({
           'bg-zinc-900 ring-1 ring-white/10',
           className
         )}
-        style={{
-          backgroundImage: `
-            radial-gradient(circle at 30% 20%, hsl(${hue} 70% 35% / 0.6), transparent 60%),
-            radial-gradient(circle at 70% 80%, hsl(${accentHue} 70% 30% / 0.4), transparent 65%),
-            linear-gradient(135deg, hsl(${hue} 40% 12%), #0a0a0f)
-          `,
-        }}
+        style={{ backgroundColor: `hsl(${hue} 45% 16%)`, boxShadow: `inset 0 -18px 0 hsl(${accentHue} 70% 32%)` }}
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.06),transparent_60%)]"
-        />
         <span
           className="relative font-bold tracking-tight text-white/90 select-none animate-fade-in text-lg"
         >

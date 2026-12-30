@@ -88,7 +88,7 @@ export function NarrativeLoader({ franchiseQuery, estimatedTotalMs = 15000 }: Na
       
       <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
         <motion.div
-          className="h-full bg-gradient-to-r from-purple-500 to-pink-500"
+          className="h-full bg-[#e63b2e]"
           initial={{ width: '0%' }}
           animate={{ width: `${((currentPhase + 1) / narrative.phases.length) * 100}%` }}
           transition={{ duration: 0.5, ease: 'easeInOut' }}

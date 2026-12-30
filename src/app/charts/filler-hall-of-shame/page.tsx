@@ -81,7 +81,7 @@ export default function FillerHallOfShamePage() {
     <main className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
       <ChartTabs current={"/charts/filler-hall-of-shame"} />
 
-      <h1 className="page-title mt-8 font-black text-white">Filler Hall of Shame</h1>
+      <h1 className="page-title mt-8 text-white">Filler Hall of Shame</h1>
       <p className="mt-3 text-zinc-300">
         Some shows pad. Some shows commit crimes. We ran the filler math on
         every curated arc map we ship: skip the filler across all{" "}
@@ -100,14 +100,14 @@ export default function FillerHallOfShamePage() {
         {[podium[1], podium[0], podium[2]].filter(Boolean).map((row, i) => (
           <div
             key={row.rootAnilistId}
-            className={`rounded-2xl border border-white/10 bg-[#141318] px-3 py-5 text-center ${
+            className={`rounded-lg border border-white/10 bg-[#141318] px-3 py-5 text-center ${
               i === 1 ? "ring-2 ring-red-400" : ""
             }`}
           >
             {row.coverImage ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={row.coverImage} alt={`${row.franchiseName} cover`} loading="lazy"
-                   className="mx-auto aspect-[3/4] w-full max-w-[150px] rounded-xl object-cover" />
+                   className="mx-auto aspect-[3/4] w-full max-w-[150px] rounded-lg object-cover" />
             ) : null}
             <p className="mt-2 text-2xl">{["🥈", "🥇", "🥉"][i]}</p>
             <p className={`mt-2 font-black text-red-400 ${i === 1 ? "text-5xl sm:text-6xl" : "text-4xl sm:text-5xl"}`}>
@@ -131,7 +131,7 @@ export default function FillerHallOfShamePage() {
       </section>
 
       <section aria-label="Full ranking" className="mt-12">
-        <h2 className="text-2xl font-black text-white">The full ranking</h2>
+        <h2 className="text-2xl text-white">The full ranking</h2>
         <ol className="mt-4 divide-y divide-white/[0.06]">
           {ranked.map((row, idx) => (
             <li key={row.rootAnilistId} className="flex flex-wrap items-start gap-x-4 gap-y-2 py-4">
@@ -162,7 +162,7 @@ export default function FillerHallOfShamePage() {
         </ol>
       </section>
 
-      <p className="mt-6 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
+      <p className="mt-6 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
         One Piece footnote, because someone always asks: 94 of its first 1,155
         episodes are filler, but 11 of them are G-8 — the one filler arc the
         fandom tells newcomers to keep. So the table counts 83 skippable and
@@ -170,7 +170,7 @@ export default function FillerHallOfShamePage() {
       </p>
 
       <section aria-label="Longest filler blocks" className="mt-12">
-        <h2 className="text-2xl font-black text-white">🧱 The longest filler blocks</h2>
+        <h2 className="text-2xl text-white">The longest filler blocks</h2>
         <p className="mt-1 text-sm text-zinc-400">
           Percentages shame a franchise. Blocks shame your calendar. These are
           the longest mapped skippable filler blocks in our arc maps — some
@@ -199,7 +199,7 @@ export default function FillerHallOfShamePage() {
       </section>
 
       <section aria-label="Filler worth watching" className="mt-12">
-        <h2 className="text-2xl font-black text-white">💎 Filler actually worth watching</h2>
+        <h2 className="text-2xl text-white">Filler actually worth watching</h2>
         <p className="mt-1 text-sm text-zinc-400">
           The exception tier. Our maps mark exactly{" "}
           {worthWatching.length === 1 ? "one filler arc" : `${worthWatching.length} filler arcs`}{" "}
@@ -208,7 +208,7 @@ export default function FillerHallOfShamePage() {
         </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {worthWatching.map((arc) => (
-            <li key={`${arc.franchiseName}-${arc.arcName}`} className="rounded-2xl border border-emerald-400/30 bg-emerald-400/[0.06] p-4">
+            <li key={`${arc.franchiseName}-${arc.arcName}`} className="rounded-lg border border-emerald-400/30 bg-emerald-400/[0.06] p-4">
               <p className="font-black text-white">{arc.arcName}</p>
               <p className="mt-1 text-sm text-zinc-300">
                 {arc.franchiseName} · {arc.eps} eps · {arc.hours}h well spent
@@ -224,7 +224,7 @@ export default function FillerHallOfShamePage() {
 
       {zeroFillerUnverified.length > 0 ? (
         <section aria-label="Zero filler, unverified" className="mt-12">
-          <h2 className="text-2xl font-black text-white">
+          <h2 className="text-2xl text-white">
             Zero filler in our map — not source-verified
           </h2>
           <p className="mt-1 text-sm text-zinc-400">
@@ -250,7 +250,7 @@ export default function FillerHallOfShamePage() {
       ) : null}
 
       <section aria-label="How we count" className="mt-12">
-        <h2 className="text-2xl font-black text-white">How we count</h2>
+        <h2 className="text-2xl text-white">How we count</h2>
         <div className="mt-3 space-y-3 text-sm leading-6 text-zinc-300">
           <p>
             Filler episodes are the union of skippable arc ranges plus any
@@ -280,11 +280,11 @@ export default function FillerHallOfShamePage() {
       <div className="mt-12"><ShareBar title="Filler Hall of Shame — Conan is 47.7% filler. Who wastes your life most?" url="https://aniwatchorder.cc/charts/filler-hall-of-shame" pinImage="https://aniwatchorder.cc/api/chart-card?view=filler-shame&size=pin" /></div>
       <nav aria-label="More charts" className="mt-12 flex flex-wrap gap-2">
         {chartYears().map((y) => (
-          <Link key={y} href={`/charts/${y}`} className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
+          <Link key={y} href={`/charts/${y}`} className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
             Best Anime of {y}
           </Link>
         ))}
-        <Link href="/filler-list" className="inline-flex min-h-[44px] items-center rounded-full border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
+        <Link href="/filler-list" className="inline-flex min-h-[44px] items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/15 hover:text-zinc-100">
           All filler lists
         </Link>
       </nav>

@@ -66,7 +66,7 @@ export function BeyondHorizon({ currentDNA, currentSlug, currentName }: BeyondHo
           >
             <Link 
               href={`/watch-order/${twin.slug}`}
-              className="group block p-6 rounded-xl border border-chrono-border/30 bg-chrono-surface/30 hover:bg-chrono-surface-hover/30 transition-colors duration-200"
+              className="group block p-6 rounded-lg border border-chrono-border/30 bg-chrono-surface/30 hover:bg-chrono-surface-hover/30 transition-colors duration-200"
             >
               <h3 className="font-semibold text-white group-hover:text-chrono-primary transition-colors mb-2">
                 {twin.name}

@@ -58,13 +58,13 @@ export function CompactOrderTable({
           type="button"
           onClick={() => setHideTitles((v) => !v)}
           aria-pressed={hideTitles}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-chrono-border/60 bg-white/5 px-4 text-sm font-semibold text-white hover:border-chrono-primary/50 transition-colors"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-chrono-border/60 bg-white/5 px-4 text-sm font-semibold text-white hover:border-chrono-primary/50 transition-colors"
         >
           {hideTitles ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
           {hideTitles ? "Show titles" : "Hide titles (spoiler-safe)"}
         </button>
       </div>
-      <div className="overflow-x-auto rounded-2xl border border-chrono-border/30 bg-chrono-surface/30">
+      <div className="overflow-x-auto rounded-lg border border-chrono-border/30 bg-chrono-surface/30">
         <table className="w-full text-left text-xs">
           <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-xs uppercase tracking-wider text-chrono-text-dim">
             <tr>

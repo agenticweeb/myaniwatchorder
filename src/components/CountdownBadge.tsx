@@ -23,5 +23,5 @@ export function CountdownBadge({ airingAt, episode }: Props) {
   }, [airingAt, episode]);
 
   if (!text) return null;
-  return <span className="absolute top-2 right-2 rounded-full bg-purple-600 px-2.5 py-1 text-xs font-bold text-white shadow-lg z-10">{text}</span>;
+  return <span className="absolute top-2 right-2 rounded-full bg-[#e63b2e] px-2.5 py-1 text-xs font-bold text-white shadow-lg z-10">{text}</span>;
 }

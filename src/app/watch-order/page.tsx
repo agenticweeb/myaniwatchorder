@@ -44,13 +44,13 @@ export default function WatchOrderDirectoryPage() {
 
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
+      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Back to MyAniWatchOrder
           </Link>
-          <Link href="/filler-list" className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-4 rounded-full border border-chrono-primary/20">
+          <Link href="/filler-list" className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-chrono-primary hover:text-white transition-colors bg-chrono-primary/10 px-4 rounded-md border border-chrono-primary/20">
             <Layers className="w-3.5 h-3.5" />
             Filler Lists
           </Link>
@@ -84,7 +84,7 @@ export default function WatchOrderDirectoryPage() {
                   <Link
                     key={franchise.slug}
                     href={`/watch-order/${franchise.slug}`}
-                    className="glass-card p-3.5 flex items-center gap-3 border border-chrono-border/30 hover:border-chrono-primary/50 transition-all group"
+                    className="ticket-card p-3.5 flex items-center gap-3 border border-chrono-border/30 hover:border-chrono-primary/50 transition-all group"
                   >
                     <div className="w-12 h-16 rounded-lg overflow-hidden bg-chrono-surface shrink-0 border border-white/10">
                       <SuggestionImage
@@ -121,7 +121,7 @@ export default function WatchOrderDirectoryPage() {
                 <Link
                   key={franchise.slug}
                   href={`/watch-order/${franchise.slug}`}
-                  className="glass-card p-3.5 flex items-center gap-3 border border-chrono-border/30 hover:border-chrono-primary/50 transition-all group"
+                  className="ticket-card p-3.5 flex items-center gap-3 border border-chrono-border/30 hover:border-chrono-primary/50 transition-all group"
                 >
                   <div className="w-12 h-16 rounded-lg overflow-hidden bg-chrono-surface shrink-0 border border-white/10">
                     <SuggestionImage

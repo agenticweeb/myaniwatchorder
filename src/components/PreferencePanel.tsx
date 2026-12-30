@@ -140,9 +140,9 @@ export function PreferencePanel({
   };
 
   return (
-    <div className="glass-card p-4 sm:p-6 space-y-6 border border-chrono-border/40 bg-chrono-surface/40">
+    <div className="ticket-card p-4 sm:p-6 space-y-6 border border-chrono-border/40 bg-chrono-surface/40">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-chrono-primary/15 text-chrono-primary">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-chrono-primary/15 text-chrono-primary">
           <Route className="h-5 w-5" aria-hidden="true" />
         </div>
         <div>
@@ -154,7 +154,7 @@ export function PreferencePanel({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-chrono-primary/25 bg-chrono-primary/[0.07] p-4">
+      <div className="rounded-lg border border-chrono-primary/25 bg-chrono-primary/[0.07] p-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.18em] text-chrono-primary">Your route at a glance</p>
@@ -181,7 +181,7 @@ export function PreferencePanel({
               · choose time or episodes
             </span>
           </label>
-          <div className="flex rounded-xl bg-chrono-surface border border-chrono-border p-1">
+          <div className="flex rounded-lg bg-chrono-surface border border-chrono-border p-1">
             <button
               type="button"
               onClick={() => onChange({ ...preferences, paceType: "duration" })}
@@ -210,7 +210,7 @@ export function PreferencePanel({
                   onChange({ ...preferences, timeBudget: opt.value })
                 }
                 className={cn(
-                  "flex flex-col items-start gap-0.5 px-3 py-2.5 rounded-xl text-left transition-all border cursor-pointer",
+                  "flex flex-col items-start gap-0.5 px-3 py-2.5 rounded-lg text-left transition-all border cursor-pointer",
                   preferences.timeBudget === opt.value
                     ? "bg-chrono-primary text-white border-chrono-primary shadow-lg shadow-chrono-primary/20"
                     : "bg-chrono-surface text-chrono-text-muted border-chrono-border hover:border-chrono-primary/40 hover:text-chrono-text"
@@ -235,7 +235,7 @@ export function PreferencePanel({
                 type="button"
                 onClick={() => onChange({ ...preferences, episodesPerDay: eps })}
                 className={cn(
-                  "flex flex-col items-center justify-center p-3 rounded-xl transition-all border cursor-pointer",
+                  "flex flex-col items-center justify-center p-3 rounded-lg transition-all border cursor-pointer",
                   activeEpsPerDay === eps
                     ? "bg-chrono-primary text-white border-chrono-primary shadow-lg shadow-chrono-primary/20"
                     : "bg-chrono-surface text-chrono-text-muted border-chrono-border hover:border-chrono-primary/40 hover:text-chrono-text"
@@ -288,7 +288,7 @@ export function PreferencePanel({
         </div>
 
         {preferences.customSchedule?.enabled && (
-          <div className="mt-4 p-4 rounded-xl border border-chrono-border/30 bg-chrono-surface/30 space-y-3.5 animate-slide-up">
+          <div className="mt-4 p-4 rounded-lg border border-chrono-border/30 bg-chrono-surface/30 space-y-3.5 animate-slide-up">
             <p className="text-xs text-chrono-text-dim leading-relaxed">
               Configure exactly which days of the week you can watch anime, and during what specific hours. MyAniWatchOrder will dynamically calculate your completion timeline.
             </p>
@@ -383,7 +383,7 @@ export function PreferencePanel({
                 onChange({ ...preferences, skipPreference: opt.value })
               }
               className={cn(
-                "p-3 rounded-xl text-left transition-all border cursor-pointer",
+                "p-3 rounded-lg text-left transition-all border cursor-pointer",
                 preferences.skipPreference === opt.value
                   ? "bg-chrono-primary/15 border-chrono-primary/50 text-chrono-text ring-1 ring-chrono-primary/30"
                   : "bg-chrono-surface border-chrono-border text-chrono-text-muted hover:border-chrono-text-dim"
@@ -413,7 +413,7 @@ export function PreferencePanel({
                 onChange({ ...preferences, preferredPath: opt.value })
               }
               className={cn(
-                "p-3 rounded-xl text-left transition-all border cursor-pointer",
+                "p-3 rounded-lg text-left transition-all border cursor-pointer",
                 preferences.preferredPath === opt.value
                   ? "bg-chrono-primary/15 border-chrono-primary/50 text-chrono-text ring-1 ring-chrono-primary/30"
                   : "bg-chrono-surface border-chrono-border text-chrono-text-muted hover:border-chrono-text-dim"

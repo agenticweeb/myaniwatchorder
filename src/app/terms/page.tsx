@@ -41,7 +41,7 @@ const SECTIONS = [
 export default function TermsPage() {
   return (
     <main className="min-h-dvh relative flex flex-col">
-      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 backdrop-blur-xl border-b border-chrono-border/20">
+      <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 border-b border-chrono-border/20">
         <div className="max-w-3xl mx-auto w-full px-4 py-3">
           <Link href="/" className="inline-flex items-center gap-2 text-xs font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
@@ -63,7 +63,7 @@ export default function TermsPage() {
 
         <div className="mt-10 space-y-8">
           {SECTIONS.map((section, i) => (
-            <section key={section.title} className="glass-card rounded-2xl border border-chrono-border/20 p-6">
+            <section key={section.title} className="ticket-card rounded-lg border border-chrono-border/20 p-6">
               <h2 className="text-base font-bold text-white flex items-center gap-3">
                 <span className="text-xs font-mono text-chrono-primary/70">{String(i + 1).padStart(2, "0")}</span>
                 {section.title}
@@ -75,7 +75,7 @@ export default function TermsPage() {
           ))}
         </div>
 
-        <div className="mt-10 glass-card rounded-2xl border border-chrono-border/20 p-6 text-center">
+        <div className="mt-10 ticket-card rounded-lg border border-chrono-border/20 p-6 text-center">
           <p className="text-xs text-chrono-text-dim">
             See also the{" "}
             <Link href="/privacy" className="text-chrono-primary font-semibold hover:underline">

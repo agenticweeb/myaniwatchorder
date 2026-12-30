@@ -84,7 +84,7 @@ export function TimeBudgetCard({
 
   if (!data.paces.length) {
     return (
-      <div className="glass-card p-6 text-center text-sm text-chrono-text-muted">
+      <div className="ticket-card p-6 text-center text-sm text-chrono-text-muted">
         No time data for &ldquo;{data.franchise}&rdquo;
       </div>
     );
@@ -93,7 +93,7 @@ export function TimeBudgetCard({
   return (
     <section
       ref={ref}
-      className="glass-card overflow-hidden border border-chrono-border/50 bg-gradient-to-br from-chrono-surface/90 via-chrono-bg to-chrono-primary/5"
+      className="ticket-card overflow-hidden border border-chrono-border/50 bg-chrono-surface"
     >
       <header className="p-5 sm:p-6 border-b border-chrono-border/30 flex items-start justify-between gap-3">
         <div>
@@ -169,7 +169,7 @@ export function TimeBudgetCard({
           <>
             {/* Mixed Franchise Breakdown Table */}
             {data.contentType === "mixed_franchise" && data.typeBreakdown && (
-              <div className="mb-6 glass-card p-4 rounded-xl border border-chrono-border/20 space-y-2">
+              <div className="mb-6 ticket-card p-4 rounded-lg border border-chrono-border/20 space-y-2">
                 <div className="flex items-center gap-2 mb-3">
                   <Layers className="w-4 h-4 text-chrono-primary" />
                   <h4 className="text-xs font-bold text-chrono-text uppercase tracking-wider">Franchise Breakdown</h4>
@@ -197,7 +197,7 @@ export function TimeBudgetCard({
             )}
 
             {data.contentType === "short_series" && (
-              <div className="mt-4 flex items-center gap-2 text-xs text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded-xl p-3">
+              <div className="mt-4 flex items-center gap-2 text-xs text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded-lg p-3">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                 <span>Short series detected. Perfect for a weekend binge!</span>
               </div>
@@ -225,7 +225,7 @@ export function TimeBudgetCard({
 function Featured({ pace }: { pace: PaceEstimate }) {
   const isCustom = pace.label === "Custom";
   return (
-    <div className="rounded-2xl border border-chrono-primary/35 bg-chrono-primary/[0.09] p-5 sm:p-6">
+    <div className="rounded-lg border border-chrono-primary/35 bg-chrono-primary/[0.09] p-5 sm:p-6">
       <div className="flex items-center justify-between text-xs uppercase tracking-wider text-chrono-primary/90 font-semibold">
         <span className="inline-flex items-center gap-1.5">
           {isCustom ? <CalendarRange className="h-3.5 w-3.5 text-chrono-primary" /> : <Clock className="h-3.5 w-3.5" />}
@@ -256,7 +256,7 @@ function Featured({ pace }: { pace: PaceEstimate }) {
 
 function Ref({ pace }: { pace: PaceEstimate }) {
   return (
-    <div className="rounded-xl border border-chrono-border/50 bg-chrono-surface/80 p-3">
+    <div className="rounded-lg border border-chrono-border/50 bg-chrono-surface/80 p-3">
       <div className="text-xs uppercase tracking-wider text-chrono-text-dim">
         {pace.label}
       </div>

@@ -4,7 +4,7 @@ import { ArrowLeft, Compass, Search } from "lucide-react";
 export default function NotFound() {
   return (
     <main className="min-h-dvh flex items-center justify-center px-6 py-16">
-      <div className="glass-card max-w-md w-full p-8 text-center space-y-5 border border-chrono-border/40">
+      <div className="ticket-card max-w-md w-full p-8 text-center space-y-5 border border-chrono-border/40">
         <p className="text-xs font-black uppercase tracking-[0.25em] text-chrono-primary">
           404 · Not Found
         </p>

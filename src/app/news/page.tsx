@@ -1,3 +1,4 @@
+import { FeatureRail } from "@/components/FeatureRail";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { WatchlistButton } from "@/components/WatchlistButton";
@@ -7,7 +8,7 @@ import {
   fanTake, getNews, groupByDay, pickHero, relativeTime, sortNews,
   type NewsCategory, type NewsItem, type NewsSort,
 } from "@/lib/news";
-import { primaryChartYear } from "@/lib/dynamic-date";
+import { issueNumber, primaryChartYear } from "@/lib/dynamic-date";
 
 export const revalidate = 3600;
 
@@ -59,7 +60,7 @@ function CardFooter({ item }: { item: NewsItem }) {
       {item.franchiseSlug ? (
         <>
           <Link href={`/watch-order/${item.franchiseSlug}`}
-            className="inline-flex min-h-[44px] items-center rounded-full bg-amber-400 px-4 text-sm font-black text-black hover:bg-amber-300">
+            className="inline-flex min-h-[44px] items-center rounded-md bg-red-400 px-4 text-sm font-black text-black hover:bg-red-300">
             Catch up: watch order →
           </Link>
           <WatchlistButton slug={item.franchiseSlug} title={item.title} coverImage={item.image ?? undefined} />
@@ -113,18 +114,19 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">The wire</p>
-      <h1 className="page-title mt-2 font-black tracking-tight text-[#f4efe6] sm:">Anime News</h1>
+      <p className="issue-header text-[#e63b2e]">Issue #{issueNumber()} — The wire</p>
+      <h1 className="page-title mt-2 tracking-tight text-[#f2ead9] sm:">Anime News</h1>
       <p className="mt-2 max-w-2xl text-sm text-zinc-400">
         New seasons, trailers, delays and records — as they break, credited
         to their source. Every story answers one question: what do you queue next?
         {generatedAt ? ` Updated ${relativeTime(generatedAt)}.` : ""}
       </p>
+      <div className="mt-8"><FeatureRail /></div>
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <nav aria-label="Sort news" className="flex gap-2">
           {([["importance", "🔥 Biggest first"], ["date", "🕐 Latest first"]] as [NewsSort, string][]).map(([so, label]) => (
             <Link key={so} href={hrefFor(active, so)} aria-current={sort === so ? "page" : undefined}
-              className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-black transition-colors ${
+              className={`inline-flex min-h-[44px] items-center rounded-md border px-4 text-sm font-black transition-colors ${
                 sort === so ? "border-white bg-white text-black"
                   : "border-white/15 text-zinc-300 hover:border-white/40 hover:text-white"}`}>
               {label}
@@ -134,14 +136,14 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
         <span className="mx-1 hidden h-6 w-px bg-white/15 sm:block" aria-hidden />
         <nav aria-label="Filter news by category" className="flex flex-wrap gap-2">
           <Link href={hrefFor(null, sort)}
-            className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold transition-colors ${
+            className={`inline-flex min-h-[44px] items-center rounded-md border px-4 text-sm font-bold transition-colors ${
               active === null ? "border-white bg-white text-black"
                 : "border-white/15 text-zinc-300 hover:border-white/40 hover:text-white"}`}>
             All · {all.length}
           </Link>
           {lanes.map(({ cat: c, count }) => (
             <Link key={c} href={hrefFor(c, sort)}
-              className={`inline-flex min-h-[44px] items-center rounded-full border px-4 text-sm font-bold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center rounded-md border px-4 text-sm font-bold transition-colors ${
                 active === c ? "border-white bg-white text-black"
                   : "border-white/15 text-zinc-300 hover:border-white/40 hover:text-white"}`}>
               {CATEGORY_LABELS[c]} · {count}
@@ -150,18 +152,18 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
         </nav>
       </div>
       {invalidCat ? (
-        <p className="mt-6 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
+        <p className="mt-6 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
           No “{cat}” lane right now — showing every story instead. Empty lanes never render.
         </p>
       ) : null}
       {items.length === 0 ? (
-        <p className="mt-8 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
+        <p className="mt-8 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
           No stories in this lane yet. Check back within the hour — the wire never sleeps long.
         </p>
       ) : (
         <>
           {hero ? (
-            <article className="card-surface mt-8 grid overflow-hidden rounded-3xl lg:grid-cols-2">
+            <article className="card-surface mt-8 grid overflow-hidden rounded-lg lg:grid-cols-2">
               <a href={hero.url} target="_blank" rel="noopener noreferrer" className="block max-h-64 overflow-hidden sm:max-h-80 lg:max-h-[420px]">
                 <Thumb item={hero} className="h-full max-h-64 w-full sm:max-h-80 lg:max-h-[420px]" />
               </a>
@@ -178,8 +180,8 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
             </article>
           ) : null}
           {ranked ? (
-            <section className="mt-12" aria-label="Biggest stories first">
-              <h2 className="flex items-center gap-3 text-xl font-black text-white">
+            <section className="paper-band mt-12 px-4 py-10 sm:px-6" aria-label="Biggest stories first">
+              <h2 className="section-title flex items-center gap-3">
                 Biggest stories first<span className="h-px flex-1 bg-white/10" aria-hidden />
               </h2>
               <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -189,7 +191,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
           ) : null}
           {groups.map(({ day, items: dayItems }) => (
             <section key={day} className="mt-12">
-              <h2 className="flex items-center gap-3 text-xl font-black text-white">
+              <h2 className="flex items-center gap-3 text-xl text-white">
                 {dayLabel(day)}<span className="h-px flex-1 bg-white/10" aria-hidden />
               </h2>
               <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

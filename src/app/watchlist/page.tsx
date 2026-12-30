@@ -41,7 +41,7 @@ export default function WatchlistPage() {
         </p>
 
         {items.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-6 text-left">
+          <div className="mt-10 rounded-lg border border-chrono-border/30 bg-chrono-surface/30 p-6 text-left">
             <p className="text-sm font-semibold text-white">Nothing saved yet.</p>
             <p className="mt-1 text-sm leading-6 text-chrono-text-muted">
               Open any watch-order guide or filler list and tap{" "}
@@ -49,7 +49,7 @@ export default function WatchlistPage() {
             </p>
             <Link
               href="/watch-order"
-              className="mt-4 inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/40 bg-white/[0.04] px-5 text-sm font-bold text-white hover:bg-white/[0.09]"
+              className="mt-4 inline-flex min-h-[44px] items-center rounded-md border border-chrono-border/40 bg-white/[0.04] px-5 text-sm font-bold text-white hover:bg-white/[0.09]"
             >
               Browse watch orders
             </Link>
@@ -70,7 +70,7 @@ export default function WatchlistPage() {
                   {group.map((item) => (
                     <li
                       key={item.slug}
-                      className="flex flex-wrap items-center gap-4 rounded-2xl border border-chrono-border/30 bg-chrono-surface/30 p-4"
+                      className="flex flex-wrap items-center gap-4 rounded-lg border border-chrono-border/30 bg-chrono-surface/30 p-4"
                     >
                       {item.coverImage ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -94,7 +94,7 @@ export default function WatchlistPage() {
                         <div className="mt-2 flex flex-wrap gap-2">
                           <Link
                             href={`/watch-order/${item.slug}#catch-up`}
-                            className="inline-flex min-h-[44px] items-center rounded-full border border-chrono-border/40 bg-white/[0.04] px-4 text-xs font-bold text-white hover:bg-white/[0.09]"
+                            className="inline-flex min-h-[44px] items-center rounded-md border border-chrono-border/40 bg-white/[0.04] px-4 text-xs font-bold text-white hover:bg-white/[0.09]"
                           >
                             Catch-Up Bridge
                           </Link>
@@ -104,7 +104,7 @@ export default function WatchlistPage() {
                             <Link
                               key={f.slug}
                               href={`/filler-list/${f.slug}`}
-                              className="inline-flex min-h-[44px] items-center rounded-full px-3 text-xs font-semibold text-chrono-text-muted hover:text-white"
+                              className="inline-flex min-h-[44px] items-center rounded-md px-3 text-xs font-semibold text-chrono-text-muted hover:text-white"
                             >
                               Filler list
                             </Link>
@@ -132,7 +132,7 @@ export default function WatchlistPage() {
                         <button
                           type="button"
                           onClick={() => removeWatchlist(item.slug)}
-                          className="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-semibold text-chrono-text-muted hover:text-white"
+                          className="inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-chrono-text-muted hover:text-white"
                         >
                           Remove
                         </button>

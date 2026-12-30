@@ -8,7 +8,7 @@ export function EditorialGuideSection({ guide }: { guide: EditorialGuide }) {
       className="max-w-4xl mx-auto mt-16 space-y-8"
       aria-labelledby="editorial-guide-title"
     >
-      <div className="rounded-3xl border border-chrono-primary/20 bg-chrono-primary/[0.06] p-6 sm:p-8">
+      <div className="rounded-lg border border-chrono-primary/20 bg-chrono-primary/[0.06] p-6 sm:p-8">
         <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-chrono-primary">
           <BookOpenCheck className="h-4 w-4" aria-hidden="true" />
           {guide.eyebrow}
@@ -30,7 +30,7 @@ export function EditorialGuideSection({ guide }: { guide: EditorialGuide }) {
         </div>
       </div>
 
-      <nav aria-labelledby="related-guides-title" className="rounded-2xl border border-chrono-border/25 bg-chrono-surface/35 p-5 sm:p-6">
+      <nav aria-labelledby="related-guides-title" className="rounded-lg border border-chrono-border/25 bg-chrono-surface/35 p-5 sm:p-6">
         <div className="flex items-center gap-2">
           <Network className="h-4 w-4 text-chrono-primary" aria-hidden="true" />
           <h2 id="related-guides-title" className="text-sm font-extrabold uppercase tracking-wider text-white">
@@ -42,7 +42,7 @@ export function EditorialGuideSection({ guide }: { guide: EditorialGuide }) {
             <Link
               key={related.slug}
               href={`/watch-order/${related.slug}`}
-              className="group inline-flex items-center justify-between gap-2 rounded-xl border border-chrono-border/25 bg-black/10 px-3 py-3 text-xs font-bold text-chrono-text-muted transition-colors hover:border-chrono-primary/50 hover:text-white"
+              className="group inline-flex items-center justify-between gap-2 rounded-lg border border-chrono-border/25 bg-black/10 px-3 py-3 text-xs font-bold text-chrono-text-muted transition-colors hover:border-chrono-primary/50 hover:text-white"
             >
               <span>{related.label}</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0 text-chrono-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />

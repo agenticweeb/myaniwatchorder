@@ -38,7 +38,7 @@ function validCover(v: string | null): string | null {
   catch { return null; }
 }
 
-/** 1600x900 chart card. Ink-black, paper-white, amber. No gradients. */
+/** 1600x900 chart card. Ink-black, paper-white, signal. No gradients. */
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const pin = searchParams.get("size") === "pin";
@@ -56,12 +56,12 @@ export async function GET(request: NextRequest) {
     const ca = validCover(searchParams.get("ca")); const cb = validCover(searchParams.get("cb"));
     if (!a || !b || !am || !bm) return Response.json({ error: "Versus needs a, am, b, bm." }, { status: 400 });
     const side = (name: string, metric: string, color: string, cover: string | null, top: string) => (
-      <div style={{ display: "flex", flex: 1, gap: 30, padding: "36px", borderRadius: 28, background: "#1a191f", border: `4px solid ${color}` }}>
+      <div style={{ display: "flex", flex: 1, gap: 30, padding: "36px", borderRadius: 8, background: "#1a191f", border: `4px solid ${color}` }}>
         {cover ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={cover} alt="" width={250} height={356} style={{ display: "flex", borderRadius: 18, objectFit: "cover" }} />
+          <img src={cover} alt="" width={250} height={356} style={{ display: "flex", borderRadius: 8, objectFit: "cover" }} />
         ) : (
-          <div style={{ display: "flex", width: 250, height: 356, borderRadius: 18, background: "#26242e", alignItems: "center", justifyContent: "center", fontSize: 90, fontWeight: 900, color }}>{name.slice(0, 1)}</div>
+          <div style={{ display: "flex", width: 250, height: 356, borderRadius: 8, background: "#26242e", alignItems: "center", justifyContent: "center", fontSize: 90, fontWeight: 900, color }}>{name.slice(0, 1)}</div>
         )}
         <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 20, justifyContent: "center" }}>
           <div style={{ display: "flex", fontSize: 50, fontWeight: 900, lineHeight: 1.08 }}>{name}</div>
@@ -71,10 +71,10 @@ export async function GET(request: NextRequest) {
       </div>
     );
     return new ImageResponse(
-      (<div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0e0e10", color: "#f4efe6", padding: "56px 72px", fontFamily: "sans-serif" }}>
+      (<div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#111014", color: "#f2ead9", borderTop: "18px solid #e63b2e", padding: "56px 72px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
           <div style={{ display: "flex", fontSize: 54, fontWeight: 900 }}>{label}</div>
-          <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#e63b2e", fontWeight: 700 }}>@WatchOrderHQ</div>
         </div>
         <div style={{ display: "flex", alignItems: "stretch", gap: 28, marginTop: 40 }}>
           {side(a, am, "#38bdf8", ca, ta)}
@@ -102,7 +102,7 @@ export async function GET(request: NextRequest) {
     const sArc = clean(searchParams.get("s"), 52);
     const sEps = clampCardInt(searchParams.get("seps"), 10000);
     const rows = genericView === "tier" ? [
-      { tier: "S", color: "#f5a623", name: sArc || "G-8 Arc (One Piece)", metric: sEps ? `${sEps} eps - filler fans defend` : "filler fans defend" },
+      { tier: "S", color: "#e63b2e", name: sArc || "G-8 Arc (One Piece)", metric: sEps ? `${sEps} eps - filler fans defend` : "filler fans defend" },
       { tier: "A", color: "#4ade80", name: "Your pick goes here", metric: "fight in replies" },
       { tier: "B", color: "#38bdf8", name: "Skippable but harmless", metric: "background noise tier" },
       { tier: "F", color: "#f87171", name: `${franchise} - ${arc}`, metric: `${eps} eps - ${hours}h skippable` },
@@ -113,16 +113,16 @@ export async function GET(request: NextRequest) {
       { label: "AT STAKE", value: `${eps} eps - ${hours}h`, color: "#f87171" },
     ] : null;
     return new ImageResponse(
-      (<div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0e0e10", color: "#f4efe6", padding: "56px 72px", fontFamily: "sans-serif" }}>
+      (<div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#111014", color: "#f2ead9", borderTop: "18px solid #e63b2e", padding: "56px 72px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
           <div style={{ display: "flex", fontSize: 54, fontWeight: 900 }}>{genericView === "tier" ? "Arc Tier List" : "Filler Roulette"}</div>
-          <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#e63b2e", fontWeight: 700 }}>@WatchOrderHQ</div>
         </div>
         <div style={{ display: "flex", marginTop: 40, gap: 40 }}>
         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
         {rows ? (<div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           {rows.map((r) => (
-            <div key={r.tier} style={{ display: "flex", alignItems: "center", gap: 28, padding: "18px 28px", borderRadius: 20, background: "#1a191f", border: `3px solid ${r.color}` }}>
+            <div key={r.tier} style={{ display: "flex", alignItems: "center", gap: 28, padding: "18px 28px", borderRadius: 8, background: "#1a191f", border: `3px solid ${r.color}` }}>
               <div style={{ display: "flex", width: 72, fontSize: 52, fontWeight: 900, color: r.color }}>{r.tier}</div>
               <div style={{ display: "flex", flex: 1, fontSize: 34, fontWeight: 700 }}>{r.name}</div>
               <div style={{ display: "flex", fontSize: 28, color: "#a8a3b8" }}>{r.metric}</div>
@@ -131,7 +131,7 @@ export async function GET(request: NextRequest) {
         {reels ? (<div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ display: "flex", gap: 24 }}>
             {reels.map((r) => (
-              <div key={r.label} style={{ display: "flex", flexDirection: "column", flex: 1, gap: 14, padding: "30px 28px", borderRadius: 24, background: "#1a191f", border: `4px solid ${r.color}` }}>
+              <div key={r.label} style={{ display: "flex", flexDirection: "column", flex: 1, gap: 14, padding: "30px 28px", borderRadius: 8, background: "#1a191f", border: `4px solid ${r.color}` }}>
                 <div style={{ display: "flex", fontSize: 24, fontWeight: 800, color: r.color }}>{r.label}</div>
                 <div style={{ display: "flex", fontSize: 36, fontWeight: 900, lineHeight: 1.15 }}>{r.value}</div>
               </div>))}
@@ -146,7 +146,7 @@ export async function GET(request: NextRequest) {
         {cover ? (
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={cover} alt="" width={300} height={428} style={{ display: "flex", borderRadius: 20, objectFit: "cover" }} />
+            <img src={cover} alt="" width={300} height={428} style={{ display: "flex", borderRadius: 8, objectFit: "cover" }} />
             <div style={{ display: "flex", fontSize: 28, fontWeight: 800, color: "#f87171" }}>{franchise}</div>
           </div>
         ) : null}
@@ -205,23 +205,23 @@ export async function GET(request: NextRequest) {
       cover = franchise.coverImage ?? null;
     }
     return new ImageResponse(
-      (<div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0e0e10", color: "#f4efe6", padding: pin ? "64px 56px" : "56px 72px", fontFamily: "sans-serif" }}>
+      (<div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#111014", color: "#f2ead9", borderTop: "18px solid #e63b2e", padding: pin ? "64px 56px" : "56px 72px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
           <div style={{ display: "flex", fontSize: pin ? 50 : 54, fontWeight: 900 }}>{cardText(heading)}</div>
-          <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#e63b2e", fontWeight: 700 }}>@WatchOrderHQ</div>
         </div>
         <div style={{ display: "flex", marginTop: 44, gap: 48 }}>
           <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: pin ? 34 : 22 }}>
             {lines.map((line, i) => (
               <div key={i} style={{ display: "flex", alignItems: "baseline", gap: 24, fontSize: 36 }}>
                 <div style={{ display: "flex", flex: 1, fontWeight: 700 }}>{cardText(line.name)}</div>
-                {line.metric ? <div style={{ display: "flex", color: "#f5a623", fontWeight: 900 }}>{line.metric}</div> : null}
+                {line.metric ? <div style={{ display: "flex", color: "#e63b2e", fontWeight: 900 }}>{line.metric}</div> : null}
               </div>
             ))}
           </div>
           {!pin && cover ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={cover} alt="" width={252} height={357} style={{ display: "flex", borderRadius: 20, objectFit: "cover" }} />
+            <img src={cover} alt="" width={252} height={357} style={{ display: "flex", borderRadius: 8, objectFit: "cover" }} />
           ) : null}
         </div>
         <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a8a3b8" }}>
@@ -270,17 +270,17 @@ export async function GET(request: NextRequest) {
     }
     return new ImageResponse(
       (
-        <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0e0e10", color: "#f4efe6", padding: pin ? "64px 56px" : "56px 72px", fontFamily: "sans-serif" }}>
+        <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#111014", color: "#f2ead9", borderTop: "18px solid #e63b2e", padding: pin ? "64px 56px" : "56px 72px", fontFamily: "sans-serif" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
             <div style={{ display: "flex", fontSize: pin ? 54 : 56, fontWeight: 900 }}>{heading}</div>
-            <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+            <div style={{ display: "flex", fontSize: 28, color: "#e63b2e", fontWeight: 700 }}>@WatchOrderHQ</div>
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: 40, gap: pin ? 30 : 15 }}>
             {lines.length === 0 ? (
               <div style={{ display: "flex", fontSize: 38, color: "#a8a3b8" }}>Collecting the first snapshot - no invented ranking.</div>
             ) : lines.map((line, i) => (
               <div key={`${line.name}-${i}`} style={{ display: "flex", alignItems: "baseline", gap: 24, fontSize: pin ? 36 : 36 }}>
-                <div style={{ display: "flex", width: 64, color: "#f5a623", fontWeight: 900 }}>{i + 1}</div>
+                <div style={{ display: "flex", width: 64, color: "#e63b2e", fontWeight: 900 }}>{i + 1}</div>
                 <div style={{ display: "flex", flex: 1, fontWeight: 700 }}>{cardText(line.name).slice(0, 52)}</div>
                 <div style={{ display: "flex", color: "#a8a3b8", fontSize: 31 }}>{line.metric}</div>
               </div>
@@ -305,10 +305,10 @@ export async function GET(request: NextRequest) {
     const rows = focus ? [focus, ...allRows.filter((r) => r !== focus)].slice(0, 5) : allRows.slice(0, 10);
     return new ImageResponse(
       (
-        <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#0e0e10", color: "#f4efe6", padding: pin ? "64px 56px" : "56px 72px", fontFamily: "sans-serif" }}>
+        <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#111014", color: "#f2ead9", borderTop: "18px solid #e63b2e", padding: pin ? "64px 56px" : "56px 72px", fontFamily: "sans-serif" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
             <div style={{ display: "flex", fontSize: pin ? 58 : 54, fontWeight: 900 }}>{focus ? cardText(`${focus.franchiseName}: ${focus.fillerPct}% filler`) : "Filler Hall of Shame"}</div>
-            <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+            <div style={{ display: "flex", fontSize: 28, color: "#e63b2e", fontWeight: 700 }}>@WatchOrderHQ</div>
           </div>
           <div style={{ display: "flex", marginTop: 36, gap: 48 }}>
             <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: pin ? 34 : 13 }}>
@@ -363,7 +363,7 @@ export async function GET(request: NextRequest) {
           display: "flex",
           flexDirection: "column",
           background: "#0e0e10",
-          color: "#f4efe6",
+          color: "#f2ead9",
           padding: pin ? "64px 56px" : "56px 72px",
           fontFamily: "sans-serif",
         }}
@@ -372,7 +372,7 @@ export async function GET(request: NextRequest) {
           <div style={{ display: "flex", fontSize: pin ? 52 : 54, fontWeight: 900 }}>
             {`Best Anime of ${year} - ${VIEW_LABELS[view]}`}
           </div>
-          <div style={{ display: "flex", fontSize: 28, color: "#f5a623", fontWeight: 700 }}>@WatchOrderHQ</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#e63b2e", fontWeight: 700 }}>@WatchOrderHQ</div>
         </div>
         <div style={{ display: "flex", marginTop: 36, gap: 48 }}>
           <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 13 }}>
@@ -386,7 +386,7 @@ export async function GET(request: NextRequest) {
                 key={entry.anilistId}
                 style={{ display: "flex", alignItems: "baseline", gap: 24, fontSize: 35 }}
               >
-                <div style={{ display: "flex", width: 64, color: "#f5a623", fontWeight: 900 }}>{entry.rank}</div>
+                <div style={{ display: "flex", width: 64, color: "#e63b2e", fontWeight: 900 }}>{entry.rank}</div>
                 <div style={{ display: "flex", flex: 1, fontWeight: 700 }}>
                   {truncateWords(cardText(entry.title), 52)}
                 </div>
@@ -418,7 +418,7 @@ export async function GET(request: NextRequest) {
                   ) : (
                     <div style={{ display: "flex", width: 168, height: 238, borderRadius: 16, background: "#1a191f" }} />
                   )}
-                  <div style={{ display: "flex", fontSize: 30, fontWeight: 900, color: "#f5a623" }}>{`#${entry.rank}`}</div>
+                  <div style={{ display: "flex", fontSize: 30, fontWeight: 900, color: "#e63b2e" }}>{`#${entry.rank}`}</div>
                 </div>
               ))}
             </div>
@@ -434,7 +434,7 @@ export async function GET(request: NextRequest) {
           }}
         >
           <div style={{ display: "flex" }}>{`aniwatchorder.cc/charts/${year}`}</div>
-          <div style={{ display: "flex" }}>{`AniList data${chart.snapshotDate ? ` - ${chart.snapshotDate}` : ""}`}</div>
+          <div style={{ display: "flex" }}>{`${year} slate - AniList${chart.snapshotDate ? ` ${Number(chart.snapshotDate.slice(8, 10))} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][Number(chart.snapshotDate.slice(5, 7)) - 1]}` : ""}`}</div>
         </div>
       </div>
     ),

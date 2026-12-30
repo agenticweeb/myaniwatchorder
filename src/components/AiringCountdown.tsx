@@ -45,7 +45,7 @@ export function AiringCountdown({ airingAt, episode }: Props) {
     <motion.div
       initial={{ opacity: 0, y: 5 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-bold bg-violet-500/15 border border-violet-500/30 text-violet-300 w-fit"
+      className="mt-1.5 inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-xs font-bold bg-lime-400/15 border border-lime-400/40 text-lime-300 w-fit"
     >
       <Zap className="w-3 h-3" />
       Ep {episode} airs in {timeLeft}

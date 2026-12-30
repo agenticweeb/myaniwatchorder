@@ -23,7 +23,7 @@ export function SkipLedgerSignal({ mediaIds }: { mediaIds: number[] }) {
   const pct = Math.round((skipCount / reliable.length) * 100);
 
   return (
-    <div className="mt-4 rounded-2xl border border-chrono-border/20 bg-chrono-surface/30 p-4">
+    <div className="mt-4 rounded-lg border border-chrono-border/20 bg-chrono-surface/30 p-4">
       <div className="flex items-start gap-3">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-chrono-primary/15 text-chrono-primary"><BarChart3 className="h-4 w-4" /></div>
         <div>

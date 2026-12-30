@@ -29,7 +29,7 @@ export class ErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
-          <div className="glass-card p-8 max-w-md border-l-4 border-rose-500/60">
+          <div className="ticket-card p-8 max-w-md border-l-4 border-rose-500/60">
             <AlertTriangle className="w-10 h-10 text-rose-400 mx-auto mb-4" />
             <h2 className="text-xl font-bold text-white mb-2">
               Timeline Disrupted
