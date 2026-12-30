@@ -14,6 +14,35 @@
     "studio-pierrot"
    ],
    "image": "https://aniwatchorder.cc/api/chart-card?view=versus&label=Studio%20Wars&a=Production%20I.G&am=6%2C433%20favs%20-%20avg%2082.5%25&b=Studio%20Pierrot&bm=3%2C537%20favs%20-%20avg%2081.5%25"
+  },
+  "studio-wars:2026-12-30:studio:6:21": {
+   "channels": [
+    "bluesky",
+    "discord",
+    "telegram",
+    "xpack"
+   ],
+   "at": "2026-12-30T14:33:57.971Z",
+   "title": "GAINAX vs Studio Ghibli",
+   "type": "studio-wars",
+   "calendarType": "studio-wars",
+   "entities": [
+    "gainax",
+    "studio-ghibli",
+    "neon-genesis-evangelion",
+    "spirited-away"
+   ],
+   "mentions": [
+    "gainax",
+    "studio-ghibli",
+    "neon-genesis-evangelion",
+    "spirited-away"
+   ],
+   "headlineEntities": [
+    "gainax",
+    "studio-ghibli"
+   ],
+   "image": "https://aniwatchorder.cc/api/chart-card?view=versus&label=Studio%20Wars&a=GAINAX&am=3%2C995%20favs%20-%20avg%2074.4%25&b=Studio%20Ghibli&bm=13%2C532%20favs%20-%20avg%2076.6%25&ca=https%3A%2F%2Fs4.anilist.co%2Ffile%2Fanilistcdn%2Fmedia%2Fanime%2Fcover%2Fmedium%2Fbx32-5JYsv0wc122I.jpg&cb=https%3A%2F%2Fs4.anilist.co%2Ffile%2Fanilistcdn%2Fmedia%2Fanime%2Fcover%2Fmedium%2Fbx199-sWefXJvXkDOb.jpg&ta=Top%3A%20Neon%20Genesis%20Evangelion&tb=Top%3A%20Spirited%20Away"
   }
  }
 }
