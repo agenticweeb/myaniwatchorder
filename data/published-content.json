@@ -43,6 +43,28 @@
     "studio-ghibli"
    ],
    "image": "https://aniwatchorder.cc/api/chart-card?view=versus&label=Studio%20Wars&a=GAINAX&am=3%2C995%20favs%20-%20avg%2074.4%25&b=Studio%20Ghibli&bm=13%2C532%20favs%20-%20avg%2076.6%25&ca=https%3A%2F%2Fs4.anilist.co%2Ffile%2Fanilistcdn%2Fmedia%2Fanime%2Fcover%2Fmedium%2Fbx32-5JYsv0wc122I.jpg&cb=https%3A%2F%2Fs4.anilist.co%2Ffile%2Fanilistcdn%2Fmedia%2Fanime%2Fcover%2Fmedium%2Fbx199-sWefXJvXkDOb.jpg&ta=Top%3A%20Neon%20Genesis%20Evangelion&tb=Top%3A%20Spirited%20Away"
+  },
+  "countdown:2026-12-30:countdown:206814:1799590500": {
+   "channels": [
+    "bluesky",
+    "discord",
+    "telegram",
+    "xpack"
+   ],
+   "at": "2026-12-30T23:49:19.207Z",
+   "title": "Dragon Ball Super: Beerus episode 13 drops in about 254h",
+   "type": "countdown",
+   "calendarType": "countdown",
+   "entities": [
+    "dragon-ball-super-beerus"
+   ],
+   "mentions": [
+    "dragon-ball-super-beerus"
+   ],
+   "headlineEntities": [
+    "dragon-ball-super-beerus"
+   ],
+   "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206814-PVVzRbf1IQpe.jpg"
   }
  }
 }

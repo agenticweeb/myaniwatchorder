@@ -1,6 +1,116 @@
 {
- "generatedAt": "2026-12-30T14:33:50.220Z",
+ "generatedAt": "2026-12-30T23:49:15.730Z",
  "items": [
+  {
+   "id": "85089ab89023f70e",
+   "title": "The Apothecary Diaries Author Hyuganatsu Talks Maomao and Romance: \"She Has Other Priorities\"",
+   "summary": "The Apothecary Diaries author Hyuganatsu spoke at Manga Barcelona about Maomao, romance, and why Jinshi is still alive.",
+   "url": "https://animecorner.me/the-apothecary-diaries-author-hyuganatsu-manga-barcelona-2026-panel/",
+   "source": "Anime Corner",
+   "publishedAt": "2026-12-30T22:34:13.000Z",
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
+  },
+  {
+   "id": "3ea53c44f3fd7949",
+   "title": "North American Anime, Manga Releases, December 27-January 2",
+   "summary": "A Couple Drifting in the Wind, Ichi the Killer manga ship",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-30/north-american-anime-manga-releases-december-27-january-2/.245310",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-30T22:00:00.000Z",
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
+  },
+  {
+   "id": "346971ded295016b",
+   "title": "Kazuki Amamiya's Himitsu no Seishun wa Yoru no Gakkō de Light Novels Get Manga Adaptation",
+   "summary": "Gomachi Yamada's manga adaptation debuts on January 19",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-30/kazuki-amamiya-himitsu-no-seishun-wa-yoru-no-gakko-de-light-novels-get-manga-adaptation/.245354",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-30T21:30:00.000Z",
+   "category": "announcement",
+   "image": null,
+   "franchiseSlug": null
+  },
+  {
+   "id": "f0095a37d6809ba0",
+   "title": "Interview: Macross Creator Shoji Kawamori on Modern Anime - \"I Think Originality Has Decreased\"",
+   "summary": "Macross creator Shoji Kawamori spoke with us at Manga Barcelona about originality in modern anime and the idea behind his film Labyrinth.",
+   "url": "https://animecorner.me/interview-shoji-kawamori-macross-labyrinth-manga-barcelona-2026/",
+   "source": "Anime Corner",
+   "publishedAt": "2026-12-30T20:53:37.000Z",
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
+  },
+  {
+   "id": "ad4562e3524cc150",
+   "title": "OMORI Manga Switches to Bimonthly Serialization",
+   "summary": "Manga launched in June 2024 with monthly serialization",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-30/omori-manga-switches-to-bimonthly-serialization/.245191",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-30T19:00:00.000Z",
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
+  },
+  {
+   "id": "ba856f94b941ad17",
+   "title": "March on Earth's Mikase Hayashi Launches New Manga in January",
+   "summary": "Ao wa Megutte Haru ni Naru centers on amnesiac girl sent back in time to high school",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-30/march-on-earth-mikase-hayashi-launches-new-manga-in-january/.245199",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-30T18:00:00.000Z",
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
+  },
+  {
+   "id": "ddcfcf5e43b3e316",
+   "title": "Duel Masters GT Manga Launches 4th Part 'Girls of Traversal'",
+   "summary": "Duel Masters GT4 -Girls of Traversal- features Techno Samurai",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-30/duel-masters-gt-manga-launches-4th-part-girls-of-traversal/.245349",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-30T17:00:00.000Z",
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
+  },
+  {
+   "id": "fb2cccea14132071",
+   "title": "Mobile Suit Gundam Battle Operation 2 Game Ends Service, Gets Offline Version",
+   "summary": "Game ends service in spring 2027",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-30/mobile-suit-gundam-battle-operation-2-game-ends-service-gets-offline-version/.245348",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-30T16:00:00.000Z",
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
+  },
+  {
+   "id": "b463c2adb2e05fd1",
+   "title": "Year in Review: Our Favorite Video Games, Moments & More From 2026",
+   "summary": "We are so back (in Hyrule) baby!",
+   "url": "https://crunchyroll.com/news/features/2026/12/30/favorite-video-games-2026-crunchyroll-news",
+   "source": "Crunchyroll News",
+   "publishedAt": "2026-12-30T16:00:00.000Z",
+   "category": "other",
+   "image": "https://a.storyblok.com/f/178900/1920x1080/101488ccd7/thelegendofzeldaocarinaoftime_46.jpg",
+   "franchiseSlug": null
+  },
+  {
+   "id": "769167d07ab884b1",
+   "title": "K MANGA Reports Data Breach for 3rd-Party Service KARTE",
+   "summary": "Some users' reference ID numbers, birth year/month exposed, but no other data or login credentials accessed",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-30/k-manga-reports-data-breach-for-3rd-party-service-karte/.245339",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-30T15:00:42.000Z",
+   "category": "other",
+   "image": null,
+   "franchiseSlug": null
+  },
   {
    "id": "136e016c6a806429",
    "title": "The Guy She Was Interested In Wasn't a Guy at All Episode 1 Preview Images, Synopsis, Staff Revealed",
@@ -288,17 +398,6 @@
    "franchiseSlug": "gintama"
   },
   {
-   "id": "62fa03cd78b2ec5c",
-   "title": "Year in Review: Our Favorite Anime, Donghua, Moments & More From 2026",
-   "summary": "Our yearly favorite anime roundup is here!",
-   "url": "https://crunchyroll.com/news/features/2026/12/29/favorite-anime-donghua-crunchyroll-news-2026",
-   "source": "Crunchyroll News",
-   "publishedAt": "2026-12-29T17:00:00.000Z",
-   "category": "other",
-   "image": "https://a.storyblok.com/f/178900/960x540/64a79572d2/witch-hat-atelier-episode-8.jpg",
-   "franchiseSlug": null
-  },
-  {
    "id": "24dd12c871e6d645",
    "title": "Where to Watch Winter 2027 Anime: US Streaming Guide and Premiere Dates",
    "summary": "Find Winter 2027 anime premiere dates by streaming service in the US, including Crunchyroll, Netflix, HIDIVE, Hulu and Disney+.",
@@ -559,105 +658,6 @@
    "source": "Anime News Network",
    "publishedAt": "2026-12-29T02:00:00.000Z",
    "category": "announcement",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "2b3a48cd05d8b3e8",
-   "title": "Japan Box Office: The Apothecary Diaries: The Late Lady's Treasure Stays at No. 3 in 3rd Weekend",
-   "summary": "Rascal Does Not Dream of a Dear Friend reaches 600 million yen",
-   "url": "https://crunchyroll.com/news/latest/2026/12/29/the-apothecary-diaries-the-late-ladys-treasure-number-3-3rd-weekend-japan-box-office",
-   "source": "Crunchyroll News",
-   "publishedAt": "2026-12-29T01:01:00.000Z",
-   "category": "record",
-   "image": "https://a.storyblok.com/f/178900/960x540/ca2f34ed47/the-apothecary-diaries-movie.png",
-   "franchiseSlug": null
-  },
-  {
-   "id": "694392e70e28b553",
-   "title": "6 MechaComic Original Manga Gets Live-Action Shorts on TikTok",
-   "summary": "\"Kejime Tsukesasete Moraimasu. Moto Yan Bengoshi Tōya Itsuki\", \"Ore de Amaeru Renshū shite Miru?\" started streaming on Friday",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-28/6-mechacomic-original-manga-gets-live-action-shorts-on-tiktok/.245261",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-29T01:00:00.000Z",
-   "category": "other",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "5db1e23ff56e5150",
-   "title": "Hollywood Actor Lance Henriksen Dies at 86",
-   "summary": "Aliens , The Terminator films actor, Immortal Grand Prix voice actor died on December 17",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-28/hollywood-actor-lance-henriksen-dies-at-86/.245290",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-29T00:00:00.000Z",
-   "category": "other",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "a97d40e0ccd91e9e",
-   "title": "Nintendo Files Patent Application for AI-powered Game Data Compression Technology",
-   "summary": "Patent uses bespoke neural networks to efficiently compress groups of files",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-28/nintendo-files-patent-application-for-ai-powered-game-data-compression-technology/.245198",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-28T23:00:00.000Z",
-   "category": "other",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "ec7b99bb1778574b",
-   "title": "Tokyopop Licenses 3 BL Manga, 4 Tokyopop Kids Titles, Kilala Princess Deluxe Omnibus",
-   "summary": "Strobe in the Dark: Spotlight , Set My Heart on Fire , Let's Fall in Love in Every Lifetime",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-28/tokyopop-licenses-3-bl-manga-4-tokyopop-kids-titles-kilala-princess-deluxe-omnibus/.245223",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-28T22:30:00.000Z",
-   "category": "other",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "0059ab9564e3ad66",
-   "title": "The Apothecary Diaries Anime Film Drops to #3, Chiikawa Anime Film Stays at #4",
-   "summary": "Godzilla Minus Zero drops to #6, The Witch on the Holy Night anime film to #9",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-28/the-apothecary-diaries-anime-film-drops-to-no.3-chiikawa-anime-film-stays-at-no.4/.245129",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-28T22:00:00.000Z",
-   "category": "other",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "60fe1455e16198da",
-   "title": "Viz Adds Frieren: Beyond Journey's End Manga Mini-Series in English",
-   "summary": "Frieren: Beyond Journey's End—Prelude: The Manga debuted on December 2",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-28/viz-adds-frieren-beyond-journey-end-manga-mini-series-in-english/.245183",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-28T21:30:00.000Z",
-   "category": "other",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "b312789e7cbe1ca4",
-   "title": "Monster Strike's Mera×Death: Shinigami to Boku no Ijō na Koi Anime Streams 1st 2 Episodes Early on YouTube",
-   "summary": "1st 2 episodes stream on Tuesday ahead of series' debut on January 5",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-28/monster-strike-mera-death-shinigami-to-boku-no-ijo-na-koi-anime-streams-1st-2-episodes-early-on-/.245304",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-28T21:04:05.000Z",
-   "category": "announcement",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "5772235ef68cdde6",
-   "title": "Live-Action This World is Worth Fighting For Series' Trailer Reveals Theme Song by Asian Kung-fu Generation, January 7 Debut",
-   "summary": "Asian Kung-fu Generation perform theme song \"Watashi o Mamoranaide/Don't Fix Me\"",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-28/live-action-this-world-is-worth-fighting-for-series-trailer-reveals-theme-song-by-asian-kung-fu-/.245211",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-28T20:00:00.000Z",
-   "category": "trailer",
    "image": null,
    "franchiseSlug": null
   }
