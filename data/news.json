@@ -1,9 +1,86 @@
 {
- "generatedAt": "2026-12-31T14:45:00.501Z",
+ "generatedAt": "2026-12-31T23:45:13.759Z",
  "items": [
   {
+   "id": "95f7f4e4e50db2ab",
+   "title": "Rock Band Unison Square Garden Returns From Hiatus With March Concerts",
+   "summary": "Vocalist/guitarist Kosuke Saito, bass guitarist Tomoya Tabuchi perform without drummer Takao Suzuki",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-31/rock-band-unison-square-garden-returns-from-hiatus-with-march-concerts/.245362",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-31T16:56:36.000Z",
+   "category": "delay",
+   "image": "https://cdn.myanimelist.net/s/common/uploaded_files/1798740533-35cd4e727c81a866a00008f9b3812966.jpeg",
+   "franchiseSlug": null
+  },
+  {
+   "id": "92a63d7d8401b135",
+   "title": "Frieren, BokuYaba, My Hero Academia, Demon Slayer and More Celebrate New Year 2027 With Anime and Manga Illustrations",
+   "summary": "Anime studios, manga artists and series including Frieren, My Hero Academia and Demon Slayer welcome 2027 with New Year’s illustrations.",
+   "url": "https://animecorner.me/anime-manga-new-year-2027-illustrations/",
+   "source": "Anime Corner",
+   "publishedAt": "2026-12-31T16:24:01.000Z",
+   "category": "other",
+   "image": null,
+   "franchiseSlug": "my-hero-academia"
+  },
+  {
+   "id": "7e8cb7d0b24b5702",
+   "title": "10 Best Anime Moments of 2026 to Ring in the New Year",
+   "summary": "2026 was all about transformation, especially in anime",
+   "url": "https://crunchyroll.com/news/features/2026/12/31/best-anime-moments-2026",
+   "source": "Crunchyroll News",
+   "publishedAt": "2026-12-31T16:00:00.000Z",
+   "category": "other",
+   "image": "https://a.storyblok.com/f/178900/960x540/f10dd45eb5/witch-hat-atelier-episode-4.jpg",
+   "franchiseSlug": null
+  },
+  {
+   "id": "4f42f741f0e6447f",
+   "title": "MONOGATARI Series OFF & MONSTER Season Wazamonogatari Karen Ogre Anime Available to Stream on Crunchyroll",
+   "summary": "The new Monogatari series anime premiered on December 31 in Japan",
+   "url": "https://crunchyroll.com/news/announcements/2026/12/31/monogatari-series-off-monster-season-wazamonogatari-karen-ogre-anime-stream-crunchyroll",
+   "source": "Crunchyroll News",
+   "publishedAt": "2026-12-31T15:24:00.000Z",
+   "category": "other",
+   "image": "https://a.storyblok.com/f/178900/1920x1080/8266008b2a/monogatari-series-off-monster-season-wazamonogatari-karen-ogre.jpg",
+   "franchiseSlug": "monogatari-series"
+  },
+  {
+   "id": "42043839ce2add4c",
+   "title": "'Jack-of-All-Trades, Party of None' Anime's 2nd Season Debuts in July 2027",
+   "summary": "Teaser visual, returning staff revealed",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-31/jack-of-all-trades-party-of-none-anime-2nd-season-debuts-in-july-2027/.245357",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-31T15:00:00.000Z",
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/1920x1080/28bb2ff53a/jack_of_all_trades_party_of_none_episode12_header.jpg",
+   "franchiseSlug": null
+  },
+  {
+   "id": "b8aafdb021ff8eea",
+   "title": "The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat Season 2 Anime Highlights Lugh and Maha in New Character Trailer",
+   "summary": "Crunchyroll streams new season beginning on January 13",
+   "url": "https://crunchyroll.com/news/latest/2026/12/31/the-worlds-finest-assassin-gets-reincarnated-in-another-world-as-an-aristocrat-season-2-anime-lugh-maha-character-trailer",
+   "source": "Crunchyroll News",
+   "publishedAt": "2026-12-31T14:57:00.000Z",
+   "category": "trailer",
+   "image": "https://a.storyblok.com/f/178900/1278x718/7ce0f0c336/the_worlds_finest_assassin_maha_header.jpg",
+   "franchiseSlug": null
+  },
+  {
+   "id": "d68e4336ecdc057c",
+   "title": "Fate/Extra Record Game Unveils Opening Sequence, Theme Song",
+   "summary": "1st of 3 Fate/EXTRA Record: Kishinami Hakuno wa Wakarsetai anime shorts also streamed",
+   "url": "https://www.animenewsnetwork.com/news/2026-12-31/fate-extra-record-game-unveils-opening-sequence-theme-song/.245359",
+   "source": "Anime News Network",
+   "publishedAt": "2026-12-31T14:45:36.000Z",
+   "category": "record",
+   "image": "https://a.storyblok.com/f/178900/1280x720/8e219c1855/fate-extra-record-opening-movie.png",
+   "franchiseSlug": "fate-series"
+  },
+  {
    "id": "1dc721812c71eb17",
-   "title": "REVIEW: Ave Mujica prima aurora Movie Was More Than Just \"Could've been an Email\"",
+   "title": "Review: Ave Mujica Prima Aurora Movie Was More Than Just \"Could've Been an Email\"",
    "summary": "Ave Mujica prima aurora anime movie was more than just something that could've been&hellip;",
    "url": "https://animecorner.me/review-ave-mujica-prima-aurora-movie-was-more-than-just-couldve-been-an-email/",
    "source": "Anime Corner",
@@ -580,83 +657,6 @@
    "url": "https://www.animenewsnetwork.com/news/2026-12-29/yu-ohashi-teito-yuzuriha-to-launch-topman-manga-on-january-12/.245327",
    "source": "Anime News Network",
    "publishedAt": "2026-12-29T10:01:46.000Z",
-   "category": "other",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "beeff1dccf6b3d8f",
-   "title": "'Kyouran Reijou Nia Liston' Unveils Supporting Cast, Theme Songs, Third Promo for Second Cour",
-   "summary": "The official website for the television anime adaptation of Umikaze Minamino's Kyouran Reijou Nia Liston: Byoujaku Reijou ni Tensei shita Kamigoroshi no Bujin no Karei naru Musouroku (Nia Liston: T...",
-   "url": "https://myanimelist.net/news/75108513?_location=rss",
-   "source": "MyAnimeList",
-   "publishedAt": "2026-12-29T09:44:34.000Z",
-   "category": "announcement",
-   "image": "https://cdn.myanimelist.net/s/common/uploaded_files/1798537430-dc90daf92b1f4016312c92508e6b5b88.jpeg",
-   "franchiseSlug": null
-  },
-  {
-   "id": "5b4c52441d6aea99",
-   "title": "Silent Hill f Manga About Fox Mask Delayed to February 2027",
-   "summary": "Manga originally slated for late 2026",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-29/silent-hill-f-manga-about-fox-mask-delayed-to-february-2027/.245326",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-29T09:38:53.000Z",
-   "category": "delay",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "bb032938e0805f55",
-   "title": "Under Ninja Manga to Enter Final Arc in March After 3-Month Hiatus",
-   "summary": "Kengo Hanazawa’s Under Ninja manga will take a break ahead of its final arc, which is scheduled to begin on March 29, 2027.",
-   "url": "https://animecorner.me/under-ninja-manga-to-enter-final-arc-in-march-after-3-month-hiatus/",
-   "source": "Anime Corner",
-   "publishedAt": "2026-12-29T06:28:21.000Z",
-   "category": "delay",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "8773e4995e8d17a1",
-   "title": "The Apothecary Diaries Cover Prompts CanCam's First-Ever Reprint for an Anime or Manga Collaboration",
-   "summary": "CanCam’s special edition with Maomao and Jinshi on the cover is getting a reprint after selling out at many stores in Japan.",
-   "url": "https://animecorner.me/the-apothecary-diaries-cancam-issue-reprint/",
-   "source": "Anime Corner",
-   "publishedAt": "2026-12-29T06:11:00.000Z",
-   "category": "other",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "9a3cd21331daad51",
-   "title": "Moriarty the Patriot Manga Takes 1-Issue Break",
-   "summary": "Series returns on February 4",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-29/moriarty-the-patriot-manga-takes-1-issue-break/.245303",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-29T05:00:00.000Z",
-   "category": "other",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "0b6a18248baabf6c",
-   "title": "The Apothecary Diaries Movie Tops 2.8 Billion Yen in 17 Days in Japan",
-   "summary": "The Apothecary Diaries’ first movie has sold over 1.91 million tickets in Japan since its December 11 premiere.",
-   "url": "https://animecorner.me/the-apothecary-diaries-movie-tops-2-8-billion-yen-in-17-days-in-japan/",
-   "source": "Anime Corner",
-   "publishedAt": "2026-12-29T04:58:20.000Z",
-   "category": "announcement",
-   "image": null,
-   "franchiseSlug": null
-  },
-  {
-   "id": "832dc138216c9741",
-   "title": "The Happiest In The World! Manga Ends in Next Chapter",
-   "summary": "Series debuted on January 26",
-   "url": "https://www.animenewsnetwork.com/news/2026-12-28/the-happiest-in-the-world-manga-ends-in-next-chapter/.245308",
-   "source": "Anime News Network",
-   "publishedAt": "2026-12-29T04:00:00.000Z",
    "category": "other",
    "image": null,
    "franchiseSlug": null
