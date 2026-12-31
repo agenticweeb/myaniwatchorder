@@ -65,6 +65,28 @@
     "dragon-ball-super-beerus"
    ],
    "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx206814-PVVzRbf1IQpe.jpg"
+  },
+  "worst-rated:2026-12-31:worst:179950": {
+   "channels": [
+    "bluesky",
+    "discord",
+    "telegram",
+    "xpack"
+   ],
+   "at": "2026-12-31T14:45:04.449Z",
+   "title": "Petals of Reincarnation — 60% on AniList",
+   "type": "worst-rated",
+   "calendarType": "worst-rated",
+   "entities": [
+    "petals-of-reincarnation"
+   ],
+   "mentions": [
+    "petals-of-reincarnation"
+   ],
+   "headlineEntities": [
+    "petals-of-reincarnation"
+   ],
+   "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx179950-g95odyBfYEbU.jpg"
   }
  }
 }
