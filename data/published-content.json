@@ -109,6 +109,28 @@
     "monogatari-series"
    ],
    "image": "https://a.storyblok.com/f/178900/960x539/389456bdac/yoimonogarari-mayoi-snail.jpg"
+  },
+  "forecast:2027-01-01:fav:189046": {
+   "channels": [
+    "bluesky",
+    "discord",
+    "telegram",
+    "xpack"
+   ],
+   "at": "2027-01-01T15:11:15.905Z",
+   "title": "Re:ZERO Season 4 — 10,505 favourites",
+   "type": "most-favourited",
+   "calendarType": "forecast",
+   "entities": [
+    "re-zero"
+   ],
+   "mentions": [
+    "re-zero"
+   ],
+   "headlineEntities": [
+    "re-zero"
+   ],
+   "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189046-yaHWtS5FII46.jpg"
   }
  }
 }
