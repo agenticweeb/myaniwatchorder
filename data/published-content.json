@@ -131,6 +131,28 @@
     "re-zero"
    ],
    "image": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx189046-yaHWtS5FII46.jpg"
+  },
+  "forecast:2027-01-01:trend:212888": {
+   "channels": [
+    "bluesky",
+    "discord",
+    "telegram",
+    "xpack"
+   ],
+   "at": "2027-01-01T23:53:27.243Z",
+   "title": "Overgeared is picking up heat right now",
+   "type": "trending",
+   "calendarType": "forecast",
+   "entities": [
+    "overgeared"
+   ],
+   "mentions": [
+    "overgeared"
+   ],
+   "headlineEntities": [
+    "overgeared"
+   ],
+   "image": "https://aniwatchorder.cc/api/chart-card?year=2026&view=trending"
   }
  }
 }
