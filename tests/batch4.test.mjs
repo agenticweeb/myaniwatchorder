@@ -153,6 +153,13 @@ test("one piece arc map flags verified filler, G-8 recommended", () => {
   assert.equal(g8.importance, "recommended");
   assert.equal(onePieceArcMap.fillerVerifiedThrough, 1168);
   assert.equal(onePieceArcMap.airedThrough, 1180);
+  // Counts base on 1,168 checked: 83 skippable = 7.1%, 94 filler = 8.0%,
+  // 1,085 core + recommended; 1,169-1,180 unchecked, outside every count.
+  assert.equal(Math.round((83 / 1168) * 1000) / 10, 7.1);
+  assert.equal(Math.round((94 / 1168) * 1000) / 10, 8.0);
+  assert.equal(1168 - 83, 1085);
+  const unchecked = onePieceArcMap.arcs.filter((x) => x.importance === "unverified");
+  assert.deepEqual(unchecked.flatMap((x) => x.ranges.map((r) => [r.startEpisode, r.endEpisode])), [[1169, 1180]]);
 });
 
 test("conan fillerRanges subtract scattered filler from era arcs", () => {

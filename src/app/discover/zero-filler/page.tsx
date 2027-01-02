@@ -30,7 +30,7 @@ export default async function ZeroFillerPage() {
         { q: "Does zero filler mean these shows have no filler episodes?",
           a: "Yes, by construction: single movies, TV shorts and standalone web series have no anime-original filler arcs to skip. We do not crown long-running series 0% filler unless the episode map is verified — unverified maps stay labelled that way on their filler pages." },
         { q: "What about One Piece, Naruto or Bleach filler?",
-          a: "Those have real filler and real skip lists. One Piece runs 94 filler episodes with 83 safely skippable; Naruto, Shippuden, Bleach and Conan each have episode-level maps on this site showing exactly which ranges to refuse." },
+          a: "Those have real filler and real skip lists. One Piece has 94 filler episodes (8.0%) among its 1,168 checked episodes, with 83 safely skippable (7.1%) and 1,085 core and recommended; episodes 1,169–1,180 have aired but are unchecked; Naruto, Shippuden, Bleach and Conan each have episode-level maps on this site showing exactly which ranges to refuse." },
         { q: "How do I skip filler without missing canon?",
           a: "Open the franchise filler list, follow the Essential and Recommended tiers, and treat Optional as taste. The watch-order guide for the same franchise shows where movies and OVAs slot in without spoilers." },
       ]}

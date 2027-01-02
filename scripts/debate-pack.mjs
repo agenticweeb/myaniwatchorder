@@ -106,7 +106,7 @@ function templates(year, chart) {
       numbers: "And 11 of them are G-8, the filler arc everyone tells you to keep anyway.",
       question: "G-8: keep it in the watch order forever, or does filler stay filler no matter how good?",
       link: `${SITE}/filler-list/one-piece`,
-      alt: "One Piece filler list: 94 total filler, 83 skippable of 1,168, G-8 marked recommended.",
+      alt: "One Piece filler list: 94 filler (8.0%), 83 skippable (7.1%) of 1,168 checked, 1,085 core and recommended, G-8 kept. Eps 1,169-1,180 unchecked.",
     },
     {
       id: "shippuden-hours",

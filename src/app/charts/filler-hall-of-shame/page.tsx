@@ -163,10 +163,13 @@ export default function FillerHallOfShamePage() {
       </section>
 
       <p className="mt-6 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-zinc-200">
-        One Piece footnote, because someone always asks: 94 of its first 1,168
-        episodes are filler, but 11 of them are G-8 — the one filler arc the
-        fandom tells newcomers to keep. So the table counts 83 skippable and
-        lists G-8 separately instead of inflating the shame number.
+        One Piece footnote, because someone always asks: of its 1,168 checked
+        episodes, 94 are filler (8.0%), but 11 of them are G-8 — the one filler
+        arc the fandom tells newcomers to keep. So the table counts 83
+        skippable (7.1%) against 1,085 core and recommended, and lists G-8
+        separately instead of inflating the shame number. Episodes
+        1,169–1,180 have aired but are unchecked, so they sit outside every
+        count here.
       </p>
 
       <section aria-label="Longest filler blocks" className="mt-12">
