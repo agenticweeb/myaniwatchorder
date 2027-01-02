@@ -84,15 +84,25 @@ export default async function FillerListPage({
   const hasOngoingRange = sortedArcs.some((a) =>
     a.ranges.some((r) => !Number.isFinite(r.endEpisode))
   );
-  const arcEpisodes = sortedArcs.reduce((sum, a) => sum + countEpisodes(a.ranges), 0);
-  const totalEpisodes = Math.max(arcEpisodes, arcMap.fillerVerifiedThrough ?? 0);
+  const checkedArcs = sortedArcs.filter((a) => a.importance !== "unverified");
+  const uncheckedArcs = sortedArcs.filter((a) => a.importance === "unverified");
+  const arcEpisodes = checkedArcs.reduce((sum, a) => sum + countEpisodes(a.ranges), 0);
+  // Counts are based on checked episodes only. Aired-but-unchecked tails
+  // (e.g. One Piece 1,169-1,180) are listed separately, never in the base.
+  const totalEpisodes = arcMap.fillerVerifiedThrough ?? arcEpisodes;
+  const uncheckedLabel = uncheckedArcs.length
+    ? uncheckedArcs
+        .flatMap((a) => a.ranges)
+        .map((r) => `episodes ${r.startEpisode.toLocaleString()}–${r.endEpisode.toLocaleString()}`)
+        .join(", ")
+    : null;
   const scatteredFillerEpisodes = countEpisodes(arcMap.fillerRanges ?? []);
   const skippableEpisodes =
-    sortedArcs
+    checkedArcs
       .filter((a) => a.importance === "skippable")
       .reduce((sum, a) => sum + countEpisodes(a.ranges), 0) +
     scatteredFillerEpisodes;
-  const fillerPct = totalEpisodes > 0 ? Math.round((skippableEpisodes / totalEpisodes) * 100) : 0;
+  const fillerPct = totalEpisodes > 0 ? Math.round((skippableEpisodes / totalEpisodes) * 1000) / 10 : 0;
 
   return (
     <main className="min-h-dvh relative flex flex-col">
@@ -130,12 +140,12 @@ export default async function FillerListPage({
             <h2 className="text-lg font-bold text-white">Which {arcMap.franchiseName} episodes can I skip?</h2>
             <p className="mt-2 text-sm leading-6 text-zinc-300">
               {skippableEpisodes > 0
-                ? `Skip ${skippableEpisodes.toLocaleString()} filler episodes (${fillerPct}% of ${totalEpisodes.toLocaleString()} mapped) and keep the ${Math.max(0, totalEpisodes - skippableEpisodes).toLocaleString()} core and recommended ones below. Every arc is labelled canon, recommended or skippable with exact episode ranges, so you refuse padding without losing plot, character beats or reveals.`
+                ? `Skip ${skippableEpisodes.toLocaleString()} filler episodes (${fillerPct}% of the ${totalEpisodes.toLocaleString()} checked episodes) and keep the ${Math.max(0, totalEpisodes - skippableEpisodes).toLocaleString()} core and recommended ones below.${uncheckedLabel ? ` Separately, ${uncheckedLabel} have aired but are unchecked — not counted as canon or filler.` : ""} Every arc is labelled canon, recommended or skippable with exact episode ranges, so you refuse padding without losing plot, character beats or reveals.`
                 : `No verified skippable filler is mapped for ${arcMap.franchiseName} yet, so this page is an arc landmark guide, not a skip list. We never crown a series zero-percent filler without an episode-checked map — when verification lands, exact ranges will appear here with the same receipts.`}
             </p>
           </section>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema([
-            { q: `Which ${arcMap.franchiseName} episodes are filler?`, a: skippableEpisodes > 0 ? `${skippableEpisodes} of ${totalEpisodes} mapped episodes (${fillerPct}%) are skippable filler. The arc table below lists exact ranges labelled canon, recommended or skippable.` : `No verified skippable filler is mapped yet. This guide maps story arcs and landmarks; unverified zero-filler claims are never asserted.` },
+            { q: `Which ${arcMap.franchiseName} episodes are filler?`, a: skippableEpisodes > 0 ? `${skippableEpisodes} of ${totalEpisodes} checked episodes (${fillerPct}%) are skippable filler.${uncheckedLabel ? ` ${uncheckedLabel} are aired but unchecked and listed separately.` : ""} The arc table below lists exact ranges labelled canon, recommended or skippable.` : `No verified skippable filler is mapped yet. This guide maps story arcs and landmarks; unverified zero-filler claims are never asserted.` },
             { q: `Can I skip ${arcMap.franchiseName} filler without missing canon?`, a: "Yes — follow the canon and recommended tiers in order. Recommended filler is worth watching for character moments; skippable ranges can be refused without losing plot or reveals." },
           ])) }} />
           <WatchlistButton
@@ -158,17 +168,17 @@ export default async function FillerListPage({
           <div className="grid grid-cols-3 gap-3 pt-2">
             <div className="ticket-card p-4 border border-chrono-border/30">
               <div className="text-xl font-black text-white">
-                {hasOngoingRange ? `${totalEpisodes}+` : totalEpisodes}
+                {hasOngoingRange ? `${totalEpisodes.toLocaleString()}+` : totalEpisodes.toLocaleString()}
               </div>
               <div className="text-xs uppercase tracking-wider text-chrono-text-dim mt-1">
-                Mapped Episodes
+                Checked Episodes
               </div>
             </div>
             {skippableEpisodes > 0 ? (
               <>
                 <div className="ticket-card p-4 border border-emerald-500/25">
                   <div className="text-xl font-black text-emerald-400">
-                    {totalEpisodes - skippableEpisodes}
+                    {(totalEpisodes - skippableEpisodes).toLocaleString()}
                   </div>
                   <div className="text-xs uppercase tracking-wider text-chrono-text-dim mt-1">
                     Core / Recommended
@@ -239,7 +249,7 @@ export default async function FillerListPage({
                 </tr>
               </thead>
               <tbody className="divide-y divide-chrono-border/15">
-                {sortedArcs.map((arc) => {
+                {checkedArcs.map((arc) => {
                   const status = arc.importance || "core";
                   const rangeLabel = arc.ranges
                     .map((r) => {
@@ -278,6 +288,17 @@ export default async function FillerListPage({
             </table>
           </div>
         </section>
+
+        {uncheckedArcs.length > 0 && (
+          <section aria-label="Unchecked episodes" className="space-y-2">
+            <h2 className="text-lg font-bold text-white">Aired, unchecked</h2>
+            <p className="text-sm leading-6 text-zinc-300">
+              Listed separately and excluded from every count above:{" "}
+              {uncheckedArcs.map((arc) => `${arc.name} (${arc.ranges.map((r) => `eps ${r.startEpisode.toLocaleString()}–${r.endEpisode.toLocaleString()}`).join(", ")})`).join("; ")}.
+              Not canon, not filler — no source has classified them yet.
+            </p>
+          </section>
+        )}
 
         <div className="ticket-card p-6 border border-chrono-border/30 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-sm text-chrono-text-muted">

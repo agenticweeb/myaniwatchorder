@@ -63,7 +63,7 @@ export default function AboutPage() {
       </h1>
       
       <p className="text-lg text-chrono-text-muted mb-6">
-        Fate has three routes and a prequel people argue about. Monogatari has novel order vs release order. One Piece has 1,100+ episodes and 94 filler ones. MyAniWatchOrder exists for exactly that mess: what to watch, in what order, and what you can skip. Watch-order guides & filler lists only — no video streams.
+        Fate has three routes and a prequel people argue about. Monogatari has novel order vs release order. One Piece has 1,168 checked episodes, 94 of them filler (83 skippable), plus episodes 1,169–1,180 aired but unchecked. MyAniWatchOrder exists for exactly that mess: what to watch, in what order, and what you can skip. Watch-order guides & filler lists only — no video streams.
       </p>
 
       <h2 className="text-2xl font-bold mt-10 mb-4">Built from source data, not vibes</h2>

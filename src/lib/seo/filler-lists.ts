@@ -25,7 +25,7 @@ export const FILLER_LISTS: FillerListEntry[] = [
     slug: "one-piece",
     watchOrderSlug: "one-piece",
     arcMap: onePieceArcMap,
-    description: "One Piece filler list: 83 skippable filler episodes flagged arc by arc (Warship Island to Uta's Past), G-8 marked worth watching, verified against AnimeFillerList.",
+    description: "One Piece filler list: 83 skippable filler episodes (7.1% of 1,168 checked; 94 filler total, 1,085 core and recommended), G-8 marked worth watching. Episodes 1,169–1,180 aired, unchecked.",
   },
   {
     slug: "naruto",

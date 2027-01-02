@@ -32,7 +32,7 @@ MyAniWatchOrder answers those questions with numbers, verdicts, and receipts —
 ```text
 ╔══════════════════════════════════════════════════════════════════╗
 ║  FILLER TICKER · CONAN 47.7% ▓▓▓▓▓▓▓▓▓▓░░  BLEACH 44.5%         ║
-║  NARUTO 40.9% · SHIPPUDEN 40.6% · ONE PIECE 7.2% (G-8 STAYS)     ║
+║  NARUTO 40.9% · SHIPPUDEN 40.6% · ONE PIECE 7.1% (G-8 STAYS)     ║
 ║  SKIP THE BLOCK. KEEP THE ARC THAT EARNED IT. FIGHT US.          ║
 ╚══════════════════════════════════════════════════════════════════╝
 ```
@@ -132,7 +132,7 @@ rounding it into gospel.
 | Claim | Number | Basis |
 |---|---|---|
 | Detective Conan filler | **47.7%** — 584 of 1,225 eps, 233.6h saved | Source-verified arc map |
-| One Piece filler | 94 total, **83 skippable (7.2%)**, G-8 recommended | Verified through ep 1,155 |
+| One Piece filler | 94 total (8.0%), **83 skippable (7.1%)**, 1,085 core + recommended, G-8 kept | Checked through ep 1,168; eps 1,169–1,180 aired, unchecked |
 | Bleach filler | 44.5% — 163 of 366 eps | Fan-mapped, not source-checked |
 | Naruto filler | 40.9% — 90 of 220 eps | Fan-mapped, not source-checked |
 | Naruto: Shippuden filler | 40.6% — 203 of 500 eps, 81.2h saved | Fan-mapped, not source-checked |

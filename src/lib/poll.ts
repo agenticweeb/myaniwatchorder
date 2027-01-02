@@ -28,7 +28,7 @@ export const POLL_QUESTIONS: PollQuestion[] = [
   {
     id: "one-piece-g8",
     question: "G-8: does great filler stop being filler?",
-    context: "One Piece has 94 total filler in 1,168 verified eps — 11 are G-8, the arc everyone keeps.",
+    context: "One Piece: 94 filler (8.0%) in 1,168 checked eps, 83 skippable (7.1%), 1,085 core + recommended — 11 are G-8, the arc everyone keeps. Eps 1,169–1,180 aired, unchecked.",
     options: ["Keep G-8 forever", "Filler is filler, skip it", "Keep it, but label it"],
   },
   {

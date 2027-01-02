@@ -647,7 +647,7 @@ function buildPostInner(type, ctx, date = new Date(), cycle = 0) {
       // Hall card for that exact franchise. No generic sub/dub filler.
       const debates = [
         { name: "One Piece", title: "One Piece: does G-8 stay in the watch order forever?",
-          summary: "94 filler episodes in 1,168 mapped, 83 skippable — and 11 G-8 episodes everyone tells you to keep. Filler is filler, or G-8 is the exception?",
+          summary: "94 filler (8.0%) in 1,168 checked eps, 83 skippable (7.1%), 1,085 core + recommended — and 11 G-8 episodes everyone tells you to keep. Eps 1,169–1,180 aired, unchecked. Filler is filler, or G-8 is the exception?",
           question: "Keep G-8 forever, or skip every filler block on principle?" },
         { name: "Detective Conan", title: "Detective Conan: masterpiece at 47.7% filler?",
           summary: "584 of 1,225 mapped episodes are anime-original. Skipping them returns 233.6 hours — nearly half the series never happened in the manga.",
