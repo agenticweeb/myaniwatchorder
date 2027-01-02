@@ -190,7 +190,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
     // H1, description, editorial direct answer where available, honest
     // status. No counts, no schema totals, no fake timeline.
     return (
-      <main className="min-h-dvh relative flex flex-col">
+      <main className="paper-shell min-h-dvh relative flex flex-col">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
           <div className="mb-12 text-center lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start lg:gap-10 lg:text-left">
             <h1 className="page-title sm: tracking-tight text-[#f2ead9] mb-4">{franchise.h1}</h1>
@@ -303,7 +303,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
   const entryCovers = await getBatchMediaImages(entryIds).catch(() => ({} as Record<number, string>));
   const recommendedPath = result.paths.find((path) => path.isRecommended) ?? result.paths[0];
   return (
-    <main className="relative flex min-h-dvh flex-col bg-[#FFFDF7] text-[#1A1714]">
+    <main className="paper-shell relative flex min-h-dvh flex-col">
       <div className="relative z-40 border-b-2 border-[#1A1714] bg-[#FFFDF7] sm:sticky sm:top-16">
         <div className="mx-auto flex h-[52px] w-full max-w-6xl items-center gap-2 overflow-x-auto whitespace-nowrap px-4 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <Link href="/watch-order" className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-semibold text-[#1A1714] hover:text-[#D92B1F] transition-colors">
