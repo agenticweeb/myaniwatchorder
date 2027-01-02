@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useWatchStore } from "@/lib/store";
 import { FILLER_LISTS } from "@/lib/seo/filler-lists";
 import {
@@ -18,6 +19,7 @@ export default function WatchlistPage() {
   const removeWatchlist = useWatchStore((state) => state.removeWatchlist);
 
   const items = visibleWatchlistItems(watchlist);
+  const [pace, setPace] = useState(2);
 
   const remaining = (item: WatchlistItem): string => {
     if (!item.anilistId) return "Open the guide to track episodes left.";
@@ -28,7 +30,9 @@ export default function WatchlistPage() {
     const left = Math.max(0, progress.totalEpisodes - (progress.totalWatched || 0));
     if (left === 0) return "All tracked episodes watched.";
     const hours = Math.round(((left * 24) / 60) * 10) / 10;
-    return `${left} episodes left · ≈${hours}h at 24 min/ep`;
+    const days = Math.ceil(left / pace);
+    const finish = new Date(Date.now() + days * 86400000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    return `Resume at episode ${(progress.totalWatched || 0) + 1} · ${left} left · ≈${hours}h · finish ${finish} at ${pace}/day`;
   };
 
   return (
@@ -40,6 +44,11 @@ export default function WatchlistPage() {
           devices. Watch-order guides &amp; filler lists only — no video streams.
         </p>
 
+        {items.length > 0 && (<label className="mt-4 flex items-center gap-2 text-sm font-semibold text-white">Pace
+          <select value={pace} onChange={(e) => setPace(Number(e.target.value))} className="min-h-[44px] rounded-md border border-chrono-border/40 bg-zinc-900 px-3 text-white">
+            {[1,2,3,5,10].map((n) => <option key={n} value={n}>{n} episodes/day</option>)}
+          </select>
+        </label>)}
         {items.length === 0 ? (
           <div className="mt-10 rounded-lg border border-chrono-border/30 bg-chrono-surface/30 p-6 text-left">
             <p className="text-sm font-semibold text-white">Nothing saved yet.</p>
@@ -98,6 +107,7 @@ export default function WatchlistPage() {
                           >
                             Catch-Up Bridge
                           </Link>
+                          <button type="button" onClick={() => { const text = `${item.title}: ${remaining(item)} — aniwatchorder.cc/watch-order/${item.slug}`; if (navigator.share) navigator.share({ text }).catch(() => {}); else navigator.clipboard?.writeText(text); }} className="inline-flex min-h-[44px] items-center rounded-md border border-chrono-border/40 bg-white/[0.04] px-4 text-xs font-bold text-white">Share resume card</button>
                           {FILLER_LISTS.filter(
                             (f) => (f.watchOrderSlug ?? f.slug) === item.slug
                           ).map((f) => (
