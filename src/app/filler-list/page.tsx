@@ -52,7 +52,8 @@ export default function FillerListDirectoryPage() {
       </div>
 
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-8">
-        <header className="space-y-3">
+        <form action="/search" className="flex border-2 border-[#1A1714] bg-white shadow-[4px_4px_0_#1A1714]"><input name="q" placeholder="Search an anime…" aria-label="Search an anime" className="min-h-[52px] w-full bg-transparent px-4 text-base text-[#1A1714] outline-none" /><button className="bg-[#D92B1F] px-5 font-bold !text-white">Search</button></form>
+          <header className="space-y-3">
           <p className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.2em] text-chrono-primary">
             <Layers className="w-3.5 h-3.5" /> Episode-Level Guides
           </p>

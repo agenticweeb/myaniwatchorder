@@ -468,3 +468,7 @@ h1, h2 { font-family: var(--font-display); font-weight: 400; text-transform: upp
 .paper-shell .border-white\/10,.paper-shell .border-white\/20,.paper-shell .border-chrono-border\/20,.paper-shell .border-chrono-border\/25,.paper-shell .border-chrono-border\/30,.paper-shell .border-chrono-border\/40 { border-color:rgba(26,23,20,.25); }
 .paper-shell .bg-white\/5,.paper-shell .bg-white\/\[0\.03\],.paper-shell .bg-white\/\[0\.02\] { background:#FFFFFF; }
 .paper-shell .page-title { font-family:var(--font-headline),Georgia,serif; }
+.paper-shell .card-surface,.paper-shell .ticket-card{background:#fff8ea;color:#111014;border-color:#111014;box-shadow:5px 5px 0 #111014}
+.paper-shell .card-surface .text-white,.paper-shell .ticket-card .text-white{color:#111014}
+.paper-shell .card-surface .text-zinc-300,.paper-shell .card-surface .text-zinc-400{color:#454034}
+.paper-shell .text-\[\#a8a3b8\]{color:#5A544A}
