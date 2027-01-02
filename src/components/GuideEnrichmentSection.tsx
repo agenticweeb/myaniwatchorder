@@ -21,7 +21,7 @@ export function GuideEnrichmentSection({ slug, hasCalculator = true, showDescrip
           {showDescription && <p className="mt-2 text-sm leading-6 text-chrono-text-muted">{enrich.description}</p>}
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
             {enrich.tierLabel && <span className="rounded-md border border-white/15 px-3 py-1 text-zinc-100">{enrich.tierLabel}{enrich.tierTag ? ` · ${enrich.tierTag}` : ""}</span>}
-            <span className="rounded-md border border-white/15 px-3 py-1 text-zinc-300">{enrich.curated ? "Curated ground-truth route" : enrich.thin ? "Thin guide — generated route, not yet human-reviewed" : "Generated route, checked against source data"}</span>
+            <span className="rounded-md border border-white/15 px-3 py-1 text-zinc-300">{enrich.curated ? "Curated ground-truth route" : enrich.thin ? "Thin guide — generated route, not yet reviewed" : "Generated route, checked against source data"}</span>
           </div>
         </div>
       </div>

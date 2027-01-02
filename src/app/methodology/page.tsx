@@ -4,7 +4,7 @@ import { ArrowLeft, CheckCircle2, Database, GitBranch, ShieldCheck, Sparkles } f
 
 export const metadata: Metadata = {
   title: "How MyAniWatchOrder Works — Sources and Methodology",
-  description: "How MyAniWatchOrder builds watch orders: AniList relation data, hand-checked curated routes, filler ranges verified against AnimeFillerList, and honest labels on auto-generated guides.",
+  description: "How MyAniWatchOrder builds watch orders: AniList relation data, curated routes, filler ranges verified against AnimeFillerList, and honest labels on auto-generated guides.",
   alternates: { canonical: "https://aniwatchorder.cc/methodology" },
 };
 
@@ -46,7 +46,7 @@ export default function MethodologyPage() {
         <p className="text-xs font-black uppercase tracking-[0.25em] text-chrono-primary">Sources &amp; methodology</p>
         <h1 className="page-title mt-2 font-extrabold tracking-tight text-white break-words sm:">How MyAniWatchOrder builds a watch order</h1>
         <p className="mt-5 max-w-3xl text-base leading-8 text-chrono-text-muted">
-          Short version: guides are built from AniList relation data, checked by validation rules, and labeled human-curated or auto-generated. Watch-order guides & filler lists only — no video streams.
+          Short version: guides are built from AniList relation data, checked by validation rules, and labeled curated or auto-generated. Watch-order guides & filler lists only — no video streams.
         </p>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -60,11 +60,11 @@ export default function MethodologyPage() {
         </div>
 
         <section className="mt-10 rounded-lg border border-chrono-border/25 bg-chrono-surface/25 p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-white">Human-curated vs. auto-generated guides</h2>
+          <h2 className="text-xl font-bold text-white">Curated vs. auto-generated guides</h2>
           <p className="mt-3 text-sm leading-7 text-chrono-text-muted">
-            Every guide page is labeled. <strong className="text-white">Human-curated guides</strong> (currently
+            Every guide page is labeled. <strong className="text-white">Curated guides</strong> (currently
             Fate, Re:Zero, JoJo, One Piece, Naruto, Bleach, Monogatari, Steins;Gate, Gundam Universal Century,
-            Evangelion, and Attack on Titan) follow a hand-checked route stored in the codebase: entry order,
+            Evangelion, and Attack on Titan) follow a curated route stored in the codebase: entry order,
             tiers, and spoiler-safe notes were written and verified by a person, and that route is the source
             of truth — automation only enriches it with current AniList metadata (covers, scores, status).
             If live data is unavailable, a curated guide still renders from that stored route.
@@ -72,7 +72,7 @@ export default function MethodologyPage() {
           <p className="mt-3 text-sm leading-7 text-chrono-text-muted">
             <strong className="text-white">Auto-generated guides</strong> are built per request from the AniList
             relation graph, arranged with AI assistance under deterministic validation, and are labeled
-            “not yet human-reviewed.” AI arrangement never invents titles or IDs outside the verified graph;
+            “not yet reviewed.” AI arrangement never invents titles or IDs outside the verified graph;
             if AI output is incomplete, the guide falls back to deterministic graph order and says so on the
             page. Degraded or partial guides show a warning and omit episode totals rather than presenting
             incomplete counts as complete.
