@@ -14,6 +14,6 @@ test("exact + alias queries open the guide directly", () => {
 test("unique contains matches, ambiguous/unknown fall back to results", () => {
   assert.equal(resolveGuideSlug("vinland"), "vinland-saga");
   assert.equal(resolveGuideSlug("xyzzy no such show"), null);
-  assert.equal(searchDestination("frieren"), "/discover?q=frieren");
+  assert.equal(searchDestination("frieren"), "/discover?q=frieren#deep-library");
   assert.equal(searchDestination(""), "/discover");
 });

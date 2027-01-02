@@ -60,7 +60,7 @@ export function CoverImage({
   useEffect(() => {
     const check = () => {
       const img = imgRef.current;
-      if (img && img.complete && img.naturalWidth === 0) setErrorCount(2);
+      if (img && img.complete && img.naturalWidth === 0) setErrorCount((c)=>Math.min(c+1,2));
     };
     check();
     const t = setInterval(check, 400);

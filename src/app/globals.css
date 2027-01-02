@@ -413,7 +413,7 @@ textarea:focus-visible,
 }
 
 /* Broken/slow cover art keeps its box instead of collapsing to alt text */
-img { background: #141318; }
+img { background: #E4DCCB; }
 
 /* Fan zine / arcade cabinet system */
 .halftone { background-image: radial-gradient(rgba(242,234,217,0.07) 1px, transparent 1.4px); background-size: 14px 14px; }

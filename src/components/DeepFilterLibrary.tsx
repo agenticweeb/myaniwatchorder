@@ -67,6 +67,8 @@ export function DeepFilterLibrary({ entries, initial }: { entries: LibraryEntry[
   }, [filters]);
 
   useEffect(() => { setVisible(PAGE); }, [filters]);
+  // Arriving from search (?q=): land on results/empty state, not page top.
+  useEffect(() => { if (!initial.q) return; const t=setTimeout(()=>{const el=document.getElementById("deep-library"); if(el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72));},350); return ()=>clearTimeout(t); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Endless: auto-load the next batch as the sentinel nears.
   useEffect(() => {

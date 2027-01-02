@@ -126,7 +126,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <AiringRail entries={airingRail} />
+      <AiringRail entries={airingRail} initialNowSec={Math.floor(Date.now()/1000)} />
 
       {newsItems.length > 0 && (
         <section aria-label="Latest anime news" className="w-full border-t border-[#E4DCCB]">
