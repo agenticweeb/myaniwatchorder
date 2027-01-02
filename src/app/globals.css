@@ -457,3 +457,14 @@ h1, h2 { font-family: var(--font-display); font-weight: 400; text-transform: upp
 .nav-marker[aria-current="page"]::after { content: ""; position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.35rem; height: 3px; background: var(--signal); transform: rotate(-1deg); }
 .bottom-marker { position: relative; }
 .bottom-marker[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 4px; background: var(--signal); }
+
+/* Shared paper shell for guide + filler pages (THE STANDARD) */
+.paper-shell { background:#FAF6EC; color:#1A1714; }
+.paper-shell .text-white, .paper-shell .hover\:text-white:hover { color:#1A1714; }
+.paper-shell .text-zinc-200,.paper-shell .text-zinc-300 { color:#33302A; }
+.paper-shell .text-zinc-400,.paper-shell .text-zinc-500,.paper-shell .text-chrono-text-muted,.paper-shell .text-chrono-text-dim { color:#5A544A; }
+.paper-shell .bg-background\/80 { background:rgba(250,246,236,.92); }
+.paper-shell .bg-chrono-surface, .paper-shell .bg-chrono-surface\/35 { background:#FFFFFF; }
+.paper-shell .border-white\/10,.paper-shell .border-white\/20,.paper-shell .border-chrono-border\/20,.paper-shell .border-chrono-border\/25,.paper-shell .border-chrono-border\/30,.paper-shell .border-chrono-border\/40 { border-color:rgba(26,23,20,.25); }
+.paper-shell .bg-white\/5,.paper-shell .bg-white\/\[0\.03\],.paper-shell .bg-white\/\[0\.02\] { background:#FFFFFF; }
+.paper-shell .page-title { font-family:var(--font-headline),Georgia,serif; }

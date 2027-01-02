@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function FillerListDirectoryPage() {
   return (
-    <main className="min-h-dvh relative flex flex-col">
+    <main className="paper-shell min-h-dvh relative flex flex-col">
       <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
