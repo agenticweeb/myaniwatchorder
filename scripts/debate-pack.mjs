@@ -6,7 +6,7 @@
 // Filler numbers below are computed from src/lib/charts/filler-shame.ts
 // over the curated arc maps (2026-12-27). Verified rows were checked
 // against AnimeFillerList: Detective Conan 584 filler of 1,225 verified
-// eps; One Piece 94 total filler of 1,155 verified eps (83 skippable + 11 G-8
+// eps; One Piece 94 total filler of 1,168 verified eps (83 skippable + 11 G-8
 // recommended). Other rows are curated-map estimates, labelled in copy.
 // Chart debates read the committed AniList snapshot JSON when present;
 // if it is missing, chart templates fall back to a filler template
@@ -27,8 +27,8 @@ export const FILLER_FACTS = [
   { name: "Fairy Tail", filler: 35, total: 175, pct: 20.0, hours: 14.0, verified: false },
   { name: "Dragon Ball Z", filler: 38, total: 291, pct: 13.1, hours: 15.2, verified: false },
   { name: "Dragon Ball Super", filler: 14, total: 131, pct: 10.7, hours: 5.6, verified: false },
-  // 83 skippable + 11 recommended G-8 = 94 filler, verified through 1,155.
-  { name: "One Piece", filler: 94, skippable: 83, total: 1155, pct: 7.2, hours: 33.2, verified: true },
+  // 83 skippable + 11 recommended G-8 = 94 filler, verified through 1,168.
+  { name: "One Piece", filler: 94, skippable: 83, total: 1168, pct: 7.1, hours: 33.2, verified: true },
 ];
 
 export function isoWeek(date = new Date()) {
@@ -106,7 +106,7 @@ function templates(year, chart) {
       numbers: "And 11 of them are G-8, the filler arc everyone tells you to keep anyway.",
       question: "G-8: keep it in the watch order forever, or does filler stay filler no matter how good?",
       link: `${SITE}/filler-list/one-piece`,
-      alt: "One Piece filler list: 94 total filler, 83 skippable of 1,155, G-8 marked recommended.",
+      alt: "One Piece filler list: 94 total filler, 83 skippable of 1,168, G-8 marked recommended.",
     },
     {
       id: "shippuden-hours",

@@ -102,13 +102,43 @@ function hashId(id: string): number {
 }
 function franchiseLabel(item: NewsItem): string {
   if (item.franchiseSlug) return item.franchiseSlug.split("-").map(w=>w? w[0].toUpperCase()+w.slice(1):w).join(" ");
-  const parts = item.title.split(/[:\-–—]/);
+  // Never split on a bare "-": it decapitates hyphenated titles
+  // ("Laid-Back Camp" -> "Laid"). Colon or spaced dash only.
+  const parts = item.title.split(/:|\s[-–—]\s/);
   const m = parts[0].trim();
   return parts.length > 1 && m.length >= 3 && m.length <= 42 ? m : "This one";
 }
-export function fanTake(item: NewsItem): string {
+// Personal / industry / non-anime stories never earn a canned take, even
+// when a category keyword happens to match ("Announces Marriage/Game").
+const NO_TAKE_RE = /\b(marriage|married|game|data breach|ends service|roundup|review|in memoriam|manga (ends|ended)|ends serialization|illustration|collab\w*|licens\w*|theme song|opening song|ending song|key visual|teaser visual|new visual|updated visual|to stream on|streams? on)\b/i;
+/** Strong title-only evidence the category template's claim is true.
+ *  Summary keywords and bare "announces" / "key visual" do not count. */
+function categoryEvidenced(item: NewsItem): boolean {
+  const t = item.title.toLowerCase();
+  const seasonRef = "(?:season \\d+|\\d+(?:st|nd|rd|th) season|second season|third season|fourth season|fifth season|new season|final season|sequel|part \\d+)";
+  switch (item.category) {
+    case "renewal": return new RegExp(`\\b${seasonRef}\\b`).test(t)
+      && /\b(announced|announces|confirmed|greenlit|ordered|revealed|gets|receives|returns)\b/.test(t);
+    case "trailer": return /\b(trailer|teaser|promo video|promotional video|pv)\b/.test(t);
+    case "announcement": return /\b(anime adaptation|gets (an? )?anime|greenlit|new anime|anime (announced|revealed|confirmed))\b/.test(t);
+    case "delay": return /\b(delay|delayed|postpon\w*|hiatus|pushed back)\b/.test(t);
+    case "record": return /\b(record|best-selling|million copies|box office)\b/.test(t);
+    default: return false; // "other" never earns a canned take
+  }
+}
+const GENERIC_LABELS = new Set(["UPDATE", "ROUNDUP", "NEWS", "WATCH", "VIDEO", "TRAILER", "EXCLUSIVE", "BREAKING", "REVIEW", "ANNOUNCEMENT"]);
+/** No caption beats a bad caption: null unless the claim is evidenced in
+ *  the title AND the subject appears verbatim in the title. Sensitive
+ *  stories keep the one safe line. Render sites render nothing on null. */
+export function fanTake(item: NewsItem): string | null {
   if (isSensitiveNews(item)) return "Respect where it is due.";
+  if (NO_TAKE_RE.test(item.title) || !categoryEvidenced(item)) return null;
   const who = franchiseLabel(item);
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  if (who === "This one" || GENERIC_LABELS.has(who.toUpperCase())
+      || /^['"‘’“”]|['"‘’“”]$/.test(who)
+      || (!item.franchiseSlug && who.split(" ").length > 5)
+      || !` ${norm(item.title)} `.includes(` ${norm(who)} `)) return null;
   const variants: Record<NewsCategory,string[]> = {
     renewal: [
       `${who} is back. Catch up now or dodge spoilers for months.`,
@@ -232,8 +262,10 @@ export function clusterNews(items: NewsItem[]): NewsItem[] {
     if (rep) {
       rep.clusterCount = (rep.clusterCount ?? 1) + 1;
       rep.clusterSources = [...new Set([...(rep.clusterSources ?? [rep.source]), item.source])];
-      if (!rep.image && item.image) rep.image = item.image;
-      if (!rep.franchiseSlug && item.franchiseSlug) rep.franchiseSlug = item.franchiseSlug;
+      // Borrow image/slug only from same-category duplicates, so the
+      // caption subject and image cannot describe a different story.
+      if (item.category === rep.category && !rep.image && item.image) rep.image = item.image;
+      if (item.category === rep.category && !rep.franchiseSlug && item.franchiseSlug) rep.franchiseSlug = item.franchiseSlug;
     } else reps.push({ ...item, clusterCount: 1, clusterSources: [item.source] });
   }
   return reps;

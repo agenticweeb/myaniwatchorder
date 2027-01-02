@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { guideEnrichment } from "@/lib/seo/guide-enrichment";
 import { getNews } from "@/lib/news";
+import { CoverImage } from "@/components/CoverImage";
 /** Data-driven enrichment for the next-5 thin guides. Renders in both the
  *  full guide and the build-phase shell so thin pages are never bare.
  *  Shell passes hasCalculator=false + showDescription=false (the shell
@@ -14,10 +15,7 @@ export function GuideEnrichmentSection({ slug, hasCalculator = true, showDescrip
   return (
     <section className="mx-auto mt-12 max-w-3xl rounded-lg border border-white/10 bg-white/[0.03] p-6" aria-label={`${enrich.name} at a glance`}>
       <div className="flex gap-5">
-        {enrich.coverImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={enrich.coverImage} alt={`${enrich.name} cover`} loading="lazy" className="hidden h-40 w-28 shrink-0 rounded-lg object-cover sm:block" />
-        ) : null}
+        <CoverImage src={enrich.coverImage} title={enrich.name} className="hidden h-40 w-28 shrink-0 rounded-lg sm:block" />
         <div className="min-w-0">
           <h2 className="text-2xl text-white">{enrich.name} at a glance</h2>
           {showDescription && <p className="mt-2 text-sm leading-6 text-chrono-text-muted">{enrich.description}</p>}

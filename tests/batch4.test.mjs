@@ -146,12 +146,13 @@ test("franchise <-> filler cross-links resolve both ways", () => {
 // --- One Piece / Conan filler data ---
 
 test("one piece arc map flags verified filler, G-8 recommended", () => {
-  const inner = arcMapToInnerOrder(onePieceArcMap, 21, 1155);
+  const inner = arcMapToInnerOrder(onePieceArcMap, 21, 1180);
   assert.equal(inner.fillerEpisodes, 83); // 94 AFL filler - 11 G-8 kept
-  assert.equal(inner.totalEpisodes, 1155);
+  assert.equal(inner.totalEpisodes, 1168);
   const g8 = onePieceArcMap.arcs.find((a) => a.name.startsWith("G-8"));
   assert.equal(g8.importance, "recommended");
-  assert.equal(onePieceArcMap.fillerVerifiedThrough, 1155);
+  assert.equal(onePieceArcMap.fillerVerifiedThrough, 1168);
+  assert.equal(onePieceArcMap.airedThrough, 1180);
 });
 
 test("conan fillerRanges subtract scattered filler from era arcs", () => {

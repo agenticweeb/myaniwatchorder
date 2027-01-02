@@ -9,16 +9,19 @@ import type { FranchiseArcMap } from "@/types/arc-map";
  * Spa Island, Little East Blue, Z's Ambition, Silver Mine, Marine Rookie,
  * Cidre Guild). G-8 (196-206) is filler but marked "recommended" — the
  * one filler arc the fandom consistently tells newcomers to keep.
- * Episodes 1156+ (Elbaph, airing) are NOT filler-verified yet and are
- * labeled as such; mixed canon/filler episodes stay with their saga.
+ * Episodes 1156-1168 (Elbaph) verified Manga Canon via AFL sync-check
+ * 2027-01-02. Episodes 1169-1180 have aired (ep 1180 on 2026-09-27)
+ * but AFL classifies only through 1168, so 1169-1180 stay UNVERIFIED:
+ * never labelled canon or filler until a source classifies them.
  */
 export const onePieceArcMap: FranchiseArcMap = {
   rootAnilistId: 21, // AniList Media ID for One Piece
   franchiseName: "One Piece",
   primaryMediaIds: [21],
-  version: 3,
-  updatedAt: "2026-12-18",
-  fillerVerifiedThrough: 1155,
+  version: 4,
+  updatedAt: "2027-01-02",
+  fillerVerifiedThrough: 1168,
+  airedThrough: 1180,
   arcs: [
     {
       id: "east-blue-saga-1",
@@ -414,10 +417,17 @@ export const onePieceArcMap: FranchiseArcMap = {
     },
     {
       id: "elbaph-saga-ongoing-filler-not-yet-verified-1156",
-      name: "Elbaph Saga (ongoing \u2014 filler not yet verified)",
+      name: "Elbaph Saga",
       order: 57,
       importance: "core",
-      ranges: [{ mediaId: 21, startEpisode: 1156, endEpisode: Infinity }],
+      ranges: [{ mediaId: 21, startEpisode: 1156, endEpisode: 1168 }],
+    },
+    {
+      id: "elbaph-unverified-1169",
+      name: "Elbaph (aired, filler status not yet verified)",
+      order: 58,
+      importance: "unverified",
+      ranges: [{ mediaId: 21, startEpisode: 1169, endEpisode: 1180 }],
     },
   ],
 };

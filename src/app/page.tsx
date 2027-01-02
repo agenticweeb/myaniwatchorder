@@ -12,12 +12,13 @@ import { SEO_TIERS } from "@/lib/seo/tiers";
 import { HowItWorks } from "@/components/HowItWorks";
 import { getCurrentSeasonSlug } from "@/lib/anilist/get-season-anime";
 import { getNews, relativeTime, CATEGORY_LABELS, fanTake, pickHomepageNews } from "@/lib/news";
-import { currentSeasonInfo, issueNumber, primaryChartYear } from "@/lib/dynamic-date";
+import { currentSeasonInfo, primaryChartYear } from "@/lib/dynamic-date";
 import { buildFillerShameTable } from "@/lib/charts/filler-shame";
 import { getAiringRail, getYearChart } from "@/lib/charts/year-chart";
 import { FeatureRail } from "@/components/FeatureRail";
 import { PollOfWeek } from "@/components/PollOfWeek";
 import { FillerRoulette } from "@/components/FillerRoulette";
+import { EpisodeMap } from "@/components/EpisodeMap";
 import { dailyCursedArc, roulettePool } from "@/lib/roulette";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
@@ -53,17 +54,33 @@ const BASE_SUGGESTIONS = [
 ];
 
 // 2. Make the page an async Server Component
-function shortCoverTitle(title: string): string {
-  const lower = title.toLowerCase();
-  if (lower.includes("steel ball run")) return "Steel Ball Run";
-  if (lower.includes("thousand-year blood war")) return "BLEACH TYBW";
-  if (lower.startsWith("re:zero")) return "Re:ZERO S4";
-  if (lower.startsWith("black clover")) return "Black Clover S2";
-  if (lower.startsWith("mashle")) return "MASHLE";
-  const season = title.match(/ Season (\d+)/)?.[1];
-  const base = title.replace(/ - .*$/, "").replace(/: .*$/, "");
-  return (season ? `${base} S${season}` : base).slice(0, 34);
+
+// Design A franchise chips: real guides, one swipeable row on phone.
+const FRANCHISE_CHIPS = [
+  { label: "Fate", href: "/watch-order/fate-series" },
+  { label: "Monogatari", href: "/watch-order/monogatari-series" },
+  { label: "Gundam", href: "/watch-order/gundam-uc" },
+  { label: "Steins;Gate", href: "/watch-order/steins-gate" },
+  { label: "One Piece", href: "/watch-order/one-piece" },
+  { label: "Bleach", href: "/watch-order/bleach" },
+] as const;
+
+/** AniList season start date for the countdown line. currentSeasonInfo
+ *  exposes nextSeason/nextSeasonYear/daysToNext but not the date itself,
+ *  so derive it here: Winter starts Dec 1 of the previous calendar year,
+ *  Spring Mar 1, Summer Jun 1, Fall Sep 1 (UTC, matching dynamic-date). */
+function nextSeasonStartDate(
+  nextSeason: ReturnType<typeof currentSeasonInfo>["nextSeason"],
+  nextSeasonYear: number,
+): Date {
+  switch (nextSeason) {
+    case "WINTER": return new Date(Date.UTC(nextSeasonYear - 1, 11, 1));
+    case "SPRING": return new Date(Date.UTC(nextSeasonYear, 2, 1));
+    case "SUMMER": return new Date(Date.UTC(nextSeasonYear, 5, 1));
+    case "FALL": return new Date(Date.UTC(nextSeasonYear, 8, 1));
+  }
 }
+
 export default async function Page() {
   // Combine BASE_SUGGESTIONS with all anime from SEO_TIERS to ensure we fetch images for all of them
   const tierAnime = SEO_TIERS.flatMap(t => t.anime).map(a => {
@@ -97,6 +114,9 @@ export default async function Page() {
   const newsItems = pickHomepageNews(newsFeed.items, 3);
   const chartYear = primaryChartYear();
   const seasonInfo = currentSeasonInfo();
+  const nextSeasonStart = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  }).format(nextSeasonStartDate(seasonInfo.nextSeason, seasonInfo.nextSeasonYear));
   const chartPrimary = await getYearChart(chartYear).catch(() => null);
   const chartTop5 = chartPrimary?.views.topRated.slice(0, 5) ?? [];
   const startCold = chartPrimary?.views.nonSequel.slice(0, 6) ?? [];
@@ -121,70 +141,93 @@ export default async function Page() {
     return suggestion; // Fallback to monogram if still missing
   });
 
-  const heroCovers = [...chartTop5, ...seasonPicks, ...startCold, ...airingRail]
-    .filter((e, i, arr) => e.coverImage && arr.findIndex((x) => x.anilistId === e.anilistId) === i)
-    .slice(0, 6);
 
   return (
     <main className="min-h-dvh relative flex flex-col">
       {/* Dismissible Brand Marquee Banner */}
 
 
-      {/* Primary Experience Container */}
-      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-10 space-y-8 sm:space-y-10">
-        {/*
-          Server-rendered front door (Batch 1): H1, clarity line, verifiable
-          counts, and real guide links in the initial HTML, outside the
-          Suspense boundary. The interactive builder below is unchanged and
-          independently revertible — this block is purely additive.
-          Kept compact so search stays in the first 360x640 viewport.
-        */}
-        <div className="halftone grid min-w-0 items-center gap-5 py-2 sm:gap-8 lg:grid-cols-[1.08fr_0.92fr]">
-          <div className="min-w-0">
-            <p className="issue-header text-[#e63b2e]">Issue #{issueNumber()} — watch orders · filler lists · zero streams</p><span className="stamp mt-3">Settled with numbers</span>
-            <h1 className="page-title mt-3 sm:mt-4 leading-[0.98] tracking-tight text-[#f2ead9] sm:">
-              Zero first or UBW first? <span className="text-[#e63b2e]">We settle it.</span>
-            </h1>
-            <p className="mt-3 max-w-xl text-sm sm:mt-5 sm:text-base leading-relaxed text-chrono-text-muted sm:text-lg">
-              Every tangled franchise, untangled: what to watch, in what order,
-              what to skip. {SEO_FRANCHISES.length} guides · {FILLER_LISTS.length} filler lists —
-              settled with numbers, not vibes.
-            </p>
-            <div className="mt-4 flex flex-nowrap gap-2 sm:mt-7 sm:flex-wrap sm:gap-3 [&>a]:min-w-0 [&>a]:flex-1 [&>a]:!px-2 [&>a]:text-center [&>a]:whitespace-nowrap [&>a]:overflow-hidden [&>a]:!text-[12px] [&>a]:leading-none [&>a]:min-h-[48px] sm:[&>a]:min-h-[52px] sm:[&>a]:flex-none sm:[sm:[&>a]:px-6>a]:!px-6 sm:[&>a]:!text-base">
-              <Link href="/watch-order/fate-series" className="btn-signal">Settle Fate first →</Link>
-              <Link href="/discover" className="btn-outline">Find tonight&apos;s show</Link>
-            </div>
-            <p className="mt-3 hidden text-sm text-chrono-text-dim sm:block">
-              Popular: <Link href="/watch-order/monogatari-series" className="font-bold text-white underline underline-offset-4">Monogatari</Link>
-              {" · "}<Link href="/filler-list/naruto" className="font-bold text-white underline underline-offset-4">Naruto filler</Link>
-              {" · "}<Link href="/filler-list/one-piece" className="font-bold text-white underline underline-offset-4">One Piece filler</Link>
-            </p>
-            <dl aria-label="Site receipts" className="mt-6 hidden grid-cols-3 divide-x-2 divide-[#f2ead9]/20 border-y-2 border-[#f2ead9]/20 py-3 sm:grid">
-              {[[String(SEO_FRANCHISES.length),"guides settled"],[String(FILLER_LISTS.length),"filler lists mapped"],[chartTop5[0]?.score ? `${chartTop5[0].score}%` : "—",`top of ${chartYear}`]].map(([v,l],i)=>(
-                <div key={l} className={i===0?"pr-4":"px-4"}><dt className="order-2 font-mono text-xs uppercase tracking-wider text-zinc-400">{l}</dt><dd className="font-mono text-2xl font-black" style={{color:["#38bdf8","#a3e635","#f472b6"][i]}}>{v}</dd></div>
-              ))}
-            </dl>
-            <nav aria-label="Fan extras" className="mt-4 hidden flex-wrap gap-2 sm:flex">
-              {[["Order Court","/court","#a78bfa"],["Daily Game","/play","#a3e635"],["Roulette","/discover#roulette","#f472b6"],["Passport","/passport","#22d3ee"]].map(([label,href,color])=>(
-                <Link key={href} href={href} style={{borderColor:color,color}} className="inline-flex min-h-[44px] items-center rounded-md border-2 px-3 font-mono text-xs font-bold uppercase tracking-wide shadow-[3px_3px_0_#000] transition hover:-translate-y-0.5">{label} →</Link>
-              ))}
-            </nav>
-          </div>
-          {heroCovers.length > 0 ? (
-            <div className="relative -mx-4 min-w-0 sm:mx-0">
-            <ol aria-label="Trending covers" className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 pr-14 [mask-image:linear-gradient(to_right,black_82%,transparent_98%)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 sm:pr-0 sm:[mask-image:none]">
-              {heroCovers.map((entry, i) => (
-                <li key={entry.anilistId} className={`card-surface w-[31%] flex-none basis-[31%] snap-start overflow-hidden sm:w-auto sm:basis-auto ${i % 3 === 1 ? "sm:translate-y-3 sm:rotate-1" : i % 3 === 2 ? "sm:-rotate-1" : ""}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={entry.coverImage ?? ""} alt={`${shortCoverTitle(entry.title)} cover`} loading={i < 3 ? "eager" : "lazy"} className="aspect-[3/4] w-full object-cover sm:aspect-[4/4.4]" />
-                  <p className="line-clamp-2 h-[2.5rem] overflow-hidden px-2.5 py-1.5 text-xs font-bold leading-snug text-white">{shortCoverTitle(entry.title)}</p>
+      {/* Design A top section (paper): search first, franchise chips,
+          real-data episode map, honest season countdown. Everything
+          below this section is the existing homepage, unchanged. */}
+      <section className="w-full bg-[#FFFDF7] text-[#1A1714]">
+        <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+          <h1 className="font-headline max-w-[15ch] text-[38px] font-bold leading-[1.04] text-[#1A1714] normal-case sm:text-[68px]">
+            Skip the{" "}
+            <span className="relative whitespace-nowrap after:absolute after:left-[-2px] after:right-[-2px] after:top-[57%] after:h-1 after:bg-[#D92B1F] after:content-[''] motion-safe:after:-rotate-1">
+              filler
+            </span>
+            .
+          </h1>
+          <p className="mt-4 text-lg leading-relaxed text-[#1A1714] sm:text-xl">
+            Get the watch order and what to skip.
+          </p>
+
+          {/* InteractiveSearch below is a 1,358-line builder with its own
+              rotating placeholder; the front door stays a plain GET form
+              into /discover, which server-filters the library by ?q=. */}
+          <form
+            action="/search"
+            method="get"
+            role="search"
+            className="mt-6 flex max-w-[760px] border-[3px] border-[#1A1714] bg-white shadow-[6px_6px_0_#1A1714] focus-within:outline-solid focus-within:outline-[3px] focus-within:outline-offset-[3px] focus-within:outline-[#2456C8] sm:mt-8"
+          >
+            <label htmlFor="home-search" className="sr-only">
+              Search an anime
+            </label>
+            <input
+              id="home-search"
+              name="q"
+              type="search"
+              autoComplete="off"
+              placeholder="Search an anime…"
+              className="min-h-[56px] min-w-0 flex-1 bg-transparent px-4 text-lg text-[#1A1714] placeholder:text-[#5c554b] focus:outline-none sm:px-5 sm:text-xl"
+            />
+            <button
+              type="submit"
+              className="min-h-[56px] shrink-0 cursor-pointer bg-[#D92B1F] px-5 text-lg font-bold text-white transition-colors hover:bg-[#B71F15] focus-visible:outline-solid focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#2456C8] motion-reduce:transition-none sm:px-7"
+            >
+              Search
+            </button>
+          </form>
+
+          <nav aria-label="Popular franchise guides" className="mt-5">
+            <ul className="flex flex-nowrap snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0">
+              {FRANCHISE_CHIPS.map((chip) => (
+                <li key={chip.href} className="shrink-0 snap-start">
+                  <Link
+                    href={chip.href}
+                    className="inline-flex min-h-[44px] items-center whitespace-nowrap border-2 border-[#1A1714] bg-white px-4 font-semibold text-[#1A1714] transition-colors hover:border-[#D92B1F] hover:text-[#D92B1F] focus-visible:outline-solid focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#2456C8] motion-reduce:transition-none"
+                  >
+                    {chip.label}
+                  </Link>
                 </li>
               ))}
-            </ol>
-            <span aria-hidden className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded-md border-2 border-[#f2ead9]/70 bg-[#0e0e10]/90 px-2 py-1 font-mono text-xs font-bold uppercase tracking-wide text-[#f2ead9] sm:hidden">More →</span>
-            </div>
-          ) : null}
+            </ul>
+          </nav>
+
+          <EpisodeMap />
+
+          <p className="mt-8 border-t border-[#E4DCCB] pt-5 text-base text-[#1A1714] sm:text-lg">
+            <span className="tabular-nums font-bold">{seasonInfo.daysToNext}</span>{" "}
+            day{seasonInfo.daysToNext === 1 ? "" : "s"} until AniList&apos;s{" "}
+            {seasonInfo.nextLabel.toLowerCase()} season (
+            <time dateTime={nextSeasonStartDate(seasonInfo.nextSeason, seasonInfo.nextSeasonYear).toISOString().slice(0, 10)} className="tabular-nums font-bold">
+              {nextSeasonStart.replace(/ \d{4}$/, "")}
+            </time>
+            ).{" "}
+            <Link
+              href={`/season/${seasonInfo.nextSlug}`}
+              className="inline-flex min-h-[44px] items-center font-semibold text-[#2456C8] underline decoration-[#D92B1F] decoration-[3px] underline-offset-4 focus-visible:outline-solid focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[#2456C8]"
+            >
+              See the {seasonInfo.nextLabel} {seasonInfo.nextSeasonYear} season
+            </Link>
+          </p>
         </div>
+      </section>
+
+      {/* Primary Experience Container */}
+      <section className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-10 space-y-8 sm:space-y-10">
         <ErrorBoundary>
           <Suspense fallback={<div className="h-48 w-full rounded-lg skeleton" />}>
             <InteractiveSearch initialSuggestions={suggestionsWithImages} airingAnime={airingAnime} guideCount={SEO_FRANCHISES.length} fillerCount={FILLER_LISTS.length} />
@@ -303,7 +346,7 @@ export default async function Page() {
                       </p>
                       <a href={item.url} target="_blank" rel="noopener noreferrer"
                          className="mt-1 block font-bold leading-snug text-white hover:text-zinc-100">{item.title}</a>
-                      <p className="mt-2 text-sm font-bold text-zinc-200">{fanTake(item)}</p>
+                      {fanTake(item) ? <p className="mt-2 text-sm font-bold text-zinc-200">{fanTake(item)}</p> : null}
                       <p className="mt-1 text-xs text-zinc-500">via {item.source}</p>
                     </div>
                   </article>

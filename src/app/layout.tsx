@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, JetBrains_Mono } from "next/font/google";
+import { Anton, Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -15,6 +15,10 @@ const inter = Inter({
 });
 
 const anton = Anton({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-display" });
+
+// One intentional headline font for paper surfaces (home + guide):
+// Fraunces, loaded once here, used via .font-headline.
+const fraunces = Fraunces({ subsets: ["latin"], weight: ["600", "700"], style: ["normal", "italic"], display: "swap", variable: "--font-headline" });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -143,7 +147,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${anton.variable} ${jetbrainsMono.variable} dark antialiased`}>
+    <html lang="en" className={`${inter.variable} ${anton.variable} ${fraunces.variable} ${jetbrainsMono.variable} dark antialiased`}>
       <body className="bg-background text-foreground min-h-dvh relative pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 overflow-x-hidden font-sans selection:bg-chrono-primary/30 selection:text-white">
         {/* Feed autodiscovery: explicit link because page-level
             alternates.canonical overrides layout alternates.types in

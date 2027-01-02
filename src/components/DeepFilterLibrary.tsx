@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { WatchlistButton } from "@/components/WatchlistButton";
+import { CoverImage } from "@/components/CoverImage";
 import {
   filterLibrary, libraryFacets, libraryFilterParams, lengthLabel,
   type LibraryEntry, type LibraryFilters, type LibrarySort,
@@ -31,12 +32,7 @@ function LibraryCard({ entry }: { entry: LibraryEntry }) {
   return (
     <li className="card-surface">
       <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block">
-        {entry.coverImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
-        ) : (
-          <div aria-hidden className="flex aspect-[3/4] items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">{entry.title.slice(0, 1)}</div>
-        )}
+        <CoverImage src={entry.coverImage} title={entry.title} className="aspect-[3/4] w-full" />
       </a>
       <div className="p-3">
         <p className="text-xs font-black text-zinc-300">{entry.score ?? "—"}% · {meta}</p>

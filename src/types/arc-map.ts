@@ -4,7 +4,7 @@ export interface ArcEpisodeRange {
   endEpisode: number;
 }
 
-export type ArcImportance = 'core' | 'recommended' | 'skippable';
+export type ArcImportance = 'core' | 'recommended' | 'skippable' | 'unverified';
 
 export interface CuratedArc {
   id: string;
@@ -34,4 +34,6 @@ export interface FranchiseArcMap {
    * such — never silently reported as zero filler.
    */
   fillerVerifiedThrough?: number;
+  /** Latest episode known to have aired, even if past fillerVerifiedThrough. */
+  airedThrough?: number;
 }
