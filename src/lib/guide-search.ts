@@ -63,5 +63,5 @@ export function searchDestination(query: string): string {
   const slug = resolveGuideSlug(query);
   if (slug) return `/watch-order/${slug}`;
   const q = (query ?? "").trim();
-  return q ? `/discover?q=${encodeURIComponent(q)}` : "/discover";
+  return q ? `/discover?q=${encodeURIComponent(q)}#deep-library` : "/discover";
 }
