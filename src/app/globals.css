@@ -184,7 +184,6 @@ body {
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .card-surface:hover { transform: translate(-2px,-2px); border-color: var(--paper); box-shadow: 7px 7px 0 #000; }
-.font-headline { font-family: var(--font-headline), Georgia, serif; text-transform: none; letter-spacing: -0.02em; }
 .eyebrow {
   font-size: 0.75rem; font-weight: 900; letter-spacing: 0.25em;
   text-transform: uppercase; color: var(--chrono-text-dim);
@@ -413,7 +412,7 @@ textarea:focus-visible,
 }
 
 /* Broken/slow cover art keeps its box instead of collapsing to alt text */
-img { background: #E4DCCB; }
+img { background: #141318; }
 
 /* Fan zine / arcade cabinet system */
 .halftone { background-image: radial-gradient(rgba(242,234,217,0.07) 1px, transparent 1.4px); background-size: 14px 14px; }
@@ -457,18 +456,3 @@ h1, h2 { font-family: var(--font-display); font-weight: 400; text-transform: upp
 .nav-marker[aria-current="page"]::after { content: ""; position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.35rem; height: 3px; background: var(--signal); transform: rotate(-1deg); }
 .bottom-marker { position: relative; }
 .bottom-marker[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 4px; background: var(--signal); }
-
-/* Shared paper shell for guide + filler pages (THE STANDARD) */
-.paper-shell { background:#FAF6EC; color:#1A1714; }
-.paper-shell .text-white, .paper-shell .hover\:text-white:hover { color:#1A1714; }
-.paper-shell .text-zinc-200,.paper-shell .text-zinc-300 { color:#33302A; }
-.paper-shell .text-zinc-400,.paper-shell .text-zinc-500,.paper-shell .text-chrono-text-muted,.paper-shell .text-chrono-text-dim { color:#5A544A; }
-.paper-shell .bg-background\/80 { background:rgba(250,246,236,.92); }
-.paper-shell .bg-chrono-surface, .paper-shell .bg-chrono-surface\/35 { background:#FFFFFF; }
-.paper-shell .border-white\/10,.paper-shell .border-white\/20,.paper-shell .border-chrono-border\/20,.paper-shell .border-chrono-border\/25,.paper-shell .border-chrono-border\/30,.paper-shell .border-chrono-border\/40 { border-color:rgba(26,23,20,.25); }
-.paper-shell .bg-white\/5,.paper-shell .bg-white\/\[0\.03\],.paper-shell .bg-white\/\[0\.02\] { background:#FFFFFF; }
-.paper-shell .page-title { font-family:var(--font-headline),Georgia,serif; }
-.paper-shell .card-surface,.paper-shell .ticket-card{background:#fff8ea;color:#111014;border-color:#111014;box-shadow:5px 5px 0 #111014}
-.paper-shell .card-surface .text-white,.paper-shell .ticket-card .text-white{color:#111014}
-.paper-shell .card-surface .text-zinc-300,.paper-shell .card-surface .text-zinc-400{color:#454034}
-.paper-shell .text-\[\#a8a3b8\]{color:#5A544A}

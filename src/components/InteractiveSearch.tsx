@@ -554,6 +554,10 @@ export function InteractiveSearch({ initialSuggestions, airingAnime = [], guideC
       // If nothing is highlighted (highlight === -1), do nothing except keep the list open.
       if (highlight >= 0 && results[highlight]) {
         handleSelect(results[highlight]);
+      } else if (query.trim()) {
+        // Direct-guide search: a matching franchise opens its guide,
+        // anything else lands on Discover results (see /search).
+        window.location.href = `/search?q=${encodeURIComponent(query.trim())}`;
       } else {
         setDropdownOpen(true);
       }
