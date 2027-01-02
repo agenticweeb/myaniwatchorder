@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { WatchlistButton } from "@/components/WatchlistButton";
+import { CoverImage } from "@/components/CoverImage";
 import { useWatchStore } from "@/lib/store";
 import { rerollRoast, shuffleDeprioritizing, shuffleRoast } from "@/lib/discover-rotation";
 
@@ -41,12 +42,7 @@ function Card({ entry, onList }: { entry: DiscoverEntry; onList: boolean }) {
         </span>
       ) : null}
       <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block">
-        {entry.coverImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-        ) : (
-          <div aria-hidden className="flex aspect-[3/4] items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">{entry.title.slice(0, 1)}</div>
-        )}
+        <CoverImage src={entry.coverImage} title={entry.title} className="aspect-[3/4] w-full" />
       </a>
       <div className="p-3">
         <p className="text-xs font-black text-zinc-300">{entry.score ?? "—"}% · {entry.genres.slice(0, 2).join(" / ")}</p>
@@ -144,12 +140,7 @@ export function MoodRoulette({ pool }: { pool: DiscoverEntry[] }) {
   return (
     <section aria-label="Mood Roulette" className="mt-10 overflow-hidden rounded-lg border border-rose-400/40 bg-white/[0.03] shadow-[6px_6px_0_#000]">
       <div className="grid sm:grid-cols-[240px_1fr]">
-        {pick.coverImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img loading="lazy" decoding="async" src={pick.coverImage} alt={`${pick.title} cover`} className="aspect-[3/4] w-full object-cover sm:aspect-auto sm:h-full" />
-        ) : (
-          <div aria-hidden className="flex min-h-40 items-center justify-center bg-[#141318] text-5xl font-black text-zinc-500">{pick.title.slice(0, 1)}</div>
-        )}
+        <CoverImage src={pick.coverImage} title={pick.title} className="aspect-[3/4] min-h-40 w-full sm:aspect-auto sm:h-full" />
         <div className="p-6 sm:p-8">
           <p className="text-xs font-black uppercase tracking-[0.25em] text-zinc-400">Mood Roulette</p>
           <h2 className="mt-2 text-3xl leading-tight text-white sm:text-4xl">{pick.title}</h2>

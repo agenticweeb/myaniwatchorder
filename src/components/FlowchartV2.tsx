@@ -610,10 +610,24 @@ export default function FlowchartV2({
         </div>
       )}
 
+
+      <RouteBrief
+        franchise={data.franchise}
+        summary={data.summary}
+        firstEntry={pathEntries.find((entry) => entry.tier === "essential") || pathEntries[0]}
+        totalEntries={activePath?.totalEntries || data.totalEntries}
+        totalEpisodes={activePath?.totalEpisodes || data.totalEpisodes}
+        totalTime={activePath?.totalTime || data.totalDuration}
+        essentialEntries={pathEntries.filter((entry) => entry.tier === "essential").length}
+        optionalEntries={pathEntries.filter((entry) => entry.tier === "optional").length}
+        progress={completionRate}
+        onPlayTrailer={setActiveTrailerUrl}
+      />
+
       {/* Hero header */}
       {/* Dynamic border and ambient glow using --theme-accent */}
       <div 
-        className="ticket-card overflow-hidden relative border rounded-lg transition-colors duration-500" 
+        className="relative hidden overflow-hidden border-2 border-[#1A1714] bg-white text-[#1A1714] shadow-[5px_5px_0_#1A1714] sm:block" 
         style={{ 
           borderColor: `${themeColor}40`, 
           boxShadow: `0 0 80px -20px ${themeColor}` 
@@ -630,13 +644,13 @@ export default function FlowchartV2({
               }}
             />
           )}
-          <div className="absolute inset-0 bg-chrono-bg" />
+          <div className="absolute inset-0 bg-white/85" />
         </div>
 
         <div className="relative p-6 sm:p-8">
           <div className="flex flex-col sm:flex-row gap-6">
             {heroImage && (
-              <div className="w-28 h-40 sm:w-32 sm:h-48 rounded-lg overflow-hidden border border-white/10 shadow-[6px_6px_0_#000] shrink-0 mx-auto sm:mx-0">
+              <div className="w-28 h-40 sm:w-32 sm:h-48 rounded-lg overflow-hidden border border-[#1A1714] shadow-[6px_6px_0_#000] shrink-0 mx-auto sm:mx-0">
                 <SuggestionImage
                   src={heroImage}
                   alt={data.franchise}
@@ -650,62 +664,35 @@ export default function FlowchartV2({
 
             <div className="flex-1 min-w-0 space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                <h2 className="font-headline text-2xl sm:text-3xl font-bold normal-case tracking-tight text-[#1A1714]">
                   {data.franchise}
                 </h2>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-chrono-primary/20 text-[#f2ead9] border border-[#e63b2e]/40 uppercase tracking-wider">
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-chrono-primary/20 text-[#D92B1F] border border-[#e63b2e]/40 uppercase tracking-wider">
                   {data.classification.replace(/_/g, " ")}
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-chrono-text-muted leading-relaxed max-w-3xl">
+              <p className="text-xs sm:text-sm text-[#3d372f] leading-relaxed max-w-3xl">
                 {data.summary}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs text-chrono-text-dim">
-                <span className="inline-flex items-center gap-2 rounded-full border border-chrono-border/60 bg-white/5 px-3 py-1.5 text-chrono-text">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#5c554b]">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#1A1714] bg-white px-3 py-1.5 text-[#1A1714]">
                   <Sparkles className="w-3.5 h-3.5 text-chrono-primary" />
                   {data.classification.replace(/_/g, " ")}
                 </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-chrono-border/60 bg-chrono-primary/10 px-3 py-1.5 text-chrono-primary">
-                  Route check {Math.round(data.confidence)}%
-                </span>
-                {/* Verified Trust Signal */}
-                {data.aiProvider !== "deterministic-fallback" && data.confidence >= 70 ? (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-emerald-400">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    {data.graphStats?.totalNodesDiscovered || 0} seasons, movies & OVAs checked on AniList
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-zinc-100">
-                    <Info className="w-3.5 h-3.5" />
-                    Built from AniList ({data.graphStats?.totalNodesDiscovered || 0} entries)
-                  </span>
-                )}
               </div>
-              <p
-                className={cn(
-                  "text-xs max-w-3xl leading-relaxed mb-1",
-                  data.aiProvider !== "deterministic-fallback" && data.confidence >= 70
-                    ? "text-emerald-400/80"
-                    : "text-zinc-100/80"
-                )}
-              >
-                {data.aiProvider !== "deterministic-fallback" && data.confidence >= 70
-                  ? "Verified against AniList relations & episode filler logs."
-                  : "Built from AniList data — check episode notes for filler calls."}
-              </p>
               {data.classificationReason && (
-                <p className="text-xs text-chrono-text-muted max-w-3xl leading-relaxed">
+                <p className="text-xs text-[#3d372f] max-w-3xl leading-relaxed">
                   {data.classificationReason}
                 </p>
               )}
 
               {data.whyConfusing && (
-                <div className="flex gap-2 text-sm bg-red-500/10 border border-red-500/25 rounded-lg p-3 max-w-3xl">
-                  <Info className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
-                  <span className="text-red-100/85">
-                    <span className="font-semibold text-zinc-100">
+                <div className="flex gap-2 text-sm bg-[#FFFDF7] border-2 border-[#1A1714] p-3 max-w-3xl">
+                  <Info className="w-4 h-4 text-[#D92B1F] flex-shrink-0 mt-0.5" />
+                  <span className="text-[#1A1714]">
+                    <span className="font-semibold text-[#1A1714]">
                       Why it confuses people:{" "}
                     </span>
                     {data.whyConfusing}
@@ -713,10 +700,10 @@ export default function FlowchartV2({
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-4 text-xs text-chrono-text-dim">
-                <span className="inline-flex items-center gap-1.5 text-chrono-text-muted">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-4 text-xs text-[#5c554b]">
+                <span className="inline-flex items-center gap-1.5 text-[#3d372f]">
                   <Clock className="w-3.5 h-3.5 text-chrono-primary" />
-                  <strong className="text-chrono-text">
+                  <strong className="text-[#1A1714]">
                     {visibleDurationText || activePath?.totalTime || data.totalDuration}
                   </strong>{" "}
                   this path
@@ -729,15 +716,15 @@ export default function FlowchartV2({
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-end gap-4 pt-4 mt-2 border-t border-white/5">
+              <div className="flex flex-col sm:flex-row sm:items-end gap-4 pt-4 mt-2 border-t border-[#E4DCCB]">
                 {/* Finish Date & Pace */}
                 <div className="flex-1">
-                  <p className="text-xs font-bold text-chrono-text-dim uppercase tracking-wider mb-1">Estimated Finish</p>
+                  <p className="text-xs font-bold text-[#5c554b] uppercase tracking-wider mb-1">Estimated Finish</p>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-xl sm:text-2xl font-extrabold text-white">
+                    <span className="text-xl sm:text-2xl font-extrabold text-[#1A1714]">
                       {formattedFinishDate}
                     </span>
-                    <span className="text-xs text-chrono-text-muted">
+                    <span className="text-xs text-[#3d372f]">
                       {activePace.relativeLabel ? `${activePace.relativeLabel} · ` : ''}{activePace.durationShort || ''}
                     </span>
                   </div>
@@ -752,7 +739,7 @@ export default function FlowchartV2({
                           "px-2.5 py-1 text-xs font-bold rounded-md border transition-all cursor-pointer capitalize",
                           liveTimeBudget === p 
                             ? "bg-chrono-primary border-chrono-primary text-white" 
-                            : "border-chrono-border text-chrono-text-dim hover:bg-white/5"
+                            : "border-chrono-border text-[#5c554b] hover:bg-white/5"
                         )}
                       >
                         {p}
@@ -779,7 +766,7 @@ export default function FlowchartV2({
                     </button>
                   </div>
                   <div className="w-full sm:w-40">
-                    <div className="flex justify-between text-xs text-chrono-text-muted mb-1">
+                    <div className="flex justify-between text-xs text-[#3d372f] mb-1">
                       <span>Progress</span>
                       <span>{completionRate}%</span>
                     </div>
@@ -797,23 +784,11 @@ export default function FlowchartV2({
         </div>
       </div>
 
-      <RouteBrief
-        franchise={data.franchise}
-        summary={data.summary}
-        firstEntry={pathEntries.find((entry) => entry.tier === "essential") || pathEntries[0]}
-        totalEntries={activePath?.totalEntries || data.totalEntries}
-        totalEpisodes={activePath?.totalEpisodes || data.totalEpisodes}
-        totalTime={activePath?.totalTime || data.totalDuration}
-        essentialEntries={pathEntries.filter((entry) => entry.tier === "essential").length}
-        optionalEntries={pathEntries.filter((entry) => entry.tier === "optional").length}
-        progress={completionRate}
-        onPlayTrailer={setActiveTrailerUrl}
-      />
 
       {/* Path picker */}
       {data.paths.length > 1 && (
         <div className="space-y-2">
-          <p className="text-xs uppercase tracking-[0.18em] text-chrono-text-dim font-bold px-1">
+          <p className="text-xs uppercase tracking-[0.18em] text-[#5c554b] font-bold px-1">
             Choose a path
           </p>
           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
@@ -848,7 +823,7 @@ export default function FlowchartV2({
                   <span
                     className={cn(
                       "text-xs line-clamp-2 leading-snug",
-                      isActive ? "text-chrono-text-muted" : "text-zinc-500"
+                      isActive ? "text-[#3d372f]" : "text-zinc-500"
                     )}
                   >
                     {path.description}
@@ -873,17 +848,17 @@ export default function FlowchartV2({
         <div className="space-y-3">
           {/* Tier Disclosure Controls */}
           <div className="flex flex-wrap gap-2 items-center justify-center mb-4">
-            <span className="text-xs text-chrono-text-dim font-bold uppercase tracking-wider mr-2">Showing:</span>
-            <button onClick={() => toggleTier("essential")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("essential") ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
+            <span className="text-xs text-[#5c554b] font-bold uppercase tracking-wider mr-2">Showing:</span>
+            <button onClick={() => toggleTier("essential")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("essential") ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300" : "bg-black/10 border-chrono-border text-[#5c554b]")}>
               Essential
             </button>
-            <button onClick={() => toggleTier("recommended")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("recommended") ? "bg-sky-500/20 border-sky-500/50 text-sky-300" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
+            <button onClick={() => toggleTier("recommended")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("recommended") ? "bg-sky-500/20 border-sky-500/50 text-sky-300" : "bg-black/10 border-chrono-border text-[#5c554b]")}>
               Recommended
             </button>
-            <button onClick={() => toggleTier("optional")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("optional") ? "bg-red-500/20 border-red-500/50 text-zinc-100" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
+            <button onClick={() => toggleTier("optional")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("optional") ? "bg-red-500/20 border-red-500/50 text-zinc-100" : "bg-black/10 border-chrono-border text-[#5c554b]")}>
               Optional
             </button>
-            <button onClick={() => toggleTier("skip")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("skip") ? "bg-zinc-700/40 border-zinc-600 text-zinc-400" : "bg-black/10 border-chrono-border text-chrono-text-dim")}>
+            <button onClick={() => toggleTier("skip")} className={cn("px-3 py-1 text-xs rounded-full border cursor-pointer transition-all", visibleTiers.has("skip") ? "bg-zinc-700/40 border-zinc-600 text-zinc-400" : "bg-black/10 border-chrono-border text-[#5c554b]")}>
               Skip
             </button>
           </div>

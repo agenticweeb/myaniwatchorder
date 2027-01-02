@@ -131,9 +131,11 @@ export function dedupeNews(feedItems) {
   const kept = [];
   for (const item of feedItems) {
     const dup = kept.find((k) => k.url === item.url || titleSimilarity(k.title, item.title) >= 0.75);
-    if (dup) { // ANN wins the headline, duplicate may carry the image
-      if (!dup.image && item.image) dup.image = item.image;
-      if (!dup.franchiseSlug && item.franchiseSlug) dup.franchiseSlug = item.franchiseSlug;
+    if (dup) { // ANN wins the headline, duplicate may carry the image —
+      // but only from a same-category duplicate (mirror of clusterNews
+      // in src/lib/news.ts), else image/slug describe a different story.
+      if (item.category === dup.category && !dup.image && item.image) dup.image = item.image;
+      if (item.category === dup.category && !dup.franchiseSlug && item.franchiseSlug) dup.franchiseSlug = item.franchiseSlug;
       continue;
     }
     kept.push(item);

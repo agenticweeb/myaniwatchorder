@@ -83,7 +83,7 @@ function NewsCard({ item }: { item: NewsItem }) {
                         {item.title}
                       </a>
                       {item.summary ? <p className="mt-1 line-clamp-3 text-sm text-zinc-400">{item.summary}</p> : null}
-                      <p className="mt-2 text-sm font-bold text-zinc-300">{fanTake(item)}</p>
+                      {fanTake(item) ? <p className="mt-2 text-sm font-bold text-zinc-300">{fanTake(item)}</p> : null}
                       <div className="mt-auto"><CardFooter item={item} /></div>
                     </div>
                   </article>
@@ -174,7 +174,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
                   {hero.title}
                 </a>
                 {hero.summary ? <p className="mt-2 text-zinc-400">{hero.summary}</p> : null}
-                <p className="mt-3 font-bold text-zinc-300">{fanTake(hero)}</p>
+                {fanTake(hero) ? <p className="mt-3 font-bold text-zinc-300">{fanTake(hero)}</p> : null}
                 <CardFooter item={hero} />
               </div>
             </article>

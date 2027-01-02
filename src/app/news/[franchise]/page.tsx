@@ -64,7 +64,7 @@ export default async function FranchiseNewsPage({ params }: { params: Promise<{ 
               <span className="ml-2 text-xs font-bold text-zinc-400">{item.source} · {relativeTime(item.publishedAt)} · {item.publishedAt.slice(0, 10)}</span>
               <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-2 block text-lg font-black leading-snug text-white hover:text-zinc-200">{item.title}</a>
               {item.summary && <p className="mt-1 text-sm leading-6 text-zinc-400">{item.summary}</p>}
-              <p className="mt-2 text-sm font-semibold text-zinc-200">{fanTake(item)}</p>
+              {fanTake(item) ? <p className="mt-2 text-sm font-semibold text-zinc-200">{fanTake(item)}</p> : null}
             </div>
           </article>
         ))}

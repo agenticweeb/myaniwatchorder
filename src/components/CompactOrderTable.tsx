@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { tierLabel } from "@/lib/share/reddit-markdown";
+import { CoverImage } from "@/components/CoverImage";
 
 export interface CompactOrderEntry {
   id: string;
@@ -47,10 +48,10 @@ export function CompactOrderTable({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="complete-order-table-title" className="text-xl font-extrabold text-white">
+          <h2 id="complete-order-table-title" className="font-headline text-2xl font-bold normal-case text-[#1A1714]">
             Complete {franchiseName} Watch Order ({pathName})
           </h2>
-          <span className="text-xs text-chrono-text-dim">
+          <span className="text-xs font-semibold text-[#5c554b]">
             {totalEntries} entries · {totalEpisodes} episodes · {totalDuration}
           </span>
         </div>
@@ -58,15 +59,15 @@ export function CompactOrderTable({
           type="button"
           onClick={() => setHideTitles((v) => !v)}
           aria-pressed={hideTitles}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-chrono-border/60 bg-white/5 px-4 text-sm font-semibold text-white hover:border-chrono-primary/50 transition-colors"
+          className="inline-flex min-h-[44px] items-center gap-2 border-2 border-[#1A1714] bg-white px-4 text-sm font-semibold text-[#1A1714] hover:border-[#D92B1F] hover:text-[#D92B1F] transition-colors"
         >
           {hideTitles ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
           {hideTitles ? "Show titles" : "Hide titles (spoiler-safe)"}
         </button>
       </div>
-      <div className="overflow-x-auto rounded-lg border border-chrono-border/30 bg-chrono-surface/30">
+      <div className="overflow-x-auto border-2 border-[#1A1714] bg-white">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-xs uppercase tracking-wider text-chrono-text-dim">
+          <thead className="border-b-2 border-[#1A1714] bg-[#FFFDF7] text-xs uppercase tracking-wider text-[#3d372f]">
             <tr>
               <th className="px-3 py-2.5">#</th>
               <th className="px-3 py-2.5">Title</th>
@@ -76,7 +77,7 @@ export function CompactOrderTable({
               <th className="px-3 py-2.5">Notes</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-chrono-border/15">
+          <tbody className="divide-y divide-[#E4DCCB] text-[#1A1714]">
             {entries.map((entry, idx) => (
               <tr key={`${entry.id}-${idx}`} className="align-top hover:bg-white/[0.02]">
                 <td className="px-3 py-2 font-mono text-chrono-text-dim">{idx + 1}</td>
@@ -85,10 +86,7 @@ export function CompactOrderTable({
                     <span className="text-chrono-text-dim">Hidden title</span>
                   ) : (
                     <span className="flex items-center gap-3">
-                      {entry.coverImage ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={entry.coverImage} alt={`${entry.title} cover`} loading="lazy" className="h-14 w-10 shrink-0 rounded-md object-cover" />
-                      ) : null}
+                      <CoverImage src={entry.coverImage} title={entry.title} compact className="h-14 w-10 shrink-0 rounded-md" />
                       <span>{entry.title}</span>
                     </span>
                   )}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { WatchlistButton } from "@/components/WatchlistButton";
+import { CoverImage } from "@/components/CoverImage";
 import { VIBE_CHIPS } from "@/lib/discover-hub";
 import { SEO_FRANCHISES } from "@/lib/seo/franchises";
 
@@ -66,10 +67,7 @@ export function VibeHero() {
           {matches.slice(0, 12).map((m) => (
             <li key={m.anilistId} className="card-surface">
               <a href={`https://anilist.co/anime/${m.anilistId}`} target="_blank" rel="noopener noreferrer" className="block">
-                {m.imageUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={m.imageUrl} alt={`${m.title} cover`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-                ) : <div aria-hidden className="flex aspect-[3/4] items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">{m.title.slice(0, 1)}</div>}
+                <CoverImage src={m.imageUrl} title={m.title} className="aspect-[3/4] w-full" />
               </a>
               <div className="p-3">
                 <p className="text-xs font-black text-zinc-300">{m.score ? `${Math.round(m.score * 10)}%` : "—"} · {(m.genres ?? []).slice(0, 2).join(" / ")}</p>

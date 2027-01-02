@@ -12,6 +12,8 @@ export function tierForArcImportance(importance: ArcImportance | undefined): Ent
       return "skip";
     case "recommended":
       return "recommended";
+    case "unverified":
+      return "optional";
     case "core":
     default:
       return "essential";
@@ -80,6 +82,7 @@ export function arcMapToInnerOrder(
 
   const arcs = [...arcMap.arcs].sort((a, b) => a.order - b.order);
   for (const arc of arcs) {
+    if (arc.importance === "unverified") continue; // aired, unclassified: never canon/filler
     const isFillerArc = arc.importance === "skippable";
     for (const range of arc.ranges) {
       if (range.mediaId !== mediaId) continue;

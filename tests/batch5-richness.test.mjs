@@ -86,7 +86,7 @@ test("real registry: verified anchors, sort order, zero-filler split", () => {
   assert.equal(op.fillerEps, 83); // skippable only
   assert.equal(op.recommendedEps, 11); // G-8
   assert.equal(op.fillerEps + op.recommendedEps, 94); // verified filler total
-  assert.equal(op.totalEps, 1155);
+  assert.equal(op.totalEps, 1168);
   assert.equal(op.verified, true);
 
   assert.equal(ranked[0].franchiseName, "Detective Conan");

@@ -35,7 +35,7 @@ test("dynamic years roll Dec/Jan/mid-year", () => {
   assert.equal(s.slug, "winter-2027"); assert.equal(s.isRunning, true);
 });
 import { classifyNews, clusterNews, rankedNews } from "../src/lib/news.ts";
-import { categorize } from "../scripts/fetch-news.mjs";
+import { categorize, dedupeNews } from "../scripts/fetch-news.mjs";
 test("classifier: season2 announced=renewal, manga chapter/finale/streaming != renewal", () => {
   assert.equal(classifyNews("Ghost Meets Gal! Season 2 Anime Announced for 2027"), "renewal");
   assert.equal(classifyNews("A Tale of the Secret Saint Anime Gets 2nd Season"), "renewal");
@@ -75,4 +75,32 @@ test("dynamic: primary lags in January; Winter running in December, Spring count
   assert.equal(jan.slug, "winter-2027"); assert.equal(jan.isRunning, true);
   const mar = currentSeasonInfo(new Date("2027-03-10T00:00:00Z"));
   assert.equal(mar.slug, "spring-2027"); assert.equal(mar.nextLabel, "Summer");
+});
+
+test("cluster borrow: image/slug only from same-category duplicates", () => {
+  const rep = item({id:"rep", title:"Black Clover Anime Gets Final Season", category:"renewal"});
+  const other = item({id:"oth", title:"What Chapter Does Black Clover Season 2 End On", category:"other",
+    image:"https://x/other.jpg", franchiseSlug:"black-clover"});
+  const [clustered] = clusterNews([rep, other]);
+  assert.equal(clustered.clusterCount, 2);
+  assert.equal(clustered.image, null);
+  assert.equal(clustered.franchiseSlug, null);
+  const same = item({id:"same", title:"Black Clover Final Season Announced", category:"renewal",
+    image:"https://x/same.jpg", franchiseSlug:"black-clover"});
+  const [borrowed] = clusterNews([item({id:"rep2", title:"Black Clover Anime Gets Final Season", category:"renewal"}), same]);
+  assert.equal(borrowed.image, "https://x/same.jpg");
+  assert.equal(borrowed.franchiseSlug, "black-clover");
+});
+test("fetch dedupe borrow: image/slug only from same-category duplicates", () => {
+  const base = { summary:"", source:"ANN", publishedAt:"2026-12-27T11:00:00Z", image:null, franchiseSlug:null };
+  const rep = { ...base, id:"a", url:"https://example.com/a", title:"Black Clover Anime Gets Final Season", category:"renewal" };
+  const other = { ...base, id:"b", url:"https://example.com/b", title:"Black Clover Anime Gets Final Season Guide",
+    category:"other", image:"https://x/other.jpg", franchiseSlug:"black-clover" };
+  const [kept] = dedupeNews([rep, other]);
+  assert.equal(kept.image, null);
+  assert.equal(kept.franchiseSlug, null);
+  const same = { ...other, id:"c", url:"https://example.com/c", category:"renewal", image:"https://x/same.jpg" };
+  const [borrowed] = dedupeNews([{ ...rep }, same]);
+  assert.equal(borrowed.image, "https://x/same.jpg");
+  assert.equal(borrowed.franchiseSlug, "black-clover");
 });

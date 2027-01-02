@@ -54,7 +54,7 @@ test("guess pool expands past 13: franchise % + arc eps, answers real", () => {
   const pct = pool.filter((c) => c.kind === "franchise-pct");
   assert.equal(pct.length, 8);
   assert.equal(pct.find((c) => c.prompt.startsWith("Detective Conan")).answer, 47.7);
-  assert.equal(pct.find((c) => c.prompt.startsWith("One Piece")).answer, 7.2);
+  assert.equal(pct.find((c) => c.prompt.startsWith("One Piece")).answer, 7.1);
   for (const c of pool) {
     assert.ok(c.answer > 0 && c.prompt && c.reveal);
     assert.ok(!c.prompt.includes(String(c.answer)), `prompt leaks answer: ${c.prompt}`);

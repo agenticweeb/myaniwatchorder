@@ -2,7 +2,7 @@
 
 import React, { useMemo } from "react";
 import { Check, ChevronRight, Star } from "lucide-react";
-import { SuggestionImage } from "@/components/SuggestionImage";
+import { CoverImage } from "@/components/CoverImage";
 import { CountdownBadge } from "@/components/CountdownBadge";
 import { useWatchStore } from "@/lib/store";
 import type { DiscoverCardData } from "@/lib/discover/shelf-recipes";
@@ -69,10 +69,10 @@ export function DiscoverCard({ card, onSelect }: DiscoverCardProps) {
                    group-hover:border-chrono-primary/40 group-hover:shadow-xl"
         style={card.coverColor ? { backgroundColor: card.coverColor } : undefined}
       >
-        <SuggestionImage
+        <CoverImage
           src={card.imageUrl}
-          alt={card.title}
-          className="w-full h-full object-cover"
+          title={card.title}
+          className="h-full w-full"
         />
 
         {/* Top-left badge stack */}

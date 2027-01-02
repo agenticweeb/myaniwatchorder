@@ -184,6 +184,7 @@ body {
   transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .card-surface:hover { transform: translate(-2px,-2px); border-color: var(--paper); box-shadow: 7px 7px 0 #000; }
+.font-headline { font-family: var(--font-headline), Georgia, serif; text-transform: none; letter-spacing: -0.02em; }
 .eyebrow {
   font-size: 0.75rem; font-weight: 900; letter-spacing: 0.25em;
   text-transform: uppercase; color: var(--chrono-text-dim);

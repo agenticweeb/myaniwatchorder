@@ -38,7 +38,7 @@ test("time cost: shortest path math + verdict tiers", () => {
   for (let i = 1; i < rows.length; i++)
     assert.ok(rows[i - 1].shortestHours <= rows[i].shortestHours);
   const op = rows.find((r) => r.franchiseName === "One Piece");
-  assert.equal(op.shortestEps, 1155 - 83);
+  assert.equal(op.shortestEps, 1168 - 83);
   assert.equal(op.verdict, "Lifestyle choice");
   const conan = rows.find((r) => r.franchiseName === "Detective Conan");
   assert.equal(conan.shortestEps, 1225 - 584);

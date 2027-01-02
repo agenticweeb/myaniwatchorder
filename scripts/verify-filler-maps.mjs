@@ -74,8 +74,9 @@ function parseArcMapFile(filePath) {
   const verifiedThrough = Number(
     src.match(/fillerVerifiedThrough:\s*(\d+)/)?.[1] || 0
   );
+  const airedThrough = Number(src.match(/airedThrough:\s*(\d+)/)?.[1] || 0);
 
-  return { franchiseName, arcs, fillerRanges, verifiedThrough };
+  return { franchiseName, arcs, fillerRanges, verifiedThrough, airedThrough };
 }
 
 function checkStructure(file, parsed) {
@@ -181,6 +182,13 @@ async function main() {
       console.log(`✅ [STRUCTURE] ${file}: ${parsed.arcs.length} arcs, Eps 1-${maxEp}, ${skippableArcs.length} skippable arcs${parsed.fillerRanges?.length ? `, ${parsed.fillerRanges.length} filler ranges` : ""}`);
     }
 
+    // Staleness guard: aired episodes past the verified range must warn,
+    // never pass silently (root cause of One Piece sitting at 1,155
+    // while 1,180 had aired: the sync check skipped the tail).
+    if (parsed.airedThrough > parsed.verifiedThrough) {
+      console.warn(`   ⚠️  [STALE] ${file}: aired through ${parsed.airedThrough}, filler-verified through ${parsed.verifiedThrough} — ${parsed.airedThrough - parsed.verifiedThrough} eps unclassified. Run --sync-check and update the map.`);
+    }
+
     if (syncCheck && AFL_SLUG_BY_FILE[file]) {
       const aflSlug = AFL_SLUG_BY_FILE[file];
       try {
@@ -208,7 +216,14 @@ async function main() {
             for (let ep = r.start; ep <= r.end; ep++) acknowledgedFiller.add(ep);
           }
         }
-        const syncMaxEp = Math.max(maxEp, parsed.verifiedThrough || 0);
+        const aflMaxEp = Math.max(...episodes.keys());
+        if (aflMaxEp > (parsed.verifiedThrough || 0)) {
+          console.warn(`   ⚠️  [STALE] ${file}: AnimeFillerList classifies through ${aflMaxEp}, map verified through ${parsed.verifiedThrough || 0} — update fillerVerifiedThrough.`);
+        }
+        if (parsed.airedThrough > aflMaxEp) {
+          console.warn(`   ⚠️  [STALE] ${file}: aired through ${parsed.airedThrough} but AnimeFillerList stops at ${aflMaxEp} — eps ${aflMaxEp + 1}-${parsed.airedThrough} unclassified, keep them unverified.`);
+        }
+        const syncMaxEp = parsed.verifiedThrough || maxEp;
 
         const aflFiller = [];
         const missedFiller = [];

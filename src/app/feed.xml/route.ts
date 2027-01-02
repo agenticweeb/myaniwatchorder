@@ -16,7 +16,7 @@ export async function GET() {
     // description so the feed never traps readers on our own hub.
     link: item.url,
     guid: `news:${item.id}`,
-    description: `${fanTake(item)} Source: ${item.source}. ${item.summary ?? ""}${item.franchiseSlug ? ` Catch-up guide: ${base}/news/${item.franchiseSlug}` : ""}`.trim(),
+    description: `${fanTake(item) ?? ""} Source: ${item.source}. ${item.summary ?? ""}${item.franchiseSlug ? ` Catch-up guide: ${base}/news/${item.franchiseSlug}` : ""}`.trim(),
     pubDate: item.publishedAt,
     category: CATEGORY_LABELS[item.category] ?? "News",
   }));

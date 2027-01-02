@@ -284,7 +284,7 @@ export async function generateIntelligentWatchOrder(params: OrchestratorParams):
           graphSize: graph.nodes.size,
           classification: { shape: curated.classification as any, confidence: 100, reasoning: "curated ground truth - verified", signals: {} as any },
           validation: { isValid: true, errors: [], warnings: [], fixedEntries: 0, droppedEntries: [] },
-          warnings: [`Used curated ground truth for ${curated.franchise}`],
+          warnings: [`Showing our checked guide for ${curated.franchise}. Live data is temporarily unavailable.`],
         },
       };
     }

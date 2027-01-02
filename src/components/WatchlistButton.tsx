@@ -55,7 +55,7 @@ export function WatchlistButton({
             addWatchlist({ slug, anilistId, title, coverImage });
             setJustSaved(true);
           }}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-chrono-border/40 bg-white/[0.04] px-5 text-sm font-bold text-white transition-colors hover:bg-white/[0.09]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap border-2 border-[#1A1714] bg-white px-5 text-sm font-bold text-[#1A1714] transition-colors hover:border-[#D92B1F] hover:text-[#D92B1F]"
         >
           <Bookmark className="h-4 w-4 shrink-0" /> <span className="whitespace-nowrap">+ Watchlist</span>
         </button>

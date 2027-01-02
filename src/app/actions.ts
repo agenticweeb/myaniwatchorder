@@ -415,7 +415,7 @@ export async function generateWatchOrderAction(
         if (curated) {
           const fallback = curatedToV2Result(curated);
           fallback.warnings = [
-            "Served from curated ground truth — live AniList enrichment is temporarily unavailable.",
+            "Showing our checked guide. Live data is temporarily unavailable, so some details may be missing.",
           ];
           console.log(`🛟 Curated outage fallback served for: ${validated.animeName}`);
           return {

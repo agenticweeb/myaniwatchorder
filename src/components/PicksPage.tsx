@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { lengthLabel, type LibraryEntry } from "@/lib/discover-library";
 import { WatchlistButton } from "@/components/WatchlistButton";
+import { CoverImage } from "@/components/CoverImage";
 import { faqSchema, itemListSchema } from "@/lib/seo/answers";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://aniwatchorder.cc";
@@ -46,12 +47,7 @@ export function PicksPage({ kicker, h1, answer, picksHeading, picks, faqs, clust
           return (
             <li key={p.anilistId} className="card-surface">
               <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block">
-                {p.coverImage ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.coverImage} alt={`${p.title} cover`} loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
-                ) : (
-                  <div aria-hidden className="flex aspect-[3/4] items-center justify-center bg-[#141318] text-3xl font-black text-zinc-500">{p.title.slice(0, 1)}</div>
-                )}
+                <CoverImage src={p.coverImage} title={p.title} className="aspect-[3/4] w-full" />
               </a>
               <div className="p-3">
                 <p className="font-mono text-xs font-black text-zinc-300">#{i + 1} · {p.score ?? "—"}%{p.seasonYear ? ` · ${p.seasonYear}` : ""}</p>
