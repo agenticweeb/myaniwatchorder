@@ -153,6 +153,28 @@
     "overgeared"
    ],
    "image": "https://aniwatchorder.cc/api/chart-card?year=2026&view=trending"
+  },
+  "time-cost:2027-01-02:time:Fairy Tail": {
+   "channels": [
+    "bluesky",
+    "discord",
+    "telegram",
+    "xpack"
+   ],
+   "at": "2027-01-02T13:55:54.935Z",
+   "title": "Fairy Tail filler-skipped: 140 episodes, about 56 hours",
+   "type": "time-cost",
+   "calendarType": "time-cost",
+   "entities": [
+    "fairy-tail"
+   ],
+   "mentions": [
+    "fairy-tail"
+   ],
+   "headlineEntities": [
+    "fairy-tail"
+   ],
+   "image": "https://aniwatchorder.cc/api/chart-card?view=time-cost&slug=fairy-tail"
   }
  }
 }
