@@ -67,7 +67,7 @@ export default function WatchOrderDirectoryPage() {
             Anime Watch Order Guides
           </h1>
           <p className="text-sm sm:text-base text-chrono-text-muted max-w-2xl leading-relaxed">
-            Default routes are spoiler-safe; every entry is tagged Essential, Recommended, Optional, or Skip. Built from AniList relation data, with human-curated routes where the fandom argues. Watch-order guides & filler lists only — no video streams.
+            Default routes are spoiler-safe; every entry is tagged Essential, Recommended, Optional, or Skip. Built from AniList relation data, with curated routes where the fandom argues. Watch-order guides & filler lists only — no video streams.
           </p>
         </header>
 

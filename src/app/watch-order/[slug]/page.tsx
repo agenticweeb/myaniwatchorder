@@ -201,7 +201,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
               {editorialGuide ? editorialGuide.intro : `Start with the ${franchise.name} entry order in the full guide below when it loads: entries are tagged Essential, Recommended, Optional, or Skip, with filler ranges marked so you can refuse them.`}
             </p>
             <p className="mt-3 text-xs font-semibold text-white">
-              Auto-generated guide — built from AniList relation data, not yet human-reviewed.
+              Auto-generated guide — built from AniList relation data, not yet reviewed.
             </p>
             <div role="alert" className="mt-3 rounded-lg border border-white/15 bg-white/[0.04] p-3 text-xs leading-5 text-zinc-200">
               <strong>Heads up:</strong> the full timeline is temporarily unavailable while live data recovers. It regenerates automatically — check back shortly.
@@ -401,8 +401,8 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
               )}
               <p className="mt-3 hidden text-xs font-semibold text-white sm:block">
                 {isCurated
-                  ? "Human-curated guide — route checked against AniList relation data and community consensus."
-                  : "Auto-generated guide — built from AniList relation data, not yet human-reviewed."}
+                  ? "Curated guide — route checked against AniList relation data and community consensus."
+                  : "Auto-generated guide — built from AniList relation data, not yet reviewed."}
               </p>
               <p className="mt-1 hidden text-xs text-chrono-text-dim sm:block">
                 Checked against AniList{isCurated ? " + fan route notes" : ""}.{" "}

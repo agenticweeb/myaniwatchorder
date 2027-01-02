@@ -916,7 +916,7 @@ export function curatedToV2Result(curated: CuratedFranchise, graph?: any): Watch
     franchiseId: `curated_${curated.franchise.toLowerCase().replace(/\s+/g, "_")}`,
     franchiseImage: graph?.root?.coverImage?.large || "", 
     classification: curated.classification as any,
-    classificationReason: `Checked guide for ${curated.franchise} — watch order verified by hand`,
+    classificationReason: `Checked guide for ${curated.franchise} — watch order from curated route data`,
     summary: curated.summary,
     whyConfusing: curated.whyConfusing,
     recommendedPathId: paths.find(p => p.isRecommended)?.id || paths[0].id,

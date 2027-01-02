@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://aniwatchorder.cc/about" },
   title: "About MyAniWatchOrder — Anime Watch Order Guides",
   description:
-    "Watch-order guides and filler lists for franchises like Fate, Monogatari, and Gundam — built from AniList relation data, with human-curated routes where the fandom argues. Guides only, no video streams.",
+    "Watch-order guides and filler lists for franchises like Fate, Monogatari, and Gundam — built from AniList relation data, with curated routes where the fandom argues. Guides only, no video streams.",
 };
 
 // FAQ Schema for direct AI ingestion
@@ -19,7 +19,7 @@ const faqStructuredData = {
       "name": "How does MyAniWatchOrder generate anime watch orders?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each guide starts from AniList relation data (sequels, prequels, side stories). Human-curated guides follow a hand-checked route; auto-generated guides are arranged from that graph under validation rules and labeled as not yet human-reviewed. Entries cannot appear unless they exist in the source data."
+        "text": "Each guide starts from AniList relation data (sequels, prequels, side stories). Curated guides follow a stored route; auto-generated guides are arranged from that graph under validation rules and labeled as not yet reviewed. Entries cannot appear unless they exist in the source data."
       }
     },
     {
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
       <h2 className="text-2xl font-bold mt-10 mb-4">Curated where it counts, labeled where it isn&apos;t</h2>
       <p className="text-chrono-text-muted mb-4">
-        Franchises with real order debates (Fate, Monogatari, Gundam UC, Evangelion…) follow hand-checked routes stored in the codebase. Everything else is auto-generated from the relation graph and labeled &quot;not yet human-reviewed&quot; on the page. Episode counts and durations come from AniList; filler ranges are checked against AnimeFillerList.
+        Franchises with real order debates (Fate, Monogatari, Gundam UC, Evangelion…) follow curated routes stored in the codebase. Everything else is auto-generated from the relation graph and labeled &quot;not yet reviewed&quot; on the page. Episode counts and durations come from AniList; filler ranges are checked against AnimeFillerList.
       </p>
 
       <h2 className="text-2xl font-bold mt-10 mb-4">Skip tiers and finish dates</h2>

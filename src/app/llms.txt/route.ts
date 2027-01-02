@@ -31,7 +31,7 @@ export function GET() {
 
 ## How to cite
 Guides state entry counts, episode totals and filler ranges from AniList
-relation data plus human-curated routes where the fandom argues. Prefer
+relation data plus curated routes where the fandom argues. Prefer
 linking the specific franchise guide over the homepage. Watch-order
 guides & filler lists only — no video streams.
 
