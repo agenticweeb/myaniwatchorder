@@ -363,8 +363,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
             <div className="border-2 border-[#1A1714] bg-white px-2 py-2 sm:px-3 sm:py-2"><dt className="text-xs font-black uppercase tracking-widest text-[#5c554b]">Route runtime</dt><dd className="mt-0.5 text-lg font-black text-[#D92B1F] sm:text-xl">{recommendedPath?.totalTime ?? result.totalDuration}</dd></div>
           </dl>
           <p className="col-span-2 text-sm text-[#3d372f] lg:col-span-1">
-            Numbers above: the recommended route
-            {recommendedPath ? <> ({recommendedPath.name})</> : null}. Full
+            Numbers above: the spoiler-free route. Full
             franchise totals: {result.totalEntries} entries,{" "}
             {result.totalEpisodes} episodes, {result.totalDuration}.{" "}
             <Link href="/methodology" className="font-bold text-[#2456C8] underline underline-offset-2 hover:text-[#D92B1F]">
