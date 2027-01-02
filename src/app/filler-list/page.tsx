@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function FillerListDirectoryPage() {
   return (
-    <main className="paper-shell min-h-dvh relative flex flex-col">
+    <main className="min-h-dvh relative flex flex-col">
       <div className="relative z-40 sm:sticky sm:top-16 bg-background/80 border-b border-chrono-border/20">
         <div className="max-w-5xl mx-auto w-full px-4 py-3 flex items-center justify-between gap-4">
           <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
@@ -52,8 +52,8 @@ export default function FillerListDirectoryPage() {
       </div>
 
       <div className="max-w-5xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14 space-y-8">
-        <form action="/search" className="flex border-2 border-[#1A1714] bg-white shadow-[4px_4px_0_#1A1714]"><input name="q" placeholder="Search an anime…" aria-label="Search an anime" className="min-h-[52px] w-full bg-transparent px-4 text-base text-[#1A1714] outline-none" /><button className="bg-[#D92B1F] px-5 font-bold !text-white">Search</button></form>
-          <header className="space-y-3">
+        <form action="/search" method="get" role="search" className="flex rounded-lg border border-chrono-border/40 bg-chrono-surface/70 shadow-[6px_6px_0_#000]"><input name="q" type="search" placeholder="Search an anime…" aria-label="Search an anime" className="min-h-[52px] w-full bg-transparent px-4 text-base text-white placeholder:text-zinc-500 outline-none" /><button type="submit" className="shrink-0 bg-[#e63b2e] px-5 font-bold text-white">Search</button></form>
+        <header className="space-y-3">
           <p className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.2em] text-chrono-primary">
             <Layers className="w-3.5 h-3.5" /> Episode-Level Guides
           </p>

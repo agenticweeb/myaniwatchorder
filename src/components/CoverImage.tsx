@@ -124,7 +124,7 @@ export function CoverImage({
       fetchPriority={priority ? "high" : "auto"}
       referrerPolicy="no-referrer"
       className={cn(
-        "bg-[#E4DCCB] object-cover",
+        "bg-[#141318] object-cover",
         !callerControlsDisplay && "block",
         className,
       )}

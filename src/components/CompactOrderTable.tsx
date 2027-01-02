@@ -48,10 +48,10 @@ export function CompactOrderTable({
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 id="complete-order-table-title" className="font-headline text-2xl font-bold normal-case text-[#1A1714]">
+          <h2 id="complete-order-table-title" className="text-xl font-extrabold text-white">
             Complete {franchiseName} Watch Order ({pathName})
           </h2>
-          <span className="text-xs font-semibold text-[#5c554b]">
+          <span className="text-xs text-chrono-text-dim">
             {totalEntries} entries · {totalEpisodes} episodes · {totalDuration}
           </span>
         </div>
@@ -59,15 +59,15 @@ export function CompactOrderTable({
           type="button"
           onClick={() => setHideTitles((v) => !v)}
           aria-pressed={hideTitles}
-          className="inline-flex min-h-[44px] items-center gap-2 border-2 border-[#1A1714] bg-white px-4 text-sm font-semibold text-[#1A1714] hover:border-[#D92B1F] hover:text-[#D92B1F] transition-colors"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-chrono-border/60 bg-white/5 px-4 text-sm font-semibold text-white hover:border-chrono-primary/50 transition-colors"
         >
           {hideTitles ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
           {hideTitles ? "Show titles" : "Hide titles (spoiler-safe)"}
         </button>
       </div>
-      <div className="overflow-x-auto border-2 border-[#1A1714] bg-white">
+      <div className="overflow-x-auto rounded-lg border border-chrono-border/30 bg-chrono-surface/30">
         <table className="w-full text-left text-xs">
-          <thead className="border-b-2 border-[#1A1714] bg-[#FFFDF7] text-xs uppercase tracking-wider text-[#3d372f]">
+          <thead className="border-b border-chrono-border/25 bg-white/[0.03] text-xs uppercase tracking-wider text-chrono-text-dim">
             <tr>
               <th className="px-3 py-2.5">#</th>
               <th className="px-3 py-2.5">Title</th>
@@ -77,7 +77,7 @@ export function CompactOrderTable({
               <th className="px-3 py-2.5">Notes</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E4DCCB] text-[#1A1714]">
+          <tbody className="divide-y divide-chrono-border/15">
             {entries.map((entry, idx) => (
               <tr key={`${entry.id}-${idx}`} className="align-top hover:bg-white/[0.02]">
                 <td className="px-3 py-2 font-mono text-chrono-text-dim">{idx + 1}</td>

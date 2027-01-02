@@ -190,7 +190,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
     // H1, description, editorial direct answer where available, honest
     // status. No counts, no schema totals, no fake timeline.
     return (
-      <main className="paper-shell min-h-dvh relative flex flex-col">
+      <main className="min-h-dvh relative flex flex-col">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-10">
           <div className="mb-12 text-center lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:items-start lg:gap-10 lg:text-left">
             <h1 className="page-title sm: tracking-tight text-[#f2ead9] mb-4">{franchise.h1}</h1>
@@ -301,23 +301,22 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
     .map((e) => e.anilistId)
     .filter((id): id is number => typeof id === "number");
   const entryCovers = await getBatchMediaImages(entryIds).catch(() => ({} as Record<number, string>));
-  const recommendedPath = result.paths.find((path) => path.isRecommended) ?? result.paths[0];
   return (
-    <main className="paper-shell relative flex min-h-dvh flex-col">
-      <div className="relative z-40 border-b-2 border-[#1A1714] bg-[#FFFDF7] sm:sticky sm:top-16">
+    <main className="min-h-dvh relative flex flex-col">
+      <div className="relative z-40 border-b sm:sticky sm:top-16 border-white/10 bg-black/90">
         <div className="mx-auto flex h-[52px] w-full max-w-6xl items-center gap-2 overflow-x-auto whitespace-nowrap px-4 sm:px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <Link href="/watch-order" className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-semibold text-[#1A1714] hover:text-[#D92B1F] transition-colors">
+          <Link href="/watch-order" className="inline-flex min-h-[44px] shrink-0 items-center gap-2 text-sm font-semibold text-[#a8a3b8] hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             Guides
           </Link>
-          <a href="#order" className="inline-flex min-h-[44px] shrink-0 items-center border-2 border-[#1A1714] bg-white px-4 text-sm font-bold text-[#1A1714] hover:border-[#D92B1F] hover:text-[#D92B1F]">Order</a>
-          <a href="#catch-up" className="inline-flex min-h-[44px] shrink-0 items-center border-2 border-[#1A1714] bg-white px-4 text-sm font-bold text-[#1A1714] hover:border-[#D92B1F] hover:text-[#D92B1F]">Catch-up</a>
-          {debateForSlug(slug) && <a href="#debate" className="inline-flex min-h-[44px] shrink-0 items-center border-2 border-[#1A1714] bg-white px-4 text-sm font-bold text-[#1A1714] hover:border-[#D92B1F] hover:text-[#D92B1F]">Debate</a>}
-          <a href="#faq" className="inline-flex min-h-[44px] shrink-0 items-center border-2 border-[#1A1714] bg-white px-4 text-sm font-bold text-[#1A1714] hover:border-[#D92B1F] hover:text-[#D92B1F]">FAQ</a>
+          <a href="#order" className="inline-flex min-h-[44px] shrink-0 items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">Order</a>
+          <a href="#catch-up" className="inline-flex min-h-[44px] shrink-0 items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">Catch-up</a>
+          {debateForSlug(slug) && <a href="#debate" className="inline-flex min-h-[44px] shrink-0 items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">Debate</a>}
+          <a href="#faq" className="inline-flex min-h-[44px] shrink-0 items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:border-white/40 hover:text-white">FAQ</a>
           {matchingFillerGuide && (
             <Link
               href={`/filler-list/${matchingFillerGuide.slug}`}
-              className="inline-flex min-h-[44px] shrink-0 items-center border-2 border-[#1A1714] bg-white px-4 text-sm font-bold text-[#1A1714] hover:border-[#D92B1F] hover:text-[#D92B1F] transition-colors"
+              className="inline-flex min-h-[44px] shrink-0 items-center rounded-md border border-white/15 px-4 text-sm font-bold text-zinc-200 hover:text-white transition-colors"
             >
               Episode Filler List →
             </Link>
@@ -325,7 +324,7 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-4 sm:py-6">
+      <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -339,42 +338,25 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
           dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }}
         />
 
-        {/* Compact hero: cover sits beside the title on phones and
-            stats/share collapse to single rows, so the first entries
-            land on the first screen. Full H1/description stay in DOM. */}
-        <div className="mb-4 grid min-w-0 grid-cols-[minmax(0,1fr)_84px] items-start gap-x-4 gap-y-3 text-left sm:mb-5 sm:grid-cols-[minmax(0,1fr)_9rem] sm:gap-6 lg:grid-cols-[1fr_150px]">
+        <div className="mb-8 grid min-w-0 items-start gap-6 text-center lg:grid-cols-[1fr_260px] lg:text-left">
           <div className="min-w-0">
-            <h1 className="font-headline mb-2 text-[1.65rem] font-bold leading-[1.05] text-[#1A1714] normal-case sm:mb-3 sm:text-5xl">
-              {franchise.h1}
-            </h1>
-            <p className="max-w-2xl text-[#3d372f] max-sm:line-clamp-2 max-sm:text-sm sm:text-base sm:leading-relaxed">
-              {franchise.description} Entry order, skip tiers, and episode counts below.
-            </p>
-          </div>
-          <CoverImage
-            src={franchise.coverImage}
-            title={franchise.name}
-            priority
-            className="aspect-[3/4] w-[84px] border-2 border-[#1A1714] shadow-[4px_4px_0_#1A1714] sm:w-36 lg:row-span-3 lg:w-full"
-          />
-          <dl className="col-span-2 grid grid-cols-3 gap-2 text-center sm:gap-3 lg:col-span-1 lg:max-w-xl">
-            <div className="border-2 border-[#1A1714] bg-white px-2 py-2 sm:px-3 sm:py-2"><dt className="text-xs font-black uppercase tracking-widest text-[#5c554b]">Route entries</dt><dd className="mt-0.5 text-lg font-black text-[#1A1714] sm:text-xl">{recommendedPath?.totalEntries ?? result.totalEntries}</dd></div>
-            <div className="border-2 border-[#1A1714] bg-white px-2 py-2 sm:px-3 sm:py-2"><dt className="text-xs font-black uppercase tracking-widest text-[#5c554b]">Route episodes</dt><dd className="mt-0.5 text-lg font-black text-[#1A1714] sm:text-xl">{recommendedPath?.totalEpisodes ?? result.totalEpisodes}</dd></div>
-            <div className="border-2 border-[#1A1714] bg-white px-2 py-2 sm:px-3 sm:py-2"><dt className="text-xs font-black uppercase tracking-widest text-[#5c554b]">Route runtime</dt><dd className="mt-0.5 text-lg font-black text-[#D92B1F] sm:text-xl">{recommendedPath?.totalTime ?? result.totalDuration}</dd></div>
-          </dl>
-          <p className="col-span-2 text-sm text-[#3d372f] lg:col-span-1">
-            Numbers above: the spoiler-free route. Full
-            franchise totals: {result.totalEntries} entries,{" "}
-            {result.totalEpisodes} episodes, {result.totalDuration}.{" "}
-            <Link href="/methodology" className="font-bold text-[#2456C8] underline underline-offset-2 hover:text-[#D92B1F]">
-              How this guide is built
-            </Link>
+          <h1 className="page-title sm: tracking-tight text-[#f2ead9] mb-4">
+            {franchise.h1}
+          </h1>
+          <p className="body-copy max-w-2xl mx-auto sm:text-base lg:mx-0">
+            {franchise.description} Entry order, skip tiers, and episode counts below.
           </p>
-          <div className="col-span-2 flex w-full min-w-0 items-center gap-3 lg:col-span-1">
-            <div className="shrink-0">
-              <WatchlistButton slug={franchise.slug} anilistId={franchise.anilistId} title={franchise.name} coverImage={franchise.coverImage} />
-            </div>
+          <dl className="mx-auto mt-5 grid max-w-xl lg:mx-0 grid-cols-3 gap-3 text-center">
+            <div className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-4 shadow-lg shadow-black/30"><dt className="text-xs font-black uppercase tracking-widest text-zinc-400">Entries</dt><dd className="mt-1 text-2xl font-black text-white">{result.totalEntries}</dd></div>
+            <div className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-4 shadow-lg shadow-black/30"><dt className="text-xs font-black uppercase tracking-widest text-zinc-400">Episodes</dt><dd className="mt-1 text-2xl font-black text-white">{result.totalEpisodes}</dd></div>
+            <div className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-4 shadow-lg shadow-black/30"><dt className="text-xs font-black uppercase tracking-widest text-zinc-400">Runtime</dt><dd className="mt-1 text-2xl font-black text-[#e63b2e]">{result.totalDuration}</dd></div>
+          </dl>
+          <div className="mt-5 flex w-full min-w-0 flex-col items-center gap-4 lg:items-start">
+            <WatchlistButton slug={franchise.slug} anilistId={franchise.anilistId} title={franchise.name} coverImage={franchise.coverImage} />
+            <ShareBar title={`${franchise.name} watch order — settled, spoiler-safe`} url={`https://aniwatchorder.cc/watch-order/${franchise.slug}`} />
           </div>
+          </div>
+          <CoverImage src={franchise.coverImage} title={franchise.name} alt={`${franchise.name} cover`} priority className="mx-auto aspect-[3/4] w-40 lg:w-full rounded-lg shadow-[6px_6px_0_#000] ring-1 ring-white/20 sm:w-64" />
         </div>
 
         {(() => {
@@ -384,10 +366,10 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
           return (
             <section
               aria-label="Direct answer"
-              className="sr-only"
+              className="mx-auto mb-10 max-w-3xl rounded-lg border border-chrono-border/30 bg-chrono-surface/30 p-5 text-left"
             >
-              <h2 className="text-base font-bold text-white sm:text-lg">What order do I watch {franchise.name} in?</h2>
-              <p className="mt-2 text-sm leading-6 text-chrono-text-muted max-sm:line-clamp-3">
+              <h2 className="text-lg font-bold text-white">What order do I watch {franchise.name} in?</h2>
+              <p className="mt-2 text-sm leading-6 text-chrono-text-muted">
                 {editorialGuide
                   ? editorialGuide.intro
                   : firstEntry
@@ -397,16 +379,19 @@ export default async function WatchOrderPage({ params }: { params: Promise<{ slu
                     : franchise.description}
               </p>
               {debateLine && (
-                <p className="mt-2 hidden text-sm leading-6 text-chrono-text-muted sm:block">{debateLine}</p>
+                <p className="mt-2 text-sm leading-6 text-chrono-text-muted">{debateLine}</p>
               )}
-              <p className="mt-3 hidden text-xs font-semibold text-white sm:block">
+              <p className="mt-3 text-xs font-semibold text-white">
                 {isCurated
                   ? "Curated guide — route checked against AniList relation data and community consensus."
                   : "Auto-generated guide — built from AniList relation data, not yet reviewed."}
               </p>
-              <p className="mt-1 hidden text-xs text-chrono-text-dim sm:block">
+              <p className="mt-1 text-xs text-chrono-text-dim">
                 Checked against AniList{isCurated ? " + fan route notes" : ""}.{" "}
-Watch-order guides &amp; filler lists only — no video streams.
+                <Link href="/methodology" className="font-bold text-chrono-primary hover:underline">
+                  How this guide is built
+                </Link>
+                . Watch-order guides &amp; filler lists only — no video streams.
               </p>
               {result.warnings?.length > 0 && (
                 <div
@@ -420,12 +405,6 @@ Watch-order guides &amp; filler lists only — no video streams.
           );
         })()}
 
-        {(() => { const first = (result.paths[0]?.groups ?? []).flatMap((g) => g.entries)[0]; return first ? (
-          <section aria-label="Start here" className="mb-4 border-2 border-[#1A1714] bg-white p-4 shadow-[4px_4px_0_#1A1714]">
-            <p className="text-xs font-black uppercase tracking-widest text-[#D92B1F]">Start here</p>
-            <p className="mt-1 text-lg font-black leading-snug text-[#1A1714]">{first.title}</p>
-            <p className="mt-1 text-sm text-[#3d372f]">{first.episodeCount ? `${first.episodeCount} episodes` : first.format ?? ""}{first.tier ? ` · ${first.tier}` : ""} — first on the spoiler-free route. Full order below.</p>
-          </section>) : null; })()}
         <div id="order" className="scroll-mt-20 sm:scroll-mt-[124px]">
         <ErrorBoundary>
           <FlowchartV2 data={result} timeBudget="regular" />
@@ -461,11 +440,6 @@ Watch-order guides &amp; filler lists only — no video streams.
               }))}
           />
         )}
-
-        <div className="mx-auto mt-8 max-w-4xl border-t-2 border-[#1A1714] pt-5">
-          <p className="mb-2 font-semibold text-[#1A1714]">Share this order</p>
-          <ShareBar title={`${franchise.name} watch order — settled, spoiler-safe`} url={`https://aniwatchorder.cc/watch-order/${franchise.slug}`} />
-        </div>
 
         {/* Catch-Up Bridge: drop-off point → minimum-canon path. */}
         {result.paths[0]?.groups?.length > 0 && (
