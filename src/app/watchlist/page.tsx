@@ -44,11 +44,11 @@ export default function WatchlistPage() {
           devices. Watch-order guides &amp; filler lists only — no video streams.
         </p>
 
-        <label className="mt-4 flex items-center gap-2 text-sm font-semibold text-white">Pace
+        {items.length > 0 && (<label className="mt-4 flex items-center gap-2 text-sm font-semibold text-white">Pace
           <select value={pace} onChange={(e) => setPace(Number(e.target.value))} className="min-h-[44px] rounded-md border border-chrono-border/40 bg-zinc-900 px-3 text-white">
             {[1,2,3,5,10].map((n) => <option key={n} value={n}>{n} episodes/day</option>)}
           </select>
-        </label>
+        </label>)}
         {items.length === 0 ? (
           <div className="mt-10 rounded-lg border border-chrono-border/30 bg-chrono-surface/30 p-6 text-left">
             <p className="text-sm font-semibold text-white">Nothing saved yet.</p>
