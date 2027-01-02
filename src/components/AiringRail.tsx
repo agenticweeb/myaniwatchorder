@@ -6,8 +6,8 @@ import { airingHeading, formatCountdown, visibleAiring, type AiringEntryLike } f
 /** Live rail: ticks every 30s so countdowns update and aired episodes
  *  drop off (backfilled from the extra entries the server fetched)
  *  without a page reload. Initial render matches SSR; first tick on mount. */
-export function AiringRail({ entries }: { entries: AiringEntryLike[] }) {
-  const [nowSec, setNowSec] = useState(() => Math.floor(Date.now() / 1000));
+export function AiringRail({ entries, initialNowSec }: { entries: AiringEntryLike[]; initialNowSec: number }) {
+  const [nowSec, setNowSec] = useState(initialNowSec);
   useEffect(() => {
     const tick = () => setNowSec(Math.floor(Date.now() / 1000));
     tick();

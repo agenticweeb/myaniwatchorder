@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 type Props = {
@@ -57,9 +57,15 @@ export function SuggestionImage({
   size = 'small',
 }: Props) {
   const [errorCount, setErrorCount] = useState(0);
+  const imgRef = useRef<HTMLImageElement>(null);
   const onError = useCallback(() => {
-    setErrorCount(prev => prev + 1);
+    setErrorCount(prev => Math.min(prev + 1, 2));
   }, []);
+  useEffect(() => {
+    const check = () => { const img = imgRef.current; if (img && img.complete && img.naturalWidth === 0) onError(); };
+    check(); const t = setInterval(check, 400); const stop = setTimeout(() => clearInterval(t), 4000);
+    return () => { clearInterval(t); clearTimeout(stop); };
+  }, [src, errorCount, onError]);
 
   // Standard monogram render when both direct and proxy fail
   if (!src || errorCount >= 2) {
@@ -98,6 +104,7 @@ export function SuggestionImage({
   return (
     // eslint-disable-next-line @next/next/no-img-element -- AniList CDN covers with proxy failover; next/image optimizer is disabled site-wide
     <img
+      ref={imgRef}
       src={resolvedSrc}
       alt={alt}
       onError={onError}
