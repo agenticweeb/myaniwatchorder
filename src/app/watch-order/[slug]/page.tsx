@@ -420,6 +420,12 @@ Watch-order guides &amp; filler lists only — no video streams.
           );
         })()}
 
+        {(() => { const first = (recommendedPath?.groups ?? []).flatMap((g) => g.entries)[0]; return first ? (
+          <section aria-label="Start here" className="mb-4 border-2 border-[#1A1714] bg-white p-4 shadow-[4px_4px_0_#1A1714]">
+            <p className="text-xs font-black uppercase tracking-widest text-[#D92B1F]">Start here</p>
+            <p className="mt-1 text-lg font-black leading-snug text-[#1A1714]">{first.title}</p>
+            <p className="mt-1 text-sm text-[#3d372f]">{first.episodeCount ? `${first.episodeCount} episodes` : first.format ?? ""}{first.tier ? ` · ${first.tier}` : ""} — first on the spoiler-free route. Full order below.</p>
+          </section>) : null; })()}
         <div id="order" className="scroll-mt-20 sm:scroll-mt-[124px]">
         <ErrorBoundary>
           <FlowchartV2 data={result} timeBudget="regular" />
