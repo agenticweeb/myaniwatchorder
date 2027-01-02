@@ -553,7 +553,7 @@ export default function FlowchartV2({
   }
 
   // Extract color and fallback to signal red if missing
-  const themeColor = data.franchiseColor || "#a78bfa";
+  const themeColor = "#D92B1F";
 
   return (
     // Inject CSS variable scoped to this component
@@ -592,7 +592,7 @@ export default function FlowchartV2({
         >
           <p className="text-sm text-red-100/90 flex-1 min-w-[220px]">
             You&apos;re viewing a shared progress snapshot
-            {activePath ? ` on the ${activePath.name} path` : ""}. Your own
+            {activePath ? ` on the ${activePath.name === "Recommended Order (Spoiler-Free)" ? "spoiler-free route" : activePath.name} path` : ""}. Your own
             progress is untouched.
           </p>
           <button
@@ -628,10 +628,7 @@ export default function FlowchartV2({
       {/* Dynamic border and ambient glow using --theme-accent */}
       <div 
         className="relative hidden overflow-hidden border-2 border-[#1A1714] bg-white text-[#1A1714] shadow-[5px_5px_0_#1A1714] sm:block" 
-        style={{ 
-          borderColor: `${themeColor}40`, 
-          boxShadow: `0 0 80px -20px ${themeColor}` 
-        }}
+        style={{ boxShadow: "5px 5px 0 #1A1714" }}
       >
         <div className="absolute inset-0 pointer-events-none">
           {heroImage && (
@@ -667,21 +664,12 @@ export default function FlowchartV2({
                 <h2 className="font-headline text-2xl sm:text-3xl font-bold normal-case tracking-tight text-[#1A1714]">
                   {data.franchise}
                 </h2>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-chrono-primary/20 text-[#D92B1F] border border-[#e63b2e]/40 uppercase tracking-wider">
-                  {data.classification.replace(/_/g, " ")}
-                </span>
               </div>
 
               <p className="text-xs sm:text-sm text-[#3d372f] leading-relaxed max-w-3xl">
                 {data.summary}
               </p>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#5c554b]">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#1A1714] bg-white px-3 py-1.5 text-[#1A1714]">
-                  <Sparkles className="w-3.5 h-3.5 text-chrono-primary" />
-                  {data.classification.replace(/_/g, " ")}
-                </span>
-              </div>
               {data.classificationReason && (
                 <p className="text-xs text-[#3d372f] max-w-3xl leading-relaxed">
                   {data.classificationReason}
@@ -806,7 +794,7 @@ export default function FlowchartV2({
                   )}
                 >
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-[13px]">{path.name}</span>
+                    <span className="font-bold text-[13px]">{path.name === "Recommended Order (Spoiler-Free)" ? "Spoiler-free route" : path.name}</span>
                     {path.isRecommended && (
                       <span
                         className={cn(
@@ -1483,7 +1471,7 @@ function EntryNode({
           // FIX: Visually mute non-essential nodes to make the main path dominant
           (entry.tier === "optional" || entry.tier === "skip") && !isWatched && "opacity-60 hover:opacity-100 scale-[0.98]"
         )}
-        style={{ boxShadow: entry.tier === "essential" || entry.tier === "recommended" ? `0 0 30px -15px var(--theme-accent, #6366f1)` : 'none' }}
+        style={{ boxShadow: "none" }}
       >
         <div
           role="button"

@@ -76,24 +76,21 @@ export function EpisodeMap() {
       </h2>
       <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-[#1A1714] sm:text-lg">
         <span className="tabular-nums font-bold">{fmt(total)}</span> episodes
-        mapped, filler-verified through episode{" "}
-        <span className="tabular-nums font-bold">{fmt(verifiedThrough)}</span>.{" "}
-        <span className="tabular-nums font-bold">{fmt(fillerTotal)}</span> are
-        filler (<span className="tabular-nums font-bold">{pct(fillerTotal)}%</span>{" "}
-        of {fmt(total)}):{" "}
-        <span className="tabular-nums font-bold">{fmt(skippable)}</span>{" "}
-        skippable (<span className="tabular-nums font-bold">{pct(skippable)}%</span>{" "}
-        of {fmt(total)}) plus{" "}
-        <span className="tabular-nums font-bold">{fmt(recommended)}</span>{" "}
-        recommended G-8 episodes we refuse to let you skip.{" "}
+        mapped and filler-verified:{" "}
+        <span className="tabular-nums font-bold">{fmt(fillerTotal)}</span> filler
+        (<span className="tabular-nums font-bold">{pct(fillerTotal)}%</span>), of
+        which <span className="tabular-nums font-bold">{fmt(skippable)}</span>{" "}
+        skippable (<span className="tabular-nums font-bold">{pct(skippable)}%</span>)
+        and <span className="tabular-nums font-bold">{fmt(recommended)}</span> G-8
+        episodes worth watching anyway.{" "}
         {unverified > 0 && (
           <>
-            Episodes {fmt(verifiedThrough + 1)}–{fmt(airedThrough)} have
-            aired but no source has classified them yet, so we mark them
-            unverified — not canon, not filler.
+            Episodes {fmt(verifiedThrough + 1)}–{fmt(airedThrough)} have aired
+            but are unverified — not canon, not filler.
           </>
         )}
       </p>
+
 
       <div
         role="img"

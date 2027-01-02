@@ -174,9 +174,24 @@ export function fanTake(item: NewsItem): string | null {
   const list = variants[item.category] ?? variants.other;
   return list[hashId(item.id || item.title) % list.length];
 }
-/** Homepage strip: hero rule first, never sensitive lead, no same-franchise neighbours. */
+/** Homepage headlines: anime release / trailer / season news only.
+ *  Title-evidenced — marriage, games, live-action, visuals/theme songs,
+ *  roundups, records and delays never qualify, whatever the category. */
+export function isHomepageHeadline(item: NewsItem): boolean {
+  const t = item.title.toLowerCase();
+  if (isSensitiveNews(item)) return false;
+  if (/\b(marriage|married|game|live-action|roundup|review|data breach|ends service|box office|million copies|delay\w*|postpon\w*|hiatus|illustration|collab\w*|licens\w*|manga (ends|ended)|ends serialization)\b/.test(t)) return false;
+  const seasonRef = "(?:season \\d+|\\d+(?:st|nd|rd|th) season|second season|third season|fourth season|fifth season|new season|final season|sequel|part \\d+)";
+  const trailer = /\b(trailer|teaser|promo video|promotional video|pv)\b/.test(t);
+  const season = new RegExp(`\\b${seasonRef}\\b`).test(t)
+    && /\b(announced|announces|confirmed|greenlit|ordered|revealed|gets|receives|returns|premiere\w*|debut\w*|airs|airing)\b/.test(t);
+  const release = /\b(premieres|debuts|airs in|airing in|release date|opens in|gets (an? )?anime|anime adaptation|new anime (announced|revealed|confirmed))\b/.test(t);
+  return trailer || season || release;
+}
+
+/** Homepage strip: eligible headlines only, hero rule first, no same-franchise neighbours. */
 export function pickHomepageNews(items: NewsItem[], limit = 3): NewsItem[] {
-  const { hero, rest } = pickHero(items);
+  const { hero, rest } = pickHero(items.filter(isHomepageHeadline));
   const picked: NewsItem[] = hero ? [hero] : [];
   for (const item of rest) {
     if (picked.length >= limit) break;

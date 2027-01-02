@@ -32,11 +32,11 @@ import { pickHomepageNews, premiereDateFromNews } from "../src/lib/news.ts";
 
 test("homepage news: non-sensitive lead, no same-franchise neighbours, fan takes vary", () => {
   const death = { ...item("Creator dies"), id: "a" };
-  const op1 = { ...item("One Piece news one"), id: "b", franchiseSlug: "one-piece" };
-  const op2 = { ...item("One Piece news two"), id: "c", franchiseSlug: "one-piece" };
-  const fr = { ...item("Frieren news"), id: "d", franchiseSlug: "frieren" };
+  const op1 = { ...item("One Piece Season 2 Trailer Revealed", "trailer"), id: "b", franchiseSlug: "one-piece" };
+  const op2 = { ...item("One Piece Season 2 Premieres in April", "trailer"), id: "c", franchiseSlug: "one-piece" };
+  const fr = { ...item("Frieren Season 3 Confirmed", "renewal"), id: "d", franchiseSlug: "frieren" };
   const picked = pickHomepageNews([death, op1, op2, fr], 3);
-  assert.equal(picked[0].id, "b");
+  assert.equal(picked[0].id, "d"); // renewal outranks trailer; death excluded
   assert.notEqual(picked[1].franchiseSlug, picked[0].franchiseSlug);
   const takes = new Set(["1","2","3","4","5","6"].map((id) =>
     fanTake({ ...item("Frieren Season 3 confirmed", "renewal"), id, franchiseSlug: "frieren" })));

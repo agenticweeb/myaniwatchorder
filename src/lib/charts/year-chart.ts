@@ -6,6 +6,8 @@
  * Biggest Risers needs 7 snapshots before it shows real deltas.
  */
 
+import { formatCountdown, visibleAiring } from "../airing.ts";
+
 export const POPULARITY_FLOOR = 5000;
 export const CHART_VIEWS = [
   "top-rated",
@@ -461,8 +463,7 @@ export interface AiringEntry {
  * snapshots (current + next year). Empty until a snapshot carrying
  * nextAiringEpisode lands — the UI shows a collecting state, no fakes.
  */
-export async function getAiringRail(limit = 8): Promise<AiringEntry[]> {
-  const nowSec = Math.floor(Date.now() / 1000);
+export async function getAiringRail(limit = 8, nowSec = Math.floor(Date.now() / 1000)): Promise<AiringEntry[]> {
   const currentYear = new Date().getUTCFullYear();
   const seen = new Set<number>();
   const entries: AiringEntry[] = [];
@@ -473,21 +474,17 @@ export async function getAiringRail(limit = 8): Promise<AiringEntry[]> {
       const next = item.nextAiringEpisode;
       if (!next || next.airingAt <= nowSec || seen.has(item.id)) continue;
       seen.add(item.id);
-      const diffSec = Math.max(0, next.airingAt - nowSec);
-      const days = Math.floor(diffSec / 86400);
-      const hours = Math.floor((diffSec % 86400) / 3600);
       entries.push({
         anilistId: item.id,
         title: titleOf(item),
         coverImage: item.coverImage?.large ?? "",
         episode: next.episode,
         airingAt: next.airingAt,
-        countdown:
-          days > 0 ? `${days}d ${hours}h` : `${hours}h ${Math.floor((diffSec % 3600) / 60)}m`,
+        countdown: formatCountdown(next.airingAt, nowSec) ?? "",
       });
     }
   }
-  return entries.sort((a, b) => a.airingAt - b.airingAt).slice(0, limit);
+  return visibleAiring(entries, nowSec, limit);
 }
 
 /** Server-only. Snapshot first, archive, live fallback, honest empty last. */
